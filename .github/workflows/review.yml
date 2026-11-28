@@ -113,7 +113,7 @@ jobs:
       - name: Mint comment token (early, for the in-progress scoreboard)
         id: early_comment_token
         continue-on-error: true
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v2.2.1; v1 ignores permission-* inputs
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v2.2.1; v1 ignores permission-* inputs
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -228,7 +228,7 @@ jobs:
       - name: Mint comment token (EpsilonEridani pull-requests + issues:write)
         id: comment_token
         if: always()
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v2.2.1; v1 ignores permission-* inputs
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v2.2.1; v1 ignores permission-* inputs
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -287,7 +287,7 @@ jobs:
         id: archive_token
         if: always()
         continue-on-error: true
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v2.2.1; v1 ignores permission-* inputs
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v2.2.1; v1 ignores permission-* inputs
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -310,7 +310,7 @@ jobs:
       - name: Mint store token (EpsilonEridaniReview contents:write)
         id: store_token
         if: always()
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v2.2.1; v1 ignores permission-* inputs
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v2.2.1; v1 ignores permission-* inputs
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -334,7 +334,7 @@ jobs:
       - name: Mint merge token (EpsilonEridani contents + pull-requests write)
         id: merge_token
         if: ${{ inputs.enable_automerge }}
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v2.2.1; v1 ignores permission-* inputs
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v2.2.1; v1 ignores permission-* inputs
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
