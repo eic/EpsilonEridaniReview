@@ -1,0 +1,117 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/.github/workflows/review.yml",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/.github/workflows",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "No Lean material in this PR; the diff is a single new job in `.github/workflows/review.yml`.\n\nPlacement check: `report-unfinished` depends on `needs.resolve.outputs.pr` and `needs.review.result`, both of which exist only in this workflow file (`code/.github/workflows/review.yml:30-32`, `:111`), so it cannot live elsewhere. It sits adjacent to `acknowledge` (`:88`), the other PR-commenting job in the same file, which is its natural neighbour. No new file, no directory question, no `Foo`/`FooBar` sibling situation. No imports added or changed \u2014 no Lean module is touched, and the job adds no `uses:` of a broad external action (it runs `gh api` inline with `github.token`).\n\nEPSILONERIDANI-VERDICT-421dee4730ba12028fc98b21\n\n{\"verdict\": \"approve\", \"summary\": \"The single new job lives in the only file where it can: it consumes `needs.resolve.outputs.pr` and `needs.review.result`, both defined in `.github/workflows/review.yml`, and sits beside the existing `acknowledge` job that does the same kind of PR comment. No Lean modules, files, or imports are touched.\", \"findings\": []}",
+  "cost_usd": 0.14756,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16306,
+    "cache_read_input_tokens": 32385,
+    "output_tokens": 1177,
+    "output_tokens_details": {
+      "thinking_tokens": 423
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 16306
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 559,
+        "cache_read_input_tokens": 18044,
+        "cache_creation_input_tokens": 1486,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1486,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 20.4,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "placement",
+  "run_id": "r-20261205T042323Z-283-placement-1cdadc",
+  "started_at": "2026-12-05T04:23:23Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.14756,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 16306,
+        "cache_read_input_tokens": 32385,
+        "output_tokens": 1177,
+        "output_tokens_details": {
+          "thinking_tokens": 423
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 16306
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 559,
+            "cache_read_input_tokens": 18044,
+            "cache_creation_input_tokens": 1486,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1486,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 20.4
+    }
+  ],
+  "prompt_sha256": "1a8dfbe17c8bf7cef586ab3c9f966a2b499edfe1f792777fa6c1330a1041e7b5",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The single new job lives in the only file where it can: it consumes `needs.resolve.outputs.pr` and `needs.review.result`, both defined in `.github/workflows/review.yml`, and sits beside the existing `acknowledge` job that does the same kind of PR comment. No Lean modules, files, or imports are touched.",
+    "findings": []
+  }
+}

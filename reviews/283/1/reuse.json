@@ -1,0 +1,152 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/.github/workflows/review.yml",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/.github",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/.github/workflows",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/.github/workflows/stuck-alerts.yml",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/scripts",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/scripts/pr_status/stuck_alerts.py",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/.github/workflows/pr-profile.yml",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 10,
+    "trace_truncated": false
+  },
+  "text": "I verified the new `report-unfinished` job against every existing reporting path in the repo:\n\n- **`acknowledge`** (`review.yml:88`) fires only on `issue_comment` and only *before* the round; it posts \"The scoreboard appears here when it finishes\" and, when `CI_REVIEW_ENABLED` is off, the \"generation is off\" note. The new job is gated on `needs.review.result in {cancelled, failure}`, which excludes `skipped`, so the two conditions are disjoint and neither restates the other.\n- **`stuck-alerts.yml` / `scripts/pr_status/stuck_alerts.py`** \u2014 the `review-stuck` detector (`stuck_alerts.py:635`, registered at `:862`) alerts when *a worker exhausts its review-command failure budget*, keyed off open `Review stuck: PR #N` issues and posted to Zulip. Different trigger, different channel, not a replacement for a per-run cancellation notice on the PR.\n- **`merge-queue-report.yml:48`** reports `workflow_run.conclusion == 'failure'` for merge-queue builds and explicitly excludes cancelled groups (`:9-10`) \u2014 unrelated surface.\n- **`housekeeping.py`** reads scoreboards to close/label stale PRs; it has no path that announces a missing scoreboard.\n- No existing composite action posts PR comments (`.github/actions/` holds only `restore-dependency-builds`, `restore-mathlib-ltars`, `review-pin`), so there is nothing to reuse for the `gh api .../issues/$PR/comments` call. The two-line overlap with `acknowledge:109` is the same one-liner `gh api` invocation; factoring a single API call into a composite action is not warranted.\n\nThe one adjacent convention is the idempotent marker-based update in `pr-profile.yml:744-757`, but that pattern exists to keep a single live status comment; these notices are per-run and carry a per-run `RUN_URL`, matching the append behaviour of the sibling `acknowledge` job in the same file. Correct convention reused.\n\nNo duplication findings from this angle.\n\nEPSILONERIDANI-VERDICT-6047d851e666b643e7791666\n\n{\"verdict\": \"approve\", \"summary\": \"The new `report-unfinished` job adds genuinely new behaviour: no existing workflow or script comments on the PR when a review round is cancelled or fails. Its condition is disjoint from `acknowledge`, and the nearest neighbours (`stuck_alerts.py`'s `review-stuck`, `merge-queue-report.yml`, `housekeeping.py`) cover different triggers and channels.\", \"findings\": []}",
+  "cost_usd": 0.386579,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 29169,
+    "cache_read_input_tokens": 169185,
+    "output_tokens": 4784,
+    "output_tokens_details": {
+      "thinking_tokens": 2444
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 29169
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1520,
+        "cache_read_input_tokens": 30244,
+        "cache_creation_input_tokens": 2149,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2149,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 64.4,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "reuse",
+  "run_id": "r-20261205T042313Z-283-reuse-1cade8",
+  "started_at": "2026-12-05T04:23:13Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.38657874999999997,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 29169,
+        "cache_read_input_tokens": 169185,
+        "output_tokens": 4784,
+        "output_tokens_details": {
+          "thinking_tokens": 2444
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 29169
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1520,
+            "cache_read_input_tokens": 30244,
+            "cache_creation_input_tokens": 2149,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2149,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 64.4
+    }
+  ],
+  "prompt_sha256": "da62559fa5773bf478f54f137ff6ff276fd79e8a0b5223f5ea8b3d8b1aa90c8a",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new `report-unfinished` job adds genuinely new behaviour: no existing workflow or script comments on the PR when a review round is cancelled or fails. Its condition is disjoint from `acknowledge`, and the nearest neighbours (`stuck_alerts.py`'s `review-stuck`, `merge-queue-report.yml`, `housekeeping.py`) cover different triggers and channels.",
+    "findings": []
+  }
+}

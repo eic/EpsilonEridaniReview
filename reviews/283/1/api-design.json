@@ -1,0 +1,112 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/.github/workflows/review.yml",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "No Lean declarations are added, changed, or removed by this PR; the diff is confined to `.github/workflows/review.yml` (a new `report-unfinished` job). There is no public interface in my angle to judge: no new names, no aliases or shims, no `private`/`@[expose]` decisions, no characteristic lemmas or `@[simp]`/`@[grind]` annotations.\n\nEPSILONERIDANI-VERDICT-fef038a50a8c5ba43c09b393\n\n```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"The PR changes only .github/workflows/review.yml, adding a report-unfinished job; it exposes no Lean declarations and alters no existing API surface. Nothing in the public-API angle applies.\",\n  \"findings\": []\n}\n```",
+  "cost_usd": 0.137285,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 18267,
+    "cache_read_input_tokens": 14593,
+    "output_tokens": 632,
+    "output_tokens_details": {
+      "thinking_tokens": 188
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 18267
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 373,
+        "cache_read_input_tokens": 11369,
+        "cache_creation_input_tokens": 10122,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 10122,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 10.2,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "api-design",
+  "run_id": "r-20261205T042313Z-283-api-design-0eeef1",
+  "started_at": "2026-12-05T04:23:13Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.13728525,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 18267,
+        "cache_read_input_tokens": 14593,
+        "output_tokens": 632,
+        "output_tokens_details": {
+          "thinking_tokens": 188
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 18267
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 373,
+            "cache_read_input_tokens": 11369,
+            "cache_creation_input_tokens": 10122,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 10122,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 10.2
+    }
+  ],
+  "prompt_sha256": "5b1e530274ba8786eb1be21a74717366c74e191e7f282ab5b481ff57b511443f",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR changes only .github/workflows/review.yml, adding a report-unfinished job; it exposes no Lean declarations and alters no existing API surface. Nothing in the public-API angle applies.",
+    "findings": []
+  }
+}
