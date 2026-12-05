@@ -1,0 +1,101 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "No Lean content in this PR \u2014 the diff touches only `.github/workflows/*.yml` action pins. Nothing falls under the proof-quality angle.\n\nEPSILONERIDANI-VERDICT-2c7d030a34f21eb45bf1f90b\n\n```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"Dependabot bump of actions/create-github-app-token pins across workflow YAML only; the diff contains no Lean declarations or proofs, so there is nothing to judge from the proof-quality angle.\",\n  \"findings\": []\n}\n```",
+  "cost_usd": 0.113141,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 16579,
+    "cache_read_input_tokens": 3224,
+    "output_tokens": 316,
+    "output_tokens_details": {
+      "thinking_tokens": 129
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 16579
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 316,
+        "cache_read_input_tokens": 3224,
+        "cache_creation_input_tokens": 16579,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 16579,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.3,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "proof-quality",
+  "run_id": "r-20261205T130258Z-287-proof-quality-ddaee4",
+  "started_at": "2026-12-05T13:02:58Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.11314075,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 16579,
+        "cache_read_input_tokens": 3224,
+        "output_tokens": 316,
+        "output_tokens_details": {
+          "thinking_tokens": 129
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 16579
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 316,
+            "cache_read_input_tokens": 3224,
+            "cache_creation_input_tokens": 16579,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 16579,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 7.3
+    }
+  ],
+  "prompt_sha256": "4e4f835437d0fdfb5812bbbdd03b8f212db725db172f678d44d1075dd6b7ed64",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Dependabot bump of actions/create-github-app-token pins across workflow YAML only; the diff contains no Lean declarations or proofs, so there is nothing to judge from the proof-quality angle.",
+    "findings": []
+  }
+}
