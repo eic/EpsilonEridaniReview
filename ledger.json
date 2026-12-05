@@ -1,6 +1,6 @@
 {
   "days": {
-    "2026-12-05": 12.354623
+    "2026-12-05": 13.91729
   },
   "prs": {
     "280": {
@@ -1776,6 +1776,640 @@
             "r-20261205T035351Z-255-naming-ba197c",
             "r-20261205T035536Z-255-documentation-0d005e",
             "r-20261205T035554Z-255-proof-quality-8fa9f3"
+          ]
+        }
+      ]
+    },
+    "282": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR changes only `.github/workflows/review.yml`, adding an acknowledgement comment job; it contains no Lean declarations, statements, or proofs. Nothing falls within the correctness-and-faithfulness angle.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040219Z-282-correctness-6aa103",
+          "started_at": "2026-12-05T04:02:19Z",
+          "duration_s": 14.3,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 17314,
+            "cache_read_input_tokens": 14268,
+            "output_tokens": 689,
+            "output_tokens_details": {
+              "thinking_tokens": 287
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17314
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 428,
+                "cache_read_input_tokens": 11044,
+                "cache_creation_input_tokens": 9494,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9494,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.132592,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Self-contained addition of an `acknowledge` job to `.github/workflows/review.yml`, drawing on no external work; the mandatory `Roadmap: none` line is present in the PR description.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040233Z-282-attribution-dbd938",
+          "started_at": "2026-12-05T04:02:33Z",
+          "duration_s": 8.5,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 13099,
+            "cache_read_input_tokens": 13848,
+            "output_tokens": 391,
+            "output_tokens_details": {
+              "thinking_tokens": 118
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 13099
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 261,
+                "cache_read_input_tokens": 10624,
+                "cache_creation_input_tokens": 5699,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5699,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.098588,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR only adds an `acknowledge` job to .github/workflows/review.yml and exposes no Lean declarations, so the library's public interface is unchanged.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040233Z-282-api-design-817d74",
+          "started_at": "2026-12-05T04:02:33Z",
+          "duration_s": 9.6,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 13799,
+            "cache_read_input_tokens": 14527,
+            "output_tokens": 404,
+            "output_tokens_details": {
+              "thinking_tokens": 148
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 13799
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 253,
+                "cache_read_input_tokens": 11303,
+                "cache_creation_input_tokens": 5720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5720,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.103627,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR adds one job to .github/workflows/review.yml and contains no mathematical declarations, so the generality rubric has nothing to judge. The job's restriction to the issue_comment path is deliberate and matches its purpose.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040233Z-282-generality-fc7729",
+          "started_at": "2026-12-05T04:02:33Z",
+          "duration_s": 12.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12975,
+            "cache_read_input_tokens": 13695,
+            "output_tokens": 609,
+            "output_tokens_details": {
+              "thinking_tokens": 219
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12975
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 450,
+                "cache_read_input_tokens": 10471,
+                "cache_creation_input_tokens": 5728,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5728,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.103186,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Single-topic CI infrastructure change adding one acknowledge job to .github/workflows/review.yml; no new mathematical content, so no roadmap target is required and `Roadmap: none` is correct.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040233Z-282-scope-de3ad5",
+          "started_at": "2026-12-05T04:02:33Z",
+          "duration_s": 13.6,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 15625,
+            "cache_read_input_tokens": 14517,
+            "output_tokens": 790,
+            "output_tokens_details": {
+              "thinking_tokens": 327
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15625
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 444,
+                "cache_read_input_tokens": 11293,
+                "cache_creation_input_tokens": 7556,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 7556,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.124685,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The diff adds only a job to .github/workflows/review.yml; the acknowledge job sits in the workflow that owns /review handling and depends on resolve's output, so its placement is correct. No Lean declarations, files, or imports are touched.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040242Z-282-placement-b2618f",
+          "started_at": "2026-12-05T04:02:42Z",
+          "duration_s": 10.0,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 14214,
+            "cache_read_input_tokens": 14278,
+            "output_tokens": 659,
+            "output_tokens_details": {
+              "thinking_tokens": 240
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 14214
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 392,
+                "cache_read_input_tokens": 11054,
+                "cache_creation_input_tokens": 6384,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6384,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.112472,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR adds only a CI workflow job and introduces no Lean declarations or notation. The new job id `acknowledge` and its env var names are consistent with the sibling `resolve`/`review` jobs in the same file.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040243Z-282-naming-f1c009",
+          "started_at": "2026-12-05T04:02:43Z",
+          "duration_s": 11.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 23006,
+            "cache_read_input_tokens": 23698,
+            "output_tokens": 603,
+            "output_tokens_details": {
+              "thinking_tokens": 196
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 23006
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 416,
+                "cache_read_input_tokens": 20474,
+                "cache_creation_input_tokens": 5756,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5756,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.170732,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The diff adds only a GitHub Actions job in .github/workflows/review.yml and contains no Lean declarations or proof scripts. Nothing falls within the proof-quality angle.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040247Z-282-proof-quality-a305c4",
+          "started_at": "2026-12-05T04:02:47Z",
+          "duration_s": 9.3,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12210,
+            "cache_read_input_tokens": 13952,
+            "output_tokens": 531,
+            "output_tokens_details": {
+              "thinking_tokens": 96
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12210
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 233,
+                "cache_read_input_tokens": 10728,
+                "cache_creation_input_tokens": 4706,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4706,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.096584,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The acknowledge job adds new behaviour with no existing counterpart in the repo's workflows, and it reuses the resolve job's authorization and PR-number output instead of duplicating the command match or permission check.",
+          "findings": [],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040233Z-282-reuse-7d6ac2",
+          "started_at": "2026-12-05T04:02:33Z",
+          "duration_s": 39.2,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 20397,
+            "cache_read_input_tokens": 73376,
+            "output_tokens": 2498,
+            "output_tokens_details": {
+              "thinking_tokens": 1200
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 20397
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 782,
+                "cache_read_input_tokens": 21378,
+                "cache_creation_input_tokens": 2243,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2243,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.226669,
+          "cost_estimated": null,
+          "approved_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "approved_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "The new job's explanatory comment makes two factual claims that the repository contradicts or cannot support: that only this job can write to the PR, and that the review job is serialized.",
+          "findings": [
+            {
+              "file": ".github/workflows/review.yml",
+              "line": 87,
+              "issue": "\"Only this job can write to the PR\" is false. The `review` job calls the pinned EpsilonEridaniReview workflow with `secrets: inherit` and it posts the scoreboard and per-rubric threads to the same PR (and takes an `enable_automerge` input, i.e. can merge). The claim is true only of this workflow's GITHUB_TOKEN grants.",
+              "fix": "Scope the sentence: \"this is the only job granted `pull-requests: write` on the workflow token; the review job writes the scoreboard with inherited secrets.\"",
+              "evidence": "review.yml:120-127 (`uses: eic/EpsilonEridaniReview/...`, `enable_automerge: false`, `secrets: inherit`); README.md:62 \"--post to publish the scoreboard and per-rubric threads\"; the job's own body text at review.yml:105 says \"The scoreboard appears here when it finishes.\""
+            },
+            {
+              "file": ".github/workflows/review.yml",
+              "line": 86,
+              "issue": "\"a review that may sit queued behind others (the review job is serialized)\" states the job's whole rationale as fact, but review.yml defines no `concurrency:` group at workflow or job level, so nothing in this repo makes the claim checkable or keeps it true.",
+              "fix": "Either name where the serialization actually lives (the concurrency group in the pinned EpsilonEridaniReview workflow) or reduce the parenthetical to the verifiable reason (shared runners, queueing).",
+              "evidence": "grep for `concurrency` across .github/workflows: hits in auto-merge.yml, ci.yml, pr-build.yml, pr-labels.yml, etc., none in review.yml."
+            }
+          ],
+          "reviewed_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "reviewed_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T040246Z-282-documentation-962360",
+          "started_at": "2026-12-05T04:02:46Z",
+          "duration_s": 85.4,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 29434,
+            "cache_read_input_tokens": 114520,
+            "output_tokens": 6090,
+            "output_tokens_details": {
+              "thinking_tokens": 4336
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 29434
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1097,
+                "cache_read_input_tokens": 30630,
+                "cache_creation_input_tokens": 2028,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2028,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.393532,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4808944950,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABHqKtNg",
+            "path": ".github/workflows/review.yml",
+            "published_run_id": "r-20261205T040246Z-282-documentation-962360"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7431519905,
+      "published_head_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-05T04:04:11.431054+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "api-design",
+            "generality",
+            "scope",
+            "placement",
+            "naming",
+            "proof-quality",
+            "reuse",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 1.562667,
+          "tokens": {
+            "input_tokens": 54,
+            "cached_input_tokens": 0,
+            "output_tokens": 13264,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "bb78c23f3775",
+          "halted_at": null,
+          "head_sha": "72c51f988fb555a5b313b1f7a7ac35fbd5ad7332",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "d48dd400f394f7ebf1bbd1e6bcfd8bb8df300b37",
+          "merge_base_sha": "d48dd400f394f7ebf1bbd1e6bcfd8bb8df300b37",
+          "rubrics_sha": "fd4e34ddbaf63a153e83c5586a1662d7b0adcb36",
+          "diff_sha256": "e459f91eb0210bc5ebc005ed8be3400ca45ace0d753057472747e2d5baccbf1b",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:be3e0680c97a381bc9242fe39802740520de2bc879223a919358eb2986d8246d",
+          "carried": [],
+          "run_ids": [
+            "r-20261205T040219Z-282-correctness-6aa103",
+            "r-20261205T040233Z-282-attribution-dbd938",
+            "r-20261205T040233Z-282-api-design-817d74",
+            "r-20261205T040233Z-282-generality-fc7729",
+            "r-20261205T040233Z-282-scope-de3ad5",
+            "r-20261205T040242Z-282-placement-b2618f",
+            "r-20261205T040243Z-282-naming-f1c009",
+            "r-20261205T040247Z-282-proof-quality-a305c4",
+            "r-20261205T040233Z-282-reuse-7d6ac2",
+            "r-20261205T040246Z-282-documentation-962360"
           ]
         }
       ]

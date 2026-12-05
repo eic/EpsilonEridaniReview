@@ -1,0 +1,136 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/.github/workflows/review.yml",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/.github",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/.github",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/.github",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false
+  },
+  "text": "No duplication found. Checked `.github/workflows/` for an existing `/review` acknowledgement or comment-posting path: the only other PR-comment writers are `lint-full.yml:294` (`gh pr comment` with the full-lint report) and `pr-profile.yml:747-753` (upsert of the profile comment), neither of which acknowledges a `/review` command or links the Review run. No reaction-based acknowledgement exists (`grep -i reactions` in `.github/` returns nothing). The new job reuses `resolve`'s authorization and PR-number output rather than re-implementing the command match or permission check, and the `RUN_URL` construction follows the same idiom already used in `lint-full.yml:273`, `nightly-verify.yml:575`, `pr-profile.yml:733`, `update.yml:125`.\n\nEPSILONERIDANI-VERDICT-2095918f373ab546ca4b56f1\n\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"The acknowledge job adds new behaviour with no existing counterpart in the repo's workflows, and it reuses the resolve job's authorization and PR-number output instead of duplicating the command match or permission check.\",\n  \"findings\": []\n}",
+  "cost_usd": 0.226669,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20397,
+    "cache_read_input_tokens": 73376,
+    "output_tokens": 2498,
+    "output_tokens_details": {
+      "thinking_tokens": 1200
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 20397
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 782,
+        "cache_read_input_tokens": 21378,
+        "cache_creation_input_tokens": 2243,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2243,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 39.2,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "reuse",
+  "run_id": "r-20261205T040233Z-282-reuse-7d6ac2",
+  "started_at": "2026-12-05T04:02:33Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.22666925,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 20397,
+        "cache_read_input_tokens": 73376,
+        "output_tokens": 2498,
+        "output_tokens_details": {
+          "thinking_tokens": 1200
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 20397
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 782,
+            "cache_read_input_tokens": 21378,
+            "cache_creation_input_tokens": 2243,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2243,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 39.2
+    }
+  ],
+  "prompt_sha256": "f2108c75cf17f74c18866eba874e60452a3637d234abc4cb787a35978c7a3b25",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The acknowledge job adds new behaviour with no existing counterpart in the repo's workflows, and it reuses the resolve job's authorization and PR-number output instead of duplicating the command match or permission check.",
+    "findings": []
+  }
+}
