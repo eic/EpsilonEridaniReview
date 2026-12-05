@@ -1,0 +1,151 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/lean-toolchain",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Fermions/Weyl",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Causality/BasicExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Fermions/Weyl/TwoExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 10,
+    "trace_truncated": false
+  },
+  "text": "No Lean sources change in this PR; it moves the Physlib pin in `lake-manifest.json` only (`code/lake-manifest.json:28`, `22985cd\u2026`), and `lean-toolchain` stays at `v4.36.0`. The public interface of the repo is unchanged: no declarations added, renamed, or removed, no new exposures or annotations. Spot-checked the local `*Extensions.lean` mirrors (e.g. `Lorentz.Vector.spatialPart_ne_zero_of_spaceLike`, `I_smul_mem_su`, `measureReal_univ_sub_charFun_re_le`, `integral_dual_sq_stdGaussian`) against `./upstream/Physlib` at the new pin \u2014 none has landed upstream, so the bump creates no duplicated surface requiring a mirror-pin-delete in this PR.\n\nEPSILONERIDANI-VERDICT-09d1ba528341c1e99dd3a530\n\n{\"verdict\": \"approve\", \"summary\": \"Pin-only bump of Physlib to 22985cd; no Lean declarations are added, removed, or re-exposed, so the public interface is unchanged. Spot checks confirm no local *Extensions.lean mirror has landed in Physlib at the new pin, so the bump introduces no duplicated API.\", \"findings\": []}",
+  "cost_usd": 0.255461,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 19879,
+    "cache_read_input_tokens": 112245,
+    "output_tokens": 3001,
+    "output_tokens_details": {
+      "thinking_tokens": 1101
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 19879
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 471,
+        "cache_read_input_tokens": 22693,
+        "cache_creation_input_tokens": 410,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 410,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 45.5,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "api-design",
+  "run_id": "r-20261205T230711Z-288-api-design-236965",
+  "started_at": "2026-12-05T23:07:11Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.25546125,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 19879,
+        "cache_read_input_tokens": 112245,
+        "output_tokens": 3001,
+        "output_tokens_details": {
+          "thinking_tokens": 1101
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 19879
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 471,
+            "cache_read_input_tokens": 22693,
+            "cache_creation_input_tokens": 410,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 410,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 45.5
+    }
+  ],
+  "prompt_sha256": "9c6bf2e365a4f9547d486a83f1a9fc6da791a3a9447fe3b31db9aa9d7eb1cc15",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Pin-only bump of Physlib to 22985cd; no Lean declarations are added, removed, or re-exposed, so the public interface is unchanged. Spot checks confirm no local *Extensions.lean mirror has landed in Physlib at the new pin, so the bump introduces no duplicated API.",
+    "findings": []
+  }
+}
