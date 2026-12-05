@@ -1,0 +1,137 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false
+  },
+  "text": "I reviewed the two new BesselK facts and every definition/statement in the new file against the standard Nikolaev\u2013Zakharov/Kowalski\u2013Teaney forms, and tried to break each one.\n\nChecks performed:\n\n- **Formulas.** `|\u03a8_T|\u00b2 = (2N_c\u03b1 e\u00b2/\u03c0)[(z\u00b2+(1-z)\u00b2)\u03b5\u00b2K\u2081\u00b2 + m\u00b2K\u2080\u00b2]`, `|\u03a8_L|\u00b2 = (2N_c\u03b1 e\u00b2/\u03c0)(4Q\u00b2z\u00b2(1-z)\u00b2K\u2080\u00b2) = (8N_c\u03b1 e\u00b2/\u03c0)Q\u00b2z\u00b2(1-z)\u00b2K\u2080\u00b2`, `\u03b5\u00b2 = z(1-z)Q\u00b2+m\u00b2` \u2014 these match KT eqs. (5)\u2013(6). The docstring's `\u03c3 = \u222bd\u00b2r\u222bdz/(4\u03c0)|\u03a8|\u00b2\u03c3_dip` is the consistent partner of this normalisation (NZ/GBW's `6\u03b1/4\u03c0\u00b2 = (2N_c \u03b1/\u03c0)\u00b71/(4\u03c0)`), so the stated convention is internally coherent.\n- **`besselK_one_half`.** `K_{1/2}(x)=\u222b\u2080^\u221ee^{-x cosh t}cosh(t/2)dt`; with `u=\u221a2 sinh(t/2)`, `x cosh t = x(1+u\u00b2)`, `dt\u00b7cosh(t/2)=\u221a2 du`, giving `\u221a2 e^{-x}\u00b7\u00bd\u221a(\u03c0/x)=\u221a(\u03c0/2x)e^{-x}` \u2014 DLMF 10.39.2, as stated. `besselK_le_sqrt_mul_exp` follows from the pre-existing `besselK_le_besselK` with `|\u03bd|\u2264|1/2|`.\n- **Hypothesis tightness.** Each `0 \u2264 \u03b1em` / `0 \u2264 Q2` / `z \u2208 Icc 0 1` is genuinely needed (the bounds reverse for `\u03b1em < 0`; `m\u00b2 \u2264 \u03b5\u00b2` and `4Q\u00b2z\u00b2(1-z)\u00b2 \u2264 \u03b5\u00b2` need `z(1-z)Q\u00b2 \u2265 0`). `photonWaveFunctionSqT_pos` needs only `\u03b5>0` since `z\u00b2+(1-z)\u00b2 \u2265 1/2` unconditionally. `integrable_photonWaveFunctionSqL` is genuinely hypothesis-free: at `\u03b5=0` the junk value `besselK 0 0 = 0` makes the function identically zero, and for `\u03b5>0` the `K_{1/2}` bound gives `\u03c1K\u2080(\u03b5\u03c1)\u00b2 \u2264 (\u03c0/2\u03b5)e^{-2\u03b5\u03c1}`.\n- **`integrable_fun_norm_addHaar`** (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:256`) is an iff with weight `y^(dim E - 1)`; `dim = 2` gives the radial weight `\u03c1`, used correctly in both directions (positive for L, negative for T).\n- **`not_integrable_photonWaveFunctionSqT`.** The claim is true, and the roadmap clause it contradicts (\"integrability of both \u2026 over the transverse plane\") is the thing that is wrong: `\u03b5\u00b2K\u2081(\u03b5r)\u00b2 \u2192 1/r\u00b2` as `r\u21920`, and `\u222bd\u00b2r/r\u00b2` diverges logarithmically. The lower bound `(N_c\u03b1 e\u00b2/\u03c0)e^{-2\u03b5r}/r\u00b2 \u2264 |\u03a8_T|\u00b2` follows from `exp_neg_div_lt_besselK_one` and `z\u00b2+(1-z)\u00b2 \u2265 1/2`. Including the `z`-integral does not rescue it.\n- **Limits.** At `Q\u00b2=0`, `\u03b5=|m|` and `\u03b5\u00b2=m\u00b2`, so the `tendsto_photonWaveFunctionSqT_nhds_zero` target is exactly `photonWaveFunctionSqT \u2026 0 \u2026`; the two-sided `\ud835\udcdd 0` is legitimate because `m \u2260 0` keeps the radicand positive. The L limit's chain `Q\u00b2z\u00b2(1-z)\u00b2/\u03b5 = z(1-z)w/\u03b5 \u2264 w/(4\u03b5) \u2264 \u221aw/4` is valid.\n- No new `Prop`-valued definitions, classes, structures, or placeholder fields; nothing vacuous or `True`-typed; the `_def` lemmas are `rfl` restatements of concrete definitions.\n\nI found no mis-formalization, no statement weaker than advertised, and no missing prerequisite faked as a hypothesis.\n\nEPSILONERIDANI-VERDICT-60def1603a21cddace150f4e\n\n{\"verdict\": \"approve\", \"summary\": \"The two wave-function definitions match Kowalski\u2013Teaney eqs. (5)\u2013(6) with a self-consistent normalisation convention, `besselK_one_half` is DLMF 10.39.2 correctly stated, and every bound, integrability, continuity and limit statement is true with hypotheses that are each necessary. The deliberate departure \u2014 proving `not_integrable_photonWaveFunctionSqT` instead of the roadmap's requested transverse-plane integrability \u2014 is the mathematically correct call, since `\u03b5\u00b2K\u2081(\u03b5r)\u00b2 ~ 1/r\u00b2` makes `\u222bd\u00b2r|\u03a8_T|\u00b2` log-divergent.\", \"findings\": []}",
+  "cost_usd": 1.312368,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 100052,
+    "cache_read_input_tokens": 297086,
+    "output_tokens": 21538,
+    "output_tokens_details": {
+      "thinking_tokens": 18849
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 100052
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 4491,
+        "cache_read_input_tokens": 93174,
+        "cache_creation_input_tokens": 10102,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 10102,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 278.8,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "correctness",
+  "run_id": "r-20261205T034744Z-255-correctness-37b8d0",
+  "started_at": "2026-12-05T03:47:44Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 1.312368,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 100052,
+        "cache_read_input_tokens": 297086,
+        "output_tokens": 21538,
+        "output_tokens_details": {
+          "thinking_tokens": 18849
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 100052
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 4491,
+            "cache_read_input_tokens": 93174,
+            "cache_creation_input_tokens": 10102,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 10102,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 278.8
+    }
+  ],
+  "prompt_sha256": "ef9817435031fc2069aac63634dbf04cf0788058c59ca93e70cd4b75e0fba37f",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The two wave-function definitions match Kowalski\u2013Teaney eqs. (5)\u2013(6) with a self-consistent normalisation convention, `besselK_one_half` is DLMF 10.39.2 correctly stated, and every bound, integrability, continuity and limit statement is true with hypotheses that are each necessary. The deliberate departure \u2014 proving `not_integrable_photonWaveFunctionSqT` instead of the roadmap's requested transverse-plane integrability \u2014 is the mathematically correct call, since `\u03b5\u00b2K\u2081(\u03b5r)\u00b2 ~ 1/r\u00b2` makes `\u222bd\u00b2r|\u03a8_T|\u00b2` log-divergent.",
+    "findings": []
+  }
+}

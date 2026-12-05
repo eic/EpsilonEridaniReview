@@ -1,0 +1,175 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/SmallX/Dipole/Operator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/SmallX/Dipole/WilsonLine.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/Analysis/SpecialFunctions/NonIntegrable.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 9,
+    "trace_truncated": false
+  },
+  "text": "Findings from the naming/notation angle.\n\n**1. `tendsto_photonWaveFunctionSqT_nhds_zero` reads as a zero limit, but the limit is positive.** The statement is `Tendsto \u2026 (\ud835\udcdd 0) (\ud835\udcdd ((2 N_c \u03b1 e\u00b2/\u03c0) m\u00b2 [\u2026]))` \u2014 source `\ud835\udcdd 0`, target a *nonzero* value. Its in-file sibling `tendsto_photonWaveFunctionSqL_nhdsGE_zero` has target `\ud835\udcdd 0`, and Mathlib's dominant pattern puts the target last (`tendsto_exp_neg_atTop_nhds_zero`, `tendsto_gauge_nhds_zero`, `tendsto_mul_add_inv_atTop_nhds_zero`). The file's own headline claim is that `|\u03a8_T|\u00b2` does *not* vanish at `Q\u00b2 \u2192 0`; the name says the opposite.\n\n**2. Same base name used for four different variables.** `integrableOn_photonWaveFunctionSqT` (in `z`), `integrable_photonWaveFunctionSqL` (in `r`), `continuousAt_photonWaveFunctionSq{T,L}` (in `(m, Q2)`), `tendsto_\u2026` (in `Q2`). `photonWaveFunctionSqT Nc \u03b1em e m Q2 z` *is* a function of `r`, so `continuousAt_photonWaveFunctionSqT` most naturally reads as continuity in `r`.\n\n**3. Bare `_le` where three different upper bounds coexist.**\n\n**4. `besselK_le_sqrt_mul_exp` omits `neg`** against the file's own convention (`besselK_one_le_exp_neg_mul`, `exp_neg_div_lt_besselK_one`).\n\nEPSILONERIDANI-VERDICT-ebb6d2f858386cd24487e889\n\n```json\n{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"Names are mostly conclusion-describing and the namespace (EpsilonEridani.QFT.SmallX) matches the adjacent Dipole files, but one tendsto name advertises a zero limit the statement contradicts, several lemmas on the same function do not say which variable they concern, and two upper-bound names describe no bound.\",\n  \"findings\": [\n    {\n      \"file\": \"EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean\",\n      \"line\": 526,\n      \"issue\": \"`tendsto_photonWaveFunctionSqT_nhds_zero` names only the source filter, so it reads as \\\"|\u03a8_T|\u00b2 \u2192 0\\\"; the statement's target is `\ud835\udcdd (2 N_c \u03b1 e\u00b2/\u03c0 \u00b7 m\u00b2 [\u2026])`, i.e. a positive value, and the sibling `tendsto_photonWaveFunctionSqL_nhdsGE_zero` (line 539) really does have target `\ud835\udcdd 0`.\",\n      \"fix\": \"Drop the `nhds_zero` reading: state it as `continuousAt_photonWaveFunctionSqT_virtuality` (continuity in `Q2` at `0`) plus a value lemma `photonWaveFunctionSqT_zero_virtuality` mirroring `photonEpsilon_zero_virtuality`, or keep `Tendsto` and name both filters with the target last.\",\n      \"evidence\": \"Line 527-529: `Tendsto (fun Q2 \u21a6 \u2026) (\ud835\udcdd 0) (\ud835\udcdd (2 * Nc * \u03b1em * e ^ 2 / \u03c0 * m ^ 2 * (\u2026)))`. Mathlib puts the target filter last: `tendsto_exp_neg_atTop_nhds_zero`, `tendsto_gauge_nhds_zero`, `tendsto_mul_add_inv_atTop_nhds_zero` (upstream/mathlib/Mathlib/Analysis/SpecialFunctions/Exp.lean:223, Analysis/Convex/Gauge.lean:435, SpecificLimits/Basic.lean:122).\"\n    },\n    {\n      \"file\": \"EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean\",\n      \"line\": 502,\n      \"issue\": \"`continuousAt_photonWaveFunctionSqT` / `continuousAt_photonWaveFunctionSqL` are continuity in `(m, Q2)`, but `photonWaveFunctionSqT Nc \u03b1em e m Q2 z` is itself a function of `r`, and the file uses exactly that partial application elsewhere (`integrable_photonWaveFunctionSqL`, line 391, is integrability in `r`; `integrableOn_photonWaveFunctionSqT/L`, lines 364/377, are in `z`). One base name denotes four different variables with no disambiguation.\",\n      \"fix\": \"Add the variable to the names, e.g. `continuousAt_photonWaveFunctionSqT_mass_virtuality` / `_L_mass_virtuality`, and `integrableOn_photonWaveFunctionSq{T,L}_momentumFraction` for the `z` lemmas.\",\n      \"evidence\": \"Line 504: `ContinuousAt (fun q : \u211d \u00d7 \u211d \u21a6 photonWaveFunctionSqT Nc \u03b1em e q.1 q.2 z r) p` vs line 392: `Integrable (photonWaveFunctionSqL Nc \u03b1em e m Q2 z)` (the `r`-function) vs line 365: `IntegrableOn (fun z \u21a6 \u2026) (Icc 0 1)`.\"\n    },\n    {\n      \"file\": \"EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean\",\n      \"line\": 274,\n      \"issue\": \"`photonWaveFunctionSqT_le` and `photonWaveFunctionSqL_le` (line 302) name no right-hand side, while the same functions carry two further upper bounds (`_le_inv_sq`, lines 323/331, and `_le_div`, line 340). The bare `_le` does not describe its conclusion and cannot be told from its siblings.\",\n      \"fix\": \"Name the bound, e.g. `photonWaveFunctionSq{T,L}_le_add_inv_sq_mul_exp_neg`, matching the `_le_inv_sq` / `_le_div` pattern already used.\",\n      \"evidence\": \"Lines 275-276: RHS is `4 * Nc * \u03b1em * e ^ 2 / \u03c0 * ((photonEpsilon \u2026 + \u2016r\u2016\u207b\u00b9) ^ 2 * exp (-(2 * (photonEpsilon \u2026 * \u2016r\u2016))))`; lines 325 and 342 give two different RHS for the same functions.\"\n    },\n    {\n      \"file\": \"EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean\",\n      \"line\": 392,\n      \"issue\": \"`besselK_le_sqrt_mul_exp` describes `exp (-x)` as `exp`, against the file's own convention of spelling the negation out.\",\n      \"fix\": \"Rename to `besselK_le_sqrt_mul_exp_neg`.\",\n      \"evidence\": \"Same file: `exp_neg_div_lt_besselK_one` (line 436) for `exp (-x) / x`, `besselK_one_le_exp_neg_mul` (line 445) for `exp (-x) * (1 + 1/x)`; the new statement is `besselK \u03bd x \u2264 \u221a(\u03c0 / (2 * x)) * exp (-x)`.\"\n    }\n  ]\n}\n```",
+  "cost_usd": 1.091279,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 83500,
+    "cache_read_input_tokens": 340738,
+    "output_tokens": 15959,
+    "output_tokens_details": {
+      "thinking_tokens": 12034
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 83500
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2648,
+        "cache_read_input_tokens": 81228,
+        "cache_creation_input_tokens": 5496,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5496,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 211.0,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "naming",
+  "run_id": "r-20261205T035351Z-255-naming-ba197c",
+  "started_at": "2026-12-05T03:53:51Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 1.0912789999999999,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 83500,
+        "cache_read_input_tokens": 340738,
+        "output_tokens": 15959,
+        "output_tokens_details": {
+          "thinking_tokens": 12034
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 83500
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2648,
+            "cache_read_input_tokens": 81228,
+            "cache_creation_input_tokens": 5496,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5496,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 211.0
+    }
+  ],
+  "prompt_sha256": "e3bd42dac6646f046dcb7efb31c669adc0e91d0443699686a2d210d09247e44a",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "Names are mostly conclusion-describing and the namespace (EpsilonEridani.QFT.SmallX) matches the adjacent Dipole files, but one tendsto name advertises a zero limit the statement contradicts, several lemmas on the same function do not say which variable they concern, and two upper-bound names describe no bound.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+        "line": 526,
+        "issue": "`tendsto_photonWaveFunctionSqT_nhds_zero` names only the source filter, so it reads as \"|\u03a8_T|\u00b2 \u2192 0\"; the statement's target is `\ud835\udcdd (2 N_c \u03b1 e\u00b2/\u03c0 \u00b7 m\u00b2 [\u2026])`, i.e. a positive value, and the sibling `tendsto_photonWaveFunctionSqL_nhdsGE_zero` (line 539) really does have target `\ud835\udcdd 0`.",
+        "fix": "Drop the `nhds_zero` reading: state it as `continuousAt_photonWaveFunctionSqT_virtuality` (continuity in `Q2` at `0`) plus a value lemma `photonWaveFunctionSqT_zero_virtuality` mirroring `photonEpsilon_zero_virtuality`, or keep `Tendsto` and name both filters with the target last.",
+        "evidence": "Line 527-529: `Tendsto (fun Q2 \u21a6 \u2026) (\ud835\udcdd 0) (\ud835\udcdd (2 * Nc * \u03b1em * e ^ 2 / \u03c0 * m ^ 2 * (\u2026)))`. Mathlib puts the target filter last: `tendsto_exp_neg_atTop_nhds_zero`, `tendsto_gauge_nhds_zero`, `tendsto_mul_add_inv_atTop_nhds_zero` (upstream/mathlib/Mathlib/Analysis/SpecialFunctions/Exp.lean:223, Analysis/Convex/Gauge.lean:435, SpecificLimits/Basic.lean:122)."
+      },
+      {
+        "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+        "line": 502,
+        "issue": "`continuousAt_photonWaveFunctionSqT` / `continuousAt_photonWaveFunctionSqL` are continuity in `(m, Q2)`, but `photonWaveFunctionSqT Nc \u03b1em e m Q2 z` is itself a function of `r`, and the file uses exactly that partial application elsewhere (`integrable_photonWaveFunctionSqL`, line 391, is integrability in `r`; `integrableOn_photonWaveFunctionSqT/L`, lines 364/377, are in `z`). One base name denotes four different variables with no disambiguation.",
+        "fix": "Add the variable to the names, e.g. `continuousAt_photonWaveFunctionSqT_mass_virtuality` / `_L_mass_virtuality`, and `integrableOn_photonWaveFunctionSq{T,L}_momentumFraction` for the `z` lemmas.",
+        "evidence": "Line 504: `ContinuousAt (fun q : \u211d \u00d7 \u211d \u21a6 photonWaveFunctionSqT Nc \u03b1em e q.1 q.2 z r) p` vs line 392: `Integrable (photonWaveFunctionSqL Nc \u03b1em e m Q2 z)` (the `r`-function) vs line 365: `IntegrableOn (fun z \u21a6 \u2026) (Icc 0 1)`."
+      },
+      {
+        "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+        "line": 274,
+        "issue": "`photonWaveFunctionSqT_le` and `photonWaveFunctionSqL_le` (line 302) name no right-hand side, while the same functions carry two further upper bounds (`_le_inv_sq`, lines 323/331, and `_le_div`, line 340). The bare `_le` does not describe its conclusion and cannot be told from its siblings.",
+        "fix": "Name the bound, e.g. `photonWaveFunctionSq{T,L}_le_add_inv_sq_mul_exp_neg`, matching the `_le_inv_sq` / `_le_div` pattern already used.",
+        "evidence": "Lines 275-276: RHS is `4 * Nc * \u03b1em * e ^ 2 / \u03c0 * ((photonEpsilon \u2026 + \u2016r\u2016\u207b\u00b9) ^ 2 * exp (-(2 * (photonEpsilon \u2026 * \u2016r\u2016))))`; lines 325 and 342 give two different RHS for the same functions."
+      },
+      {
+        "file": "EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean",
+        "line": 392,
+        "issue": "`besselK_le_sqrt_mul_exp` describes `exp (-x)` as `exp`, against the file's own convention of spelling the negation out.",
+        "fix": "Rename to `besselK_le_sqrt_mul_exp_neg`.",
+        "evidence": "Same file: `exp_neg_div_lt_besselK_one` (line 436) for `exp (-x) / x`, `besselK_one_le_exp_neg_mul` (line 445) for `exp (-x) * (1 + 1/x)`; the new statement is `besselK \u03bd x \u2264 \u221a(\u03c0 / (2 * x)) * exp (-x)`."
+      }
+    ]
+  }
+}

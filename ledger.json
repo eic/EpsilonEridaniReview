@@ -1,6 +1,6 @@
 {
   "days": {
-    "2026-12-05": 1.721952
+    "2026-12-05": 12.354623
   },
   "prs": {
     "280": {
@@ -998,6 +998,784 @@
             "r-20261205T031138Z-281-placement-68c909",
             "r-20261205T031139Z-281-naming-7a2b54",
             "r-20261205T031141Z-281-documentation-ee9134"
+          ]
+        }
+      ]
+    },
+    "255": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The two wave-function definitions match Kowalski\u2013Teaney eqs. (5)\u2013(6) with a self-consistent normalisation convention, `besselK_one_half` is DLMF 10.39.2 correctly stated, and every bound, integrability, continuity and limit statement is true with hypotheses that are each necessary. The deliberate departure \u2014 proving `not_integrable_photonWaveFunctionSqT` instead of the roadmap's requested transverse-plane integrability \u2014 is the mathematically correct call, since `\u03b5\u00b2K\u2081(\u03b5r)\u00b2 ~ 1/r\u00b2` makes `\u222bd\u00b2r|\u03a8_T|\u00b2` log-divergent.",
+          "findings": [],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T034744Z-255-correctness-37b8d0",
+          "started_at": "2026-12-05T03:47:44Z",
+          "duration_s": 278.8,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 100052,
+            "cache_read_input_tokens": 297086,
+            "output_tokens": 21538,
+            "output_tokens_details": {
+              "thinking_tokens": 18849
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 100052
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 4491,
+                "cache_read_input_tokens": 93174,
+                "cache_creation_input_tokens": 10102,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10102,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 1.312368,
+          "cost_estimated": null,
+          "approved_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "approved_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The physics content cites Nikolaev\u2013Zakharov, Kowalski\u2013Teaney (for the normalisation actually used) and Kovchegov\u2013Levin in the module docstring and References block; the new Bessel lemma cites DLMF 10.39.2 with the file's reference list extended accordingly. No vendored or uncredited prior formalization found in the upstream checkouts, and the roadmap is credited only in the PR description.",
+          "findings": [],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035223Z-255-attribution-1e33a0",
+          "started_at": "2026-12-05T03:52:23Z",
+          "duration_s": 76.0,
+          "usage": {
+            "input_tokens": 24,
+            "cache_creation_input_tokens": 59533,
+            "cache_read_input_tokens": 581526,
+            "output_tokens": 4596,
+            "output_tokens_details": {
+              "thinking_tokens": 1560
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 59533
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 922,
+                "cache_read_input_tokens": 62546,
+                "cache_creation_input_tokens": 211,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 211,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.777864,
+          "cost_estimated": null,
+          "approved_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "approved_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR implements SmallXAndSaturation Layer 0 \u00a70.7's virtual-photon wave-function half, which that roadmap explicitly claims over Photoproduction \u00a73.1, and its prerequisite stages (the Bessel layer, Layer 0.2/0.3) are on main. One target, one unit: the three BesselK lemmas are additions consumed by the new file, not a bundled refactor.",
+          "findings": [],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035223Z-255-scope-f93afc",
+          "started_at": "2026-12-05T03:52:23Z",
+          "duration_s": 88.1,
+          "usage": {
+            "input_tokens": 20,
+            "cache_creation_input_tokens": 50620,
+            "cache_read_input_tokens": 391748,
+            "output_tokens": 5976,
+            "output_tokens_details": {
+              "thinking_tokens": 2899
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 50620
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1410,
+                "cache_read_input_tokens": 51552,
+                "cache_creation_input_tokens": 2292,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2292,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.661749,
+          "cost_estimated": null,
+          "approved_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "approved_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "No upstream or in-repo declaration duplicates the new material: no modified Bessel function of the second kind exists in Mathlib, TauCeti (only Real.besselI/besselJ) or PhyslibAlpha (only Real.besselSq), and the only other besselK consumer, QFT/Scattering/Photoproduction/Flux/Basic.lean, is disjoint. The one defect is an exact six-line in-diff clone of the squared K\u2080 bound, which should be a named lemma in BesselK/Basic.lean.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 347,
+              "issue": "The derivation of `besselK 0 x ^ 2 \u2264 \u03c0 / (2 * x) * exp (-(2 * x))` is written out twice verbatim: lines 347-352 (in `photonWaveFunctionSqL_le_div`, argument `y`) and lines 410-415 (in `integrable_photonWaveFunctionSqL`, argument `\u03b5 * \u03c1`). It is a general `besselK` estimate, not wave-function-specific, so neither copy belongs here.",
+              "fix": "Add `theorem besselK_sq_le_div_mul_exp {\u03bd : \u211d} (h\u03bd : |\u03bd| \u2264 1 / 2) {x : \u211d} (hx : 0 < x) : besselK \u03bd x ^ 2 \u2264 \u03c0 / (2 * x) * exp (-(2 * x))` to EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean directly after `besselK_le_sqrt_mul_exp` (line 395), with the existing body, and replace both `have hK := ...` blocks by `have hK := besselK_sq_le_div_mul_exp (by norm_num) hy`. The same move lets the twice-repeated `hK\u2080 : K\u2080 ^ 2 \u2264 K\u2081 ^ 2 := pow_le_pow_left\u2080 (besselK_nonneg _ _) (besselK_le_besselK (by norm_num) _) 2` (lines 285-286 and in `photonWaveFunctionSqL_le`) share one named monotonicity lemma if desired.",
+              "evidence": "Lines 348-352: `calc besselK 0 y ^ 2 \u2264 (\u221a(\u03c0 / (2 * y)) * exp (-y)) ^ 2 := pow_le_pow_left\u2080 (besselK_nonneg _ _) (besselK_le_sqrt_mul_exp (by norm_num) hy) 2 / _ = \u03c0 / (2 * y) * exp (-(2 * y)) := by rw [mul_pow, sq_sqrt (by positivity), sq (exp _), \u2190 exp_add]; ring_nf`; lines 411-415 are the identical tactic script with `y` replaced by `\u03b5 * \u03c1`."
+            }
+          ],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035223Z-255-reuse-d822ad",
+          "started_at": "2026-12-05T03:52:23Z",
+          "duration_s": 193.7,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 102015,
+            "cache_read_input_tokens": 1239585,
+            "output_tokens": 12915,
+            "output_tokens_details": {
+              "thinking_tokens": 7518
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 102015
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 3243,
+                "cache_read_input_tokens": 101647,
+                "cache_creation_input_tokens": 3592,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3592,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 1.580431,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4808924902,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABHqJe5g",
+            "path": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+            "published_run_id": "r-20261205T035223Z-255-reuse-d822ad"
+          },
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "Hypotheses are all used and the integrability statements sit at a good level, but the squared K-bound is inlined twice instead of stated once in the Bessel file, the continuity lemmas are restricted to (m, Q\u00b2) for no proof reason, and photonEpsilon_sq assumes more than sq_sqrt needs.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": "347",
+              "issue": "The general fact `besselK \u03bd x ^ 2 \u2264 \u03c0 / (2 * x) * exp (-(2 * x))` for `|\u03bd| \u2264 1/2` is derived inline here (`have hK`, lines 347-352) and again verbatim at lines 410-415 inside `integrable_photonWaveFunctionSqL`, only renaming `y` to `\u03b5 * \u03c1`. Both are the \u03bd = 0 special case of a lemma the PR never states.",
+              "fix": "Add `theorem sq_besselK_le_div_mul_exp {\u03bd : \u211d} (h\u03bd : |\u03bd| \u2264 1 / 2) {x : \u211d} (hx : 0 < x) : besselK \u03bd x ^ 2 \u2264 \u03c0 / (2 * x) * exp (-(2 * x))` immediately after `besselK_le_sqrt_mul_exp` in `BesselK/Basic.lean`, and replace both `have hK` blocks with an application of it.",
+              "evidence": "Lines 347-352 and 410-415 both run `pow_le_pow_left\u2080 (besselK_nonneg _ _) (besselK_le_sqrt_mul_exp (by norm_num) h_) 2` followed by `rw [mul_pow, sq_sqrt (by positivity), sq (exp _), \u2190 exp_add]; ring_nf`. The PR description names the consequence (\"which gives `x K\u2080(x)\u00b2 \u2264 (\u03c0/2) e^{-2x}`\") but no such declaration exists: grep for `sq_besselK` / `besselK .* ^ 2` in `BesselK/Basic.lean` returns nothing."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": "502",
+              "issue": "`continuousAt_photonWaveFunctionSqT` (and `continuousAt_photonWaveFunctionSqL:515`) are stated only for the pair `(m, Q2)` with `z` and `r` fixed, although nothing in the proof is specific to that slice; the `z` direction is already wanted in this file and will be needed for the `\u222bd\u00b2r \u222bdz` factorisation.",
+              "fix": "State joint continuity in `(m, Q2, z)` (and `r`): `ContinuousAt (fun q : \u211d \u00d7 \u211d \u00d7 \u211d \u21a6 photonWaveFunctionSqT Nc \u03b1em e q.1 q.2.1 z' r) p` with `hp : 0 < photonEpsilon p.1 p.2.1 p.2.2`; the existing `simp only [photonWaveFunctionSqT_def, photonEpsilon_def]; fun_prop` script covers the extra variables, and the `(m, Q2)` corollary used by `tendsto_photonWaveFunctionSqT_nhds_zero:530` follows by composing with `fun Q2 \u21a6 (m, Q2, z)`.",
+              "evidence": "Proof body at 505-511 is `mul_pos h\u03b5 (norm_pos_iff.2 hr)`, two `continuousOn_besselK \u2026 |>.continuousAt`, then `simp only [photonWaveFunctionSqT_def, photonEpsilon_def]; fun_prop` \u2014 no step uses that `z` is a fixed parameter. The same `simp only [photonWaveFunctionSqT_def, photonEpsilon_def]` + `fun_prop` is re-run at lines 371-372 and 384-385 to get `z`-measurability, showing the `z` slice is already needed here."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": "132",
+              "issue": "`photonEpsilon_sq` assumes `0 \u2264 Q2` and `z \u2208 Icc 0 1`, which is strictly stronger than what the proof needs; `sq_sqrt` requires only non-negativity of the radicand, and the neighbouring `photonEpsilon_pos_iff:112` is already stated against the radicand rather than the physical region.",
+              "fix": "`theorem photonEpsilon_sq {m Q2 z : \u211d} (h : 0 \u2264 z * (1 - z) * Q2 + m ^ 2) : photonEpsilon m Q2 z ^ 2 = z * (1 - z) * Q2 + m ^ 2 := sq_sqrt h`; the two call sites (`photonWaveFunctionSqT_le:283`, `photonWaveFunctionSqL_le:311`) discharge `h` from their local `hQ`/`hz` with `positivity`.",
+              "evidence": "Body is `sq_sqrt (by have := hz.1; have := sub_nonneg.2 hz.2; positivity)` \u2014 the hypotheses are consumed solely to produce `0 \u2264 z * (1 - z) * Q2 + m ^ 2`, the exact argument of `sq_sqrt`. Compare `photonEpsilon_pos_iff` at line 112, stated as `0 < photonEpsilon m Q2 z \u2194 0 < z * (1 - z) * Q2 + m ^ 2` with no region hypothesis."
+            }
+          ],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035223Z-255-generality-7da4e6",
+          "started_at": "2026-12-05T03:52:23Z",
+          "duration_s": 210.8,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 81860,
+            "cache_read_input_tokens": 114839,
+            "output_tokens": 15858,
+            "output_tokens_details": {
+              "thinking_tokens": 12348
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 81860
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 12079,
+                "cache_read_input_tokens": 77012,
+                "cache_creation_input_tokens": 8072,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8072,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.965524,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4808925170,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABHqJf8g",
+            "path": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+            "published_run_id": "r-20261205T035223Z-255-generality-7da4e6"
+          },
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "The definitions are well covered by `_def` lemmas and the bound/limit surface is appropriate, but three API gaps remain: no exact-value lemmas at the distinguished arguments Q\u00b2=0 and r=0 (only `Tendsto` statements, although the value is computed inside one proof), no measurability/continuity API in `r` or `z` (the file itself works around this by unfolding `_def` + `fun_prop` twice), and two private helpers that are general `besselK`/real-analysis facts already re-derived ad hoc elsewhere in the repo.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 526,
+              "issue": "The real-photon limit is exposed only as `Tendsto`, not as the exact value at `Q2 = 0`. `photonWaveFunctionSqL Nc \u03b1em e m 0 z r = 0` and `photonWaveFunctionSqT Nc \u03b1em e m 0 z r = 2*Nc*\u03b1em*e^2/\u03c0 * m^2 * ((z^2+(1-z)^2)*besselK 1 (|m|*\u2016r\u2016)^2 + besselK 0 (|m|*\u2016r\u2016)^2)` both hold with no hypotheses, and the T one is literally computed inside `tendsto_photonWaveFunctionSqT_nhds_zero` (lines 533\u2013535) but discarded. The same holds for the degenerate separation: both wave functions are `0` at `r = 0` (junk value of `besselK`), the complement of `photonWaveFunctionSq{T,L}_pos`'s `r \u2260 0`.",
+              "fix": "Add `@[simp] photonWaveFunctionSqL_zero_virtuality : ... = 0`, `photonWaveFunctionSqT_zero_virtuality : ... = <the displayed value>`, and `@[simp] photonWaveFunctionSq{T,L}_zero_separation : ... 0 = 0`; restate the two `tendsto_*` lemmas on top of them.",
+              "evidence": "`photonEpsilon_zero_virtuality` (line 127) is already `@[simp]`, so the Q\u00b2=0 rewrite chain is set up but stops at `\u03b5`. The sibling besselK-based file exposes exactly this kind of lemma: `photonFluxProfile_of_nonpos` at EpsilonEridani/QFT/Scattering/Photoproduction/Flux/Basic.lean:90. Roadmap README line 1242 routes `Photoproduction` into Layer 0.7 \"for the real-photon limit\", i.e. the value, not only the filter statement. `besselK_of_nonpos 0 le_rfl` is used at lines 405 and 559, confirming the `r = 0` value."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 371,
+              "issue": "No regularity API in the integration variables: the only continuity exposed is in `(m, Q2)` (lines 502, 515). A consumer forming `\u03c3_{T,L} = \u222b d\u00b2r \u222b dz |\u03a8|\u00b2 \u03c3_dipole` \u2014 the stated next step and the roadmap's \u00a70.7 factorisation target \u2014 has no measurability lemma for either wave function in `r` or in `z`, and `not_integrable_photonWaveFunctionSqT` supplies none for the transverse one. The file demonstrates the gap by unfolding the definition twice to recover it internally.",
+              "fix": "Expose `@[fun_prop] measurable_photonWaveFunctionSq{T,L}` in `r` and in `z` (and a `ContinuousOn ... {r | r \u2260 0}` where it holds), and use them in the integrability proofs instead of unfolding.",
+              "evidence": "Lines 371\u2013372 and 384\u2013385: `simp only [photonWaveFunctionSqT_def, photonEpsilon_def]; fun_prop` \u2014 the exact unfold-the-body workaround a downstream consumer would have to repeat. The new `measurable_besselK` (BesselK/Basic.lean:317) makes the wrapper lemmas one-liners."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 227,
+              "issue": "`sq_photonEpsilon_mul_besselK_one_le` (line 227) and `photonEpsilon_add_inv_sq_mul_exp_le` (line 250) are general facts hidden as `private` under photon-specific names. Their proofs use `photonEpsilon` only through `photonEpsilon_nonneg`; the first is the squared form of `besselK_one_le_exp_neg_mul`, the second is the elementary `(a + b\u207b\u00b9)\u00b2 exp(-2ab) \u2264 1/b\u00b2` for `0 \u2264 a`, `0 < b`, with no Bessel content at all.",
+              "fix": "Generalise to real parameters (`0 \u2264 a`, `0 < b`) and move both public into `EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean` (which this PR already edits), e.g. `sq_mul_besselK_one_le` and the arithmetic bound alongside it; keep only the `\u03b5`-instantiation here.",
+              "evidence": "The same squared-decay bound is re-derived ad hoc in EpsilonEridani/QFT/Scattering/Photoproduction/Flux/Basic.lean:132\u2013133 (`besselK 1 \u03be ^ 2 \u2264 (exp (-\u03be) * (1 + 1 / \u03be)) ^ 2` by `nlinarith`), so there are already two independent in-repo consumers for a public form."
+            }
+          ],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035223Z-255-api-design-def2e3",
+          "started_at": "2026-12-05T03:52:23Z",
+          "duration_s": 212.8,
+          "usage": {
+            "input_tokens": 24,
+            "cache_creation_input_tokens": 102111,
+            "cache_read_input_tokens": 925346,
+            "output_tokens": 14667,
+            "output_tokens_details": {
+              "thinking_tokens": 10192
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 102111
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 3128,
+                "cache_read_input_tokens": 103705,
+                "cache_creation_input_tokens": 1630,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1630,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 1.467662,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4808925015,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABHqJfVw",
+            "path": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+            "published_run_id": "r-20261205T035223Z-255-api-design-def2e3"
+          },
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "Placement and imports are correct: the module sits in Dipole/ as the roadmap prescribes and every import resolves to a used declaration. One generic Bessel estimate is derived twice inline in the QFT file instead of living in BesselK/Basic.lean, which this PR already extends.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 347,
+              "issue": "The pure Bessel fact `besselK 0 y ^ 2 \u2264 \u03c0 / (2 * y) * exp (-(2 * y))` is proved inline, character-for-character identically, at lines 347-352 (`photonWaveFunctionSqL_le_div`) and 410-415 (`integrable_photonWaveFunctionSqL`). It depends on nothing later than `besselK_le_sqrt_mul_exp` and `besselK_nonneg`, so its home is the earlier file EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean.",
+              "fix": "Add a corollary next to `besselK_le_sqrt_mul_exp` in BesselK/Basic.lean, e.g. `theorem besselK_sq_le (h\u03bd : |\u03bd| \u2264 1/2) (hx : 0 < x) : besselK \u03bd x ^ 2 \u2264 \u03c0 / (2 * x) * exp (-(2 * x))`, and replace both `have hK` blocks with an application of it.",
+              "evidence": "grep: lines 347-352 and 410-415 of the new file are the same `calc besselK 0 _ ^ 2 \u2264 (\u221a(\u03c0 / (2 * _)) * exp (-_)) ^ 2 \u2026 rw [mul_pow, sq_sqrt (by positivity), sq (exp _), \u2190 exp_add]; ring_nf`; `grep -n 'besselK_le_sqrt_mul_exp' code/EpsilonEridani` shows those two sites are its only consumers, and BesselK/Basic.lean contains no squared bound (`grep '\\^ 2 \u2264'` there returns nothing)."
+            }
+          ],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035339Z-255-placement-2b0c3a",
+          "started_at": "2026-12-05T03:53:39Z",
+          "duration_s": 173.4,
+          "usage": {
+            "input_tokens": 38,
+            "cache_creation_input_tokens": 62327,
+            "cache_read_input_tokens": 925679,
+            "output_tokens": 12541,
+            "output_tokens_details": {
+              "thinking_tokens": 7094
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 62327
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1902,
+                "cache_read_input_tokens": 63231,
+                "cache_creation_input_tokens": 2320,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2320,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 1.166098,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4808925311,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABHqJgfw",
+            "path": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+            "published_run_id": "r-20261205T035339Z-255-placement-2b0c3a"
+          },
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "Names are mostly conclusion-describing and the namespace (EpsilonEridani.QFT.SmallX) matches the adjacent Dipole files, but one tendsto name advertises a zero limit the statement contradicts, several lemmas on the same function do not say which variable they concern, and two upper-bound names describe no bound.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 526,
+              "issue": "`tendsto_photonWaveFunctionSqT_nhds_zero` names only the source filter, so it reads as \"|\u03a8_T|\u00b2 \u2192 0\"; the statement's target is `\ud835\udcdd (2 N_c \u03b1 e\u00b2/\u03c0 \u00b7 m\u00b2 [\u2026])`, i.e. a positive value, and the sibling `tendsto_photonWaveFunctionSqL_nhdsGE_zero` (line 539) really does have target `\ud835\udcdd 0`.",
+              "fix": "Drop the `nhds_zero` reading: state it as `continuousAt_photonWaveFunctionSqT_virtuality` (continuity in `Q2` at `0`) plus a value lemma `photonWaveFunctionSqT_zero_virtuality` mirroring `photonEpsilon_zero_virtuality`, or keep `Tendsto` and name both filters with the target last.",
+              "evidence": "Line 527-529: `Tendsto (fun Q2 \u21a6 \u2026) (\ud835\udcdd 0) (\ud835\udcdd (2 * Nc * \u03b1em * e ^ 2 / \u03c0 * m ^ 2 * (\u2026)))`. Mathlib puts the target filter last: `tendsto_exp_neg_atTop_nhds_zero`, `tendsto_gauge_nhds_zero`, `tendsto_mul_add_inv_atTop_nhds_zero` (upstream/mathlib/Mathlib/Analysis/SpecialFunctions/Exp.lean:223, Analysis/Convex/Gauge.lean:435, SpecificLimits/Basic.lean:122)."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 502,
+              "issue": "`continuousAt_photonWaveFunctionSqT` / `continuousAt_photonWaveFunctionSqL` are continuity in `(m, Q2)`, but `photonWaveFunctionSqT Nc \u03b1em e m Q2 z` is itself a function of `r`, and the file uses exactly that partial application elsewhere (`integrable_photonWaveFunctionSqL`, line 391, is integrability in `r`; `integrableOn_photonWaveFunctionSqT/L`, lines 364/377, are in `z`). One base name denotes four different variables with no disambiguation.",
+              "fix": "Add the variable to the names, e.g. `continuousAt_photonWaveFunctionSqT_mass_virtuality` / `_L_mass_virtuality`, and `integrableOn_photonWaveFunctionSq{T,L}_momentumFraction` for the `z` lemmas.",
+              "evidence": "Line 504: `ContinuousAt (fun q : \u211d \u00d7 \u211d \u21a6 photonWaveFunctionSqT Nc \u03b1em e q.1 q.2 z r) p` vs line 392: `Integrable (photonWaveFunctionSqL Nc \u03b1em e m Q2 z)` (the `r`-function) vs line 365: `IntegrableOn (fun z \u21a6 \u2026) (Icc 0 1)`."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 274,
+              "issue": "`photonWaveFunctionSqT_le` and `photonWaveFunctionSqL_le` (line 302) name no right-hand side, while the same functions carry two further upper bounds (`_le_inv_sq`, lines 323/331, and `_le_div`, line 340). The bare `_le` does not describe its conclusion and cannot be told from its siblings.",
+              "fix": "Name the bound, e.g. `photonWaveFunctionSq{T,L}_le_add_inv_sq_mul_exp_neg`, matching the `_le_inv_sq` / `_le_div` pattern already used.",
+              "evidence": "Lines 275-276: RHS is `4 * Nc * \u03b1em * e ^ 2 / \u03c0 * ((photonEpsilon \u2026 + \u2016r\u2016\u207b\u00b9) ^ 2 * exp (-(2 * (photonEpsilon \u2026 * \u2016r\u2016))))`; lines 325 and 342 give two different RHS for the same functions."
+            },
+            {
+              "file": "EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean",
+              "line": 392,
+              "issue": "`besselK_le_sqrt_mul_exp` describes `exp (-x)` as `exp`, against the file's own convention of spelling the negation out.",
+              "fix": "Rename to `besselK_le_sqrt_mul_exp_neg`.",
+              "evidence": "Same file: `exp_neg_div_lt_besselK_one` (line 436) for `exp (-x) / x`, `besselK_one_le_exp_neg_mul` (line 445) for `exp (-x) * (1 + 1/x)`; the new statement is `besselK \u03bd x \u2264 \u221a(\u03c0 / (2 * x)) * exp (-x)`."
+            }
+          ],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035351Z-255-naming-ba197c",
+          "started_at": "2026-12-05T03:53:51Z",
+          "duration_s": 211.0,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 83500,
+            "cache_read_input_tokens": 340738,
+            "output_tokens": 15959,
+            "output_tokens_details": {
+              "thinking_tokens": 12034
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 83500
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2648,
+                "cache_read_input_tokens": 81228,
+                "cache_creation_input_tokens": 5496,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5496,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 1.091279,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4808925404,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABHqJg3A",
+            "path": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+            "published_run_id": "r-20261205T035351Z-255-naming-ba197c"
+          },
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "Module and declaration docstrings are otherwise accurate and math-focused, but the non-integrability/positivity statements are documented without the coupling-nonvanishing hypotheses the theorems require (false as written when e = 0), and the module docstring's remark that \"only the ratio of the two prefactors is physical\" contradicts the absolute cross-section formula it follows.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 452,
+              "issue": "Docstring claims `|\u03a8_T|\u00b2` is \"not integrable over the transverse plane once `\u03b5 > 0`\", but the theorem also assumes `Nc \u2260 0`, `\u03b1em \u2260 0`, `e \u2260 0`; with `e = 0` the function is identically 0 and integrable. Same omission at line 42-44 of the module docstring (\"the transverse one is *not* [integrable] whenever `\u03b5 > 0`\"), and in the positivity claims at line 50-51 (\"tends to the positive value\") and line 524 (\"which is positive\"), where positivity needs `Nc \u2260 0`, `0 < \u03b1em`, `e \u2260 0`.",
+              "fix": "Add the nonvanishing couplings to each prose claim, e.g. \"for nonzero `N_c`, `\u03b1_em` and `e_f`, and `\u03b5 > 0`, `|\u03a8_T|\u00b2` is not integrable\u2026\" and \"tends to a value that is positive when the couplings are nonzero\".",
+              "evidence": "`theorem not_integrable_photonWaveFunctionSqT (hNc : Nc \u2260 0) (h\u03b1 : \u03b1em \u2260 0) (he : e \u2260 0) (h\u03b5 : 0 < photonEpsilon m Q2 z)` (line 456); `photonWaveFunctionSqT_def` has the factor `2 * Nc * \u03b1em * e ^ 2 / \u03c0`, which vanishes at `e = 0`, making the function the integrable zero function."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 30,
+              "issue": "\"so only the ratio of the two prefactors is physical; the common factor `2 N_c \u03b1_em e_f\u00b2 / \u03c0` cancels in every ratio of cross sections\" contradicts the preceding sentence, which fixes `\u03c3_{T,L} = \u03a3_f \u222b d\u00b2r \u222b\u2080\u00b9 dz/(4\u03c0) |\u03a8|\u00b2 \u03c3_dipole` absolutely, so the overall constant is physical; and the two prefactors in the displayed formulas are identical, so their ratio is 1 and the clause is vacuous.",
+              "fix": "Delete the clause, or replace with a statement of what is actually true: the normalisation is the Kowalski\u2013Teaney one and is fixed by the displayed `\u03c3_{T,L}` formula (equivalently `2 N_c \u03b1_em e_f\u00b2 / (4\u03c0\u00b2)` when the `1/(4\u03c0)` is absorbed).",
+              "evidence": "Lines 25-33: both displayed formulas carry the same prefactor `(2 N_c \u03b1_em e_f\u00b2 / \u03c0)`, and line 30-31 states the cross section including the `dz/(4\u03c0)` measure, which determines the absolute normalisation."
+            }
+          ],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035536Z-255-documentation-0d005e",
+          "started_at": "2026-12-05T03:55:36Z",
+          "duration_s": 117.6,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 66183,
+            "cache_read_input_tokens": 99334,
+            "output_tokens": 9136,
+            "output_tokens_details": {
+              "thinking_tokens": 6924
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 66183
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1601,
+                "cache_read_input_tokens": 61339,
+                "cache_creation_input_tokens": 8068,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8068,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.691741,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4808925476,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABHqJhJA",
+            "path": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+            "published_run_id": "r-20261205T035536Z-255-documentation-0d005e"
+          },
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "The proofs are mostly readable, but several substantial steps are duplicated verbatim instead of factored into lemmas, the new `besselK_one_half` discharges four unlabelled side goals created mid-term, and two places hide the crux of a proof behind a bare `simp` or an inaccessible shadowed hypothesis.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 347,
+              "issue": "The six-line derivation of `besselK 0 y ^ 2 \u2264 \u03c0 / (2 y) * exp (-(2 y))` from `besselK_le_sqrt_mul_exp` is repeated verbatim at lines 347-352 (`photonWaveFunctionSqL_le_div`) and 410-415 (`integrable_photonWaveFunctionSqL`). Same problem for `K\u2080 ^ 2 \u2264 K\u2081 ^ 2`, identical at lines 285-286 and 313-314.",
+              "fix": "Add the squared form next to `besselK_le_sqrt_mul_exp` in `BesselK/Basic.lean` (e.g. `sq_besselK_le : |\u03bd| \u2264 1/2 \u2192 0 < x \u2192 besselK \u03bd x ^ 2 \u2264 \u03c0 / (2 * x) * exp (-(2 * x))`) and a `sq_besselK_le_sq_besselK` monotonicity-squared lemma; call them at both sites.",
+              "evidence": "Lines 347-352 and 410-415 are character-for-character the same calc block modulo `y` vs `\u03b5 * \u03c1`; lines 285-286 and 313-314 are the same `pow_le_pow_left\u2080 (besselK_nonneg _ _) (besselK_le_besselK (by norm_num) _) 2` term."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 371,
+              "issue": "`photonEpsilon` has no `fun_prop`-usable continuity/measurability lemma, so four proofs unfold the definition with `simp only [..., photonEpsilon_def]` just to get automation through: lines 371, 384, 510, 520.",
+              "evidence": "The `photonEpsilon` API (lines 100-134) is def, `_def`, `_nonneg`, `_pos_iff`, `_pos`, `_one_sub`, `_zero_virtuality`, `_sq` \u2014 no continuity or measurability lemma.",
+              "fix": "Add `@[fun_prop] theorem continuous_photonEpsilon : Continuous fun q : \u211d \u00d7 \u211d \u21a6 photonEpsilon q.1 q.2 z` (and the `z`-measurable form) to the `\u03b5` section, then drop `photonEpsilon_def` from those four `simp only`s."
+            },
+            {
+              "file": "EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean",
+              "line": 368,
+              "issue": "`besselK_one_half` creates four side goals as `?_` inside the `have hsub := integral_comp_mul_deriv_Ioi ...` term (lines 368-374) and discharges them in unlabelled bullets 10-20 lines later (382, 385, 387); nothing says which hypothesis each bullet proves. The bullet at 385-386 also closes with a non-terminal `simp; ring`, and the main branch closes with `field_simp; rw [h2]`.",
+              "fix": "State the side conditions as named `have`s before `hsub` (the `atTop` divergence of `\u221a2 sinh (t/2)`, the `HasDerivWithinAt`, the integrability of the transformed integrand), or at minimum put a one-line comment on each bullet naming the argument it fills; replace `by simp; ring` with a `simp only [...]`-plus-`ring` step.",
+              "evidence": "Lines 368-388: `(fun t _ \u21a6 ?_)` and the trailing `?_` are separated from their bullets by the `simp only [Function.comp_def, hint] at hsub` block; `\u00b7 dsimp only [id]`, `\u00b7 exact (((hasDerivAt_id t)...`, `\u00b7 simp only [Function.comp_def, hint]` carry no comment."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 496,
+              "issue": "The conclusion of `not_integrable_photonWaveFunctionSqT` rests on a bare `simp at this` deriving `False` from `IntervalIntegrable (fun \u03c1 \u21a6 \u03c1\u207b\u00b9) volume 0 1`; the lemma that actually makes the theorem true is invisible and the step breaks silently if the simp set changes.",
+              "fix": "Name it: `rw [intervalIntegrable_inv_iff] at this` (or `exact absurd this (by simp [intervalIntegrable_inv_iff])`).",
+              "evidence": "`intervalIntegrable_inv_iff` is `@[simp]` at upstream/mathlib/Mathlib/Analysis/SpecialFunctions/NonIntegrable.lean:203; Mathlib's own use spells it out: `simp [intervalIntegrable_inv_iff, I.ne] at this` (Analysis/SpecialFunctions/Integrability/Basic.lean:94)."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 508,
+              "issue": "`continuousAt_photonWaveFunctionSqT` introduces two anonymous hypotheses (`have := hK 0; have := hK 1`), so the first is shadowed and inaccessible; `simp only [...] at this \u22a2` then rewrites only the `K\u2081` one, leaving the `K\u2080` continuity stated at `photonEpsilon p.1 p.2 z * \u2016r\u2016` while the goal has the unfolded `\u221a(...) * \u2016r\u2016`. The proof therefore relies on `fun_prop` matching an inaccessible hypothesis up to unfolding `photonEpsilon`.",
+              "fix": "Name them `hK\u2080` and `hK\u2081` and simp at both (`at hK\u2080 hK\u2081 \u22a2`), or better, use the `photonEpsilon` continuity lemma from the previous finding so no unfolding is needed.",
+              "evidence": "Lines 508-511: `have := hK 0` / `have := hK 1` / `simp only [photonWaveFunctionSqT_def, photonEpsilon_def] at this \u22a2`; `at this` resolves to the most recent `this` only."
+            },
+            {
+              "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+              "line": 245,
+              "issue": "The step `(a * exp (-y)) ^ 2 = a ^ 2 * exp (-(2 y))` is re-derived by the ad-hoc chain `rw [mul_pow, sq (exp _), \u2190 exp_add]` plus `ring_nf`/`field_simp` five times: lines 245-247, 264-267, 350-352, 413-415, and 437-438 (`rw [div_pow, sq (exp _), \u2190 exp_add] at this`).",
+              "fix": "Prove one private lemma `sq_exp_neg (y : \u211d) : exp (-y) ^ 2 = exp (-(2 * y))` (`rw [\u2190 Real.exp_nsmul]`-style) and rewrite with it, letting `ring` finish; this removes the five `ring_nf`/`field_simp` closers whose success depends on normalisation inside `exp`.",
+              "evidence": "Grep of the file: `sq (exp _), \u2190 exp_add` occurs at lines 246, 265, 351, 414, 438."
+            }
+          ],
+          "reviewed_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "reviewed_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261205T035554Z-255-proof-quality-8fa9f3",
+          "started_at": "2026-12-05T03:55:54Z",
+          "duration_s": 201.1,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 70640,
+            "cache_read_input_tokens": 171030,
+            "output_tokens": 15636,
+            "output_tokens_details": {
+              "thinking_tokens": 11698
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 70640
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 9099,
+                "cache_read_input_tokens": 70932,
+                "cache_creation_input_tokens": 2932,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2932,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.917955,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4808925572,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABHqJhhA",
+            "path": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+            "published_run_id": "r-20261205T035554Z-255-proof-quality-8fa9f3"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7431332565,
+      "published_head_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-05T03:59:15.145079+00:00",
+          "mode": "manual",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "reuse",
+            "generality",
+            "api-design",
+            "placement",
+            "naming",
+            "documentation",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "blocking_request",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "blocking_request",
+            "generality": "blocking_request",
+            "placement": "blocking_request",
+            "naming": "blocking_request",
+            "documentation": "blocking_request",
+            "proof-quality": "blocking_request"
+          },
+          "cost": 10.632671,
+          "tokens": {
+            "input_tokens": 182,
+            "cached_input_tokens": 0,
+            "output_tokens": 128822,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "bb78c23f3775",
+          "halted_at": null,
+          "head_sha": "096fc6edca7a769f01bfe25c67612c4f63fc11a3",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "ae2219c568ae3728cef20aaae1b306d92ab958e6",
+          "merge_base_sha": "ae2219c568ae3728cef20aaae1b306d92ab958e6",
+          "rubrics_sha": "fd4e34ddbaf63a153e83c5586a1662d7b0adcb36",
+          "diff_sha256": "3ec3e38a0e4c9ef7e7403e1786a789c5a166cd3fd1508b1d557b1cf5319a455f",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:bc7acbdaaab2d98b9431dac6a9048944530056ac7fdf88fd9ba41169b039f634",
+          "carried": [],
+          "run_ids": [
+            "r-20261205T034744Z-255-correctness-37b8d0",
+            "r-20261205T035223Z-255-attribution-1e33a0",
+            "r-20261205T035223Z-255-scope-f93afc",
+            "r-20261205T035223Z-255-reuse-d822ad",
+            "r-20261205T035223Z-255-generality-7da4e6",
+            "r-20261205T035223Z-255-api-design-def2e3",
+            "r-20261205T035339Z-255-placement-2b0c3a",
+            "r-20261205T035351Z-255-naming-ba197c",
+            "r-20261205T035536Z-255-documentation-0d005e",
+            "r-20261205T035554Z-255-proof-quality-8fa9f3"
           ]
         }
       ]

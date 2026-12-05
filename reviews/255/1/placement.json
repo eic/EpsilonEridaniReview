@@ -1,0 +1,240 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/SmallX/Dipole/Operator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/Analysis/SpecialFunctions/NonIntegrable.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/MeasureTheory/Constructions/HaarToSphere.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/MeasureTheory/Integral/ExpDecay.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/MeasureTheory/Constructions/HaarToSphere.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 26,
+    "trace_truncated": false
+  },
+  "text": "Reviewed placement of the new module and the three `besselK` additions, and checked each import against its consumer.\n\n**Placement.** The roadmap fixes the location: \"The material belongs under `EpsilonEridani/QFT/SmallX/`, in the subdirectories `Dipole/` \u2026 matching Layers 0-1\" (`roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md:93`), and \u00a70.7 is Layer 0. `EpsilonEridani/QFT/SmallX/Dipole/` already holds `WilsonLine.lean` and `Operator.lean`; no flat `Dipole.lean`/`Dipole*.lean` sibling exists, so the directory rule is not triggered. The three Bessel facts go to `EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean`, the only file in that directory and the canonical home; `measurable_besselK` sits next to `continuousOn_besselK` it is proved from.\n\n**Imports.** All five imports of the new file resolve to a used declaration: `Mathlib.MeasureTheory.Constructions.HaarToSphere` \u2192 `integrable_fun_norm_addHaar` (`upstream/mathlib/Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:256`, the only Mathlib file defining it); `Mathlib.MeasureTheory.Integral.ExpDecay` \u2192 `exp_neg_integrableOn_Ioi` (line 32); `Mathlib.Analysis.SpecialFunctions.NonIntegrable` \u2192 the `simp at this` closing `not_integrable_photonWaveFunctionSqT` via `@[simp] intervalIntegrable_inv_iff` (line 203); `Measure.Haar.InnerProductSpace` is needed publicly for the `volume`/`IsAddHaarMeasure` instances appearing in the `Integrable` statements, and `HaarToSphere` imports it only transitively through a non-public chain. In `BesselK/Basic.lean`, the new `Gaussian.GaussianIntegral` supplies both `integral_gaussian_Ioi` and `integrable_exp_neg_mul_sq`; `integral_comp_mul_deriv_Ioi` was already available from the existing `IntegralEqImproper` import. Nothing broad or unused.\n\nOne finding: a generic Bessel corollary left inside the physics file in duplicate.\n\nEPSILONERIDANI-VERDICT-c58d6058c2f36b972cb3ff2b\n\n```json\n{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"Placement and imports are correct: the module sits in Dipole/ as the roadmap prescribes and every import resolves to a used declaration. One generic Bessel estimate is derived twice inline in the QFT file instead of living in BesselK/Basic.lean, which this PR already extends.\",\n  \"findings\": [\n    {\n      \"file\": \"EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean\",\n      \"line\": 347,\n      \"issue\": \"The pure Bessel fact `besselK 0 y ^ 2 \u2264 \u03c0 / (2 * y) * exp (-(2 * y))` is proved inline, character-for-character identically, at lines 347-352 (`photonWaveFunctionSqL_le_div`) and 410-415 (`integrable_photonWaveFunctionSqL`). It depends on nothing later than `besselK_le_sqrt_mul_exp` and `besselK_nonneg`, so its home is the earlier file EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean.\",\n      \"fix\": \"Add a corollary next to `besselK_le_sqrt_mul_exp` in BesselK/Basic.lean, e.g. `theorem besselK_sq_le (h\u03bd : |\u03bd| \u2264 1/2) (hx : 0 < x) : besselK \u03bd x ^ 2 \u2264 \u03c0 / (2 * x) * exp (-(2 * x))`, and replace both `have hK` blocks with an application of it.\",\n      \"evidence\": \"grep: lines 347-352 and 410-415 of the new file are the same `calc besselK 0 _ ^ 2 \u2264 (\u221a(\u03c0 / (2 * _)) * exp (-_)) ^ 2 \u2026 rw [mul_pow, sq_sqrt (by positivity), sq (exp _), \u2190 exp_add]; ring_nf`; `grep -n 'besselK_le_sqrt_mul_exp' code/EpsilonEridani` shows those two sites are its only consumers, and BesselK/Basic.lean contains no squared bound (`grep '\\\\^ 2 \u2264'` there returns nothing).\"\n    }\n  ]\n}\n```",
+  "cost_usd": 1.166098,
+  "usage": {
+    "input_tokens": 38,
+    "cache_creation_input_tokens": 62327,
+    "cache_read_input_tokens": 925679,
+    "output_tokens": 12541,
+    "output_tokens_details": {
+      "thinking_tokens": 7094
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 62327
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1902,
+        "cache_read_input_tokens": 63231,
+        "cache_creation_input_tokens": 2320,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2320,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 173.4,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "placement",
+  "run_id": "r-20261205T035339Z-255-placement-2b0c3a",
+  "started_at": "2026-12-05T03:53:39Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 1.1660982500000001,
+      "usage": {
+        "input_tokens": 38,
+        "cache_creation_input_tokens": 62327,
+        "cache_read_input_tokens": 925679,
+        "output_tokens": 12541,
+        "output_tokens_details": {
+          "thinking_tokens": 7094
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 62327
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1902,
+            "cache_read_input_tokens": 63231,
+            "cache_creation_input_tokens": 2320,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2320,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 173.4
+    }
+  ],
+  "prompt_sha256": "a6faa309deb03372f72f43a58875ae9c5367ef32c21a2e9859050f7be1150227",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "Placement and imports are correct: the module sits in Dipole/ as the roadmap prescribes and every import resolves to a used declaration. One generic Bessel estimate is derived twice inline in the QFT file instead of living in BesselK/Basic.lean, which this PR already extends.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/SmallX/Dipole/PhotonWaveFunction.lean",
+        "line": 347,
+        "issue": "The pure Bessel fact `besselK 0 y ^ 2 \u2264 \u03c0 / (2 * y) * exp (-(2 * y))` is proved inline, character-for-character identically, at lines 347-352 (`photonWaveFunctionSqL_le_div`) and 410-415 (`integrable_photonWaveFunctionSqL`). It depends on nothing later than `besselK_le_sqrt_mul_exp` and `besselK_nonneg`, so its home is the earlier file EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean.",
+        "fix": "Add a corollary next to `besselK_le_sqrt_mul_exp` in BesselK/Basic.lean, e.g. `theorem besselK_sq_le (h\u03bd : |\u03bd| \u2264 1/2) (hx : 0 < x) : besselK \u03bd x ^ 2 \u2264 \u03c0 / (2 * x) * exp (-(2 * x))`, and replace both `have hK` blocks with an application of it.",
+        "evidence": "grep: lines 347-352 and 410-415 of the new file are the same `calc besselK 0 _ ^ 2 \u2264 (\u221a(\u03c0 / (2 * _)) * exp (-_)) ^ 2 \u2026 rw [mul_pow, sq_sqrt (by positivity), sq (exp _), \u2190 exp_add]; ring_nf`; `grep -n 'besselK_le_sqrt_mul_exp' code/EpsilonEridani` shows those two sites are its only consumers, and BesselK/Basic.lean contains no squared bound (`grep '\\^ 2 \u2264'` there returns nothing)."
+      }
+    ]
+  }
+}

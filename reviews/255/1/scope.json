@@ -1,0 +1,171 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Glob",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/SmallX/Dipole/Operator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/Photoproduction/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/Photoproduction/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/SmallXAndSaturation/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/SmallX",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 14,
+    "trace_truncated": false
+  },
+  "text": "Scope check:\n\n**Target.** `SmallXAndSaturation/README.md:420` \u00a70.7 \"Photon light-cone wave functions and dipole factorisation\" displays exactly the two brackets implemented (`README.md:427-430`), and its \"To prove\" list (`README.md:439-444`) names positivity, `z`-integrability, the massless limit, and \"the longitudinal wave function vanishes as `Q\u00b2 \u2192 0` and the transverse one does not\" \u2014 all delivered. This is the first PR touching \u00a70.7; the target itself moves, not a satellite.\n\n**Cross-roadmap ownership.** `Photoproduction/README.md:587` \u00a73.1 also lists these wave functions and `README.md:605` claims them, but `SmallXAndSaturation/README.md:76-78` resolves it explicitly: \"this roadmap constructs only the virtual-photon quark-antiquark wave function, because the dipole form of the inclusive structure functions cannot be stated without it.\" The PR stays on that side of the line \u2014 it does not attempt \u00a73.1's derivation from the splitting, nor the real-photon/vector-meson wave functions.\n\n**Prerequisite stages.** \u00a70.7 says \"The Bessel functions are built in this layer\" (`README.md:468`); `EpsilonEridani/Mathematics/SpecialFunctions/BesselK/Basic.lean` pre-exists on main, and the Layer 0.2/0.3 files `QFT/SmallX/Dipole/WilsonLine.lean`, `Operator.lean` (`dipoleS`, line 63) are present. The factorisation half of \u00a70.7, which needs the dipole cross section from 0.3\u20130.5, is correctly deferred rather than built ahead of its prerequisites.\n\n**Single topic.** The three `BesselK` additions are not an opportunistic refactor: `besselK_le_sqrt_mul_exp` is consumed at `PhotonWaveFunction.lean:349,412`, `besselK_one_half` is its sole ingredient, and `measurable_besselK` is the `@[fun_prop]` lemma the `z`-integrability proofs need. Pure additions to the canonical Bessel file, serving the one new file.\n\nEPSILONERIDANI-VERDICT-f1090e18e127b9b50e7bb76c\n\n{\"verdict\": \"approve\", \"summary\": \"The PR implements SmallXAndSaturation Layer 0 \u00a70.7's virtual-photon wave-function half, which that roadmap explicitly claims over Photoproduction \u00a73.1, and its prerequisite stages (the Bessel layer, Layer 0.2/0.3) are on main. One target, one unit: the three BesselK lemmas are additions consumed by the new file, not a bundled refactor.\", \"findings\": []}",
+  "cost_usd": 0.661749,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 50620,
+    "cache_read_input_tokens": 391748,
+    "output_tokens": 5976,
+    "output_tokens_details": {
+      "thinking_tokens": 2899
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 50620
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1410,
+        "cache_read_input_tokens": 51552,
+        "cache_creation_input_tokens": 2292,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2292,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 88.1,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "scope",
+  "run_id": "r-20261205T035223Z-255-scope-f93afc",
+  "started_at": "2026-12-05T03:52:23Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.6617490000000001,
+      "usage": {
+        "input_tokens": 20,
+        "cache_creation_input_tokens": 50620,
+        "cache_read_input_tokens": 391748,
+        "output_tokens": 5976,
+        "output_tokens_details": {
+          "thinking_tokens": 2899
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 50620
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1410,
+            "cache_read_input_tokens": 51552,
+            "cache_creation_input_tokens": 2292,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2292,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 88.1
+    }
+  ],
+  "prompt_sha256": "9907e90360defa62794eeaa871b891029127dc4faf308bf2abd7847b184a5bc2",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR implements SmallXAndSaturation Layer 0 \u00a70.7's virtual-photon wave-function half, which that roadmap explicitly claims over Photoproduction \u00a73.1, and its prerequisite stages (the Bessel layer, Layer 0.2/0.3) are on main. One target, one unit: the three BesselK lemmas are additions consumed by the new file, not a bundled refactor.",
+    "findings": []
+  }
+}
