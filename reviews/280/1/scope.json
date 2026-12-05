@@ -1,0 +1,112 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/.github/workflows/review.yml",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "roadmap",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "Infrastructure-only change to `.github/workflows/review.yml`: removes the `workflow_run` trigger and the dead `workflow_run` branches in the job `if` and resolve step. No Lean declarations added or changed, so the roadmap gate does not apply; `Roadmap: none` is the correct attribution for CI work. The diff is one coherent unit \u2014 every hunk serves making review generation `/review`-only \u2014 with no bundled refactor of unrelated workflows.\n\nEPSILONERIDANI-VERDICT-44ba52d3fc1945e4385403d0\n\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"Pure CI infrastructure change making review generation manual-only; no new mathematics, so no roadmap claim is required and `Roadmap: none` is correct. Every hunk serves the single stated topic.\",\n  \"findings\": []\n}",
+  "cost_usd": 0.123478,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 15498,
+    "cache_read_input_tokens": 15292,
+    "output_tokens": 758,
+    "output_tokens_details": {
+      "thinking_tokens": 299
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 15498
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 12068,
+        "cache_creation_input_tokens": 6654,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6654,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.2,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "scope",
+  "run_id": "r-20261205T025149Z-280-scope-ab1089",
+  "started_at": "2026-12-05T02:51:49Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.12347849999999999,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 15498,
+        "cache_read_input_tokens": 15292,
+        "output_tokens": 758,
+        "output_tokens_details": {
+          "thinking_tokens": 299
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 15498
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 452,
+            "cache_read_input_tokens": 12068,
+            "cache_creation_input_tokens": 6654,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6654,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 14.2
+    }
+  ],
+  "prompt_sha256": "e5968f268fa11abebb877b4560fe8a85850326c2955e2dada4c86465047bbbd8",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Pure CI infrastructure change making review generation manual-only; no new mathematics, so no roadmap claim is required and `Roadmap: none` is correct. Every hunk serves the single stated topic.",
+    "findings": []
+  }
+}

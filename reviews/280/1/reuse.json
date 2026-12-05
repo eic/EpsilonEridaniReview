@@ -1,0 +1,66 @@
+{
+  "returncode": 1,
+  "text": "",
+  "usage": null,
+  "event_types": [
+    "thread.started",
+    "turn.started",
+    "error",
+    "error",
+    "error",
+    "error",
+    "item.completed",
+    "error",
+    "error",
+    "error",
+    "error",
+    "error",
+    "error",
+    "turn.failed"
+  ],
+  "error_events": [
+    {
+      "type": "error",
+      "message": "Reconnecting... 2/5 (unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: wss://api.openai.com/v1/responses, cf-ray: a64fc0b2b9c68694-SEA)"
+    },
+    {
+      "type": "error",
+      "message": "Reconnecting... 3/5 (unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: wss://api.openai.com/v1/responses, cf-ray: a64fc0b53ccdf01b-SEA)"
+    },
+    {
+      "type": "error",
+      "message": "Reconnecting... 4/5 (unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: wss://api.openai.com/v1/responses, cf-ray: a64fc0baef2b1f9a-SEA)"
+    },
+    {
+      "type": "error",
+      "message": "Reconnecting... 5/5 (unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: wss://api.openai.com/v1/responses, cf-ray: a64fc0c57ca031b0-SEA)"
+    },
+    {
+      "type": "error",
+      "message": "Reconnecting... 1/5 (unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: https://api.openai.com/v1/responses, cf-ray: a64fc0da1f0e8157-SEA, request id: req_59fea04d78bd4711abd6cec4e4a3cb75)"
+    }
+  ],
+  "cost_usd": 0.0,
+  "duration_s": 28.5,
+  "provider": "codex",
+  "model": "gpt-5.6-sol",
+  "rubric": "reuse",
+  "run_id": "r-20261205T025149Z-280-reuse-2ff9c9",
+  "started_at": "2026-12-05T02:51:49Z",
+  "attempts": [
+    {
+      "returncode": 1,
+      "model": "gpt-5.6-sol",
+      "secs": 14.6,
+      "error_kind": "unknown_error"
+    },
+    {
+      "returncode": 1,
+      "model": "gpt-5.6-sol",
+      "secs": 13.9,
+      "error_kind": "unknown_error"
+    }
+  ],
+  "prompt_sha256": "47d63e98ed1274e8cbb721f80a817938b37b8b30404bac5318394dd3f4e34f15",
+  "verdict_obj": null
+}
