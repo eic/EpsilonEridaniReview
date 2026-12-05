@@ -1,0 +1,301 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/Physlib/Relativity/Tensors/RealTensor",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/Physlib/Relativity/Tensors/LeviCivita/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/Physlib/Physlib/Relativity/Tensors/RealTensor/Vector/Pre/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/Physlib/Relativity/Tensors/RealTensor/Vector/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/Physlib/Relativity/Tensors/RealTensor/Vector/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics/InnerProductSpace/Orientation.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Relativity/Tensors/RealTensor/Metrics/LeviCivita.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/PhyslibAlpha/Mathematics/LeviCivita/Basic.lean",
+      "ok": false
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/PhyslibAlpha/Mathematics/LeviCivita/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/LinearAlgebra/Alternating/BilinMap.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/Physlib/Relativity/Tensors/LeviCivita/Contractions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/Physlib/Relativity/Tensors",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/LinearAlgebra",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/LinearAlgebra/BilinearForm/Properties.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Relativity/Tensors/RealTensor/Vector/VolumeForm.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Tensors/RealTensor/Vector/LightFront.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MinkowskiProductExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/Data/Fin/VecNotation.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 40,
+    "trace_truncated": false
+  },
+  "text": "I reviewed the PR for duplication against Mathlib, Physlib/PhyslibAlpha/QuantumInfo, TauCeti, and EpsilonEridani.\n\nChecks performed and what I found:\n\n- **`minkowskiVolumeForm`**: no alternating/multilinear four-form on `Lorentz.Vector` exists upstream \u2014 grep for `\u22c0^` in `./upstream/Physlib` returns no matches, and `realLorentzTensor.leviCivita` (`upstream/Physlib/Physlib/Relativity/Tensors/LeviCivita/Basic.lean:66`) lives in the tensor-tree DSL (`\u211dT[3,.up,.up,.up,.up]`) with no `AlternatingMap` interface (only `MultilinearMap` into component functions, `Tensors/Basic.lean:227`). The PR ties its components to the shared symbol via PhyslibAlpha's `cast_leviCivitaSymbol` (`PhyslibAlpha/Mathematics/LeviCivita/Basic.lean:63`), which is the available reuse.\n- **`basisFin4`**: `Lorentz.Vector` is a separate structure from `ContrMod` (`RealTensor/Vector/Basic.lean:65` vs `Vector/Pre/Basic.lean:52 contrBasisFin`), so this is a genuine per-type restatement mirroring `ComplexVector.basisFin4` (`ComplexTensor/Vector/Basic.lean:53\u201391`), including the `_apply_zero/one/two/three/succ` set.\n- **`nondegenerate_toBilinForm_minkowskiProduct`**: no upstream nondegeneracy witness; built from Physlib's `minkowskiProduct_eq_zero_forall_iff` (`MinkowskiProduct.lean:210`).\n- **`eq_symmCompOfNondegenerate_iff`, `IsAlt.*_symmCompOfNondegenerate`**: Mathlib's `BilinearForm/Properties.lean:437\u2013470` has only `comp_symmCompOfNondegenerate_apply`, `symmCompOfNondegenerate_left_apply`, and the left-adjoint uniqueness; no uniqueness characterisation or alternating/skew-adjoint result.\n- **Plumbing**: reuses Mathlib `Matrix.cons_swap`, `cons_cons_comp_swap_zero_one` (`Data/Fin/VecNotation.lean:476,487`), `det_succ_row_zero`, `det_fin_three`, `eq_smul_basis_det`, and the repo's own `bilinMap` API (same construction already shared with `spinStructureOne/Two` in `QFT/Scattering/DIS/Polarized/Tensor.lean:100\u2013126`).\n- **`finSumFinEquiv_symm_fin_one_fin_three_eq_cons`**: no equivalent tabulation exists upstream (TauCeti has only `Fin 2`/`Fin 3` variants); the PR deletes the located duplicate `fin4ToMinkowskiIdx` (which reimplemented `finSumFinEquiv.symm`) and migrates its consumer, which is the correct direction.\n\nThe three-layer API (`bilinMapRaise` \u2192 `transverseEpsRaise` / `minkowskiVolumeFormRaise`) is per-object restatement of a shared construction, matching existing repo precedent, not duplication of a located declaration.\n\nEPSILONERIDANI-VERDICT-fb00217fef46275666623cb6\n\n{\"verdict\":\"approve\",\"summary\":\"Verified each new declaration against Mathlib, Physlib/PhyslibAlpha, TauCeti and EpsilonEridani: no alternating four-form on Lorentz.Vector, no Minkowski volume form, no symmCompOfNondegenerate uniqueness/skew-adjoint lemmas, and no Minkowski-product nondegeneracy witness exist upstream, and the PR reuses the available API (cast_leviCivitaSymbol, minkowskiProduct_eq_zero_forall_iff, Basis.det/eq_smul_basis_det, Matrix.cons_swap, the existing bilinMap construction). It also removes a located duplicate, fin4ToMinkowskiIdx, in favour of finSumFinEquiv.symm.\",\"findings\":[]}",
+  "cost_usd": 3.084121,
+  "usage": {
+    "input_tokens": 58,
+    "cache_creation_input_tokens": 149406,
+    "cache_read_input_tokens": 2951787,
+    "output_tokens": 26966,
+    "output_tokens_details": {
+      "thinking_tokens": 18862
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 149406
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2120,
+        "cache_read_input_tokens": 151747,
+        "cache_creation_input_tokens": 883,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 883,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 385.8,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "reuse",
+  "run_id": "r-20261205T231923Z-183-reuse-a089d3",
+  "started_at": "2026-12-05T23:19:23Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 3.0841209999999997,
+      "usage": {
+        "input_tokens": 58,
+        "cache_creation_input_tokens": 149406,
+        "cache_read_input_tokens": 2951787,
+        "output_tokens": 26966,
+        "output_tokens_details": {
+          "thinking_tokens": 18862
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 149406
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2120,
+            "cache_read_input_tokens": 151747,
+            "cache_creation_input_tokens": 883,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 883,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 385.8
+    }
+  ],
+  "prompt_sha256": "35dd6ebf86add72f57a7620a1bee35910e0f2f31227acc5e1f8270161671a479",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Verified each new declaration against Mathlib, Physlib/PhyslibAlpha, TauCeti and EpsilonEridani: no alternating four-form on Lorentz.Vector, no Minkowski volume form, no symmCompOfNondegenerate uniqueness/skew-adjoint lemmas, and no Minkowski-product nondegeneracy witness exist upstream, and the PR reuses the available API (cast_leviCivitaSymbol, minkowskiProduct_eq_zero_forall_iff, Basis.det/eq_smul_basis_det, Matrix.cons_swap, the existing bilinMap construction). It also removes a located duplicate, fin4ToMinkowskiIdx, in favour of finSumFinEquiv.symm.",
+    "findings": []
+  }
+}

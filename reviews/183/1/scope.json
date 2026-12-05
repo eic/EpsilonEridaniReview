@@ -1,0 +1,172 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Glob",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/TransverseMomentumDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/TransverseMomentumDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Tensors/LeviCivita/ContractionsExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Relativity/Tensors/LeviCivita/ContractionsExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/LightConeBasis.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 11,
+    "trace_truncated": false
+  },
+  "text": "Checked the roadmap target and the files the PR touches.\n\n**Roadmap fit \u2014 satisfied.** `roadmap/EpsilonEridaniRoadmaps/TransverseMomentumDistributions/README.md:347-356` (\u00a70.1) asks verbatim for \"the transverse antisymmetric tensor obtained by contracting the Levi-Civita tensor with `n_+` and `n_-`\" and \"the transverse antisymmetric tensor squares to minus the projector\". The PR delivers both (`LightConeBasis.transverseEps`, `transverseEpsRaise_minkowskiVolumeForm_comp_self`). The prerequisite stage (#94: light-cone components, `transverseProj`, idempotence, rank, uniqueness) is on `main` \u2014 `code/EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/LightConeBasis.lean:207,353`. The supporting new material (`bilinMapRaise`, `Nondegenerate.lean`, `minkowskiVolumeForm`, `basisFin4`) is on a direct path to that statement. This is the target itself, not periphery.\n\n**Single topic \u2014 violated.** The PR bundles an unrelated refactor of two pre-existing files that the new mathematics does not touch.\n\nEPSILONERIDANI-VERDICT-72f7b7e00da6a8ada29df0d5\n\n```json\n{\n  \"verdict\": \"block\",\n  \"summary\": \"The transverse antisymmetric tensor and its square are exactly roadmap \u00a70.1 of TransverseMomentumDistributions, and the #94 prerequisite stage is on main, so roadmap fit is fine. But the PR bundles an opportunistic refactor of two files (CliffordAlgebraExtensions.lean, Metrics/LeviCivita.lean) that the new mathematics does not use; split it out.\",\n  \"findings\": [\n    {\n      \"file\": \"EpsilonEridani/Relativity/CliffordAlgebraExtensions.lean\",\n      \"line\": 0,\n      \"issue\": \"Second topic: the proofs of `coord_metric_contract` and the private `\u03b3Down_eq_map` are rewritten to use the new `finSumFinEquiv_symm_fin_one_fin_three_eq_cons` instead of their local `have ... := rfl`s. These are Clifford-algebra proof internals with no connection to the transverse antisymmetric tensor; nothing in the new material depends on them.\",\n      \"fix\": \"Drop these two hunks from this PR and ship them as a separate cleanup PR after the new `Mathematics/Logic/Equiv/Fin/Basic.lean` lands.\",\n      \"evidence\": \"Grep for `finSumFinEquiv_symm_fin_one_fin_three_eq_cons` shows the new lemma is needed by BasicExtensions.lean:227-245 and VolumeForm.lean:136 (the target work); the CliffordAlgebraExtensions.lean:247,385 uses are pure restyling of existing green proofs.\"\n    },\n    {\n      \"file\": \"EpsilonEridani/Relativity/Tensors/RealTensor/Metrics/LeviCivita.lean\",\n      \"line\": 0,\n      \"issue\": \"Same second topic: deleting `fin4ToMinkowskiIdx`, rewriting `metricDiagSignInt`, and replacing the blanket `public import Mathlib` with narrow imports are three independent housekeeping changes to a file the new material never consumes (it appears only in a VolumeForm.lean doc comment, line 31).\",\n      \"fix\": \"Move the deletion, the `metricDiagSignInt` rewrite and the import narrowing into the same separate refactor PR; keep this PR to the volume form, `bilinMapRaise`, `transverseEps(Raise)` and the square.\",\n      \"evidence\": \"grep -n 'metricDiagSignInt|leviCivita4' across EpsilonEridani: all hits are inside Metrics/LeviCivita.lean itself; the only cross-file mention is the documentation line VolumeForm.lean:31. The repo rule is explicit: 'One topic per PR. Ship a prerequisite refactor as its own PR.'\"\n    }\n  ]\n}\n```",
+  "cost_usd": 0.74921,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 63286,
+    "cache_read_input_tokens": 396335,
+    "output_tokens": 6217,
+    "output_tokens_details": {
+      "thinking_tokens": 3208
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 63286
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1639,
+        "cache_read_input_tokens": 63473,
+        "cache_creation_input_tokens": 3037,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3037,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 89.2,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "scope",
+  "run_id": "r-20261205T231923Z-183-scope-ca74a4",
+  "started_at": "2026-12-05T23:19:23Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.74921,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 63286,
+        "cache_read_input_tokens": 396335,
+        "output_tokens": 6217,
+        "output_tokens_details": {
+          "thinking_tokens": 3208
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 63286
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1639,
+            "cache_read_input_tokens": 63473,
+            "cache_creation_input_tokens": 3037,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3037,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 89.2
+    }
+  ],
+  "prompt_sha256": "954380b9522ee3810d54f8f69a01970cadb6ecc511e0a366113770f253cef409",
+  "verdict_obj": {
+    "verdict": "block",
+    "summary": "The transverse antisymmetric tensor and its square are exactly roadmap \u00a70.1 of TransverseMomentumDistributions, and the #94 prerequisite stage is on main, so roadmap fit is fine. But the PR bundles an opportunistic refactor of two files (CliffordAlgebraExtensions.lean, Metrics/LeviCivita.lean) that the new mathematics does not use; split it out.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Relativity/CliffordAlgebraExtensions.lean",
+        "line": 0,
+        "issue": "Second topic: the proofs of `coord_metric_contract` and the private `\u03b3Down_eq_map` are rewritten to use the new `finSumFinEquiv_symm_fin_one_fin_three_eq_cons` instead of their local `have ... := rfl`s. These are Clifford-algebra proof internals with no connection to the transverse antisymmetric tensor; nothing in the new material depends on them.",
+        "fix": "Drop these two hunks from this PR and ship them as a separate cleanup PR after the new `Mathematics/Logic/Equiv/Fin/Basic.lean` lands.",
+        "evidence": "Grep for `finSumFinEquiv_symm_fin_one_fin_three_eq_cons` shows the new lemma is needed by BasicExtensions.lean:227-245 and VolumeForm.lean:136 (the target work); the CliffordAlgebraExtensions.lean:247,385 uses are pure restyling of existing green proofs."
+      },
+      {
+        "file": "EpsilonEridani/Relativity/Tensors/RealTensor/Metrics/LeviCivita.lean",
+        "line": 0,
+        "issue": "Same second topic: deleting `fin4ToMinkowskiIdx`, rewriting `metricDiagSignInt`, and replacing the blanket `public import Mathlib` with narrow imports are three independent housekeeping changes to a file the new material never consumes (it appears only in a VolumeForm.lean doc comment, line 31).",
+        "fix": "Move the deletion, the `metricDiagSignInt` rewrite and the import narrowing into the same separate refactor PR; keep this PR to the volume form, `bilinMapRaise`, `transverseEps(Raise)` and the square.",
+        "evidence": "grep -n 'metricDiagSignInt|leviCivita4' across EpsilonEridani: all hits are inside Metrics/LeviCivita.lean itself; the only cross-file mention is the documentation line VolumeForm.lean:31. The repo rule is explicit: 'One topic per PR. Ship a prerequisite refactor as its own PR.'"
+      }
+    ]
+  }
+}
