@@ -1,0 +1,122 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": false
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "No Lean declarations are touched; the diff is a consistent pin bump across all four locations that carry the review ref (`.github/workflows/{auto-merge,merge-sweep,review}.yml`, `epsiloneridani.toml:36`), with no stale `fd4e34d\u2026` occurrence remaining anywhere in the repo.\n\nEPSILONERIDANI-VERDICT-9935924eafb0e289f48c898d\n\n```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"CI-only pin bump of the EpsilonEridaniReview ref; no Lean declarations, modules, or exported surface are added, removed, or renamed. The pin is updated consistently in all four locations with no stale occurrences left.\",\n  \"findings\": []\n}\n```",
+  "cost_usd": 0.113548,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10826,
+    "cache_read_input_tokens": 41192,
+    "output_tokens": 1010,
+    "output_tokens_details": {
+      "thinking_tokens": 227
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 10826
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 274,
+        "cache_read_input_tokens": 13340,
+        "cache_creation_input_tokens": 710,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 710,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 17.0,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "api-design",
+  "run_id": "r-20261205T043024Z-285-api-design-8b7ad7",
+  "started_at": "2026-12-05T04:30:24Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.11354849999999998,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 10826,
+        "cache_read_input_tokens": 41192,
+        "output_tokens": 1010,
+        "output_tokens_details": {
+          "thinking_tokens": 227
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 10826
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 274,
+            "cache_read_input_tokens": 13340,
+            "cache_creation_input_tokens": 710,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 710,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 17.0
+    }
+  ],
+  "prompt_sha256": "edac57c07f3b7acab085e0bf3be069d2d4ff7fab1216e8798c96d712bc6a0321",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "CI-only pin bump of the EpsilonEridaniReview ref; no Lean declarations, modules, or exported surface are added, removed, or renamed. The pin is updated consistently in all four locations with no stale occurrences left.",
+    "findings": []
+  }
+}
