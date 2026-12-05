@@ -1,0 +1,101 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "No Lean source in this diff \u2014 it changes only `.github/workflows/*` action pins. Nothing falls under the proof-quality angle.\n\nEPSILONERIDANI-VERDICT-23570a91c0bc239441daa1cb\n\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"The PR only bumps `actions/checkout` pins in GitHub Actions workflow files; it contains no Lean declarations or proofs. Nothing in scope for the proof-quality angle.\",\n  \"findings\": []\n}",
+  "cost_usd": 0.134216,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 20203,
+    "cache_read_input_tokens": 3224,
+    "output_tokens": 253,
+    "output_tokens_details": {
+      "thinking_tokens": 82
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 20203
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 253,
+        "cache_read_input_tokens": 3224,
+        "cache_creation_input_tokens": 20203,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 20203,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 6.0,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "proof-quality",
+  "run_id": "r-20261205T060839Z-286-proof-quality-56bbee",
+  "started_at": "2026-12-05T06:08:39Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.13421575,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 20203,
+        "cache_read_input_tokens": 3224,
+        "output_tokens": 253,
+        "output_tokens_details": {
+          "thinking_tokens": 82
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 20203
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 253,
+            "cache_read_input_tokens": 3224,
+            "cache_creation_input_tokens": 20203,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 20203,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 6.0
+    }
+  ],
+  "prompt_sha256": "4bb721107e93a6b8648fea9c52a59d9bafe72ca4289da10c55a49af6411c33e1",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR only bumps `actions/checkout` pins in GitHub Actions workflow files; it contains no Lean declarations or proofs. Nothing in scope for the proof-quality angle.",
+    "findings": []
+  }
+}

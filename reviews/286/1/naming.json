@@ -1,0 +1,101 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "No Lean declarations, names, or notation are introduced or changed by this PR \u2014 it only edits `.github/workflows/*.yml` action pin refs. Nothing falls under the naming/notation angle.\n\nEPSILONERIDANI-VERDICT-65d0f6cfaa8225a8564bf47c\n\n```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"Dependabot bump of actions/checkout pins across .github/workflows only; no Lean declarations, names, or notation are added or changed, so the naming and notation angle has nothing to judge.\",\n  \"findings\": []\n}\n```",
+  "cost_usd": 0.196185,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 29954,
+    "cache_read_input_tokens": 3224,
+    "output_tokens": 294,
+    "output_tokens_details": {
+      "thinking_tokens": 96
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 29954
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 294,
+        "cache_read_input_tokens": 3224,
+        "cache_creation_input_tokens": 29954,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 29954,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.5,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "naming",
+  "run_id": "r-20261205T060835Z-286-naming-0087af",
+  "started_at": "2026-12-05T06:08:35Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1961845,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 29954,
+        "cache_read_input_tokens": 3224,
+        "output_tokens": 294,
+        "output_tokens_details": {
+          "thinking_tokens": 96
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 29954
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 294,
+            "cache_read_input_tokens": 3224,
+            "cache_creation_input_tokens": 29954,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 29954,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 7.5
+    }
+  ],
+  "prompt_sha256": "8aeec0b414615e33ec3ff60c3edbd27b5f7a5783085e8794ba3c2b9114993824",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Dependabot bump of actions/checkout pins across .github/workflows only; no Lean declarations, names, or notation are added or changed, so the naming and notation angle has nothing to judge.",
+    "findings": []
+  }
+}

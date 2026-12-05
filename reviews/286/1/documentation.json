@@ -1,0 +1,112 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/.github",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/docs",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "No Lean source, docstrings, or prose documentation are touched by this PR; it is a workflow action-pin bump only.\n\nEPSILONERIDANI-VERDICT-a8149e3448302e21f446e7c2\n\n```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"Dependabot-style bump of actions/checkout pins across .github/workflows; no Lean modules, declarations, docstrings, or docs/ prose are added or modified. Nothing falls within the documentation angle.\",\n  \"findings\": []\n}\n```",
+  "cost_usd": 0.181837,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 23106,
+    "cache_read_input_tokens": 26560,
+    "output_tokens": 965,
+    "output_tokens_details": {
+      "thinking_tokens": 434
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 23106
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 341,
+        "cache_read_input_tokens": 23336,
+        "cache_creation_input_tokens": 2994,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2994,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 16.5,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "documentation",
+  "run_id": "r-20261205T060835Z-286-documentation-ef5cae",
+  "started_at": "2026-12-05T06:08:35Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.18183749999999999,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 23106,
+        "cache_read_input_tokens": 26560,
+        "output_tokens": 965,
+        "output_tokens_details": {
+          "thinking_tokens": 434
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 23106
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 341,
+            "cache_read_input_tokens": 23336,
+            "cache_creation_input_tokens": 2994,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2994,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 16.5
+    }
+  ],
+  "prompt_sha256": "a9db692d148216f3a0cd72966f492e9f0c52b0348471893ddd1ef99bda925169",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Dependabot-style bump of actions/checkout pins across .github/workflows; no Lean modules, declarations, docstrings, or docs/ prose are added or modified. Nothing falls within the documentation angle.",
+    "findings": []
+  }
+}
