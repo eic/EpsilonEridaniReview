@@ -1,0 +1,15 @@
+{
+  "_comment": "Which reviewers' APPROVALS count toward auto-merge. A rubric is green for merge only if the run that approved it used a (provider, model) listed here at no less than its min_effort (low < medium < high < xhigh < max; null = effort not checked, for CLIs whose effort the engine does not set). Anyone may still review with anything else, and adverse verdicts from any reviewer still block: an unlisted reviewer simply cannot make a PR mergeable. legacy_effort: the effort to assume for a run recorded before the engine stamped `effort` on runs (case files, scoreboards and archive records before this file existed). claude-opus-5 ran at Claude Code's Opus 5 default (high) because the engine passed no --effort; claude-opus-5-5 has only ever been dispatched by the default since EpsilonEridaniReview#30, which passes --effort high. This guards against shallow-but-honest reviews; scoreboard metadata is self-reported, so it is not a defence against a forged comment (CI's build/scope/axiom/bump-guard checks remain that boundary).",
+  "accepted": [
+    {"provider": "claude", "model": "claude-opus-5-5",  "min_effort": "high"},
+    {"provider": "claude", "model": "claude-opus-5",    "min_effort": "high"},
+    {"provider": "claude", "model": "claude-fable-5",   "min_effort": "high"},
+    {"provider": "claude", "model": "claude-fable-5-1", "min_effort": "high"},
+    {"provider": "claude", "model": "claude-fable-5-2", "min_effort": "high"},
+    {"provider": "codex",  "model": "gpt-5.6-sol",      "min_effort": null}
+  ],
+  "legacy_effort": {
+    "claude-opus-5": "high",
+    "claude-opus-5-5": "high"
+  }
+}

@@ -189,7 +189,8 @@ def main():
     print("F. scoreboard marker repairs green state; errors stay threadless")
     d, rd, store = _workspace(["correctness"])
     _seed(store, {"correctness": {
-        "rubric": "correctness", "provider": "claude", "model": "m",
+        # An accepted judge (acceptance.py), so the green is final and nothing is re-judged.
+        "rubric": "correctness", "provider": "claude", "model": "claude-opus-5",
         "verdict": "approve", "summary": "green", "findings": [],
         "reviewed_sha": HEAD, "approved_sha": HEAD, "run_id": "r-green",
         "thread": None, "author_replies": []}},
@@ -204,6 +205,22 @@ def main():
             "verdict": "error", "reviewed_sha": HEAD,
             "pending_thread_run_id": "r-error", "thread": None}}, HEAD)
     check("infra error excluded from thread repair", error_actions, [])
+
+    # --- F2: a green from an unaccepted reviewer is re-judged once by an accepted one.
+    print("F2. an unaccepted approval is re-judged by an accepted reviewer")
+    _VERDICTS.clear(); _VERDICTS.update(correctness="approve")
+    d, rd, store = _workspace(["correctness"])
+    _seed(store, {"correctness": {
+        "rubric": "correctness", "provider": "claude", "model": "claude-haiku-4-5",
+        "verdict": "approve", "summary": "shallow green", "findings": [],
+        "reviewed_sha": HEAD, "approved_sha": HEAD, "run_id": "r-haiku",
+        "thread": None, "author_replies": []}},
+        rounds=[{"round": 1, "mode": "commit", "ts": "2026-01-01T00:00:00Z", "cost": 1}])
+    led = _run(store, rd, d / "diff.txt", mode="commit", rubrics=["correctness"])
+    cf = led["prs"]["1"]["state"]["correctness"]
+    check("unaccepted green re-ran", led["prs"]["1"]["rounds"][-1].get("ran"), ["correctness"])
+    check("...now judged by the accepted default", (cf.get("model"), cf.get("effort")),
+          ("claude-opus-5-5", "high"))
 
     # --- G: manual, daily budget allows only one call (reservation) → second is deferred ---
     print("G. daily-budget reservation stops the second rubric")

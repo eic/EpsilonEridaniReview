@@ -134,8 +134,14 @@ def test_pull_is_queued_reads_membership_and_fails_closed():
 MB = "f" * 40   # the merge base every scoreboard below was reviewed against, unless noted
 
 
-def _scoreboard(head, states, updated="2026-06-26T00:00:00Z", mode="commit", merge_base=MB):
-    payload = {"head_sha": head, "states": states}
+ACCEPTED_JUDGE = {"provider": "claude", "model": "claude-opus-5-5", "effort": "high"}
+
+
+def _scoreboard(head, states, updated="2026-06-26T00:00:00Z", mode="commit", merge_base=MB,
+                judges=None):
+    # Every rubric judged by an accepted reviewer unless a test says otherwise (acceptance.py).
+    payload = {"head_sha": head, "states": states,
+               "judges": judges if judges is not None else {r: ACCEPTED_JUDGE for r in states}}
     if merge_base is not None:
         payload["merge_base_sha"] = merge_base
     if mode is not None:
@@ -325,7 +331,11 @@ def test_review_merge_decision_reads_machine_paths_and_fails_closed_without():
         assert not ok and "--paths-file" in reason
         a.paths_file = str(f)
         pr_diff.write_paths(f, ["EpsilonEridani/Foo.lean"])
-        assert review.merge_decision(a, states, ["correctness"], True, "h" * 40)[0]
+        judged = {"correctness": {"provider": "claude", "model": "claude-opus-5-5", "effort": "high"}}
+        assert review.merge_decision(a, states, ["correctness"], True, "h" * 40, judged)[0]
+        # The same green from an unaccepted reviewer does not count (acceptance.py).
+        weak = {"correctness": {"provider": "claude", "model": "claude-haiku-4-5", "effort": "high"}}
+        assert not review.merge_decision(a, states, ["correctness"], True, "h" * 40, weak)[0]
         pr_diff.write_paths(f, ["EpsilonEridani/Foo.lean", ".github/w\u00f6rkflows/x.yml"])
         assert not review.merge_decision(a, states, ["correctness"], True, "h" * 40)[0]
         # Thread anchors come from the same list, so a finding on a file whose name git quotes in

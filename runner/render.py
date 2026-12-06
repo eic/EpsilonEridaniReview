@@ -7,6 +7,7 @@ import datetime, hashlib, json, pathlib, re
 import reviewers
 from pricing import fmt_tok
 from verdict import newest_reply_id, state_of
+from acceptance import describe, judge_of, unaccepted_greens
 
 
 def rubrics_fingerprint(rubrics_dir):
@@ -86,6 +87,7 @@ def run_meta(res):
     return {k: val for k, val in
             (("id", res.get("run_id")), ("rubric", res.get("rubric")),
              ("provider", res.get("provider")), ("model", res.get("model")),
+             ("effort", res.get("effort")),
              ("verdict", v.get("verdict") or "error"), ("secs", res.get("duration_s")),
              ("tok", tok or None), ("usd", res.get("cost_usd")),
              ("est", res.get("cost_estimated") or None)) if val is not None}
@@ -185,6 +187,12 @@ def render_scoreboard(candidates, state_map, head_sha, overall, budget_note, cos
         sub.append(cost_line)
     if sub:
         lines += ["", f"<sub>{'. '.join(s.rstrip('.') for s in sub)}.</sub>"]
+    states_now = {r: state_of(state_map.get(r), head_sha) for r in candidates}
+    bad = unaccepted_greens(states_now, {r: judge_of(state_map.get(r)) for r in candidates}, candidates)
+    if bad:
+        lines += ["", f"> ⚠️ Not counted toward auto-merge (approval from a reviewer outside "
+                      f"runner/accepted_reviewers.json): {describe(bad)}. Re-review these rubrics "
+                      f"with an accepted reviewer."]
     lines += ["", meta_block(
         "scoreboard", **(prov or {}),
         ts=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -197,5 +205,8 @@ def render_scoreboard(candidates, state_map, head_sha, overall, budget_note, cos
         # replies_through` — second-resolution timestamps would conflate two replies in one second.
         replies_through=max((state_map.get(r, {}).get("last_reply_seen") or 0
                              for r in candidates), default=0),
-        runs=[run_meta(r) for r in (runs or [])])]
+        runs=[run_meta(r) for r in (runs or [])],
+        # Each rubric's judge (the run behind its current verdict, carried greens included), so the
+        # merge gate can count only approvals from accepted reviewers (acceptance.py).
+        judges={r: judge_of(state_map.get(r)) for r in candidates})]
     return "\n".join(lines)
