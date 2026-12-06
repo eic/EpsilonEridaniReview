@@ -104,10 +104,33 @@ def test_run_pi_local():
     check("the verdict text comes through", out["text"] == "VERDICT: approve")
 
 
+def test_sh_keep_streams_and_filters():
+    """sh(keep=...) streams stdout and keeps only accepted lines, so pi's per-token event stream
+    (which grew past the worker memory cap on a long glm-5 round) is never held whole. stdin still
+    reaches the child and stderr/returncode come back as before."""
+    script = (
+        "import sys, json\n"
+        "prompt = sys.stdin.read()\n"
+        "for i in range(2000):\n"
+        "    print(json.dumps({'type': 'message_update', 'pad': 'x' * 2000}))\n"
+        "print('pi: a plain diagnostic line')\n"
+        "print(json.dumps({'type': 'message_end', 'message': {'role': 'assistant', 'content': "
+        "[{'type': 'text', 'text': 'VERDICT: ' + prompt}]}}))\n"
+        "sys.stderr.write('warn')\n"
+        "sys.exit(3)\n")
+    r = reviewers.sh([sys.executable, "-c", script], stdin_text="approve", keep=reviewers._pi_keep)
+    lines = r.stdout.splitlines()
+    check("streaming deltas are dropped", not any("message_update" in ln for ln in lines))
+    check("message_end and diagnostics are kept", len(lines) == 2 and "VERDICT: approve" in lines[1])
+    check("stdin reaches the child", "approve" in r.stdout)
+    check("stderr and returncode come back", r.stderr == "warn" and r.returncode == 3)
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         f = test_read_endpoint(tmp)
         test_reviewer_env(f)
+    test_sh_keep_streams_and_filters()
     test_run_pi_local()
     print("FAIL" if fails else "PASS")
     return 1 if fails else 0
