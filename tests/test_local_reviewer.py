@@ -126,11 +126,61 @@ def test_sh_keep_streams_and_filters():
     check("stderr and returncode come back", r.stderr == "warn" and r.returncode == 3)
 
 
+def test_pi_keep_matches_top_level_type_only():
+    """A streaming delta whose payload mentions "message_end" (a grep pattern, a quoted log line)
+    must not be retained: only the event's own top-level type counts."""
+    import json as _j
+    end = _j.dumps({"type": "message_end", "message": {"role": "assistant"}}).encode()
+    nested = _j.dumps({"type": "message_update",
+                       "message": {"content": [{"type": "toolCall",
+                                                "arguments": {"pattern": "message_end"}}]}}).encode()
+    reordered = _j.dumps({"message": {"role": "assistant"}, "type": "message_end"}).encode()
+    check("a top-level message_end is kept", reviewers._pi_keep(end))
+    check("...in any key order", reviewers._pi_keep(reordered))
+    check("a delta mentioning message_end in its payload is dropped", not reviewers._pi_keep(nested))
+    check("a plain delta is dropped", not reviewers._pi_keep(b'{"type": "message_update"}'))
+    check("malformed JSON is dropped", not reviewers._pi_keep(b'{"type": "message_end", '))
+    check("non-JSON diagnostics are kept", reviewers._pi_keep(b"pi: error: rate limited\n"))
+
+
+def test_sh_keep_kills_child_when_reading_fails():
+    """If `keep` raises (MemoryError and the like), sh() kills and reaps the child, not leaving an
+    abandoned reviewer running, and re-raises."""
+    import subprocess as _sp
+    seen = {}
+    orig = _sp.Popen
+
+    class Spy(orig):
+        def __init__(self, *a, **kw):
+            super().__init__(*a, **kw)
+            seen["p"] = self
+
+    def boom(line):
+        raise MemoryError("simulated")
+
+    reviewers.subprocess.Popen = Spy
+    try:
+        try:
+            reviewers.sh([sys.executable, "-c", "import time\nprint('x', flush=True)\ntime.sleep(60)"],
+                         stdin_text="", keep=boom)
+            raised = False
+        except MemoryError:
+            raised = True
+    finally:
+        reviewers.subprocess.Popen = orig
+    p = seen.get("p")
+    check("the error propagates", raised)
+    check("the child was reaped", p is not None and p.returncode is not None)
+    check("stdout was closed", p is not None and p.stdout.closed)
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         f = test_read_endpoint(tmp)
         test_reviewer_env(f)
     test_sh_keep_streams_and_filters()
+    test_pi_keep_matches_top_level_type_only()
+    test_sh_keep_kills_child_when_reading_fails()
     test_run_pi_local()
     print("FAIL" if fails else "PASS")
     return 1 if fails else 0
