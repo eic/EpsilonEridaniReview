@@ -2,7 +2,7 @@
 
 Run as a script (runner/ on sys.path), so imports are flat siblings, not package-relative."""
 
-import json, math, os, pathlib, re, shutil, sqlite3, subprocess, sys, tempfile, time
+import json, math, os, pathlib, re, shutil, sqlite3, subprocess, sys, tempfile, threading, time
 from contextlib import closing
 from urllib.parse import quote
 
@@ -66,10 +66,35 @@ def sweep_rev_homes(max_age_s=REV_HOME_MAX_AGE_S):
 
 
 
-def sh(cmd, cwd=None, env=None, stdin_text=None):
-    return subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, env=env,
-                          input=stdin_text,
-                          stdin=(None if stdin_text is not None else subprocess.DEVNULL))
+def sh(cmd, cwd=None, env=None, stdin_text=None, keep=None):
+    """Run cmd and capture its output. With `keep` (a predicate on one raw stdout line, bytes), stdout
+    is streamed and only the lines it accepts are kept, so a chatty event stream (pi's JSONL emits an
+    event per streamed token) never has to fit in memory whole."""
+    if keep is None:
+        return subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, env=env,
+                              input=stdin_text,
+                              stdin=(None if stdin_text is not None else subprocess.DEVNULL))
+    with tempfile.TemporaryFile() as err:
+        p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=err,
+                             stdin=(subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL))
+        writer = None
+        if stdin_text is not None:
+            def _feed():
+                try:
+                    p.stdin.write(stdin_text.encode())
+                    p.stdin.close()
+                except (BrokenPipeError, OSError):
+                    pass
+            writer = threading.Thread(target=_feed, daemon=True)
+            writer.start()
+        kept = [line.decode("utf-8", "replace") for line in p.stdout if keep(line)]
+        p.stdout.close()
+        rc = p.wait()
+        if writer is not None:
+            writer.join()
+        err.seek(0)
+        stderr = err.read().decode("utf-8", "replace")
+    return subprocess.CompletedProcess(cmd, rc, "".join(kept), stderr)
 
 
 def _kiro_auth_db():
@@ -757,6 +782,12 @@ def run_pi_local(prompt, cwd, model, env):
     return run_pi(prompt, cwd, model, env, provider=local_endpoint.PI_PROVIDER, free=True)
 
 
+def _pi_keep(line):
+    """The pi stdout lines run_pi needs: `message_end` events, plus any non-JSON line (pi's own
+    diagnostics, kept for raw_stdout). Streaming deltas are dropped."""
+    return b'"message_end"' in line or not line.lstrip().startswith(b"{")
+
+
 def run_pi(prompt, cwd, model, env, provider="openrouter", free=False):
     """Drive an OpenRouter model through the `pi` agent (badlogic/pi-mono), read-only.
 
@@ -773,7 +804,9 @@ def run_pi(prompt, cwd, model, env, provider="openrouter", free=False):
     cmd = ["pi", "--provider", provider, "--model", model, "--print", "--mode", "json",
            "--no-session", "--no-context-files", "--no-skills", "--no-extensions",
            "--no-prompt-templates", "--tools", PI_TOOLS]
-    r = sh(cmd, cwd=cwd, env=env, stdin_text=prompt)
+    # Only `message_end` events matter below (plus non-JSON diagnostics); keep just those lines. The full stream carries an event
+    # per streamed token and, for a long-thinking model, grew past the worker memory cap (MemoryError).
+    r = sh(cmd, cwd=cwd, env=env, stdin_text=prompt, keep=_pi_keep)
     out = {"returncode": r.returncode, "raw_stderr": r.stderr[-3000:]}
     text, cost, in_tok, out_tok, cached, err = "", 0.0, 0, 0, 0, ""
     for line in r.stdout.splitlines():
