@@ -222,6 +222,27 @@ def main():
     check("...now judged by the accepted default", (cf.get("model"), cf.get("effort")),
           ("claude-opus-5-5", "high"))
 
+    # --- F3: the re-judge goes to an ACCEPTED provider even when the old pin is still available.
+    # With --providers sonnet,claude, a Sonnet approval used to keep its Sonnet pin and come back
+    # unaccepted again; it must be routed to claude (Opus 5.5 at high) instead.
+    print("F3. an unaccepted approval is re-routed past its old provider pin")
+    _VERDICTS.clear(); _VERDICTS.update(correctness="approve")
+    for attempt in range(8):  # the provider draw is random; the routing must hold every time
+        d, rd, store = _workspace(["correctness"])
+        _seed(store, {"correctness": {
+            "rubric": "correctness", "provider": "sonnet", "model": "claude-sonnet-4-6",
+            "effort": "high", "verdict": "approve", "summary": "sonnet green", "findings": [],
+            "reviewed_sha": HEAD, "approved_sha": HEAD, "run_id": "r-sonnet",
+            "thread": None, "author_replies": []}},
+            rounds=[{"round": 1, "mode": "commit", "ts": "2026-01-01T00:00:00Z", "cost": 1}])
+        led = _run(store, rd, d / "diff.txt", mode="commit", rubrics=["correctness"],
+                   extra=["--providers", "sonnet,claude"])
+        cf = led["prs"]["1"]["state"]["correctness"]
+        if (cf.get("provider"), cf.get("model")) != ("claude", "claude-opus-5-5"):
+            break
+    check("re-judged by the accepted claude runner, not the sonnet pin",
+          (cf.get("provider"), cf.get("model")), ("claude", "claude-opus-5-5"))
+
     # --- G: manual, daily budget allows only one call (reservation) → second is deferred ---
     print("G. daily-budget reservation stops the second rubric")
     _VERDICTS.clear(); _VERDICTS.update(correctness="approve", reuse="approve")

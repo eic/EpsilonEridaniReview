@@ -29,11 +29,20 @@ def judge_accepted(judge, policy=None):
     """(ok, why) for one judge {provider, model, effort}. A judge with no recorded effort takes the
     policy's legacy_effort for its model (runs recorded before effort was stamped)."""
     policy = policy or POLICY
-    judge = judge or {}
-    provider, model = judge.get("provider"), judge.get("model")
-    if not provider or not model:
+    if judge is None:
         return False, "no recorded judge"
-    effort = judge.get("effort") or policy["legacy_effort"].get(model)
+    # Scoreboard metadata is untrusted input: anything but an object of strings is refused, never
+    # raised on (an exception here would abort the sweep for every later PR).
+    if not isinstance(judge, dict):
+        return False, "malformed judge record"
+    provider, model, effort = judge.get("provider"), judge.get("model"), judge.get("effort")
+    if not provider and not model:
+        return False, "no recorded judge"
+    if not isinstance(provider, str) or not isinstance(model, str) or not provider or not model:
+        return False, "malformed judge record"
+    if effort is not None and not isinstance(effort, str):
+        return False, f"{provider}/{model} with a malformed effort"
+    effort = effort or policy["legacy_effort"].get(model)
     for entry in policy["accepted"]:
         if entry.get("provider") != provider or entry.get("model") != model:
             continue
@@ -47,13 +56,21 @@ def judge_accepted(judge, policy=None):
 def unaccepted_greens(states, judges, candidates, policy=None):
     """{rubric: why} for every candidate that is green but whose approving judge is not accepted."""
     out = {}
+    judges = judges if isinstance(judges, dict) else {}
     for r in candidates:
         if states.get(r) != "green":
             continue
-        ok, why = judge_accepted((judges or {}).get(r), policy)
+        ok, why = judge_accepted(judges.get(r), policy)
         if not ok:
             out[r] = why
     return out
+
+
+def accepted_providers(providers, runners, effort_of):
+    """The providers in this run whose runner (provider, model, effort) is accepted, in order."""
+    return [p for p in providers
+            if judge_accepted({"provider": p, "model": runners[p][1],
+                               "effort": effort_of(p, runners[p][1])})[0]]
 
 
 def judge_of(cf):

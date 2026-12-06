@@ -417,6 +417,15 @@ def prepare_rubric(ctx, rubric):
     # the available providers. A pinned provider that is no longer available is re-drawn.
     provider = (cf_prev.get("provider") if cf_prev and cf_prev.get("provider") in ctx.providers
                 else random.choice(ctx.providers))
+    # A green from an unaccepted reviewer is re-judged by an ACCEPTED one (acceptance.py): keep
+    # the pin only if that provider's runner is accepted now (e.g. claude moved off Haiku),
+    # otherwise draw from the accepted providers. Steering toward an accepted reviewer can only
+    # make the review stricter, so the pin's anti-shopping purpose still holds.
+    if (cf_prev and state_of(cf_prev, ctx.head) == "green"
+            and not acceptance.judge_accepted(acceptance.judge_of(cf_prev))[0]):
+        accepted = acceptance.accepted_providers(ctx.providers, ctx.runners, run_effort)
+        if accepted and provider not in accepted:
+            provider = random.choice(accepted)
     fn, model = ctx.runners[provider]
     return RubricJob(rubric=rubric, marker=marker, reblock=reblock, is_reply=is_reply,
                      prompt=prompt, provider=provider, fn=fn, model=model)
@@ -1215,9 +1224,7 @@ def main():
     # A green whose approving judge is not an accepted reviewer (acceptance.py) does not count for
     # merge, so re-judge it here too — once per invocation, and only when this run can dispatch an
     # accepted reviewer (otherwise the re-run would just reproduce an unaccepted approval).
-    can_accept = any(acceptance.judge_accepted(
-        {"provider": p, "model": runners[p][1], "effort": run_effort(p, runners[p][1])})[0]
-        for p in providers)
+    can_accept = bool(acceptance.accepted_providers(providers, runners, run_effort))
     rejudged = set()
 
     def unaccepted_green(r):

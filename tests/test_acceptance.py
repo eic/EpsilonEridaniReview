@@ -66,6 +66,26 @@ def test_policy():
     check("an unrecorded judge is NOT accepted", not ok({}))
 
 
+def test_malformed_judges():
+    # Scoreboard metadata is untrusted: malformed judges are refused, never raised on.
+    for bad in ("claude/claude-opus-5", ["claude", "claude-opus-5"], 42,
+                {"provider": ["claude"], "model": "claude-opus-5"},
+                {"provider": "claude", "model": {"id": "claude-opus-5"}},
+                {"provider": "claude", "model": "claude-opus-5-5", "effort": 3}):
+        try:
+            ok, why = acceptance.judge_accepted(bad)
+            check(f"malformed judge {bad!r} is refused", not ok and why)
+        except Exception as e:  # noqa: BLE001
+            check(f"malformed judge {bad!r} is refused, not raised ({e!r})", False)
+    good = {r: J("claude", "claude-opus-5-5", "high") for r in REQ}
+    for judges in (dict(good, correctness="claude/claude-opus-5"), ["not", "a", "map"], "x"):
+        try:
+            d = decide(board(judges))
+            check(f"gate refuses a board with judges={str(judges)[:40]!r}", not d["merge"])
+        except Exception as e:  # noqa: BLE001
+            check(f"gate does not raise on judges={str(judges)[:40]!r} ({e!r})", False)
+
+
 def test_gate():
     good = {r: J("claude", "claude-opus-5-5", "high") for r in REQ}
     check("all greens from accepted judges merge", decide(board(good))["merge"])
@@ -125,6 +145,7 @@ def test_effort_recorded():
 
 def main():
     test_policy()
+    test_malformed_judges()
     test_gate()
     test_engine_and_render()
     test_effort_recorded()
