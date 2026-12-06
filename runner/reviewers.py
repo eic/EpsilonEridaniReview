@@ -78,20 +78,28 @@ def sh(cmd, cwd=None, env=None, stdin_text=None, keep=None):
         p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=err,
                              stdin=(subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL))
         writer = None
-        if stdin_text is not None:
-            def _feed():
-                try:
-                    p.stdin.write(stdin_text.encode())
-                    p.stdin.close()
-                except (BrokenPipeError, OSError):
-                    pass
-            writer = threading.Thread(target=_feed, daemon=True)
-            writer.start()
-        kept = [line.decode("utf-8", "replace") for line in p.stdout if keep(line)]
-        p.stdout.close()
-        rc = p.wait()
-        if writer is not None:
-            writer.join()
+        try:
+            if stdin_text is not None:
+                def _feed():
+                    try:
+                        p.stdin.write(stdin_text.encode())
+                        p.stdin.close()
+                    except (BrokenPipeError, OSError):
+                        pass
+                writer = threading.Thread(target=_feed, daemon=True)
+                writer.start()
+            kept = [line.decode("utf-8", "replace") for line in p.stdout if keep(line)]
+            rc = p.wait()
+        except BaseException:
+            # Reading or `keep` failed (MemoryError, KeyboardInterrupt, ...): don't leave the
+            # reviewer running unattended — kill and reap it before re-raising.
+            p.kill()
+            p.wait()
+            raise
+        finally:
+            p.stdout.close()
+            if writer is not None:
+                writer.join()
         err.seek(0)
         stderr = err.read().decode("utf-8", "replace")
     return subprocess.CompletedProcess(cmd, rc, "".join(kept), stderr)
@@ -783,9 +791,19 @@ def run_pi_local(prompt, cwd, model, env):
 
 
 def _pi_keep(line):
-    """The pi stdout lines run_pi needs: `message_end` events, plus any non-JSON line (pi's own
-    diagnostics, kept for raw_stdout). Streaming deltas are dropped."""
-    return b'"message_end"' in line or not line.lstrip().startswith(b"{")
+    """The pi stdout lines run_pi needs: events whose top-level `type` is `message_end`, plus any
+    non-JSON line (pi's own diagnostics, kept for raw_stdout). Streaming deltas are dropped, even
+    when a payload value happens to contain the text "message_end" (e.g. a grep pattern). The
+    substring test is only a cheap pre-filter; only candidate lines are parsed, one at a time."""
+    if not line.lstrip().startswith(b"{"):
+        return True
+    if b'"message_end"' not in line:
+        return False
+    try:
+        ev = json.loads(line)
+    except ValueError:
+        return False  # run_pi skips unparsable JSON lines anyway
+    return isinstance(ev, dict) and ev.get("type") == "message_end"
 
 
 def run_pi(prompt, cwd, model, env, provider="openrouter", free=False):
