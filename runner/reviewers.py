@@ -835,6 +835,18 @@ def agy_effort(model):
     return m.group(1) if m else AGY_REVIEW_EFFORT
 
 
+def run_effort(provider, model):
+    """The reasoning effort a reviewer run is launched at, as recorded on its run and judged by the
+    merge gate's acceptance policy. None when the engine does not set one (codex, pi)."""
+    if provider in ("claude", "sonnet"):
+        return CLAUDE_EFFORT
+    if provider in ("gemini", "agy"):
+        return agy_effort(model)
+    if provider == "kiro":
+        return "high"
+    return None
+
+
 def run_agy(prompt, cwd, model, env):
     # Drive the Antigravity CLI (agy) as a reviewer, read-only.
     cmd = ["agy", "--input-format", "text", "--output-format", "stream-json", "--model", model,

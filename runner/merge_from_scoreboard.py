@@ -28,6 +28,7 @@ import subprocess
 import sys
 import time
 
+import acceptance
 from merge import read_paths
 from review import DEFAULT_RUBRICS, decide_merge
 
@@ -60,6 +61,18 @@ def states_from_table(body):
         if rubric in DEFAULT_RUBRICS and w in WORD_STATE:
             out[rubric] = WORD_STATE[w]
     return out
+
+
+# The judge cell of a rendered row: | <icon> | [rubric](url) | <state> | `provider/model` | summary |
+JUDGE_ROW_RE = re.compile(r"^\|[^|]*\|\s*\[?([a-z0-9-]+)\]?[^|]*\|[^|]*\|\s*`([^`/|]+)/([^`|]+)`\s*\|", re.M)
+
+
+def judges_from_table(body):
+    """Fallback for comments whose meta predates `judges`: each rubric's `provider/model` from the
+    rendered table. No effort is recorded there; acceptance applies the policy's legacy_effort."""
+    return {rubric: {"provider": prov.strip(), "model": model.strip()}
+            for rubric, prov, model in JUDGE_ROW_RE.findall(body or "")
+            if rubric in DEFAULT_RUBRICS}
 
 
 def current_scoreboards(comments, head_sha):
@@ -203,6 +216,15 @@ def decide_from_comments(comments, head_sha, required, paths, ci_build, bump_gua
         return {"review_safe": False, "merge": False,
                 "reason": "the newest completed scoreboard for the current head is not all-green; "
                           "refusing",
+                "head_sha": head_sha}
+    judges = meta.get("judges")
+    if not isinstance(judges, dict) or not judges:
+        judges = judges_from_table(board.get("body"))  # old comment: judges from the rendered table
+    bad = acceptance.unaccepted_greens(states, judges, required)
+    if bad:
+        return {"review_safe": False, "merge": False,
+                "reason": ("approvals from unaccepted reviewers do not count: "
+                           + acceptance.describe(bad)),
                 "head_sha": head_sha}
     if has_live_review(comments, head_sha, now):
         return {"review_safe": True, "merge": False,

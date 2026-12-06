@@ -12,6 +12,7 @@ rubrics whose last round was not `approve`. The workflow commits the store after
 import argparse, datetime, hashlib, json, os, pathlib, random, re, secrets, sys, time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
+import acceptance
 import archive
 import local_endpoint
 from dataclasses import dataclass, field
@@ -23,7 +24,7 @@ from pricing import CLAUDE_MODEL, CODEX_FALLBACK_MODEL, CODEX_MODEL, KIRO_MODEL,
 from pricing import PRICES, _PRICE_WINDOWS, dispatch_models  # noqa: F401
 from verdict import extract_verdict, has_new_contest, is_blocking, is_unresolved, newest_reply_id, overall_label, posts_review_thread, state_of, today
 from merge import changed_paths, decide_merge, read_paths
-from reviewers import build_prompt, ci_status_block, cleanup_rev_home, codex_model_unavailable, exact_kiro_model, reject_retired_opus, reviewer_env, run_claude, run_codex, run_kiro, run_pi_local, run_pi, run_agy, sweep_rev_homes
+from reviewers import build_prompt, ci_status_block, cleanup_rev_home, codex_model_unavailable, exact_kiro_model, reject_retired_opus, reviewer_env, run_claude, run_codex, run_effort, run_kiro, run_pi_local, run_pi, run_agy, sweep_rev_homes
 from casefile import build_reactivation_block, carry_forward, normalize_finding_path, patch_digest, pick_anchor, update_case_file
 from render import meta_block, render_contest_reply, render_scoreboard, render_thread, rubrics_fingerprint, thread_meta
 
@@ -416,6 +417,15 @@ def prepare_rubric(ctx, rubric):
     # the available providers. A pinned provider that is no longer available is re-drawn.
     provider = (cf_prev.get("provider") if cf_prev and cf_prev.get("provider") in ctx.providers
                 else random.choice(ctx.providers))
+    # A green from an unaccepted reviewer is re-judged by an ACCEPTED one (acceptance.py): keep
+    # the pin only if that provider's runner is accepted now (e.g. claude moved off Haiku),
+    # otherwise draw from the accepted providers. Steering toward an accepted reviewer can only
+    # make the review stricter, so the pin's anti-shopping purpose still holds.
+    if (cf_prev and state_of(cf_prev, ctx.head) == "green"
+            and not acceptance.judge_accepted(acceptance.judge_of(cf_prev))[0]):
+        accepted = acceptance.accepted_providers(ctx.providers, ctx.runners, run_effort)
+        if accepted and provider not in accepted:
+            provider = random.choice(accepted)
     fn, model = ctx.runners[provider]
     return RubricJob(rubric=rubric, marker=marker, reblock=reblock, is_reply=is_reply,
                      prompt=prompt, provider=provider, fn=fn, model=model)
@@ -521,7 +531,7 @@ def fold_rubric(ctx, job):
     rid = hashlib.sha256("|".join(
         [a.repo, str(a.pr), head, rubric, model, rubrics_version, started_at]
     ).encode()).hexdigest()[:6]
-    res.update(provider=provider, model=model, rubric=rubric,
+    res.update(provider=provider, model=model, effort=run_effort(provider, model), rubric=rubric,
                run_id=(f"r-{started_at.translate(str.maketrans('', '', '-:'))}"
                        f"-{a.pr}-{rubric}-{rid}"),
                started_at=started_at, duration_s=res["duration_s"],
@@ -552,7 +562,8 @@ def fold_rubric(ctx, job):
             "rubrics_sha": a.rubrics_sha or None,
             "rubrics_sha_approx": a.rubrics_sha_approx or None,
             "rubrics_version": rubrics_version,
-            "provider": provider, "model": model, "mode": a.mode, "auth": a.auth,
+            "provider": provider, "model": model, "effort": res.get("effort"),
+            "mode": a.mode, "auth": a.auth,
             "ci": bool(os.environ.get("GITHUB_ACTIONS")) or None,
             "prompt_sha256": res["prompt_sha256"],
             "diff_sha256": prov.get("diff_sha256"),
@@ -706,10 +717,16 @@ def changed_file_paths(a, diff_full):
     return read_paths(a.paths_file) if a.paths_file else changed_paths(diff_full)
 
 
-def merge_decision(a, states, candidates, all_green, head):
-    """decide_merge over the machine-read changed paths (--paths-file); none given fails closed."""
+def merge_decision(a, states, candidates, all_green, head, state_map=None):
+    """decide_merge over the machine-read changed paths (--paths-file); none given fails closed.
+    A green counts only if its approving judge is accepted (acceptance.py), so an unlisted
+    reviewer's approval can never make a PR mergeable."""
     if not a.paths_file:
         return False, "no --paths-file with the changed paths; refusing to merge"
+    bad = acceptance.unaccepted_greens(
+        states, {r: acceptance.judge_of((state_map or {}).get(r)) for r in candidates}, candidates)
+    if bad:
+        return False, f"approvals from unaccepted reviewers do not count: {acceptance.describe(bad)}"
     return decide_merge(states, candidates, all_green, read_paths(a.paths_file), head,
                         a.merge_path_prefix, a.merge_allow_file, a.bump_guard, a.ci_build, a.scope)
 
@@ -1030,7 +1047,7 @@ def main():
     if a.mode == "merge":
         states = {r: state_of(state_map.get(r), head) for r in candidates}
         all_green = bool(candidates) and all(states[r] == "green" for r in candidates)
-        merge_ok, reason = merge_decision(a, states, candidates, all_green, head)
+        merge_ok, reason = merge_decision(a, states, candidates, all_green, head, state_map)
         if a.merge_decision_file:
             pathlib.Path(a.merge_decision_file).write_text(
                 json.dumps({"merge": merge_ok, "reason": reason, "head_sha": head}))
@@ -1204,10 +1221,22 @@ def main():
     # never-run rubrics (deferred by an earlier block halt) and stale greens. A reply that
     # clears the last blocker finalizes toward merge the same way. A fresh `block` halts this
     # phase just like phase 1.
+    # A green whose approving judge is not an accepted reviewer (acceptance.py) does not count for
+    # merge, so re-judge it here too — once per invocation, and only when this run can dispatch an
+    # accepted reviewer (otherwise the re-run would just reproduce an unaccepted approval).
+    can_accept = bool(acceptance.accepted_providers(providers, runners, run_effort))
+    rejudged = set()
+
+    def unaccepted_green(r):
+        cf = state_map.get(r)
+        return (can_accept and r not in rejudged and state_of(cf, head) == "green"
+                and not acceptance.judge_accepted(acceptance.judge_of(cf))[0])
+
     if a.mode in ("commit", "manual", "reply") and not stopped and not halted:
         while not any(is_unresolved(state_of(state_map.get(r), head)) for r in candidates):
             todo = [r for r in candidates
-                    if state_of(state_map.get(r), head) in ("absent", "stale")]
+                    if state_of(state_map.get(r), head) in ("absent", "stale") or unaccepted_green(r)]
+            rejudged.update(r for r in todo if state_of(state_map.get(r), head) == "green")
             if not todo:
                 break
             stopped, halted = run_rubrics(ctx, todo, halt_on_block=True)
@@ -1291,7 +1320,7 @@ def main():
     if a.merge_decision_file:
         merge_ok, reason = False, "auto-merge not enabled"
         if a.auto_merge:
-            merge_ok, reason = merge_decision(a, states, candidates, all_green, head)
+            merge_ok, reason = merge_decision(a, states, candidates, all_green, head, state_map)
         pathlib.Path(a.merge_decision_file).write_text(
             json.dumps({"merge": merge_ok, "reason": reason, "head_sha": head}))
         print(f"[auto-merge] {merge_ok}: {reason}")
