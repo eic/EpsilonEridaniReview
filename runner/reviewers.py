@@ -6,7 +6,7 @@ import json, math, os, pathlib, re, shutil, sqlite3, subprocess, sys, tempfile, 
 from contextlib import closing
 from urllib.parse import quote
 
-from pricing import CACHE_READ, DEFAULT_PRICE, OPENROUTER_MODELS, PRICES
+from pricing import CACHE_READ, CLAUDE_EFFORT, DEFAULT_PRICE, OPENROUTER_MODELS, PRICES
 
 
 # A pi reviewer's tools: read + grep + ls only — never bash/edit/write. This keeps the review
@@ -117,7 +117,7 @@ def exact_kiro_model(model):
 def reject_retired_opus(model):
     """Reject the superseded Opus generation for both direct Claude and Kiro."""
     if (model or "").strip().lower() in {"claude-opus-4.8", "claude-opus-4-8"}:
-        raise ValueError("Claude Opus 4.8 is retired; use the exact claude-opus-5 model")
+        raise ValueError("Claude Opus 4.8 is retired; use an exact current model such as claude-opus-5-5")
 
 
 
@@ -520,6 +520,7 @@ def run_claude(prompt, cwd, model, env):
     # through to the same parse_error path a malformed json document took.
     started = time.time()
     r = sh(["claude", "-p", "--output-format", "stream-json", "--verbose", "--model", model,
+            "--effort", CLAUDE_EFFORT,  # explicit: the CLI's default effort varies by model
             "--disable-slash-commands",
             # --tools RESTRICTS the built-in set; --allowedTools only grants permission within
             # whatever set exists. With --allowedTools alone the reviewer still had Bash, and used

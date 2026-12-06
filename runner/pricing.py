@@ -5,7 +5,13 @@ Run as a script (runner/ on sys.path), so imports are flat siblings, not package
 import hashlib, json, os, pathlib
 
 
-CLAUDE_MODEL = "claude-opus-5"
+CLAUDE_MODEL = "claude-opus-5-5"
+
+# Reasoning effort for every review run through the claude CLI (claude and the sonnet arm). Always
+# passed explicitly: Claude Code's per-model default differs (Opus 5 defaults to high, Opus 5.5 to
+# medium), so leaving it to the CLI would silently make reviews shallower on a model bump. `high`
+# keeps the depth the reviews had on Opus 5. Override with EPSILONERIDANI_CLAUDE_EFFORT.
+CLAUDE_EFFORT = (os.environ.get("EPSILONERIDANI_CLAUDE_EFFORT") or "").strip() or "high"
 
 CODEX_MODEL = "gpt-5.6-sol"
 
