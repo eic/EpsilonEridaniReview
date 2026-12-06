@@ -519,7 +519,9 @@ def main():
                          "(default: dry run — print the review, post nothing)")
     ap.add_argument("--reviewer", default="",
                     help="restrict to these reviewers (comma-separated: claude, codex, kiro, sonnet, "
-                         "deepseek, minimax, grok). sonnet is the claude CLI pinned to Sonnet; "
+                         "deepseek, minimax, grok, local). sonnet is the claude CLI pinned to Sonnet; "
+                         "local runs the model behind the OpenAI-compatible endpoint in "
+                         "EPSILONERIDANI_LOCAL_ENDPOINT_FILE through `pi`, explicit-only and billed at $0; "
                          "deepseek/minimax/grok run an OpenRouter model through the `pi` agent and "
                          "need `pi` on PATH + OPENROUTER_API_KEY. sonnet/deepseek/minimax/grok are "
                          "kiro uses an exact --kiro-model and is explicit-only (never auto-drawn). "
@@ -694,6 +696,10 @@ def main():
     # (the budget gate: no auto-dispatch), and then only if `pi` and OPENROUTER_API_KEY are present.
     if shutil.which("pi") and os.environ.get("OPENROUTER_API_KEY"):
         avail += [p for p in ("deepseek", "minimax", "grok") if p in want and p not in avail]
+    # `local` (a free OpenAI-compatible endpoint, e.g. glm-5 on NRP, driven by `pi`) is also
+    # explicit-only: it joins only when named, with `pi` on PATH and an endpoint file configured.
+    if "local" in want and shutil.which("pi") and (os.environ.get("EPSILONERIDANI_LOCAL_ENDPOINT_FILE") or "").strip():
+        avail.append("local")
     if not avail:
         if a.auth == "subscription":
             die("need at least one of `claude` / `codex` on PATH (and logged in), an explicit "
@@ -707,7 +713,7 @@ def main():
         if not avail:
             die(f"--reviewer {a.reviewer} matches none of the available reviewers (Kiro needs "
                 "`kiro-cli` and, for --auth api, KIRO_API_KEY; a DeepSeek/MiniMax reviewer needs "
-                "`pi` on PATH + OPENROUTER_API_KEY).")
+                "`pi` on PATH + OPENROUTER_API_KEY; `local` needs `pi` + EPSILONERIDANI_LOCAL_ENDPOINT_FILE).")
     providers = ",".join(avail)
     print(f"reviewers: {providers}", file=sys.stderr)
 

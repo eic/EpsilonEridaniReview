@@ -13,6 +13,7 @@ import argparse, datetime, hashlib, json, os, pathlib, random, re, secrets, sys,
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 import archive
+import local_endpoint
 from dataclasses import dataclass, field
 
 from ledger import Ledger
@@ -22,7 +23,7 @@ from pricing import CLAUDE_MODEL, CODEX_FALLBACK_MODEL, CODEX_MODEL, KIRO_MODEL,
 from pricing import PRICES, _PRICE_WINDOWS, dispatch_models  # noqa: F401
 from verdict import extract_verdict, has_new_contest, is_blocking, is_unresolved, newest_reply_id, overall_label, posts_review_thread, state_of, today
 from merge import changed_paths, decide_merge, read_paths
-from reviewers import build_prompt, ci_status_block, cleanup_rev_home, codex_model_unavailable, exact_kiro_model, reject_retired_opus, reviewer_env, run_claude, run_codex, run_kiro, run_pi, run_agy, sweep_rev_homes
+from reviewers import build_prompt, ci_status_block, cleanup_rev_home, codex_model_unavailable, exact_kiro_model, reject_retired_opus, reviewer_env, run_claude, run_codex, run_kiro, run_pi_local, run_pi, run_agy, sweep_rev_homes
 from casefile import build_reactivation_block, carry_forward, normalize_finding_path, patch_digest, pick_anchor, update_case_file
 from render import meta_block, render_contest_reply, render_scoreboard, render_thread, rubrics_fingerprint, thread_meta
 
@@ -851,7 +852,9 @@ def main():
                     help="comma-separated reviewers to draw from: claude, codex, and any "
                          "Kiro (explicit-only), and any OpenRouter model in OPENROUTER_MODELS "
                          "(deepseek, minimax — via the `pi` "
-                         "agent, needs OPENROUTER_API_KEY). A rubric's prior provider is kept only "
+                         "agent, needs OPENROUTER_API_KEY), and `local` (explicit-only, $0: an "
+                         "OpenAI-compatible endpoint named by EPSILONERIDANI_LOCAL_ENDPOINT_FILE, also "
+                         "via `pi`). A rubric's prior provider is kept only "
                          "if still listed; otherwise it is re-drawn from this set")
     ap.add_argument("--auto-subset", action="store_true",
                     help="re-review only rubrics whose last round was not approve")
@@ -1159,6 +1162,13 @@ def main():
     # Every OpenRouter model is the same run_pi runner, differing only by model id.
     for name, mid in OPENROUTER_MODELS.items():
         runners[name] = (run_pi, mid)
+    # `local` (a free OpenAI-compatible endpoint, e.g. glm-5 on NRP) registers only when named and
+    # configured; its model comes from the endpoint file. Explicit-only, never auto-drawn.
+    if "local" in [p.strip() for p in a.providers.split(",")]:
+        try:
+            runners["local"] = (run_pi_local, local_endpoint.read_endpoint()["model"])
+        except local_endpoint.EndpointError as e:
+            print(f"local reviewer unavailable: {e}", file=sys.stderr)
     providers = [p.strip() for p in a.providers.split(",") if p.strip() in runners]
     if not providers:
         print(f"no usable providers in --providers={a.providers!r}", file=sys.stderr)
@@ -1169,7 +1179,8 @@ def main():
     # Kiro's subscription CLI exposes neither token counts nor a per-call USD
     # price. It is deliberately recorded at $0 rather than assigned a fictional
     # API price, so arbitrary exact Kiro model pins do not belong in this guard.
-    dispatchable = {runners[p][1] for p in providers if p != "kiro"}
+    # `local` is likewise recorded at $0 (a free endpoint), so it is not price-guarded either.
+    dispatchable = {runners[p][1] for p in providers if p not in ("kiro", "local")}
     if "codex" in providers:
         dispatchable.add(CODEX_FALLBACK_MODEL)
     require_priced(dispatchable)
