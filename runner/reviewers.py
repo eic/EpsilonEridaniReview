@@ -7,6 +7,7 @@ from contextlib import closing
 from urllib.parse import quote
 
 from pricing import CACHE_READ, CLAUDE_EFFORT, DEFAULT_PRICE, OPENROUTER_MODELS, PRICES
+import local_endpoint
 
 
 # A pi reviewer's tools: read + grep + ls only — never bash/edit/write. This keeps the review
@@ -186,6 +187,14 @@ def reviewer_env(provider, keys, subscription=False):
         # reviewer has nothing else to leak, and a read-only tool set (PI_TOOLS, no bash) means
         # it has no shell to leak it with. Residual matches the others: it can read its own key.
         env["OPENROUTER_API_KEY"] = keys.get("openrouter", "")
+    elif provider == "local":
+        # A self-hosted/free OpenAI-compatible endpoint via pi. As for OpenRouter, the clean HOME
+        # gets ONLY this endpoint's key (by env-var name in a private models.json) and the same
+        # read-only PI_TOOLS. Residual as for the others: the reviewer can read its own key.
+        ep = local_endpoint.read_endpoint()
+        env["PI_CODING_AGENT_DIR"] = str(local_endpoint.write_pi_agent_dir(
+            ep, os.path.join(home, ".pi-agent")))
+        env[local_endpoint.API_KEY_ENV] = ep["api_key"]
     elif provider in ("gemini", "agy"):
         # agy CLI auth.
         if not subscription:
@@ -742,7 +751,13 @@ def run_kiro(prompt, cwd, model, env):
 
 
 
-def run_pi(prompt, cwd, model, env):
+def run_pi_local(prompt, cwd, model, env):
+    """The `local` reviewer: run_pi against the endpoint reviewer_env wrote into pi's private
+    agent dir. Billed at $0 (see local_endpoint); token counts are still recorded."""
+    return run_pi(prompt, cwd, model, env, provider=local_endpoint.PI_PROVIDER, free=True)
+
+
+def run_pi(prompt, cwd, model, env, provider="openrouter", free=False):
     """Drive an OpenRouter model through the `pi` agent (badlogic/pi-mono), read-only.
 
     pi runs agentic loops with arbitrary models that the claude/codex CLIs can't drive, so
@@ -755,7 +770,7 @@ def run_pi(prompt, cwd, model, env):
     carries the verdict text and pi-ai's own usage/cost, which we sum for the ledger. As with the
     other reviewer CLIs, the rendered prompt travels over stdin so a large diff cannot overflow
     the OS argv limit."""
-    cmd = ["pi", "--provider", "openrouter", "--model", model, "--print", "--mode", "json",
+    cmd = ["pi", "--provider", provider, "--model", model, "--print", "--mode", "json",
            "--no-session", "--no-context-files", "--no-skills", "--no-extensions",
            "--no-prompt-templates", "--tools", PI_TOOLS]
     r = sh(cmd, cwd=cwd, env=env, stdin_text=prompt)
@@ -793,11 +808,14 @@ def run_pi(prompt, cwd, model, env):
     # actual rate). pi's `input` is fresh (non-cached) input with cacheRead alongside, so add them:
     # fresh input + cached reads (at the cache rate) + output. Token counts are reliable; the price
     # table is authoritative. pi's figure is kept as provider_cost_usd for cross-check.
-    pin, pout = PRICES.get(model, DEFAULT_PRICE)
-    computed = (in_tok * pin + cached * CACHE_READ.get(model, pin) + out_tok * pout) / 1e6
+    if free:
+        computed = 0.0
+    else:
+        pin, pout = PRICES.get(model, DEFAULT_PRICE)
+        computed = (in_tok * pin + cached * CACHE_READ.get(model, pin) + out_tok * pout) / 1e6
     out.update(text=text,
                usage={"input_tokens": in_tok, "cached_input_tokens": cached, "output_tokens": out_tok},
-               cost_usd=round(computed, 6), cost_estimated=True,
+               cost_usd=round(computed, 6), cost_estimated=not free,
                provider_cost_usd=round(cost, 6), session_id=None)
     # Surface why pi produced no usable answer (pi returns 0 even when the model errored, so
     # an empty text or a captured errorMessage is the real failure signal — keep it diagnosable).
