@@ -2,7 +2,7 @@
   "days": {
     "2026-12-05": 34.411997,
     "2026-12-06": 1.724423,
-    "2026-12-08": 2.087659
+    "2026-12-08": 13.758562
   },
   "prs": {
     "280": {
@@ -5644,37 +5644,22 @@
           "rubric": "scope",
           "provider": "claude",
           "model": "claude-opus-5",
-          "verdict": "block",
-          "summary": "The transverse antisymmetric tensor and its square are exactly roadmap \u00a70.1 of TransverseMomentumDistributions, and the #94 prerequisite stage is on main, so roadmap fit is satisfied. But the PR bundles a separable cleanup of two unrelated files (CliffordAlgebraExtensions.lean and Metrics/LeviCivita.lean) with the new mathematics; split it out.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Relativity/Tensors/RealTensor/Metrics/LeviCivita.lean",
-              "line": 0,
-              "issue": "Second topic: deleting `fin4ToMinkowskiIdx`, rewriting `metricDiagSignInt` through `finSumFinEquiv.symm`, and replacing `public import Mathlib` with narrow imports are independent housekeeping on a file no new declaration in this PR depends on (only a doc cross-reference in VolumeForm.lean:31). The import narrowing in particular has nothing to do with the extracted index-split lemma; eight other files still carry `public import Mathlib`, so it is discretionary.",
-              "fix": "Drop these edits here and ship the `fin4ToMinkowskiIdx` dedup plus the import narrowing as their own refactor PR; keep this PR to the new lemma and the transverse-epsilon material.",
-              "evidence": "grep for `metricDiagSignInt|leviCivita4UpInt` across EpsilonEridani: all hits are inside Metrics/LeviCivita.lean itself, plus the documentation line VolumeForm.lean:31-32. AGENTS.md:62: \"One topic per PR. Ship a prerequisite refactor as its own PR.\" `public import Mathlib$` still matches 8 other EpsilonEridani files."
-            },
-            {
-              "file": "EpsilonEridani/Relativity/CliffordAlgebraExtensions.lean",
-              "line": 247,
-              "issue": "Same second topic: the proofs of `coord_metric_contract` (line 247) and the private `\u03b3Down_eq_map` (line 385) are restyled to use the new `finSumFinEquiv_symm_fin_one_fin_three_eq_cons` in place of local `have ... := rfl`s. Nothing in the transverse-epsilon work depends on these Clifford-algebra proof internals.",
-              "fix": "Move this adoption into the same separate refactor PR as the Metrics/LeviCivita.lean cleanup.",
-              "evidence": "grep `finSumFinEquiv_symm_fin_one_fin_three_eq_cons`: the target work needs it at BasicExtensions.lean:227,233,239,245 and VolumeForm.lean:136; CliffordAlgebraExtensions.lean:247,385 and Metrics/LeviCivita.lean:49 are pre-existing green proofs being restyled."
-            }
-          ],
-          "reviewed_sha": "7d782cbcc9fe5cd4941d39e58915349f1760b652",
-          "reviewed_digest": "v1:c878a776b21fee81683a6b088b851b055b68dd8618730e52de7a2bcea7df7efa",
+          "verdict": "approve",
+          "summary": "The transverse antisymmetric tensor and its square are the stated deliverables of \u00a70.1 of the TransverseMomentumDistributions roadmap, and the prerequisite light-cone/projector stage is on main. The separable cleanup that justified the prior block (CliffordAlgebraExtensions restyling, import narrowing) is gone; the remaining LeviCivita.lean change is removal of a single duplicate helper superseded by this PR's canonical index-split lemma.",
+          "findings": [],
+          "reviewed_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "reviewed_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261208T023626Z-183-scope-4c6c2d",
-          "started_at": "2026-12-08T02:36:26Z",
-          "duration_s": 103.8,
+          "run_id": "r-20261208T072144Z-183-scope-27f390",
+          "started_at": "2026-12-08T07:21:44Z",
+          "duration_s": 88.3,
           "usage": {
             "input_tokens": 14,
-            "cache_creation_input_tokens": 62407,
-            "cache_read_input_tokens": 352404,
-            "output_tokens": 7948,
+            "cache_creation_input_tokens": 58522,
+            "cache_read_input_tokens": 318885,
+            "output_tokens": 6520,
             "output_tokens_details": {
-              "thinking_tokens": 4718
+              "thinking_tokens": 4298
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -5683,17 +5668,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 62407
+              "ephemeral_5m_input_tokens": 58522
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1602,
-                "cache_read_input_tokens": 63598,
-                "cache_creation_input_tokens": 2033,
+                "output_tokens": 877,
+                "cache_read_input_tokens": 59243,
+                "cache_creation_input_tokens": 2503,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2033,
+                  "ephemeral_5m_input_tokens": 2503,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -5702,7 +5687,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.765016,
+          "cost_usd": 0.688275,
           "cost_estimated": null,
           "thread": {
             "comment_id": 4813953078,
@@ -5710,36 +5695,39 @@
             "path": "EpsilonEridani/Relativity/CliffordAlgebraExtensions.lean",
             "published_run_id": "r-20261208T023626Z-183-scope-4c6c2d"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "approved_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "generality": {
           "rubric": "generality",
           "provider": "claude",
           "model": "claude-opus-5",
           "verdict": "request_changes",
-          "summary": "Hypothesis strength and the specialization chain are at the natural level throughout, except that three facts about Mathlib's `symmCompOfNondegenerate` that have nothing to do with alternating maps are proved only in the specialized `bilinMapRaise` setting, in a PR that creates a general-level file for exactly that combinator.",
+          "summary": "Assumption strength and the general\u2192special chain are at the natural level throughout the Minkowski material. The one remaining issue, unchanged from the previous round, is that the linearity of Mathlib's `symmCompOfNondegenerate` in its first argument is proved three times at the specialized `bilinMapRaise` level instead of once in the general-level file this PR extends.",
           "findings": [
             {
               "file": "EpsilonEridani/Mathematics/LinearAlgebra/Alternating/BilinMap.lean",
-              "line": 256,
-              "issue": "`bilinMapRaise_eq_zero_of_eq` (256), `bilinMapRaise_comp_swap` (265) and `smul_bilinMapRaise` (273) each prove a general property of `symmCompOfNondegenerate` \u2014 that raising sends `0 \u21a6 0`, `-B\u2081 \u21a6 -raise B\u2081`, `c \u2022 B\u2081 \u21a6 c \u2022 raise B\u2081` \u2014 only for the special case `B\u2081 = f.bilinMap m`, re-deriving it each time through `eq_bilinMapRaise_iff`. The alternating-map input contributes nothing beyond `bilinMap_eq_zero_of_eq` / `bilinMap_comp_swap` / `smul_bilinMap`, which are already proved separately above.",
-              "fix": "Add `symmCompOfNondegenerate_zero`, `symmCompOfNondegenerate_neg` and `symmCompOfNondegenerate_smul` (or a single linearity-in-`B\u2081` statement) to the new `Mathematics/LinearAlgebra/BilinearForm/Nondegenerate.lean`, then make the three `bilinMapRaise` lemmas one-line compositions with `bilinMap_eq_zero_of_eq`, `bilinMap_comp_swap` and `smul_bilinMap`.",
-              "evidence": "Mathlib has only `comp_symmCompOfNondegenerate_apply` and `symmCompOfNondegenerate_left_apply` (upstream/mathlib/Mathlib/LinearAlgebra/BilinearForm/Properties.lean:443,451), so no zero/neg/smul lemma exists upstream; the PR's own `Nondegenerate.lean` is the file created for this level, and its proofs (lines 259-262, 268-270, 276-278) use nothing alternating-specific beyond rewriting the underlying bilinear form."
+              "line": "258",
+              "issue": "`bilinMapRaise_eq_zero_of_eq` (258), `bilinMapRaise_comp_swap` (266) and `smul_bilinMapRaise` (275) each re-derive, through `eq_bilinMapRaise_iff`, a property of raising that has nothing to do with alternating maps: `symmCompOfNondegenerate` sends `0 \u21a6 0`, `-B\u2081 \u21a6 -raise B\u2081`, `c \u2022 B\u2081 \u21a6 c \u2022 raise B\u2081`. The alternating input contributes only `bilinMap_eq_zero_of_eq`/`bilinMap_comp_swap`/`smul_bilinMap`, which are already proved separately at lines 108, 157, 116.",
+              "fix": "Add `symmCompOfNondegenerate_zero`, `_neg` and `_smul` to the `Nondegenerate` section of `PropertiesExtensions.lean` (each is one line from `symmCompOfNondegenerate = (B\u2082.toDual b\u2082).symm.toLinearMap.comp B\u2081` plus `LinearMap.comp_smul`/`comp_neg`, or from the new `eq_symmCompOfNondegenerate_iff`), then make the three `bilinMapRaise` lemmas `rw [bilinMapRaise_def, bilinMap_\u2026, symmCompOfNondegenerate_\u2026]` one-liners.",
+              "evidence": "`symmCompOfNondegenerate` is defined as `(B\u2082.toDual b\u2082).symm.toLinearMap.comp B\u2081` (upstream/mathlib/Mathlib/LinearAlgebra/BilinearForm/Properties.lean:439-441), so it is linear in `B\u2081`; grepping `symmCompOfNondegenerate` across ./upstream returns only `comp_symmCompOfNondegenerate_apply` (Properties.lean:443) and `symmCompOfNondegenerate_left_apply` (Properties.lean:451), i.e. no zero/neg/smul lemma upstream. The PR's own `PropertiesExtensions.lean:81-112` is the section it created for this general level, and the three proofs at BilinMap.lean:261-263, 269-271, 278-280 use nothing alternating-specific beyond rewriting the underlying bilinear form."
             }
           ],
-          "reviewed_sha": "fe66dc8a91e6b76585fc2b34d08f68adb8796745",
-          "reviewed_digest": "v1:01f9792810a6dd3ace828aec1cac85c029311f0218759bd9481fa8ff336aaa7e",
+          "reviewed_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "reviewed_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261205T231923Z-183-generality-5c9c69",
-          "started_at": "2026-12-05T23:19:23Z",
-          "duration_s": 323.5,
+          "run_id": "r-20261208T072312Z-183-generality-060460",
+          "started_at": "2026-12-08T07:23:12Z",
+          "duration_s": 173.4,
           "usage": {
-            "input_tokens": 26,
-            "cache_creation_input_tokens": 114330,
-            "cache_read_input_tokens": 1016322,
-            "output_tokens": 22841,
+            "input_tokens": 18,
+            "cache_creation_input_tokens": 85322,
+            "cache_read_input_tokens": 543770,
+            "output_tokens": 13213,
             "output_tokens_details": {
-              "thinking_tokens": 19048
+              "thinking_tokens": 9700
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -5748,17 +5736,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 114330
+              "ephemeral_5m_input_tokens": 85322
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 6417,
-                "cache_read_input_tokens": 116566,
-                "cache_creation_input_tokens": 988,
+                "output_tokens": 3538,
+                "cache_read_input_tokens": 84392,
+                "cache_creation_input_tokens": 4154,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 988,
+                  "ephemeral_5m_input_tokens": 4154,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -5767,13 +5755,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 1.793879,
+          "cost_usd": 1.135563,
           "cost_estimated": null,
           "thread": {
             "comment_id": 4813953206,
             "node_id": "PRRC_kwDOUtT1-s8AAAABHu8Ytg",
             "path": "EpsilonEridani/Mathematics/LinearAlgebra/Alternating/BilinMap.lean",
-            "published_run_id": "r-20261205T231923Z-183-generality-5c9c69"
+            "published_run_id": "r-20261208T072312Z-183-generality-060460"
           },
           "author_replies": []
         },
@@ -5781,30 +5769,22 @@
           "rubric": "placement",
           "provider": "claude",
           "model": "claude-opus-5",
-          "verdict": "request_changes",
-          "summary": "Placement is otherwise sound: the Fin equiv lemma and basisFin4 sit at the correct mirrored paths, the Minkowski specialisations sit downstream of the generic LightConeBasis theory, and the blanket `import Mathlib` removal is correct. The one problem is the new `BilinearForm/Nondegenerate.lean`, which splits extensions of a single Mathlib module across two files in the same directory.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/Nondegenerate.lean",
-              "line": 0,
-              "issue": "All three declarations are lemmas about Mathlib's existing `symmCompOfNondegenerate`, which lives in `Mathlib/LinearAlgebra/BilinearForm/Properties.lean`; the repo already has the canonical home for extensions of that module, `BilinearForm/PropertiesExtensions.lean` (same `LinearMap.BilinForm` namespace, same `public import Mathlib.LinearAlgebra.BilinearForm.Properties`). The new file fragments that surface, so a future contributor looking for Properties extensions sees only half of them, and an upstream contribution would send two files to the same Mathlib module.",
-              "fix": "Move `eq_symmCompOfNondegenerate_iff`, `IsAlt.symmCompOfNondegenerate_apply_swap` and `IsAlt.isSkewAdjoint_symmCompOfNondegenerate` into `EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/PropertiesExtensions.lean` (widening its module docstring), delete `Nondegenerate.lean`, and point the new import in `Alternating/BilinMap.lean` at `PropertiesExtensions`.",
-              "evidence": "`grep symmCompOfNondegenerate ./upstream/mathlib` matches only `Mathlib/LinearAlgebra/BilinearForm/Properties.lean`. `PropertiesExtensions.lean:8` is `public import Mathlib.LinearAlgebra.BilinearForm.Properties` and `:30` opens `namespace LinearMap.BilinForm` \u2014 identical to `Nondegenerate.lean:8,35`. The other non-`Extensions` files in that directory (`Reflection.lean`, `OrthogonalProjection.lean`, `Rescaling.lean`, `LightConeBasis.lean`) each define a new declaration; `Nondegenerate.lean` defines none."
-            }
-          ],
-          "reviewed_sha": "fe66dc8a91e6b76585fc2b34d08f68adb8796745",
-          "reviewed_digest": "v1:01f9792810a6dd3ace828aec1cac85c029311f0218759bd9481fa8ff336aaa7e",
+          "verdict": "approve",
+          "summary": "The prior finding is fixed: the nondegeneracy/raising lemmas now live in the existing PropertiesExtensions.lean rather than a second file for the same Mathlib module. Every new declaration is in a natural home (mirrored Mathlib/Physlib paths, generic theory upstream of its Minkowski specialisation), and no new import is unused or unnecessarily broad.",
+          "findings": [],
+          "reviewed_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "reviewed_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261205T232032Z-183-placement-67f7ae",
-          "started_at": "2026-12-05T23:20:32Z",
-          "duration_s": 279.0,
+          "run_id": "r-20261208T072312Z-183-placement-f28cf8",
+          "started_at": "2026-12-08T07:23:12Z",
+          "duration_s": 192.2,
           "usage": {
-            "input_tokens": 40,
-            "cache_creation_input_tokens": 91086,
-            "cache_read_input_tokens": 1382311,
-            "output_tokens": 21646,
+            "input_tokens": 20,
+            "cache_creation_input_tokens": 74576,
+            "cache_read_input_tokens": 582316,
+            "output_tokens": 14996,
             "output_tokens_details": {
-              "thinking_tokens": 15839
+              "thinking_tokens": 11903
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -5813,17 +5793,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 91086
+              "ephemeral_5m_input_tokens": 74576
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 2005,
-                "cache_read_input_tokens": 92738,
-                "cache_creation_input_tokens": 1572,
+                "output_tokens": 3610,
+                "cache_read_input_tokens": 76602,
+                "cache_creation_input_tokens": 1198,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1572,
+                  "ephemeral_5m_input_tokens": 1198,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -5832,7 +5812,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 1.801793,
+          "cost_usd": 1.132258,
           "cost_estimated": null,
           "thread": {
             "comment_id": 4813953237,
@@ -5840,50 +5820,46 @@
             "path": "EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/Nondegenerate.lean",
             "published_run_id": "r-20261205T232032Z-183-placement-67f7ae"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "approved_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "api-design": {
           "rubric": "api-design",
           "provider": "claude",
           "model": "claude-opus-5",
           "verdict": "request_changes",
-          "summary": "The characteristic API of `bilinMap`/`bilinMapRaise`, `transverseEps(Raise)`, `minkowskiVolumeForm(Raise)` and `basisFin4` is complete, bodies stay unexposed and the `_def` lemmas use `(rfl)`; `fin4ToMinkowskiIdx` is deleted with no shim. Three interface defects: a `@[simp]` lemma whose side condition can never be discharged, a new Levi-Civita surface with no lemma connecting it to Physlib's `realLorentzTensor.leviCivita`, and two unbridged simp normal forms for one and the same endomorphism.",
+          "summary": "The characteristic API of `bilinMap`/`bilinMapRaise`, `transverseEps(Raise)`, `minkowskiVolumeForm` and `basisFin4` is complete, bodies stay unexposed with `(rfl)` `_def` lemmas, and `fin4ToMinkowskiIdx` is deleted with no shim. Two defects remain in the Minkowski-facing surface: the transverse-valuedness of `\u03b5_T` has no usable specialisation (its `@[simp]` tag is inert for the only concrete form in the repo), and the right-argument Minkowski pairing is missing although the file develops both sides for every other pairing.",
           "findings": [
             {
               "file": "EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/LightConeBasis.lean",
-              "line": "606",
-              "issue": "`transverseProj_transverseEpsRaise` is tagged `@[simp]` but sits in the `section IsRefl`/`include hB'` block, so `hB' : B.IsRefl` is a hypothesis that does not appear in the LHS. simp must discharge `B.IsRefl` for an arbitrary `B`, and nothing in the repo supplies it: the only witness is `isSymm_toBilinForm_minkowskiProduct.isRefl` (MinkowskiProductExtensions.lean:402), which is not a simp lemma. The annotation is dead.",
-              "fix": "Drop `@[simp]` here (as on the neighbouring `transverseEpsRaise_mem_transverse`, `isSelfAdjoint_transverseProj`, and every other `IsRefl` lemma in the file, none of which is tagged), or add the Minkowski specialisation in `Relativity/LightConeBasis.lean` with `isSymm_toBilinForm_minkowskiProduct.isRefl` baked in and tag that instead.",
-              "evidence": "Lines 594-608: `variable (hB' : B.IsRefl); include hB'` \u2026 `@[simp] theorem transverseProj_transverseEpsRaise (u : V) : L.transverseProj (L.transverseEpsRaise \u03b5 hB u) = L.transverseEpsRaise \u03b5 hB u`. `grep -n 'IsRefl' EpsilonEridani/Relativity/**` finds no simp lemma for `(minkowskiProduct).toBilinForm.IsRefl`."
-            },
-            {
-              "file": "EpsilonEridani/Relativity/Tensors/RealTensor/Vector/VolumeForm.lean",
-              "line": "146",
-              "issue": "`minkowskiVolumeForm` is presented as the covariant form of Physlib's `realLorentzTensor.leviCivita` (module docstring lines 19-28, lemma docstring line 143-144), but no declaration relates the two: the only component lemma goes through the bare `leviCivitaSymbol`. The repo therefore exposes two unconnected Levi-Civita surfaces, and Physlib's contraction identities (`leviCivita_contract_three`, `leviCivita_contract_self`, reachable through the roadmap-named `EpsilonEridani.Relativity.Tensors.LeviCivita.ContractionsExtensions`) are unusable on the new form; the stated sign-convention agreement is prose only.",
-              "fix": "Add the bridging lemma, e.g. `minkowskiVolumeForm (fun i => basisFin4 (g i)) = -(realLorentzTensor.leviCivita).basis.repr \u2026`, one rewrite from `minkowskiVolumeForm_basisFin4_comp_eq_neg_leviCivitaSymbol` and Physlib's `leviCivita_basis_repr_eq_leviCivitaSymbol`, so the two APIs are interoperable.",
-              "evidence": "`grep -n 'leviCivita' EpsilonEridani/` shows `realLorentzTensor.leviCivita` appears only inside docstrings (VolumeForm.lean:19, 143); the lemma at line 146-147 states `minkowskiVolumeForm (fun i => basisFin4 (g i)) = -(leviCivitaSymbol g : \u211d)`. Physlib's tensor and its contractions exist at upstream/Physlib/Physlib/Relativity/Tensors/LeviCivita/Basic.lean:66 and Contractions.lean:272."
+              "line": "671",
+              "issue": "`transverseProj_transverseEpsRaise` is the only `@[simp]` lemma in an `include`d-hypothesis section (`variable (hB' : B.IsRefl); include hB'`, lines 662-663); `hB'` does not occur in the LHS, so simp must discharge `B.IsRefl` for an arbitrary `B`. For the repo's only concrete form the witness is `EpsilonEridani.isSymm_toBilinForm_minkowskiProduct.isRefl` (MinkowskiProductExtensions.lean:398), which is not a simp lemma, and `Relativity/LightConeBasis.lean` adds no specialisation of `transverseEpsRaise_mem_transverse`/`transverseProj_transverseEpsRaise`. So the defining property of a *transverse* tensor \u2014 that `\u03b5_T` is transverse-valued \u2014 is unreachable by automation in Minkowski space, and the annotation never fires there.",
+              "fix": "Drop `@[simp]` from the general lemma (matching the pre-existing `include hB` IsRefl block, lines 342-408, where nothing is tagged) and add `@[simp]` Minkowski specialisations in `Relativity/LightConeBasis.lean` supplying `EpsilonEridani.isSymm_toBilinForm_minkowskiProduct.isRefl`, exactly as `minkowskiProduct_nPlus_right_eq_minus` (Relativity/LightConeBasis.lean:191-196) and `minkowskiProduct_eq_plus_mul_minus_add` (lines 207-212) already do.",
+              "evidence": "LightConeBasis.lean:662-674 (`include hB'`, then `@[simp] theorem transverseProj_transverseEpsRaise`); grep of `@[simp]` in that file shows no other simp lemma inside an `include` block; `grep -n transverseEpsRaise code/EpsilonEridani/Relativity/` lists only `_minkowskiProduct_apply`, `minkowskiProduct_transverseEpsRaise` and the `comp_self` lemmas \u2014 no `mem_transverse`/`transverseProj` specialisation."
             },
             {
               "file": "EpsilonEridani/Relativity/LightConeBasis.lean",
-              "line": "250",
-              "issue": "`L.transverseEpsRaise minkowskiVolumeForm _` and `minkowskiVolumeFormRaise L.nPlus L.nMinus` are the same term (the bridge is proved by unfolding both `_def`s), yet each carries its own `@[simp]` characteristic property (`minkowskiProduct_transverseEpsRaise` here, `minkowskiProduct_minkowskiVolumeFormRaise` in VolumeForm.lean:185) and its own vanishing/uniqueness lemmas, while the bridge itself is not `@[simp]`. Two simp normal forms coexist for one object, so lemmas proved about one form never fire on the other.",
-              "fix": "Pick one normal form: tag `transverseEpsRaise_minkowskiVolumeForm_eq_minkowskiVolumeFormRaise` `@[simp]` towards `minkowskiVolumeFormRaise` (the more general object) and restate `transverseEpsRaise_minkowskiVolumeForm_comp_self_apply` in that form so its LHS stays normal, dropping the now-redundant specialised duplicates.",
-              "evidence": "LightConeBasis.lean:250-254: `theorem transverseEpsRaise_minkowskiVolumeForm_eq_minkowskiVolumeFormRaise \u2026 := by rw [transverseEpsRaise_def, EpsilonEridani.minkowskiVolumeFormRaise_def]` \u2014 no attribute; duplicate pairs include `eq_transverseEpsRaise_iff` / `eq_minkowskiVolumeFormRaise_iff` and `transverseEpsRaise_nPlus_eq_zero` / `minkowskiVolumeFormRaise_apply_fst_eq_zero`."
+              "line": "252",
+              "issue": "Only the left-argument pairing `\u27ea\u03b5_T u, v\u27eb\u2098 = \u03b5_T(u,v)` is provided. There is no lemma, general or Minkowski, for the raised map in the second slot: `bilinForm_bilinMapRaise_apply_swap`/`bilinForm_transverseEpsRaise_apply_swap` cover `B (E v) w = -B (E w) v`, not `B v (E u)`. Since `\u03b5_T^{\u03bc\u03bd} k_{T\u03bd}` contractions put `\u03b5_T` in either slot, `\u27eav, \u03b5_T u\u27eb\u2098` falls outside the simp normal form, breaking the left/right convention this file establishes for every other pairing.",
+              "fix": "Add `@[simp] theorem minkowskiProduct_transverseEpsRaise_right (L) (\u03b5) (u v) : \u27eav, L.transverseEpsRaise \u03b5 nondegenerate_toBilinForm_minkowskiProduct u\u27eb\u2098 = L.transverseEps \u03b5 u v`, proved by `rw [minkowskiProduct_symm]` followed by `minkowskiProduct_transverseEpsRaise`.",
+              "evidence": "Relativity/LightConeBasis.lean:179-204 supplies both `minkowskiProduct_nPlus_eq_minus` and `minkowskiProduct_nPlus_right_eq_minus` (and the `nMinus` pair), all `@[simp]`; the new block (lines 240-257) supplies only the left form. `minkowskiProduct_symm` exists at upstream/Physlib/Physlib/Relativity/Tensors/RealTensor/Vector/MinkowskiProduct.lean:129."
             }
           ],
-          "reviewed_sha": "fe66dc8a91e6b76585fc2b34d08f68adb8796745",
-          "reviewed_digest": "v1:01f9792810a6dd3ace828aec1cac85c029311f0218759bd9481fa8ff336aaa7e",
+          "reviewed_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "reviewed_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261205T231923Z-183-api-design-d69517",
-          "started_at": "2026-12-05T23:19:23Z",
-          "duration_s": 378.5,
+          "run_id": "r-20261208T072312Z-183-api-design-f681f0",
+          "started_at": "2026-12-08T07:23:12Z",
+          "duration_s": 308.2,
           "usage": {
-            "input_tokens": 34,
-            "cache_creation_input_tokens": 136398,
-            "cache_read_input_tokens": 1747989,
-            "output_tokens": 27378,
+            "input_tokens": 50,
+            "cache_creation_input_tokens": 123737,
+            "cache_read_input_tokens": 2364118,
+            "output_tokens": 21820,
             "output_tokens_details": {
-              "thinking_tokens": 21253
+              "thinking_tokens": 15530
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -5892,17 +5868,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 136398
+              "ephemeral_5m_input_tokens": 123737
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 5049,
-                "cache_read_input_tokens": 135264,
-                "cache_creation_input_tokens": 4358,
+                "output_tokens": 2264,
+                "cache_read_input_tokens": 123571,
+                "cache_creation_input_tokens": 3390,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4358,
+                  "ephemeral_5m_input_tokens": 3390,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -5911,13 +5887,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 2.411102,
+          "cost_usd": 2.501165,
           "cost_estimated": null,
           "thread": {
             "comment_id": 4813953147,
             "node_id": "PRRC_kwDOUtT1-s8AAAABHu8Yew",
             "path": "EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/LightConeBasis.lean",
-            "published_run_id": "r-20261205T231923Z-183-api-design-d69517"
+            "published_run_id": "r-20261208T072312Z-183-api-design-f681f0"
           },
           "author_replies": []
         },
@@ -5975,10 +5951,185 @@
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "Documentation is otherwise accurate and well targeted: references check out, the sign-convention discussion matches the lemmas, and the new volume-form and raised-tensor docstrings describe the statements they carry. One rewritten scope sentence now gives a wrong enumeration of which material needs a field.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/LightConeBasis.lean",
+              "line": "42",
+              "issue": "The new sentence \"stated for an arbitrary bilinear form over a commutative ring, except the dimension results and the raised transverse antisymmetric tensor, which need a field\" is an exhaustive-sounding list that is wrong: `relativeTransverse` (line 430, `L.plus u / L.plus v`) and its whole API, plus `exists_plus_eq_and_transverseProj_eq_and_bilinForm_self_eq` (line 525, also `[NeZero (2 : K)]`), live in the `Field` section too \u2014 and `relativeTransverse` is listed as a main definition a few lines above.",
+              "evidence": "Line 404 `section Field` / line 406 `variable {K V : Type*} [Field K] ...` encloses lines 409\u2013535: `finrank_*`, `relativeTransverse*`, `exists_plus_eq_and_transverseProj_eq_and_bilinForm_self_eq [NeZero (2 : K)]`.",
+              "fix": "Extend the exception list, e.g. \"...except the dimension results, the relative transverse part (which divides by `v\u207a`, and whose existence companion also needs characteristic \u2260 2), and the raised transverse antisymmetric tensor, which need a field\"."
+            }
+          ],
+          "reviewed_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "reviewed_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261208T072312Z-183-documentation-d970ba",
+          "started_at": "2026-12-08T07:23:12Z",
+          "duration_s": 265.7,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 114273,
+            "cache_read_input_tokens": 1410529,
+            "output_tokens": 19601,
+            "output_tokens_details": {
+              "thinking_tokens": 15233
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 114273
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1360,
+                "cache_read_input_tokens": 114342,
+                "cache_creation_input_tokens": 3155,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3155,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 1.909666,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4837360224,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABIFRCYA",
+            "path": "EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/LightConeBasis.lean",
+            "published_run_id": "r-20261208T072312Z-183-documentation-d970ba"
+          },
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "New names describe their conclusions in standard upstream terminology and follow existing precedent (Physlib's `ComplexVector.basisFin4*`, Mathlib's root-level `finSumFinEquiv_symm_*`, `symmCompOfNondegenerate`, `eq_smul_basis_det`), with `_def`/`_apply`/`_iff` used correctly and no name overstating its statement. Namespaces are right (dot notation on `AlternatingMap`/`LinearMap.BilinForm`, EpsilonEridani's own notions under `EpsilonEridani`), and no notation is introduced.",
+          "findings": [],
+          "reviewed_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "reviewed_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261208T072312Z-183-naming-42c59e",
+          "started_at": "2026-12-08T07:23:12Z",
+          "duration_s": 411.6,
+          "usage": {
+            "input_tokens": 32,
+            "cache_creation_input_tokens": 141099,
+            "cache_read_input_tokens": 1704115,
+            "output_tokens": 30507,
+            "output_tokens_details": {
+              "thinking_tokens": 25387
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 141099
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2227,
+                "cache_read_input_tokens": 143096,
+                "cache_creation_input_tokens": 1227,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1227,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 2.496761,
+          "cost_estimated": null,
+          "approved_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "approved_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Proofs are short and end in robust automation (`ring`, `module`, `simp`, `omega`, `decide`); the general `bilinMapRaise` theory is proved once and specialised by term-mode one-liners, and the component lemmas are factored out of the square computation. No `show`/`change`/`erw`, no undocumented defeq manipulation, and the longest proof (~27 lines, the Laplace expansion) carries a comment for its index bookkeeping.",
+          "findings": [],
+          "reviewed_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "reviewed_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261208T072605Z-183-proof-quality-3d45a6",
+          "started_at": "2026-12-08T07:26:05Z",
+          "duration_s": 301.0,
+          "usage": {
+            "input_tokens": 26,
+            "cache_creation_input_tokens": 111603,
+            "cache_read_input_tokens": 1069783,
+            "output_tokens": 22987,
+            "output_tokens_details": {
+              "thinking_tokens": 18960
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 111603
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2906,
+                "cache_read_input_tokens": 112470,
+                "cache_creation_input_tokens": 2357,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2357,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 1.807215,
+          "cost_estimated": null,
+          "approved_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "approved_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
         }
       },
       "scoreboard_comment_id": 7447386118,
-      "published_head_sha": "7d782cbcc9fe5cd4941d39e58915349f1760b652",
+      "published_head_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
       "rounds": [
         {
           "round": 1,
@@ -6072,6 +6223,59 @@
           "carried": [],
           "run_ids": [
             "r-20261208T023626Z-183-scope-4c6c2d"
+          ]
+        },
+        {
+          "round": 3,
+          "ts": "2026-12-08T07:31:06.916080+00:00",
+          "mode": "commit",
+          "ran": [
+            "scope",
+            "generality",
+            "placement",
+            "documentation",
+            "api-design",
+            "naming",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "stale",
+            "reuse": "stale",
+            "scope": "green",
+            "attribution": "stale",
+            "api-design": "blocking_request",
+            "generality": "blocking_request",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 11.670903,
+          "tokens": {
+            "input_tokens": 194,
+            "cached_input_tokens": 0,
+            "output_tokens": 129644,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "bb78c23f3775",
+          "halted_at": null,
+          "head_sha": "1ff13f65b0a9c9c8e3674a4814508907f053c36b",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "796d3e5cc7ea926dc6ddfca792e1b105fe20bd02",
+          "merge_base_sha": "796d3e5cc7ea926dc6ddfca792e1b105fe20bd02",
+          "rubrics_sha": "1a79533ce6c63c91f3d90a68ed9a134df60c759e",
+          "diff_sha256": "e118fbe3d84ee92559ceff4f069abb31f9f441d620a661543f99a6c444ddfe67",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:1ae63677bc296a4900d5c770ae39d2a598361b69a76925803b4331e2a78bb0f8",
+          "carried": [],
+          "run_ids": [
+            "r-20261208T072144Z-183-scope-27f390",
+            "r-20261208T072312Z-183-generality-060460",
+            "r-20261208T072312Z-183-placement-f28cf8",
+            "r-20261208T072312Z-183-documentation-d970ba",
+            "r-20261208T072312Z-183-api-design-f681f0",
+            "r-20261208T072312Z-183-naming-42c59e",
+            "r-20261208T072605Z-183-proof-quality-3d45a6"
           ]
         }
       ]
