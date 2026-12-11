@@ -1,0 +1,112 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/scripts/pr_status/stuck_alerts.py",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/scripts",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "No Lean declarations, namespaces, or notation are introduced or renamed; the diff changes three dict values and a comment in a Python script.\n\nEPSILONERIDANI-VERDICT-4fb44652305003235c06d310\n\n```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"The PR only adjusts integer thresholds in scripts/pr_status/stuck_alerts.py and rewrites an explanatory comment. No declarations, namespaces, or notation are introduced or renamed, so the naming/notation angle has nothing to flag.\",\n  \"findings\": []\n}\n```",
+  "cost_usd": 0.183143,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 24217,
+    "cache_read_input_tokens": 23733,
+    "output_tokens": 796,
+    "output_tokens_details": {
+      "thinking_tokens": 301
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24217
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 270,
+        "cache_read_input_tokens": 20509,
+        "cache_creation_input_tokens": 6932,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6932,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.2,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "naming",
+  "run_id": "r-20261211T215445Z-323-naming-5dd552",
+  "started_at": "2026-12-11T21:54:45Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.18314275,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 24217,
+        "cache_read_input_tokens": 23733,
+        "output_tokens": 796,
+        "output_tokens_details": {
+          "thinking_tokens": 301
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24217
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 270,
+            "cache_read_input_tokens": 20509,
+            "cache_creation_input_tokens": 6932,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6932,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 14.2
+    }
+  ],
+  "prompt_sha256": "63d098ac1565e013a98fd024e89a834b22d4752c4768623bdbce4872ec7b209c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR only adjusts integer thresholds in scripts/pr_status/stuck_alerts.py and rewrites an explanatory comment. No declarations, namespaces, or notation are introduced or renamed, so the naming/notation angle has nothing to flag.",
+    "findings": []
+  }
+}

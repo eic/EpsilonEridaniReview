@@ -5,7 +5,7 @@
     "2026-12-08": 17.886143,
     "2026-12-09": 1.423989,
     "2026-12-10": 0.0,
-    "2026-12-11": 1.329798
+    "2026-12-11": 3.332165
   },
   "prs": {
     "280": {
@@ -9249,6 +9249,681 @@
             "r-20261211T083228Z-316-placement-02f0ca",
             "r-20261211T083232Z-316-proof-quality-074575",
             "r-20261211T083221Z-316-api-design-2cdd96"
+          ]
+        }
+      ]
+    },
+    "323": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "The 30h floor leaves only 3h over the author's own worst observed gap (27h) and violates the 2-3x-cadence rule stated two lines above it, so the comment's claim that it stops crying wolf on throttling is unsupported. An adjacent comment in the same hunk still asserts the pre-December cadence.",
+          "findings": [
+            {
+              "file": "scripts/pr_status/stuck_alerts.py",
+              "line": 172,
+              "issue": "The new 30h floor for housekeeping/merge-sweep/merge-conflicts (lines 172, 174, 177) sits only 3h above the largest December gap the comment itself records (27h, Dec 2\u21923), while the rule at lines 140-141 is '~2-3x the workflow's cadence \u2026 without false-firing'. With throttling having gone 3-9h (Oct) to 19-27h (Dec), the alert will keep false-firing.",
+              "fix": "Either set the sub-daily floor from the observed distribution with real margin (~48h, \u22482x the 27h max) rather than copying the daily 30h value, or stop using a staleness floor for throttled sub-daily crons (e.g. alert on delivered-run count over a window, or drop merge-conflicts.yml from the table since a push to main also runs it) and record the reason in the comment.",
+              "evidence": "stuck_alerts.py:711 `if hours_since(last) >= max_hours:`; lines 140-147 comment (2-3x cadence rule, '19-27 hours', 'without crying wolf on throttling'); crons: housekeeping.yml:18 `20 */2 * * *`, merge-sweep.yml:18 `40 * * * *`, merge-conflicts.yml:50 `0,15,30,45 * * * *`."
+            },
+            {
+              "file": "scripts/pr_status/stuck_alerts.py",
+              "line": 175,
+              "issue": "Comment retained in the same hunk \u2014 'Every 15 minutes, but GitHub delivers it every few hours' \u2014 contradicts the 19-27h December delivery gaps added at lines 144-145.",
+              "fix": "Update to the December figures (or delete the sentence, since the block above now states the delivered cadence for all three crons). Same stale wording in .github/workflows/merge-conflicts.yml:40.",
+              "evidence": "stuck_alerts.py:175-176 vs stuck_alerts.py:144-145; .github/workflows/merge-conflicts.yml:40 'GitHub delivers the 15-minute cron below only every few hours'."
+            }
+          ],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215224Z-323-correctness-f4513a",
+          "started_at": "2026-12-11T21:52:24Z",
+          "duration_s": 123.9,
+          "usage": {
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 30667,
+            "cache_read_input_tokens": 153136,
+            "output_tokens": 7855,
+            "output_tokens_details": {
+              "thinking_tokens": 4975
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 30667
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2816,
+                "cache_read_input_tokens": 32942,
+                "cache_creation_input_tokens": 949,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 949,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.464692,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4894432359,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABI7scZw",
+            "path": "scripts/pr_status/stuck_alerts.py",
+            "published_run_id": "r-20261211T215224Z-323-correctness-f4513a"
+          },
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Infrastructure-only retune of three scheduler staleness thresholds, justified by the repo's own observed run gaps; no vendored, copied, or closely followed external work. The mandatory Roadmap line is present and no external source is named in the description but missing from the code.",
+          "findings": [],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215428Z-323-attribution-1e509d",
+          "started_at": "2026-12-11T21:54:28Z",
+          "duration_s": 16.4,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12979,
+            "cache_read_input_tokens": 13893,
+            "output_tokens": 894,
+            "output_tokens_details": {
+              "thinking_tokens": 347
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12979
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 538,
+                "cache_read_input_tokens": 10669,
+                "cache_creation_input_tokens": 5534,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5534,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.110435,
+          "cost_estimated": null,
+          "approved_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "approved_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Single-topic tuning of three existing scheduler thresholds in scripts/pr_status/stuck_alerts.py plus the comment documenting them; no new mathematical content, so no roadmap target is needed and `Roadmap: none` is correct.",
+          "findings": [],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215428Z-323-scope-352d6d",
+          "started_at": "2026-12-11T21:54:28Z",
+          "duration_s": 16.4,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 13963,
+            "cache_read_input_tokens": 14556,
+            "output_tokens": 1062,
+            "output_tokens_details": {
+              "thinking_tokens": 538
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 13963
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 531,
+                "cache_read_input_tokens": 11332,
+                "cache_creation_input_tokens": 5855,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5855,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.121117,
+          "cost_estimated": null,
+          "approved_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "approved_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The diff only retunes three threshold literals in the existing SCHEDULERS table and updates the adjacent comment; it adds no declarations, helpers, or parallel structures. Nothing duplicates existing EpsilonEridani or upstream material.",
+          "findings": [],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215428Z-323-reuse-863640",
+          "started_at": "2026-12-11T21:54:28Z",
+          "duration_s": 19.7,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 14672,
+            "cache_read_input_tokens": 31453,
+            "output_tokens": 1351,
+            "output_tokens_details": {
+              "thinking_tokens": 414
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 14672
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 514,
+                "cache_read_input_tokens": 16857,
+                "cache_creation_input_tokens": 1039,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1039,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.141232,
+          "cost_estimated": null,
+          "approved_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "approved_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR only retunes three numeric thresholds and a comment in a Python monitoring script; it exposes, renames, hides, or removes no Lean declaration, so there is nothing for the public-API angle to judge.",
+          "findings": [],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215428Z-323-api-design-9043c9",
+          "started_at": "2026-12-11T21:54:28Z",
+          "duration_s": 23.4,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 18284,
+            "cache_read_input_tokens": 34616,
+            "output_tokens": 1603,
+            "output_tokens_details": {
+              "thinking_tokens": 795
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 18284
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 396,
+                "cache_read_input_tokens": 20045,
+                "cache_creation_input_tokens": 1463,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1463,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.171688,
+          "cost_estimated": null,
+          "approved_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "approved_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR only edits three existing threshold values and an explanatory comment inside the SCHEDULERS table in scripts/pr_status/stuck_alerts.py. No new files, declarations, or import statements, so placement and imports are unaffected.",
+          "findings": [],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215445Z-323-placement-be9eec",
+          "started_at": "2026-12-11T21:54:45Z",
+          "duration_s": 10.5,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 8608,
+            "cache_read_input_tokens": 14323,
+            "output_tokens": 674,
+            "output_tokens_details": {
+              "thinking_tokens": 211
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 8608
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 346,
+                "cache_read_input_tokens": 11099,
+                "cache_creation_input_tokens": 733,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 733,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.077831,
+          "cost_estimated": null,
+          "approved_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "approved_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR changes only Python scheduler thresholds and a comment in scripts/pr_status/stuck_alerts.py; no Lean proofs are added or modified.",
+          "findings": [],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215452Z-323-proof-quality-89ed90",
+          "started_at": "2026-12-11T21:54:52Z",
+          "duration_s": 5.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 7541,
+            "cache_read_input_tokens": 3224,
+            "output_tokens": 304,
+            "output_tokens_details": {
+              "thinking_tokens": 123
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7541
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 304,
+                "cache_read_input_tokens": 3224,
+                "cache_creation_input_tokens": 7541,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 7541,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.056353,
+          "cost_estimated": null,
+          "approved_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "approved_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR only adjusts integer thresholds in scripts/pr_status/stuck_alerts.py and rewrites an explanatory comment. No declarations, namespaces, or notation are introduced or renamed, so the naming/notation angle has nothing to flag.",
+          "findings": [],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215445Z-323-naming-5dd552",
+          "started_at": "2026-12-11T21:54:45Z",
+          "duration_s": 14.2,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 24217,
+            "cache_read_input_tokens": 23733,
+            "output_tokens": 796,
+            "output_tokens_details": {
+              "thinking_tokens": 301
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 24217
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 270,
+                "cache_read_input_tokens": 20509,
+                "cache_creation_input_tokens": 6932,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6932,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.183143,
+          "cost_estimated": null,
+          "approved_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "approved_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "The rewritten comment states a general rule for sub-daily crons, but the table leaves one sub-daily cron (mattermost-healthcheck, every 6h) at a 15h floor, so the fix is applied at too narrow a level and the stated rule contradicts the table.",
+          "findings": [
+            {
+              "file": "scripts/pr_status/stuck_alerts.py",
+              "line": 173,
+              "issue": "The new comment (lines 144-147) generalizes to \"those crons now share the daily workflows' 30h floor\", but `mattermost-healthcheck.yml` (cron `37 */6 * * *`, .github/workflows/mattermost-healthcheck.yml:12) is also sub-daily and keeps 15h. The PR's own data \u2014 19.5-27h gaps on a two-hourly cron \u2014 shows delivery is throttled to ~1-3 runs/day independent of requested cadence, so the 6-hourly schedule is exposed to the same false dead-scheduler alert the PR removes elsewhere.",
+              "fix": "Either raise `mattermost-healthcheck.yml` to 30 as well (and factor the shared value into one constant, e.g. `SCHEDULER_STUCK_HOURS = 30`, instead of repeating 30 six times), or keep 15 and state in the comment why this cron is exempt (measured gaps under 15h, or a deliberate loud-fast tradeoff).",
+              "evidence": "stuck_alerts.py:173 `\"mattermost-healthcheck.yml\": (\"mattermost healthcheck\", 15)` vs stuck_alerts.py:144-147 and .github/workflows/mattermost-healthcheck.yml:12 `- cron: \"37 */6 * * *\"`."
+            }
+          ],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215428Z-323-generality-97da52",
+          "started_at": "2026-12-11T21:54:28Z",
+          "duration_s": 69.4,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 19713,
+            "cache_read_input_tokens": 49206,
+            "output_tokens": 4388,
+            "output_tokens_details": {
+              "thinking_tokens": 2749
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19713
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2574,
+                "cache_read_input_tokens": 19356,
+                "cache_creation_input_tokens": 3581,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3581,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.257549,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4894432735,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABI7sd3w",
+            "path": "scripts/pr_status/stuck_alerts.py",
+            "published_run_id": "r-20261211T215428Z-323-generality-97da52"
+          },
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "request_changes",
+          "summary": "The updated rationale comment understates the resulting detection latency and leaves a neighbouring comment in the same file asserting the old October delivery figures it just overturned; the alert text still describes the 30h floor as \"cadence + slack\" for a 15-minute cron.",
+          "findings": [
+            {
+              "file": "scripts/pr_status/stuck_alerts.py",
+              "line": "146",
+              "issue": "\"still within about a day of a schedule that has genuinely stopped\" is inaccurate: the floor is 30h, and detection additionally waits for stuck-alerts.yml's own run, which the PR description says is throttled to 1-3 times a day \u2014 worst case roughly two days, not \"about a day\".",
+              "fix": "State the real latency: \"flags a genuinely stopped schedule about 30h later, plus this watchdog's own delivery delay\".",
+              "evidence": "Comment at lines 144-147 vs `\"housekeeping.yml\": (\"queue housekeeping\", 30)` (line 172); PR description: \"`stuck-alerts.yml` itself is throttled the same way\"."
+            },
+            {
+              "file": "scripts/pr_status/stuck_alerts.py",
+              "line": "175",
+              "issue": "The inline comment on merge-conflicts.yml still says \"Every 15 minutes, but GitHub delivers it every few hours\" \u2014 the October figure this diff explicitly supersedes three lines above (\"By December 2026 the gaps had grown to 19-27 hours\"). A reader gets two contradictory delivery claims in one block.",
+              "fix": "Update it to the December figure or drop the delivery claim and keep only the \"a push to main also runs it, so the cron is only the backstop\" point.",
+              "evidence": "Lines 144-145 vs lines 175-176 of the post-PR file."
+            },
+            {
+              "file": "scripts/pr_status/stuck_alerts.py",
+              "line": "713",
+              "issue": "The alert body a human reads still explains the threshold as \"(its cadence + slack)\"; with 30h on a 15-minute cron (merge-conflicts.yml) and an hourly one (merge-sweep.yml) that parenthetical now misdescribes how the number was chosen \u2014 it is a throttled-delivery floor, not cadence plus slack.",
+              "fix": "Reword to e.g. \"(the floor for GitHub's delivered cadence)\", and align the detector-5 line in the module docstring (line 33) which repeats \"cadence + slack\".",
+              "evidence": "Line 713: `f\"`{wf}`'s last scheduled run was over {max_hours}h ago (its cadence + \"`; `merge-conflicts.yml` cron is `0,15,30,45 * * * *` (.github/workflows/merge-conflicts.yml:50)."
+            },
+            {
+              "file": "scripts/pr_status/stuck_alerts.py",
+              "line": "173",
+              "issue": "The new rationale asserts a general throttling effect (\"it drops most of a frequent schedule under load\") and moves the sub-daily crons to 30h, but mattermost-healthcheck.yml \u2014 a 6-hourly, i.e. sub-daily, cron \u2014 keeps 15 with no stated reason, so the comment no longer explains its own table.",
+              "fix": "Add one clause saying why the 6-hourly healthcheck keeps 15 (e.g. its observed delivery), or include it in the floor.",
+              "evidence": "Line 173 `\"mattermost-healthcheck.yml\": (\"mattermost healthcheck\", 15)`; .github/workflows/mattermost-healthcheck.yml:12 `- cron: \"37 */6 * * *\"   # every six hours`."
+            }
+          ],
+          "reviewed_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "reviewed_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261211T215448Z-323-documentation-455d19",
+          "started_at": "2026-12-11T21:54:48Z",
+          "duration_s": 98.6,
+          "usage": {
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 25897,
+            "cache_read_input_tokens": 157382,
+            "output_tokens": 7108,
+            "output_tokens_details": {
+              "thinking_tokens": 4261
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25897
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2103,
+                "cache_read_input_tokens": 28050,
+                "cache_creation_input_tokens": 1071,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1071,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.418327,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4894433089,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABI7sfQQ",
+            "path": "scripts/pr_status/stuck_alerts.py",
+            "published_run_id": "r-20261211T215448Z-323-documentation-455d19"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7636054750,
+      "published_head_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-11T21:56:27.260410+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "reuse",
+            "api-design",
+            "placement",
+            "proof-quality",
+            "naming",
+            "generality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "blocking_request",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "blocking_request",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 2.002367,
+          "tokens": {
+            "input_tokens": 70,
+            "cached_input_tokens": 0,
+            "output_tokens": 26035,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "bb78c23f3775",
+          "halted_at": null,
+          "head_sha": "a579fe4987e2af68e3568a8fe029ea61ca7b8296",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "c0bc512fdd3ca130022e4c73c61025e61aeffe07",
+          "merge_base_sha": "c0bc512fdd3ca130022e4c73c61025e61aeffe07",
+          "rubrics_sha": "1a79533ce6c63c91f3d90a68ed9a134df60c759e",
+          "diff_sha256": "7e4607a1970dc08beec71d66f5f44501b8d3f235e423d68d399ae746a728bf58",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:f7f9794e04909efef5a0ff12da80c62f479284a3c745901b1d5159c6762e04b0",
+          "carried": [],
+          "run_ids": [
+            "r-20261211T215224Z-323-correctness-f4513a",
+            "r-20261211T215428Z-323-attribution-1e509d",
+            "r-20261211T215428Z-323-scope-352d6d",
+            "r-20261211T215428Z-323-reuse-863640",
+            "r-20261211T215428Z-323-api-design-9043c9",
+            "r-20261211T215445Z-323-placement-be9eec",
+            "r-20261211T215452Z-323-proof-quality-89ed90",
+            "r-20261211T215445Z-323-naming-5dd552",
+            "r-20261211T215428Z-323-generality-97da52",
+            "r-20261211T215448Z-323-documentation-455d19"
           ]
         }
       ]
