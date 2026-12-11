@@ -1,0 +1,101 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "No declarations, names, or notation are introduced \u2014 the diff is a single `rev` field change in `lake-manifest.json`. Nothing falls within the naming/notation angle.\n\nEPSILONERIDANI-VERDICT-75d5e18ab1f17b89017dc98e\n\n{\"verdict\": \"approve\", \"summary\": \"Dependency pin bump touching only lake-manifest.json; no declarations, names, or notation are introduced or renamed.\", \"findings\": []}",
+  "cost_usd": 0.113228,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 16749,
+    "cache_read_input_tokens": 3224,
+    "output_tokens": 277,
+    "output_tokens_details": {
+      "thinking_tokens": 123
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 16749
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 277,
+        "cache_read_input_tokens": 3224,
+        "cache_creation_input_tokens": 16749,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 16749,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 5.6,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "naming",
+  "run_id": "r-20261211T083230Z-316-naming-780707",
+  "started_at": "2026-12-11T08:32:30Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.11322825,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 16749,
+        "cache_read_input_tokens": 3224,
+        "output_tokens": 277,
+        "output_tokens_details": {
+          "thinking_tokens": 123
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 16749
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 277,
+            "cache_read_input_tokens": 3224,
+            "cache_creation_input_tokens": 16749,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 16749,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 5.6
+    }
+  ],
+  "prompt_sha256": "450dfaaa0b8b055870f03155c2e5fb7aae01c5270b313fd1b0517fbfec91a66f",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Dependency pin bump touching only lake-manifest.json; no declarations, names, or notation are introduced or renamed.",
+    "findings": []
+  }
+}
