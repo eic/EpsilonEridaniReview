@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Hadron/ElectromagneticFormFactor/Sachs.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "This PR passes on proof quality. It only drops `@[simp]` from `sachsMatrix_mulVec` and adds four `@[simp]` lemmas, one per entry of `sachsMatrix`.\n\n- **The four new lemmas** (Sachs.lean:115\u2013127) are each proved by `(rfl)`. That just unfolds the file's own `!![\u2026]` definition, the same pattern as `sachsMatrix_def` at Sachs.lean:111, and matches how Mathlib proves its own matrix-entry lemmas. No wrapper or coercion is involved.\n- **Removing the attribute breaks nothing.** The only two uses of `sachsMatrix_mulVec` are the `rw` at Sachs.lean:236 and the `simpa only` at Sachs.lean:247, and both name the lemma explicitly. A grep for `sachsMatrix` across `EpsilonEridani/` finds no other uses.\n- **The lemma's own proof is unchanged**: `fin_cases i <;> simp [...]` (Sachs.lean:135).\n\nEPSILONERIDANI-VERDICT-64fa546d8402fb70eb5a4627\n\n{\"verdict\":\"approve\",\"summary\":\"Removing `@[simp]` from `sachsMatrix_mulVec` breaks nothing: both uses (Sachs.lean:236 `rw`, Sachs.lean:247 `simpa only`) name it explicitly. The four new entry lemmas are `(rfl)` unfoldings of the file's own `!![\u2026]` definition, the same pattern as `sachsMatrix_def`, not defeq reliance across a wrapper.\",\"findings\":[]}",
+  "cost_usd": 0.130788,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 19739,
+    "cache_read_input_tokens": 32605,
+    "output_tokens": 1277,
+    "output_tokens_details": {
+      "thinking_tokens": 444
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 19739
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 711,
+        "cache_read_input_tokens": 18766,
+        "cache_creation_input_tokens": 4252,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4252,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 15.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261212T222904Z-340-proof-quality-a44078",
+  "started_at": "2026-12-12T22:29:04Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.130788,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 19739,
+        "cache_read_input_tokens": 32605,
+        "output_tokens": 1277,
+        "output_tokens_details": {
+          "thinking_tokens": 444
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 19739
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 711,
+            "cache_read_input_tokens": 18766,
+            "cache_creation_input_tokens": 4252,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4252,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 15.4
+    }
+  ],
+  "prompt_sha256": "3f232a56a25be6775842af36ed60093f67c66df9298c2925ab741148ba4effa2",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Removing `@[simp]` from `sachsMatrix_mulVec` breaks nothing: both uses (Sachs.lean:236 `rw`, Sachs.lean:247 `simpa only`) name it explicitly. The four new entry lemmas are `(rfl)` unfoldings of the file's own `!![\u2026]` definition, the same pattern as `sachsMatrix_def`, not defeq reliance across a wrapper.",
+    "findings": []
+  }
+}

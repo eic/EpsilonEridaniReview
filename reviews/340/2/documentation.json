@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Hadron/ElectromagneticFormFactor/Sachs.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "The four new entry lemmas have accurate docstrings. I checked them against `sachsMatrix := !![1, t / (4 * M ^ 2); 1, 1]` at `Sachs.lean:108`. The note added to `sachsMatrix_mulVec` is also accurate: Mathlib marks `Matrix.mulVec_fin_two` as `@[simp]` (`Mathlib/Topology/Compactification/OnePoint/ProjectiveLine.lean:43`), so simp rewrites the left-hand side before this lemma could apply. No docstring is stale or overclaims, and the PR adds no new files, so no module docstring is needed.\n\nEPSILONERIDANI-VERDICT-1e5c23dc3121b38eccc62879\n\n{\"verdict\": \"approve\", \"summary\": \"The four new `sachsMatrix` entry lemmas are documented accurately, and the new note on `sachsMatrix_mulVec` correctly explains why it is not a simp lemma (Mathlib's `@[simp] Matrix.mulVec_fin_two` rewrites the left-hand side first). No docstring becomes stale or overclaims.\", \"findings\": []}",
+  "cost_usd": 0.1064,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15292,
+    "cache_read_input_tokens": 31940,
+    "output_tokens": 1176,
+    "output_tokens_details": {
+      "thinking_tokens": 323
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 15292
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 511,
+        "cache_read_input_tokens": 18200,
+        "cache_creation_input_tokens": 371,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 371,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 13.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20261212T222903Z-340-documentation-c2ffa5",
+  "started_at": "2026-12-12T22:29:03Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.10640000000000001,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 15292,
+        "cache_read_input_tokens": 31940,
+        "output_tokens": 1176,
+        "output_tokens_details": {
+          "thinking_tokens": 323
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 15292
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 511,
+            "cache_read_input_tokens": 18200,
+            "cache_creation_input_tokens": 371,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 371,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 13.3
+    }
+  ],
+  "prompt_sha256": "5645e704301b503f09201a0f64c0e950aceea90da9c2eb6f7b0618575ad36d63",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The four new `sachsMatrix` entry lemmas are documented accurately, and the new note on `sachsMatrix_mulVec` correctly explains why it is not a simp lemma (Mathlib's `@[simp] Matrix.mulVec_fin_two` rewrites the left-hand side first). No docstring becomes stale or overclaims.",
+    "findings": []
+  }
+}

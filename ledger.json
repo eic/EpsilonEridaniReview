@@ -6,7 +6,7 @@
     "2026-12-09": 1.423989,
     "2026-12-10": 0.0,
     "2026-12-11": 3.332165,
-    "2026-12-12": 2.483054
+    "2026-12-12": 3.578357
   },
   "prs": {
     "280": {
@@ -11171,21 +11171,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Only the `@[simp]` attribute is removed from `sachsMatrix_mulVec` and its docstring updated; the statement is unchanged and still correctly encodes G_E = F\u2081 + t/(4M\u00b2)F\u2082 and G_M = F\u2081 + F\u2082. Both remaining uses (lines 220, 231) invoke the lemma explicitly, so no meaning is lost.",
+          "summary": "The four new `sachsMatrix` entry lemmas match the definition `!![1, t / (4 * M ^ 2); 1, 1]` exactly, and `sachsMatrix_mulVec` keeps its correct statement without `@[simp]`. Every remaining use calls it explicitly, so no meaning is lost.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214143Z-340-correctness-592d93",
-          "started_at": "2026-12-12T21:41:43Z",
-          "duration_s": 10.4,
+          "run_id": "r-20261212T222846Z-340-correctness-612ae7",
+          "started_at": "2026-12-12T22:28:46Z",
+          "duration_s": 10.2,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 12948,
-            "cache_read_input_tokens": 13454,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 16959,
+            "cache_read_input_tokens": 34061,
             "output_tokens": 900,
             "output_tokens_details": {
-              "thinking_tokens": 123
+              "thinking_tokens": 213
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11194,17 +11194,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 12948
+              "ephemeral_5m_input_tokens": 16959
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 544,
-                "cache_read_input_tokens": 10175,
-                "cache_creation_input_tokens": 6052,
+                "input_tokens": 2,
+                "output_tokens": 400,
+                "cache_read_input_tokens": 19891,
+                "cache_creation_input_tokens": 347,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6052,
+                  "ephemeral_5m_input_tokens": 347,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11213,10 +11213,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.085455,
+          "cost_usd": 0.109639,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11227,21 +11227,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff removes `@[simp]` from `sachsMatrix_mulVec` and rewrites its docstring to fix a simpNF lint failure. It adds no mathematics or adapted formalization, so no new credit is needed.",
+          "summary": "Routine simpNF lint repair: it adds four `rfl` entry lemmas for `sachsMatrix` and drops `@[simp]` from `sachsMatrix_mulVec`, drawing on no identifiable source. The file's existing References section already credits the underlying physics (Ernst\u2013Sachs\u2013Wali), so no new attribution is needed.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214153Z-340-attribution-1c05b8",
-          "started_at": "2026-12-12T21:41:53Z",
-          "duration_s": 3.9,
+          "run_id": "r-20261212T222856Z-340-attribution-e10ad0",
+          "started_at": "2026-12-12T22:28:56Z",
+          "duration_s": 6.2,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 6480,
-            "cache_read_input_tokens": 3279,
-            "output_tokens": 226,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 11916,
+            "cache_read_input_tokens": 13702,
+            "output_tokens": 492,
             "output_tokens_details": {
-              "thinking_tokens": 54
+              "thinking_tokens": 60
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11250,17 +11250,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 6480
+              "ephemeral_5m_input_tokens": 11916
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 226,
-                "cache_read_input_tokens": 3279,
-                "cache_creation_input_tokens": 6480,
+                "input_tokens": 4,
+                "output_tokens": 303,
+                "cache_read_input_tokens": 10423,
+                "cache_creation_input_tokens": 4772,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6480,
+                  "ephemeral_5m_input_tokens": 4772,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11269,10 +11269,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.037584,
+          "cost_usd": 0.072184,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11283,21 +11283,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This is a single-topic lint repair that drops `@simp` from the existing `sachsMatrix_mulVec` and adds no new mathematics. Reworking material already on `main` is in scope without a roadmap target.",
+          "summary": "Single-topic lint repair: removes `@[simp]` from the existing `sachsMatrix_mulVec` and adds `rfl` entry lemmas for the already-merged `sachsMatrix`, with no new mathematics. Reworking material already on `main` is in scope without a roadmap target.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214153Z-340-scope-6dfc57",
-          "started_at": "2026-12-12T21:41:53Z",
-          "duration_s": 5.3,
+          "run_id": "r-20261212T222856Z-340-scope-599335",
+          "started_at": "2026-12-12T22:28:56Z",
+          "duration_s": 6.9,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 7148,
-            "cache_read_input_tokens": 3279,
-            "output_tokens": 293,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 11822,
+            "cache_read_input_tokens": 14362,
+            "output_tokens": 520,
             "output_tokens_details": {
-              "thinking_tokens": 71
+              "thinking_tokens": 131
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11306,17 +11306,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 7148
+              "ephemeral_5m_input_tokens": 11822
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 293,
-                "cache_read_input_tokens": 3279,
-                "cache_creation_input_tokens": 7148,
+                "output_tokens": 347,
+                "cache_read_input_tokens": 11083,
+                "cache_creation_input_tokens": 4018,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 7148,
+                  "ephemeral_5m_input_tokens": 4018,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11325,10 +11325,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.042264,
+          "cost_usd": 0.072398,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11339,21 +11339,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only removes `@[simp]` from `sachsMatrix_mulVec` and updates its docstring, so it adds no new declarations, definitions or proofs that could duplicate existing material. Nothing in the reuse angle needs action.",
+          "summary": "The four new `sachsMatrix_apply_*` entry lemmas have no existing equivalent in EpsilonEridani or upstream: generic `Matrix.of_apply`/`cons_val_*` only fire after unfolding with `sachsMatrix_def`, so these lemmas add something the simp set lacked rather than duplicating it. The rest of the diff (dropping `@[simp]` from `sachsMatrix_mulVec` and rewriting its docstring) adds no new material.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214153Z-340-reuse-b52ada",
-          "started_at": "2026-12-12T21:41:53Z",
-          "duration_s": 6.4,
+          "run_id": "r-20261212T222856Z-340-reuse-22c881",
+          "started_at": "2026-12-12T22:28:56Z",
+          "duration_s": 20.0,
           "usage": {
             "input_tokens": 6,
-            "cache_creation_input_tokens": 11464,
-            "cache_read_input_tokens": 13744,
-            "output_tokens": 447,
+            "cache_creation_input_tokens": 24625,
+            "cache_read_input_tokens": 14412,
+            "output_tokens": 1823,
             "output_tokens_details": {
-              "thinking_tokens": 73
+              "thinking_tokens": 991
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11362,17 +11362,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 11464
+              "ephemeral_5m_input_tokens": 24625
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 4,
-                "output_tokens": 236,
-                "cache_read_input_tokens": 10465,
-                "cache_creation_input_tokens": 4278,
+                "output_tokens": 1441,
+                "cache_read_input_tokens": 11133,
+                "cache_creation_input_tokens": 16771,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4278,
+                  "ephemeral_5m_input_tokens": 16771,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11381,10 +11381,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.069033,
+          "cost_usd": 0.162491,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11395,21 +11395,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only drops `@[simp]` from `sachsMatrix_mulVec` and leaves every statement and hypothesis unchanged, so there is no generality issue. The theorem is already at its natural level.",
+          "summary": "The PR adds four `@[simp]` entry lemmas for `sachsMatrix` that hold for every `M` and `t` with no hypotheses, and it drops `@[simp]` from `sachsMatrix_mulVec` without changing its statement. No assumptions are unused or too strong, and no special case duplicates a general result.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214153Z-340-generality-1cb6ed",
-          "started_at": "2026-12-12T21:41:53Z",
-          "duration_s": 7.8,
+          "run_id": "r-20261212T222856Z-340-generality-3264ba",
+          "started_at": "2026-12-12T22:28:56Z",
+          "duration_s": 7.9,
           "usage": {
             "input_tokens": 6,
-            "cache_creation_input_tokens": 10892,
-            "cache_read_input_tokens": 12877,
-            "output_tokens": 569,
+            "cache_creation_input_tokens": 12442,
+            "cache_read_input_tokens": 13536,
+            "output_tokens": 552,
             "output_tokens_details": {
-              "thinking_tokens": 105
+              "thinking_tokens": 153
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11418,17 +11418,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 10892
+              "ephemeral_5m_input_tokens": 12442
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 4,
-                "output_tokens": 343,
-                "cache_read_input_tokens": 9598,
-                "cache_creation_input_tokens": 4573,
+                "output_tokens": 306,
+                "cache_read_input_tokens": 10257,
+                "cache_creation_input_tokens": 5464,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4573,
+                  "ephemeral_5m_input_tokens": 5464,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11437,10 +11437,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.068439,
+          "cost_usd": 0.075981,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11451,21 +11451,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR only drops the `@[simp]` attribute from `sachsMatrix_mulVec` and updates its docstring in place; it adds, moves and imports nothing, so there are no placement or import issues.",
+          "summary": "The four new `sachsMatrix_apply_*` entry lemmas sit right after `sachsMatrix_def`, next to the definition of `sachsMatrix` in the same file. `sachsMatrix_mulVec` stays in place with only its attribute and docstring changed, and no imports change, so there are no placement or import issues.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214157Z-340-placement-2c8323",
-          "started_at": "2026-12-12T21:41:57Z",
-          "duration_s": 4.3,
+          "run_id": "r-20261212T222856Z-340-placement-444a87",
+          "started_at": "2026-12-12T22:28:56Z",
+          "duration_s": 7.8,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 6907,
-            "cache_read_input_tokens": 3279,
-            "output_tokens": 296,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 11593,
+            "cache_read_input_tokens": 14125,
+            "output_tokens": 532,
             "output_tokens_details": {
-              "thinking_tokens": 108
+              "thinking_tokens": 70
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11474,17 +11474,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 6907
+              "ephemeral_5m_input_tokens": 11593
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 296,
-                "cache_read_input_tokens": 3279,
-                "cache_creation_input_tokens": 6907,
+                "output_tokens": 351,
+                "cache_read_input_tokens": 10846,
+                "cache_creation_input_tokens": 4026,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6907,
+                  "ephemeral_5m_input_tokens": 4026,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11493,10 +11493,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.041119,
+          "cost_usd": 0.071446,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11507,21 +11507,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only drops `@[simp]` from `sachsMatrix_mulVec` and edits its docstring; no names or notation are introduced or changed. The existing name accurately describes the `mulVec` equation and is consistent with adjacent `sachsMatrix_def` and `det_sachsMatrix`.",
+          "summary": "The four new entry lemmas `sachsMatrix_apply_{zero_zero,zero_one,one_zero,one_one}` use the standard `_apply` suffix, match the neighbouring `sachsMagnetic_apply`, and follow TauCeti precedent (`transSL_apply_zero_zero` etc.); the PR adds no notation and puts nothing in the wrong namespace.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214159Z-340-naming-8add96",
-          "started_at": "2026-12-12T21:41:59Z",
-          "duration_s": 7.8,
+          "run_id": "r-20261212T222902Z-340-naming-9ee19c",
+          "started_at": "2026-12-12T22:29:02Z",
+          "duration_s": 17.8,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 20436,
-            "cache_read_input_tokens": 22885,
-            "output_tokens": 574,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 25373,
+            "cache_read_input_tokens": 49358,
+            "output_tokens": 1656,
             "output_tokens_details": {
-              "thinking_tokens": 91
+              "thinking_tokens": 482
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11530,17 +11530,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 20436
+              "ephemeral_5m_input_tokens": 25373
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 348,
-                "cache_read_input_tokens": 19606,
-                "cache_creation_input_tokens": 4109,
+                "input_tokens": 2,
+                "output_tokens": 533,
+                "cache_read_input_tokens": 25787,
+                "cache_creation_input_tokens": 2865,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4109,
+                  "ephemeral_5m_input_tokens": 2865,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11549,10 +11549,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.118261,
+          "cost_usd": 0.169889,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11563,21 +11563,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only drops `@[simp]` from `sachsMatrix_mulVec` and documents why; both uses (Sachs.lean:220 `rw`, Sachs.lean:231 `simpa only`) name the lemma explicitly, so no proof relied on the attribute. The lemma's own proof is unchanged and uses short, robust automation.",
+          "summary": "Removing `@[simp]` from `sachsMatrix_mulVec` breaks nothing: both uses (Sachs.lean:236 `rw`, Sachs.lean:247 `simpa only`) name it explicitly. The four new entry lemmas are `(rfl)` unfoldings of the file's own `!![\u2026]` definition, the same pattern as `sachsMatrix_def`, not defeq reliance across a wrapper.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214201Z-340-proof-quality-4d6caa",
-          "started_at": "2026-12-12T21:42:01Z",
-          "duration_s": 10.4,
+          "run_id": "r-20261212T222904Z-340-proof-quality-a44078",
+          "started_at": "2026-12-12T22:29:04Z",
+          "duration_s": 15.4,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 12116,
-            "cache_read_input_tokens": 13137,
-            "output_tokens": 811,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 19739,
+            "cache_read_input_tokens": 32605,
+            "output_tokens": 1277,
             "output_tokens_details": {
-              "thinking_tokens": 157
+              "thinking_tokens": 444
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11586,17 +11586,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 12116
+              "ephemeral_5m_input_tokens": 19739
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 510,
-                "cache_read_input_tokens": 9858,
-                "cache_creation_input_tokens": 5537,
+                "input_tokens": 2,
+                "output_tokens": 711,
+                "cache_read_input_tokens": 18766,
+                "cache_creation_input_tokens": 4252,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5537,
+                  "ephemeral_5m_input_tokens": 4252,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11605,10 +11605,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.079451,
+          "cost_usd": 0.130788,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11619,21 +11619,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The updated `sachsMatrix_mulVec` docstring still describes the result accurately, and its new note correctly explains why the lemma is not `simp` (Mathlib's `@[simp] Matrix.mulVec_fin_two` rewrites the left-hand side first). No other docstring is made stale or inaccurate.",
+          "summary": "The four new `sachsMatrix` entry lemmas are documented accurately, and the new note on `sachsMatrix_mulVec` correctly explains why it is not a simp lemma (Mathlib's `@[simp] Matrix.mulVec_fin_two` rewrites the left-hand side first). No docstring becomes stale or overclaims.",
           "findings": [],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214200Z-340-documentation-c7d6f0",
-          "started_at": "2026-12-12T21:42:00Z",
-          "duration_s": 12.5,
+          "run_id": "r-20261212T222903Z-340-documentation-c2ffa5",
+          "started_at": "2026-12-12T22:29:03Z",
+          "duration_s": 13.3,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 8732,
-            "cache_read_input_tokens": 24772,
-            "output_tokens": 1074,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 15292,
+            "cache_read_input_tokens": 31940,
+            "output_tokens": 1176,
             "output_tokens_details": {
-              "thinking_tokens": 232
+              "thinking_tokens": 323
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11642,17 +11642,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 8732
+              "ephemeral_5m_input_tokens": 15292
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 507,
-                "cache_read_input_tokens": 11721,
-                "cache_creation_input_tokens": 290,
+                "output_tokens": 511,
+                "cache_read_input_tokens": 18200,
+                "cache_creation_input_tokens": 371,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 290,
+                  "ephemeral_5m_input_tokens": 371,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11661,10 +11661,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.070118,
+          "cost_usd": 0.1064,
           "cost_estimated": null,
-          "approved_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "approved_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -11674,30 +11674,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "Removing `@[simp]` from `sachsMatrix_mulVec` correctly fixes the simpNF violation, but simp now stops at `sachsMatrix M t i j` entries because `sachsMatrix` has no simp lemmas for its entries. Add those lemmas so the simp-normal form evaluates.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Particles/Hadron/ElectromagneticFormFactor/Sachs.lean",
-              "line": 111,
-              "issue": "With `@[simp]` gone from `sachsMatrix_mulVec`, simp uses `Matrix.mulVec_fin_two` to rewrite `sachsMatrix M t *\u1d65 v` into `![sachsMatrix M t 0 0 * _ + sachsMatrix M t 0 1 * _, ...]`. These entries are stuck: the only lemma about `sachsMatrix` is the non-simp `sachsMatrix_def`, so callers must unfold the definition.",
-              "fix": "Add `@[simp]` lemmas, each proved by `(rfl)`: `sachsMatrix_apply_zero_zero : sachsMatrix M t 0 0 = 1`, `sachsMatrix_apply_zero_one : sachsMatrix M t 0 1 = t / (4 * M ^ 2)`, `sachsMatrix_apply_one_zero : sachsMatrix M t 1 0 = 1`, `sachsMatrix_apply_one_one : sachsMatrix M t 1 1 = 1`. Simp then reduces the product to the unfolded `![F\u2081 t + t / (4 * M ^ 2) * F\u2082 t, F\u2081 t + F\u2082 t]`.",
-              "evidence": "upstream/mathlib/Mathlib/Topology/Compactification/OnePoint/ProjectiveLine.lean:43 `@[simp] lemma Matrix.mulVec_fin_two (m : Matrix (Fin 2) (Fin 2) R) (v : Fin 2 \u2192 R) : m *\u1d65 v = ![m 0 0 * v 0 + ...]`; grep for `sachsMatrix` in code/ finds only `sachsMatrix_def` (Sachs.lean:111, not simp) as an entry-level characterization."
-            }
-          ],
-          "reviewed_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
-          "reviewed_digest": "v1:509e796fea67c5554ec2c5d8bf3aa858e94a6cffd65dfb6bc6f1ee2ddeab3fe1",
+          "verdict": "approve",
+          "summary": "Removing `@[simp]` from `sachsMatrix_mulVec` fixes the simpNF violation. The new `@[simp]` entry lemmas let simp evaluate `sachsMatrix M t i j` without unfolding, which resolves the earlier finding.",
+          "findings": [],
+          "reviewed_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "reviewed_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261212T214153Z-340-api-design-fcf068",
-          "started_at": "2026-12-12T21:41:53Z",
-          "duration_s": 31.7,
+          "run_id": "r-20261212T222836Z-340-api-design-74db28",
+          "started_at": "2026-12-12T22:28:36Z",
+          "duration_s": 10.1,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 26809,
-            "cache_read_input_tokens": 69157,
-            "output_tokens": 3091,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 20900,
+            "cache_read_input_tokens": 14815,
+            "output_tokens": 830,
             "output_tokens_details": {
-              "thinking_tokens": 1116
+              "thinking_tokens": 357
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -11706,17 +11698,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 26809
+              "ephemeral_5m_input_tokens": 20900
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 1925,
-                "cache_read_input_tokens": 29489,
-                "cache_creation_input_tokens": 599,
+                "input_tokens": 4,
+                "output_tokens": 686,
+                "cache_read_input_tokens": 11536,
+                "cache_creation_input_tokens": 12643,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 599,
+                  "ephemeral_5m_input_tokens": 12643,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -11725,7 +11717,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.209736,
+          "cost_usd": 0.124087,
           "cost_estimated": null,
           "thread": {
             "comment_id": 4900779782,
@@ -11733,11 +11725,14 @@
             "path": "EpsilonEridani/Particles/Hadron/ElectromagneticFormFactor/Sachs.lean",
             "published_run_id": "r-20261212T214153Z-340-api-design-fcf068"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "approved_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 7660447653,
-      "published_head_sha": "6fdcf643b666933567b974dd2b9d94fa2cfea3a0",
+      "published_head_sha": "c16c4195419285217aa420310e2222f78895f324",
       "rounds": [
         {
           "round": 1,
@@ -11796,6 +11791,65 @@
             "r-20261212T214201Z-340-proof-quality-4d6caa",
             "r-20261212T214200Z-340-documentation-c7d6f0",
             "r-20261212T214153Z-340-api-design-fcf068"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-12T22:29:20.522441+00:00",
+          "mode": "commit",
+          "ran": [
+            "api-design",
+            "correctness",
+            "attribution",
+            "scope",
+            "placement",
+            "generality",
+            "reuse",
+            "documentation",
+            "proof-quality",
+            "naming"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.095303,
+          "tokens": {
+            "input_tokens": 64,
+            "cached_input_tokens": 0,
+            "output_tokens": 9758,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "c16c4195419285217aa420310e2222f78895f324",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "150106e35e5a3532dfb2d84fe7f7956e790127f5",
+          "merge_base_sha": "150106e35e5a3532dfb2d84fe7f7956e790127f5",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "c71e4c062d340ec01cb19121e73d6b6e682e4242ebfa632ddb6c2aef17ee7003",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:5e827f1cf8dd40ea58d7f8c0d71327c6f66e0c75e9c9f1e9c89a4a824bdb6f21",
+          "carried": [],
+          "run_ids": [
+            "r-20261212T222836Z-340-api-design-74db28",
+            "r-20261212T222846Z-340-correctness-612ae7",
+            "r-20261212T222856Z-340-attribution-e10ad0",
+            "r-20261212T222856Z-340-scope-599335",
+            "r-20261212T222856Z-340-placement-444a87",
+            "r-20261212T222856Z-340-generality-3264ba",
+            "r-20261212T222856Z-340-reuse-22c881",
+            "r-20261212T222903Z-340-documentation-c2ffa5",
+            "r-20261212T222904Z-340-proof-quality-a44078",
+            "r-20261212T222902Z-340-naming-9ee19c"
           ]
         }
       ]
