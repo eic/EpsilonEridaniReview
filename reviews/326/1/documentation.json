@@ -1,0 +1,101 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "Dependabot SHA-pin bump across three workflow files; no Lean sources, module docstrings, or declarations touched. The surrounding pin-rationale comments remain accurate after the bump.\n\nEPSILONERIDANI-VERDICT-0740dbc95217a75222c9fe78\n\n```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"The diff only advances three pinned EpsilonEridaniReview workflow SHAs; no Lean files, module docstrings, or public declarations are added or changed. The adjacent comments explaining why the pins exist stay correct.\",\n  \"findings\": []\n}\n```",
+  "cost_usd": 0.080474,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11524,
+    "cache_read_input_tokens": 3279,
+    "output_tokens": 272,
+    "output_tokens_details": {
+      "thinking_tokens": 66
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 11524
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 272,
+        "cache_read_input_tokens": 3279,
+        "cache_creation_input_tokens": 11524,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 11524,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 5.8,
+  "provider": "claude",
+  "model": "claude-opus-5",
+  "rubric": "documentation",
+  "run_id": "r-20261212T060847Z-326-documentation-30e5ea",
+  "started_at": "2026-12-12T06:08:47Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.08047449999999999,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11524,
+        "cache_read_input_tokens": 3279,
+        "output_tokens": 272,
+        "output_tokens_details": {
+          "thinking_tokens": 66
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 11524
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 272,
+            "cache_read_input_tokens": 3279,
+            "cache_creation_input_tokens": 11524,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 11524,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5",
+      "secs": 5.8
+    }
+  ],
+  "prompt_sha256": "b61ddd65326e1ece037a0a1a093f16d2e3ca224f1ede7c59fd6e6671f0a95380",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The diff only advances three pinned EpsilonEridaniReview workflow SHAs; no Lean files, module docstrings, or public declarations are added or changed. The adjacent comments explaining why the pins exist stay correct.",
+    "findings": []
+  }
+}

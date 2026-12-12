@@ -5,7 +5,8 @@
     "2026-12-08": 17.886143,
     "2026-12-09": 1.423989,
     "2026-12-10": 0.0,
-    "2026-12-11": 3.332165
+    "2026-12-11": 3.332165,
+    "2026-12-12": 0.916979
   },
   "prs": {
     "280": {
@@ -9924,6 +9925,623 @@
             "r-20261211T215445Z-323-naming-5dd552",
             "r-20261211T215428Z-323-generality-97da52",
             "r-20261211T215448Z-323-documentation-455d19"
+          ]
+        }
+      ]
+    },
+    "326": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Pin-bump-only PR: three reusable-workflow SHAs updated, no Lean content. Nothing falls under the correctness and faithfulness angle.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060832Z-326-correctness-3b31f3",
+          "started_at": "2026-12-12T06:08:32Z",
+          "duration_s": 10.2,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12619,
+            "cache_read_input_tokens": 18497,
+            "output_tokens": 565,
+            "output_tokens_details": {
+              "thinking_tokens": 120
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12619
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 269,
+                "cache_read_input_tokens": 15218,
+                "cache_creation_input_tokens": 680,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 680,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.102262,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Dependabot bump of three pinned EpsilonEridaniReview reusable-workflow SHAs; no Lean source, declarations, or exposure attributes are modified. Nothing falls within the public-API angle.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060842Z-326-api-design-9bdd46",
+          "started_at": "2026-12-12T06:08:42Z",
+          "duration_s": 4.6,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 12196,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 236,
+            "output_tokens_details": {
+              "thinking_tokens": 29
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12196
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 236,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 12196,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 12196,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.083775,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Dependabot-style bump of three EpsilonEridaniReview workflow pins; no Lean content and no mathematical statements are touched, so the generality angle has nothing to assess.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060842Z-326-generality-0d8895",
+          "started_at": "2026-12-12T06:08:42Z",
+          "duration_s": 4.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11357,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 218,
+            "output_tokens_details": {
+              "thinking_tokens": 42
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11357
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 218,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 11357,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11357,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.078081,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Automated dependency bump of three EpsilonEridaniReview reusable-workflow commit pins; no mathematical or formalization content that could draw on an uncredited source.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060842Z-326-attribution-189d6e",
+          "started_at": "2026-12-12T06:08:42Z",
+          "duration_s": 4.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11519,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 256,
+            "output_tokens_details": {
+              "thinking_tokens": 73
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11519
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 256,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 11519,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11519,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.080043,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Dependabot bump of three pinned EpsilonEridaniReview reusable-workflow SHAs; no Lean declarations, definitions, or proofs are added or modified, so there is no material for duplication against Mathlib/Physlib/TauCeti/EpsilonEridani.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060842Z-326-reuse-6be331",
+          "started_at": "2026-12-12T06:08:42Z",
+          "duration_s": 6.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 12223,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 326,
+            "output_tokens_details": {
+              "thinking_tokens": 107
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12223
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 326,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 12223,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 12223,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.086193,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The diff only bumps three EpsilonEridaniReview reusable-workflow commit pins in .github/workflows/; no Lean declarations, names, or notation are introduced or changed.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060847Z-326-naming-e980f5",
+          "started_at": "2026-12-12T06:08:47Z",
+          "duration_s": 4.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 21363,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 237,
+            "output_tokens_details": {
+              "thinking_tokens": 57
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 21363
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 237,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 21363,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 21363,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.141093,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Dependabot bump of three pinned EpsilonEridaniReview reusable-workflow SHAs in .github/workflows; no Lean files, declarations, or imports are changed, so the placement/imports angle has nothing to flag.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060847Z-326-placement-76872f",
+          "started_at": "2026-12-12T06:08:47Z",
+          "duration_s": 5.0,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11943,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 262,
+            "output_tokens_details": {
+              "thinking_tokens": 82
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11943
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 262,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 11943,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11943,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.082843,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "Dependabot bump of three EpsilonEridaniReview reusable-workflow pins to one common SHA; no Lean or mathematical content, so the roadmap test does not apply. All three pins in the checkout are consistently updated, making this a single coherent unit.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060842Z-326-scope-bc6a52",
+          "started_at": "2026-12-12T06:08:42Z",
+          "duration_s": 10.3,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12701,
+            "cache_read_input_tokens": 18742,
+            "output_tokens": 546,
+            "output_tokens_details": {
+              "thinking_tokens": 177
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12701
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 311,
+                "cache_read_input_tokens": 15463,
+                "cache_creation_input_tokens": 517,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 517,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.102422,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The diff only advances three pinned EpsilonEridaniReview workflow SHAs; no Lean files, module docstrings, or public declarations are added or changed. The adjacent comments explaining why the pins exist stay correct.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060847Z-326-documentation-30e5ea",
+          "started_at": "2026-12-12T06:08:47Z",
+          "duration_s": 5.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11524,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 272,
+            "output_tokens_details": {
+              "thinking_tokens": 66
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11524
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 272,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 11524,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11524,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.080474,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5",
+          "verdict": "approve",
+          "summary": "The PR only bumps three pinned EpsilonEridaniReview workflow SHAs in .github/workflows/; it contains no Lean code or proofs, so the proof-quality angle has nothing to judge.",
+          "findings": [],
+          "reviewed_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "reviewed_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261212T060849Z-326-proof-quality-bea667",
+          "started_at": "2026-12-12T06:08:49Z",
+          "duration_s": 4.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11615,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 222,
+            "output_tokens_details": {
+              "thinking_tokens": 51
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11615
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 222,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 11615,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11615,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.079793,
+          "cost_estimated": null,
+          "approved_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "approved_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7646024454,
+      "published_head_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-12T06:08:53.833928+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "api-design",
+            "generality",
+            "attribution",
+            "reuse",
+            "naming",
+            "placement",
+            "scope",
+            "documentation",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 0.916979,
+          "tokens": {
+            "input_tokens": 24,
+            "cached_input_tokens": 0,
+            "output_tokens": 3140,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "bb78c23f3775",
+          "halted_at": null,
+          "head_sha": "bc29498314e75e19ad392b87905bf96016a5c043",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "35ee5b968dde394a0904363564c3db64bfe09179",
+          "merge_base_sha": "35ee5b968dde394a0904363564c3db64bfe09179",
+          "rubrics_sha": "1a79533ce6c63c91f3d90a68ed9a134df60c759e",
+          "diff_sha256": "1362be161af1bd029f943a9351b564d1e147d40aef31d0c52c141cb1f5cd00ce",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:02fdbbee11dcc7eff25f6dc18541ee5f61c0989824195c0a51c567ed64d6a341",
+          "carried": [],
+          "run_ids": [
+            "r-20261212T060832Z-326-correctness-3b31f3",
+            "r-20261212T060842Z-326-api-design-9bdd46",
+            "r-20261212T060842Z-326-generality-0d8895",
+            "r-20261212T060842Z-326-attribution-189d6e",
+            "r-20261212T060842Z-326-reuse-6be331",
+            "r-20261212T060847Z-326-naming-e980f5",
+            "r-20261212T060847Z-326-placement-76872f",
+            "r-20261212T060842Z-326-scope-bc6a52",
+            "r-20261212T060847Z-326-documentation-30e5ea",
+            "r-20261212T060849Z-326-proof-quality-bea667"
           ]
         }
       ]
