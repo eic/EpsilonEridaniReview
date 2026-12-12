@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Hadron/ElectromagneticFormFactor/Sachs.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "I'm approving from the naming angle. The PR introduces no new names or notation. It only removes `@[simp]` from `sachsMatrix_mulVec` and updates its docstring.\n\nThe existing name still matches what the lemma states. It is an equation about `sachsMatrix M t *\u1d65 \u2026`, read from the left-hand side, so `sachsMatrix_mulVec` is the standard upstream form. It also fits the neighbouring names in the same file: `sachsMatrix_def` and `det_sachsMatrix`.\n\nEPSILONERIDANI-VERDICT-cfa40a3052c5e24d17991f5a\n\n{\"verdict\": \"approve\", \"summary\": \"The diff only drops `@[simp]` from `sachsMatrix_mulVec` and edits its docstring; no names or notation are introduced or changed. The existing name accurately describes the `mulVec` equation and is consistent with adjacent `sachsMatrix_def` and `det_sachsMatrix`.\", \"findings\": []}",
+  "cost_usd": 0.118261,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20436,
+    "cache_read_input_tokens": 22885,
+    "output_tokens": 574,
+    "output_tokens_details": {
+      "thinking_tokens": 91
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 20436
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 348,
+        "cache_read_input_tokens": 19606,
+        "cache_creation_input_tokens": 4109,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4109,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261212T214159Z-340-naming-8add96",
+  "started_at": "2026-12-12T21:41:59Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.11826100000000002,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 20436,
+        "cache_read_input_tokens": 22885,
+        "output_tokens": 574,
+        "output_tokens_details": {
+          "thinking_tokens": 91
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 20436
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 348,
+            "cache_read_input_tokens": 19606,
+            "cache_creation_input_tokens": 4109,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4109,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 7.8
+    }
+  ],
+  "prompt_sha256": "c3bf669cb800735e9eef4514d128cecb12ba1435971475144c082d94d0704205",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The diff only drops `@[simp]` from `sachsMatrix_mulVec` and edits its docstring; no names or notation are introduced or changed. The existing name accurately describes the `mulVec` equation and is consistent with adjacent `sachsMatrix_def` and `det_sachsMatrix`.",
+    "findings": []
+  }
+}
