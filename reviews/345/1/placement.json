@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/scripts/pr_status/test_readiness.py",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "From the placement-and-imports angle, this PR passes: I approve it.\n\n- **Placement:** All the changes are in the existing `scripts/pr_status/test_readiness.py`, the test file for the readiness code they exercise. The new constant, the change to the `board()` helper and the new test sit next to the fixtures and tests they belong with. No files were added, moved or renamed.\n- **Imports:** None were added or changed. The file still imports only `copy`, `json`, `unittest`, `types`, `unittest.mock` and `readiness`.\n\nEPSILONERIDANI-VERDICT-91e643bc2e6ec0e4f57f3cea\n\n{\"verdict\": \"approve\", \"summary\": \"Test-only change confined to the existing readiness test module: fixtures and the new test sit beside the code they exercise, and no imports or files are added, moved, or removed.\", \"findings\": []}",
+  "cost_usd": 0.049771,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7536,
+    "cache_read_input_tokens": 13774,
+    "output_tokens": 466,
+    "output_tokens_details": {
+      "thinking_tokens": 53
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 7536
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 290,
+        "cache_read_input_tokens": 10495,
+        "cache_creation_input_tokens": 320,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 320,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261213T192121Z-345-placement-8af45b",
+  "started_at": "2026-12-13T19:21:21Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.049770800000000004,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 7536,
+        "cache_read_input_tokens": 13774,
+        "output_tokens": 466,
+        "output_tokens_details": {
+          "thinking_tokens": 53
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 7536
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 290,
+            "cache_read_input_tokens": 10495,
+            "cache_creation_input_tokens": 320,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 320,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 7.2
+    }
+  ],
+  "prompt_sha256": "94591a33a952e005f4e41b080befdad6044652aa37a39109d2e1cb0a1060ad3d",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Test-only change confined to the existing readiness test module: fixtures and the new test sit beside the code they exercise, and no imports or files are added, moved, or removed.",
+    "findings": []
+  }
+}

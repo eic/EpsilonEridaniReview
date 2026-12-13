@@ -6,7 +6,8 @@
     "2026-12-09": 1.423989,
     "2026-12-10": 0.0,
     "2026-12-11": 3.332165,
-    "2026-12-12": 3.578357
+    "2026-12-12": 3.578357,
+    "2026-12-13": 0.593398
   },
   "prs": {
     "280": {
@@ -11850,6 +11851,633 @@
             "r-20261212T222903Z-340-documentation-c2ffa5",
             "r-20261212T222904Z-340-proof-quality-a44078",
             "r-20261212T222902Z-340-naming-9ee19c"
+          ]
+        }
+      ]
+    },
+    "345": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only changes a Python test file and adds no Lean definitions or theorems; the new fixtures and the low-effort negative test match the stated accepted-reviewer gate. I could not check the gate code or the accepted-reviewer list, which are in the pinned runner and not in this checkout, but nothing here falls in the correctness angle.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192103Z-345-correctness-4e857a",
+          "started_at": "2026-12-13T19:21:03Z",
+          "duration_s": 14.1,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 18188,
+            "cache_read_input_tokens": 32651,
+            "output_tokens": 1134,
+            "output_tokens_details": {
+              "thinking_tokens": 338
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 18188
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 772,
+                "cache_read_input_tokens": 18891,
+                "cache_creation_input_tokens": 2576,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2576,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.120182,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only edits Python test fixtures in `scripts/pr_status/test_readiness.py`, so the Lean public API is unchanged. Nothing in the public-API rubric applies.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192117Z-345-api-design-73b417",
+          "started_at": "2026-12-13T19:21:17Z",
+          "duration_s": 4.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 7464,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 268,
+            "output_tokens_details": {
+              "thinking_tokens": 68
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7464
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 268,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 7464,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 7464,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.043344,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This test-only fixture update draws on no external source, so no credit is needed in the file. The description names the upstream change it adapts to (#326, EpsilonEridaniReview#32).",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192117Z-345-attribution-abd8e8",
+          "started_at": "2026-12-13T19:21:17Z",
+          "duration_s": 5.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6787,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 334,
+            "output_tokens_details": {
+              "thinking_tokens": 96
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6787
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 334,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 6787,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6787,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.041279,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only fixes the readiness test fixtures in scripts/pr_status so they work with the accepted-reviewer gate from the bumped review pin; it adds no new mathematics and is a single topic, so roadmap fit is not in question.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192117Z-345-scope-3bd24d",
+          "started_at": "2026-12-13T19:21:17Z",
+          "duration_s": 6.0,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 7786,
+            "cache_read_input_tokens": 14009,
+            "output_tokens": 422,
+            "output_tokens_details": {
+              "thinking_tokens": 38
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7786
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 251,
+                "cache_read_input_tokens": 10730,
+                "cache_creation_input_tokens": 335,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 335,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.050188,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Test-only change to scripts/pr_status/test_readiness.py; no Lean declarations, and the new JUDGE fixture duplicates nothing existing in scripts/. The new test reuses board() and readiness.engine().DEFAULT_RUBRICS rather than building parallel scaffolding.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192117Z-345-reuse-76962b",
+          "started_at": "2026-12-13T19:21:17Z",
+          "duration_s": 7.5,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 8046,
+            "cache_read_input_tokens": 14050,
+            "output_tokens": 500,
+            "output_tokens_details": {
+              "thinking_tokens": 102
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 8046
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 322,
+                "cache_read_input_tokens": 10771,
+                "cache_creation_input_tokens": 554,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 554,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.053056,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only changes Python test fixtures in `scripts/pr_status/test_readiness.py` and adds no Lean declarations, assumptions or API, so the generality angle has nothing to flag.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192117Z-345-generality-ebe69b",
+          "started_at": "2026-12-13T19:21:17Z",
+          "duration_s": 8.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 7560,
+            "cache_read_input_tokens": 13183,
+            "output_tokens": 570,
+            "output_tokens_details": {
+              "thinking_tokens": 264
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7560
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 211,
+                "cache_read_input_tokens": 9904,
+                "cache_creation_input_tokens": 935,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 935,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.051853,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a test-only Python change, with no Lean declarations, namespaces or notation to judge for naming. The new test and constant names match the existing patterns in `scripts/pr_status/test_readiness.py`.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192122Z-345-naming-c9b29c",
+          "started_at": "2026-12-13T19:21:22Z",
+          "duration_s": 5.6,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 16631,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 392,
+            "output_tokens_details": {
+              "thinking_tokens": 142
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16631
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 392,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 16631,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 16631,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.091659,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Test-only change confined to the existing readiness test module: fixtures and the new test sit beside the code they exercise, and no imports or files are added, moved, or removed.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192121Z-345-placement-8af45b",
+          "started_at": "2026-12-13T19:21:21Z",
+          "duration_s": 7.2,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 7536,
+            "cache_read_input_tokens": 13774,
+            "output_tokens": 466,
+            "output_tokens_details": {
+              "thinking_tokens": 53
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7536
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 290,
+                "cache_read_input_tokens": 10495,
+                "cache_creation_input_tokens": 320,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 320,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.049771,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This test-only Python change to scripts/pr_status/test_readiness.py contains no Lean proofs, so there is nothing to assess from the proof-quality angle.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192124Z-345-proof-quality-c43164",
+          "started_at": "2026-12-13T19:21:24Z",
+          "duration_s": 4.1,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6884,
+            "cache_read_input_tokens": 3279,
+            "output_tokens": 233,
+            "output_tokens_details": {
+              "thinking_tokens": 54
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6884
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 233,
+                "cache_read_input_tokens": 3279,
+                "cache_creation_input_tokens": 6884,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6884,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.039744,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Test-only change to scripts/pr_status/test_readiness.py; the new JUDGE constant has an accurate comment and the new test's name states the behaviour it checks. Nothing in the documentation is missing, overclaimed or stale.",
+          "findings": [],
+          "reviewed_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "reviewed_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261213T192123Z-345-documentation-c6eeba",
+          "started_at": "2026-12-13T19:21:23Z",
+          "duration_s": 8.9,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 7615,
+            "cache_read_input_tokens": 13353,
+            "output_tokens": 578,
+            "output_tokens_details": {
+              "thinking_tokens": 178
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7615
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 334,
+                "cache_read_input_tokens": 10074,
+                "cache_creation_input_tokens": 820,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 820,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.052322,
+          "cost_estimated": null,
+          "approved_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "approved_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7678648389,
+      "published_head_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-13T19:21:32.489029+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "api-design",
+            "attribution",
+            "scope",
+            "reuse",
+            "generality",
+            "naming",
+            "placement",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 0.593398,
+          "tokens": {
+            "input_tokens": 36,
+            "cached_input_tokens": 0,
+            "output_tokens": 4897,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "c5d8a65a40e66ee0e841adbc280ab8b50b3141ea",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "b49f651eaddd603d0ad9e600d5f443e0bf871994",
+          "merge_base_sha": "b49f651eaddd603d0ad9e600d5f443e0bf871994",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "81e67352f35cbf39a5247b621d22f5a369a97036a10c5239c538e051fa13bca9",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:689fa73ecf1e2c8d77b05a046a6a4c9558f67fc6b6da7f94e81b046c89de6587",
+          "carried": [],
+          "run_ids": [
+            "r-20261213T192103Z-345-correctness-4e857a",
+            "r-20261213T192117Z-345-api-design-73b417",
+            "r-20261213T192117Z-345-attribution-abd8e8",
+            "r-20261213T192117Z-345-scope-3bd24d",
+            "r-20261213T192117Z-345-reuse-76962b",
+            "r-20261213T192117Z-345-generality-ebe69b",
+            "r-20261213T192122Z-345-naming-c9b29c",
+            "r-20261213T192121Z-345-placement-8af45b",
+            "r-20261213T192124Z-345-proof-quality-c43164",
+            "r-20261213T192123Z-345-documentation-c6eeba"
           ]
         }
       ]
