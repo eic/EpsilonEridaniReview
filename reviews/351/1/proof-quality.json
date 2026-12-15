@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR only changes the Physlib revision in `lake-manifest.json`. It adds or changes no proofs, so there is nothing for the proof-quality angle to review. CI confirms the build passes at the new pin.\n\nEPSILONERIDANI-VERDICT-4d290035499522a21d5c895c\n\n{\"verdict\": \"approve\", \"summary\": \"This PR only bumps the Physlib pin in lake-manifest.json and changes no proofs, so it raises no proof-quality concerns.\", \"findings\": []}",
+  "cost_usd": 0.034943,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6024,
+    "cache_read_input_tokens": 3277,
+    "output_tokens": 208,
+    "output_tokens_details": {
+      "thinking_tokens": 38
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 6024
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 208,
+        "cache_read_input_tokens": 3277,
+        "cache_creation_input_tokens": 6024,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6024,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 3.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261215T132641Z-351-proof-quality-3efc0d",
+  "started_at": "2026-12-15T13:26:41Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.0349434,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6024,
+        "cache_read_input_tokens": 3277,
+        "output_tokens": 208,
+        "output_tokens_details": {
+          "thinking_tokens": 38
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 6024
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 208,
+            "cache_read_input_tokens": 3277,
+            "cache_creation_input_tokens": 6024,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6024,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 3.9
+    }
+  ],
+  "prompt_sha256": "11bcb9a2307986f3c35926fc36cbe444c5789743a229acf93eecccb10f859192",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This PR only bumps the Physlib pin in lake-manifest.json and changes no proofs, so it raises no proof-quality concerns.",
+    "findings": []
+  }
+}
