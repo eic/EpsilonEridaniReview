@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Hadron/GravitationalFormFactors/Kinematics.lean",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/Physlib",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "The diff only moves Physlib's pin in `lake-manifest.json`. It adds or changes no definition or theorem in EpsilonEridani, so there is nothing new to check for faithfulness.\n\nI also checked whether the bump could change what existing theorems mean:\n- **What depends on Physlib:** only two EpsilonEridani files import it: `Particles/Hadron/GravitationalFormFactors/Kinematics.lean` (from `Physlib.Relativity.Causality.TimeLike`) and `Particles/Nuclei/Density/Basic.lean` (from `Physlib.SpaceAndTime.Space.Integrals.Basic`).\n- **Lemmas `Kinematics.lean` uses:** in the vendored Physlib checkout, `timeLike_iff_norm_sq_pos` (TimeLike.lean:34) still says a vector is timelike exactly when \u27eap, p\u27eb\u2098 > 0. `minkowskiProduct_self_neg_of_timeLike_orthogonal` (TimeLike.lean:106) still says that a nonzero vector orthogonal to a timelike vector has negative Minkowski square. Both fit the mostly-minus sign convention that `Kinematics.lean` assumes, so its statements keep their meaning.\n- **Limit of the check:** I could not compare against the old Physlib pin, and I did not open the `Density/Basic.lean` import.\n\nEPSILONERIDANI-VERDICT-dd781553a56daf90269f6afe\n\n{\"verdict\": \"approve\", \"summary\": \"This is a pin-only Physlib bump that adds or changes no statements. The Physlib lemmas EpsilonEridani uses from `TimeLike.lean` keep the sign convention that `Kinematics.lean` assumes.\", \"findings\": []}",
+  "cost_usd": 0.08715,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10515,
+    "cache_read_input_tokens": 33816,
+    "output_tokens": 1389,
+    "output_tokens_details": {
+      "thinking_tokens": 247
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 10515
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 637,
+        "cache_read_input_tokens": 10636,
+        "cache_creation_input_tokens": 3189,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3189,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 19.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261217T211330Z-382-correctness-3411b0",
+  "started_at": "2026-12-17T21:13:30Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.08715020000000001,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 10515,
+        "cache_read_input_tokens": 33816,
+        "output_tokens": 1389,
+        "output_tokens_details": {
+          "thinking_tokens": 247
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 10515
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 637,
+            "cache_read_input_tokens": 10636,
+            "cache_creation_input_tokens": 3189,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3189,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 19.0
+    }
+  ],
+  "prompt_sha256": "ead93dd14ed7f41dd5753cc11b8c62a9fb1f53a2e05f0b031b885a55f76a10fc",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This is a pin-only Physlib bump that adds or changes no statements. The Physlib lemmas EpsilonEridani uses from `TimeLike.lean` keep the sign convention that `Kinematics.lean` assumes.",
+    "findings": []
+  }
+}
