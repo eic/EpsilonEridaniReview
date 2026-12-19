@@ -13,7 +13,7 @@
     "2026-12-16": 0.954325,
     "2026-12-17": 0.47538,
     "2026-12-18": 0.431145,
-    "2026-12-19": 0.759431
+    "2026-12-19": 6.670815
   },
   "prs": {
     "280": {
@@ -16890,6 +16890,701 @@
             "r-20261219T171219Z-450-proof-quality-a0e079",
             "r-20261219T171218Z-450-naming-ea7a2a",
             "r-20261219T171219Z-450-documentation-1132aa"
+          ]
+        }
+      ]
+    },
+    "446": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The bump's Lean edits are mechanical renames, proof-only rewrites, or local lemmas replaced by upstream ones; no surviving definition or theorem changes meaning. The one widening of a hypothesis (dropping `CompleteSpace E` from the Good\u2013Walker identity) still gives a true statement.",
+          "findings": [],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180131Z-446-correctness-212e6a",
+          "started_at": "2026-12-19T18:01:31Z",
+          "duration_s": 45.7,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 87611,
+            "cache_read_input_tokens": 246484,
+            "output_tokens": 3773,
+            "output_tokens_details": {
+              "thinking_tokens": 1969
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 87611
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 1597,
+                "cache_read_input_tokens": 84712,
+                "cache_creation_input_tokens": 6209,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6209,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.562852,
+          "cost_estimated": null,
+          "approved_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "approved_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Dependency bump with migration edits only; every local declaration removed in favour of an upstream one has its Tau Ceti or Mathlib replacement named in the updated docstrings and module notes. No new external material needs credit.",
+          "findings": [],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180216Z-446-attribution-327fc7",
+          "started_at": "2026-12-19T18:02:16Z",
+          "duration_s": 17.2,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 76955,
+            "cache_read_input_tokens": 156386,
+            "output_tokens": 1579,
+            "output_tokens_details": {
+              "thinking_tokens": 591
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 76955
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 608,
+                "cache_read_input_tokens": 76966,
+                "cache_creation_input_tokens": 3299,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3299,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.447656,
+          "cost_estimated": null,
+          "approved_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "approved_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a single-topic dependency bump whose source edits only adapt existing code to upstream renames and remove declarations now provided by Mathlib/TauCeti; it adds no new mathematical content, so it needs no roadmap claim.",
+          "findings": [],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180216Z-446-scope-f27039",
+          "started_at": "2026-12-19T18:02:16Z",
+          "duration_s": 21.1,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 77224,
+            "cache_read_input_tokens": 157762,
+            "output_tokens": 1799,
+            "output_tokens_details": {
+              "thinking_tokens": 685
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 77224
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 861,
+                "cache_read_input_tokens": 77674,
+                "cache_creation_input_tokens": 2860,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2860,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.453676,
+          "cost_estimated": null,
+          "approved_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "approved_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This dependency bump adds no new material: local declarations now provided upstream are deleted and their uses retargeted, and the `CompleteSpace` assumption is dropped from the Good\u2013Walker identity; no statement is left too narrow or too general.",
+          "findings": [],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180216Z-446-generality-3b5ec2",
+          "started_at": "2026-12-19T18:02:16Z",
+          "duration_s": 26.1,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 76567,
+            "cache_read_input_tokens": 311060,
+            "output_tokens": 2335,
+            "output_tokens_details": {
+              "thinking_tokens": 912
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 76567
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 846,
+                "cache_read_input_tokens": 77950,
+                "cache_creation_input_tokens": 1927,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1927,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.491787,
+          "cost_estimated": null,
+          "approved_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "approved_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The PR correctly deletes local copies of material that is now upstream, but leaves behind `skewAdjoint.negISMulEquiv_apply`, an unused wrapper around Tau Ceti's `skewAdjoint.coe_negISMulEquiv_apply` and Mathlib's `skewAdjoint.negISMul_apply_coe`. I could not check the other upstream replacements, because the TauCeti and Mathlib checkouts I was given are at the old pins.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Mathematics/LinearAlgebra/Complex/SkewAdjoint.lean",
+              "line": 48,
+              "issue": "`skewAdjoint.negISMulEquiv_apply` is a leftover wrapper around Tau Ceti's `skewAdjoint.negISMulEquiv`. Its proof is just `Subtype.ext` applied to Tau Ceti's `@[simp] skewAdjoint.coe_negISMulEquiv_apply` followed by Mathlib's `skewAdjoint.negISMul_apply_coe`, and nothing in EpsilonEridani uses it.",
+              "fix": "Delete the lemma and its 'Main results' bullet. Where needed, use `skewAdjoint.coe_negISMulEquiv_apply` (`(negISMulEquiv a : A) = -I \u2022 (a : A)`), which simp already applies.",
+              "evidence": "upstream/TauCeti/TauCeti/LinearAlgebra/Complex/Module.lean:228 `def negISMulEquiv`, :235 `@[simp] theorem coe_negISMulEquiv_apply ... := skewAdjoint.negISMul_apply_coe a`. Grepping `negISMulEquiv` in code/EpsilonEridani finds only SkewAdjoint.lean:18,28,45,48-50,59, and line 59 uses the equivalence itself (`negISMulEquiv.finrank_eq`), not `_apply`."
+            }
+          ],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180216Z-446-reuse-8d4201",
+          "started_at": "2026-12-19T18:02:16Z",
+          "duration_s": 52.4,
+          "usage": {
+            "input_tokens": 18,
+            "cache_creation_input_tokens": 86498,
+            "cache_read_input_tokens": 593247,
+            "output_tokens": 5264,
+            "output_tokens_details": {
+              "thinking_tokens": 2253
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 86498
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1680,
+                "cache_read_input_tokens": 89297,
+                "cache_creation_input_tokens": 511,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 511,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.656491,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4989202498,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABKWEwQg",
+            "path": "EpsilonEridani/Mathematics/LinearAlgebra/Complex/SkewAdjoint.lean",
+            "published_run_id": "r-20261219T180216Z-446-reuse-8d4201"
+          },
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Declarations superseded by TauCeti are deleted with all uses moved to the canonical names, and the renames (`taylorSeries_fun_const_smul`, `PosSemidef.map_rclikeRe`) avoid clashes without leaving compatibility aliases. The remaining `@[simp]` lemma `skewAdjoint.negISMulEquiv_apply` agrees with TauCeti's `coe_negISMulEquiv_apply` (both reach `-I \u2022 a` via Mathlib's `@[simps]` lemmas on `negISMul`), and no new private or exposed surface was added.",
+          "findings": [],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180216Z-446-api-design-62e867",
+          "started_at": "2026-12-19T18:02:16Z",
+          "duration_s": 55.6,
+          "usage": {
+            "input_tokens": 18,
+            "cache_creation_input_tokens": 91781,
+            "cache_read_input_tokens": 611032,
+            "output_tokens": 5597,
+            "output_tokens_details": {
+              "thinking_tokens": 2952
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 91781
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 880,
+                "cache_read_input_tokens": 94402,
+                "cache_creation_input_tokens": 689,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 689,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.693123,
+          "cost_estimated": null,
+          "approved_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "approved_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The only names this bump changes are `taylorSeries_fun_const_smul`, which follows Mathlib's `fun_` convention for the expanded form, and `Matrix.PosSemidef.map_rclikeRe`, which writes the `RCLike.re` namespace in lowerCamelCase as Mathlib does in `rclikeToReal`; no notation is introduced.",
+          "findings": [],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180237Z-446-naming-4b1889",
+          "started_at": "2026-12-19T18:02:37Z",
+          "duration_s": 39.5,
+          "usage": {
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 100925,
+            "cache_read_input_tokens": 564342,
+            "output_tokens": 3979,
+            "output_tokens_details": {
+              "thinking_tokens": 1727
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 100925
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 764,
+                "cache_read_input_tokens": 103655,
+                "cache_creation_input_tokens": 580,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 580,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.697137,
+          "cost_estimated": null,
+          "approved_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "approved_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The bump deletes local declarations in favour of Tau Ceti's, but leaves behind imports that only those deleted proofs used. Three imports across two files now look unused.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Mathematics/Analysis/Analytic/TaylorSeries.lean",
+              "line": 9,
+              "issue": "`public import Mathlib.Analysis.Calculus.FDeriv.Analytic` was needed only for `hp.fderiv` and `derivSeries` in the removed `taylorSeries_deriv`; the file no longer uses fderiv or analytic-fderiv API.",
+              "fix": "Remove the import.",
+              "evidence": "The post-PR file (lines 41-114) contains only dslope, deriv_comp_mul_left and taylorSeries coefficient lemmas; it never mentions `fderiv` or `derivSeries`."
+            },
+            {
+              "file": "EpsilonEridani/Mathematics/Analysis/Analytic/TaylorSeries.lean",
+              "line": 10,
+              "issue": "`public import Mathlib.RingTheory.PowerSeries.Derivative` was needed only for `d\u2044dX` / `PowerSeries.coeff_derivative` in the removed `taylorSeries_deriv`; termwise differentiation now lives in Tau Ceti's `derivative_taylorSeries`.",
+              "fix": "Remove the import, and drop `open scoped PowerSeries` too if nothing else needs it.",
+              "evidence": "No `d\u2044dX`, `derivative` or `coeff_derivative` remains in the post-PR file."
+            },
+            {
+              "file": "EpsilonEridani/Mathematics/Analysis/Meromorphic/LaurentSeries.lean",
+              "line": 12,
+              "issue": "`public import TauCeti.Analysis.Meromorphic.OrderFiltration` was needed only by the removed `orderTop_laurentSeries` and its private helper, which used germ-order API (`order_mul`, `order_coordinate_zpow`). The rest of the file uses no order API.",
+              "fix": "Remove the import.",
+              "evidence": "A grep for `order|coordinate` in the post-PR file finds only the import line and prose in docstrings (lines 20-40, 105-123); no germ-order or coordinate lemma is used."
+            }
+          ],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180234Z-446-placement-28db32",
+          "started_at": "2026-12-19T18:02:34Z",
+          "duration_s": 52.8,
+          "usage": {
+            "input_tokens": 18,
+            "cache_creation_input_tokens": 88933,
+            "cache_read_input_tokens": 676185,
+            "output_tokens": 5204,
+            "output_tokens_details": {
+              "thinking_tokens": 2254
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 88933
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1528,
+                "cache_read_input_tokens": 91865,
+                "cache_creation_input_tokens": 378,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 378,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.684054,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4989202596,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABKWEwpA",
+            "path": "EpsilonEridani/Mathematics/Analysis/Analytic/TaylorSeries.lean",
+            "published_run_id": "r-20261219T180234Z-446-placement-28db32"
+          },
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The bump's proof changes are almost all mechanical renames. One rewritten proof now ends in a bare `rfl` that relies on unfolding definitions, without saying so.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Mathematics/DataStructures/Matrix/Extend.lean",
+              "line": 42,
+              "issue": "`rw [extend_zero_dotProduct he, mulVec_extend_zero he']; rfl` closes the leftover goal (a `\u2218 e` composed with the `mulVec` produced by the rewrite, against `M.submatrix e e' *\u1d65 c'`) only by unfolding `Function.comp`, `mulVec` and `submatrix`. There is no comment saying it relies on this, and a change to how upstream defines `mulVec` or `submatrix` would break it.",
+              "fix": "Finish with an explicit step instead, e.g. `congr 1; funext k; simp [mulVec, comp_def]` (the step the old proof used), or a named `submatrix`/`mulVec` lemma. If you keep `rfl`, add a comment naming the definitions it unfolds.",
+              "evidence": "Line 41\u201342 of the PR head: `rw [extend_zero_dotProduct he, mulVec_extend_zero he']` followed by a bare `rfl`. The removed proof ended in an explicit `congr 1; funext k; simp [mulVec, he'.dotProduct_extend_zero, comp_def]`."
+            }
+          ],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180309Z-446-proof-quality-9e6eb0",
+          "started_at": "2026-12-19T18:03:09Z",
+          "duration_s": 31.1,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 77600,
+            "cache_read_input_tokens": 160240,
+            "output_tokens": 2383,
+            "output_tokens_details": {
+              "thinking_tokens": 1278
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 77600
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1467,
+                "cache_read_input_tokens": 80722,
+                "cache_creation_input_tokens": 188,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 188,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.46774,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4989202742,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABKWExNg",
+            "path": "EpsilonEridani/Mathematics/DataStructures/Matrix/Extend.lean",
+            "published_run_id": "r-20261219T180309Z-446-proof-quality-9e6eb0"
+          },
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The PR moves several declarations to Tau Ceti, and three module docstrings still describe them as local or describe proofs that were deleted.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Mathematics/DataStructures/Matrix/PosSemidef.lean",
+              "line": 59,
+              "issue": "Main results still lists `Matrix.PosSemidef.re_apply_self_nonneg`, which this PR deleted from the file. Line 25 now says it lives in `TauCeti.Analysis.Matrix.PosSemidef.Basic`.",
+              "fix": "Remove the line-59 bullet; the reference at line 25 is enough.",
+              "evidence": "The diff deletes `lemma PosSemidef.re_apply_self_nonneg`, but grep still finds line 59: `- \\`Matrix.PosSemidef.re_apply_self_nonneg\\`: nonnegativity of the real part of the diagonal.`"
+            },
+            {
+              "file": "EpsilonEridani/Mathematics/Analysis/Analytic/TaylorSeries.lean",
+              "line": 36,
+              "issue": "The implementation notes describe 'the coefficient computation for the power series of `deriv f`' adapted from `deriv_ofScalars`. That proof (`taylorSeries_deriv`) was deleted in this PR, so the note matches nothing left in the file.",
+              "fix": "Delete the stale implementation-notes paragraph, or replace it with notes on the remaining order and rescaling lemmas.",
+              "evidence": "Lines 36-38 still say 'adapts the proof of TauCeti's `HasFPowerSeriesOnBall.deriv_ofScalars` ... generalised ... to Taylor series with values in a normed commutative algebra', but the `NormedCommRing` section holding `taylorSeries_deriv` is removed in the diff."
+            },
+            {
+              "file": "EpsilonEridani/Mathematics/Probability/Moments/Variance.lean",
+              "line": 17,
+              "issue": "The module docstring still presents `\u222b \u2016f - \u222b f\u2016\u00b2 = \u222b \u2016f\u2016\u00b2 - \u2016\u222b f\u2016\u00b2` as one of 'the statements here', which cover the \u2102- and Hilbert-space-valued cases. This PR deleted `MemLp.integral_norm_sub_integral_sq` from the file; it is now Tau Ceti's.",
+              "fix": "Say the identity is Tau Ceti's `MeasureTheory.MemLp.integral_norm_sub_integral_sq`, and describe this file as adding the zero-deviation characterisation and the bound `\u2016\u222b f\u2016\u00b2 \u2264 \u222b \u2016f\u2016\u00b2`.",
+              "evidence": "Lines 17-28: 'Its mean squared deviation ... is ... `\u222b \u2016f - \u222b f d\u03bc\u2016\u00b2 d\u03bc = \u222b \u2016f\u2016\u00b2 d\u03bc - \u2016\u222b f d\u03bc\u2016\u00b2` ... the statements here cover `\u2102`-valued and ... Hilbert-space-valued functions'. The diff removes `theorem integral_norm_sub_integral_sq` and its Main-results bullet."
+            }
+          ],
+          "reviewed_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "reviewed_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T180243Z-446-documentation-52a65a",
+          "started_at": "2026-12-19T18:02:43Z",
+          "duration_s": 67.4,
+          "usage": {
+            "input_tokens": 22,
+            "cache_creation_input_tokens": 95842,
+            "cache_read_input_tokens": 800352,
+            "output_tokens": 5875,
+            "output_tokens_details": {
+              "thinking_tokens": 2043
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 95842
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2111,
+                "cache_read_input_tokens": 96086,
+                "cache_creation_input_tokens": 3066,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3066,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.756868,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4989202668,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABKWEw7A",
+            "path": "EpsilonEridani/Mathematics/DataStructures/Matrix/PosSemidef.lean",
+            "published_run_id": "r-20261219T180243Z-446-documentation-52a65a"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7871975976,
+      "published_head_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-19T18:03:50.395252+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "generality",
+            "reuse",
+            "api-design",
+            "naming",
+            "placement",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "blocking_request",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "blocking_request",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "blocking_request"
+          },
+          "cost": 5.911384,
+          "tokens": {
+            "input_tokens": 132,
+            "cached_input_tokens": 0,
+            "output_tokens": 37788,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "1c15e7f3a93a5efec2002646396031c8a3fd5ef1",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "878cbe9eaabbbebcbe1adf5a0c066d4daa9fd5ed",
+          "merge_base_sha": "878cbe9eaabbbebcbe1adf5a0c066d4daa9fd5ed",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "1a69f22980173446576eb5bc2f9fc45ad6c33116fdec82f2a1cb731e26ec40fa",
+          "diff_prompt_truncated": true,
+          "patch_digest": "v1:727c5fa96ff22a938ec4953bb3c562894eb0782c368b472bf8dc4640cd40557e",
+          "carried": [],
+          "run_ids": [
+            "r-20261219T180131Z-446-correctness-212e6a",
+            "r-20261219T180216Z-446-attribution-327fc7",
+            "r-20261219T180216Z-446-scope-f27039",
+            "r-20261219T180216Z-446-generality-3b5ec2",
+            "r-20261219T180216Z-446-reuse-8d4201",
+            "r-20261219T180216Z-446-api-design-62e867",
+            "r-20261219T180237Z-446-naming-4b1889",
+            "r-20261219T180234Z-446-placement-28db32",
+            "r-20261219T180309Z-446-proof-quality-9e6eb0",
+            "r-20261219T180243Z-446-documentation-52a65a"
           ]
         }
       ]

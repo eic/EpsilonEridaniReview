@@ -1,0 +1,152 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/lake-manifest.json",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/Analysis/Analytic/TaylorSeries.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 10,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR from the naming angle; there are no findings.\n\nThe PR only renames two declarations, and both renames follow Mathlib convention:\n\n- **`taylorSeries_fun_const_smul`** states the result for the expanded form `fun w \u21a6 k \u2022 f w`. Mathlib's rule is to use the `fun_` prefix in exactly that case, and Mathlib already has names built this way (`deriv_fun_const_smul_field`, `derivWithin_fun_const_smul_field` in `Mathlib/Analysis/Calculus/Deriv/Mul.lean`).\n- **`Matrix.PosSemidef.map_rclikeRe`** is the general `RCLike` version, alongside Tau Ceti's complex-only `Matrix.PosSemidef.map_re`. When a namespaced definition appears in a lemma name, the convention prepends its namespace in lowerCamelCase, so `RCLike.re` becomes `rclikeRe`. Mathlib spells it the same way in `rclikeToReal_monotone` and `continuous_rclikeToReal` (`Mathlib/Analysis/RCLike/ContinuousMap.lean`).\n\nNo other names or notation are introduced; the remaining changes are reference updates and removed duplicates.\n\nI couldn't check either rename directly against the new Tau Ceti pin. My local Tau Ceti checkout is older than `4bb088f` and doesn't contain `derivative_taylorSeries`. So I took the existence of Tau Ceti's `map_re` and `taylorSeries_const_smul` from the passing CI build rather than from reading their source.\n\nEPSILONERIDANI-VERDICT-b184944d939f83087f712c24\n\n{\"verdict\":\"approve\",\"summary\":\"The only names this bump changes are `taylorSeries_fun_const_smul`, which follows Mathlib's `fun_` convention for the expanded form, and `Matrix.PosSemidef.map_rclikeRe`, which writes the `RCLike.re` namespace in lowerCamelCase as Mathlib does in `rclikeToReal`; no notation is introduced.\",\"findings\":[]}",
+  "cost_usd": 0.697137,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 100925,
+    "cache_read_input_tokens": 564342,
+    "output_tokens": 3979,
+    "output_tokens_details": {
+      "thinking_tokens": 1727
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 100925
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 764,
+        "cache_read_input_tokens": 103655,
+        "cache_creation_input_tokens": 580,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 580,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 39.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261219T180237Z-446-naming-4b1889",
+  "started_at": "2026-12-19T18:02:37Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.6971374,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 100925,
+        "cache_read_input_tokens": 564342,
+        "output_tokens": 3979,
+        "output_tokens_details": {
+          "thinking_tokens": 1727
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 100925
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 764,
+            "cache_read_input_tokens": 103655,
+            "cache_creation_input_tokens": 580,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 580,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 39.5
+    }
+  ],
+  "prompt_sha256": "d4b9787bd8d0360bc0e94a0b3bf0a41b3689505c7413e660eb79fb528e367069",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The only names this bump changes are `taylorSeries_fun_const_smul`, which follows Mathlib's `fun_` convention for the expanded form, and `Matrix.PosSemidef.map_rclikeRe`, which writes the `RCLike.re` namespace in lowerCamelCase as Mathlib does in `rclikeToReal`; no notation is introduced.",
+    "findings": []
+  }
+}
