@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "The PR changes only the TauCeti pin in `lake-manifest.json`. It adds, renames and exposes no EpsilonEridani declarations, so there is no public API to judge.\n\nEPSILONERIDANI-VERDICT-3a4384b679b5290f3f9c692e\n\n{\"verdict\": \"approve\", \"summary\": \"The only change is the TauCeti pin in lake-manifest.json (4bb088f to 0e9d92a), so this PR adds, removes, renames or re-exposes no EpsilonEridani declarations. There are no compatibility shims, over-exposed declarations or missing characteristic API to report.\", \"findings\": []}",
+  "cost_usd": 0.04061,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6676,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 328,
+    "output_tokens_details": {
+      "thinking_tokens": 114
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 6676
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 328,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 6676,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6676,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 4.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261219T203720Z-454-api-design-0b7108",
+  "started_at": "2026-12-19T20:37:20Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.04061,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6676,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 328,
+        "output_tokens_details": {
+          "thinking_tokens": 114
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 6676
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 328,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 6676,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6676,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 4.7
+    }
+  ],
+  "prompt_sha256": "081f02cef77e2a9eba07bc1f43d39d634a822691cba960d0be9a1065fbbea485",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The only change is the TauCeti pin in lake-manifest.json (4bb088f to 0e9d92a), so this PR adds, removes, renames or re-exposes no EpsilonEridani declarations. There are no compatibility shims, over-exposed declarations or missing characteristic API to report.",
+    "findings": []
+  }
+}
