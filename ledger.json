@@ -13,7 +13,7 @@
     "2026-12-16": 0.954325,
     "2026-12-17": 0.47538,
     "2026-12-18": 0.431145,
-    "2026-12-19": 12.915258
+    "2026-12-19": 14.540519
   },
   "prs": {
     "280": {
@@ -18240,6 +18240,657 @@
             "r-20261219T181503Z-451-placement-18c798",
             "r-20261219T181504Z-451-naming-4953d0",
             "r-20261219T181504Z-451-documentation-bec8fd"
+          ]
+        }
+      ]
+    },
+    "453": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new inclusion check, resolution order, cycle error, carried-pin fallback, blocker and hold texts, and other_pins report do what the description says. I tried to break each and found no semantic fault.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194723Z-453-correctness-8acac2",
+          "started_at": "2026-12-19T19:47:23Z",
+          "duration_s": 82.9,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 37571,
+            "cache_read_input_tokens": 78592,
+            "output_tokens": 7436,
+            "output_tokens_details": {
+              "thinking_tokens": 6403
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 37571
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1006,
+                "cache_read_input_tokens": 34315,
+                "cache_creation_input_tokens": 6566,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6566,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.352333,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is routine internal tooling (resolver logic and synthetic tests in `scripts/`) that draws on no identifiable external source, so no credit is required; the description carries the mandatory `Roadmap: none` line.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194846Z-453-attribution-c9bf55",
+          "started_at": "2026-12-19T19:48:46Z",
+          "duration_s": 4.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 16038,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 290,
+            "output_tokens_details": {
+              "thinking_tokens": 80
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16038
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 290,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 16038,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 16038,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.08666,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Single-topic extension of the existing scripts/resolve_deps.py tooling (and its tests) to respect dependencies' pins of other direct dependencies; it adds no mathematical content, so roadmap fit is not in question. Scope is coherent and kept apart from #452.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194846Z-453-scope-b62e27",
+          "started_at": "2026-12-19T19:48:46Z",
+          "duration_s": 9.2,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 17479,
+            "cache_read_input_tokens": 23326,
+            "output_tokens": 660,
+            "output_tokens_details": {
+              "thinking_tokens": 209
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17479
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 353,
+                "cache_read_input_tokens": 20016,
+                "cache_creation_input_tokens": 773,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 773,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.105276,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "No Lean declarations are added or changed; the only interface change is the resolver's JSON output gaining `other_pins` and per-pin `requires`. Existing readers in write_bump.py, test_bump_excludes.py and update.yml read only `p[\"rev\"]`, so nothing is broken and no compatibility surface is added.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194846Z-453-api-design-f50686",
+          "started_at": "2026-12-19T19:48:46Z",
+          "duration_s": 10.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 19894,
+            "cache_read_input_tokens": 23331,
+            "output_tokens": 836,
+            "output_tokens_details": {
+              "thinking_tokens": 198
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19894
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 416,
+                "cache_read_input_tokens": 20021,
+                "cache_creation_input_tokens": 3183,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3183,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.120872,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The pin constraint is stated and implemented for any direct dependency that pins another, not just PhyslibFrontier and Physlib, and the new helpers have no unused or overly specific parameters. Nothing is at the wrong level of generality from this angle.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194846Z-453-generality-df39de",
+          "started_at": "2026-12-19T19:48:46Z",
+          "duration_s": 11.0,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 19410,
+            "cache_read_input_tokens": 42476,
+            "output_tokens": 876,
+            "output_tokens_details": {
+              "thinking_tokens": 330
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19410
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 342,
+                "cache_read_input_tokens": 19975,
+                "cache_creation_input_tokens": 2745,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2745,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.123089,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new helpers (`pins_of`, `dependency_order`, `Resolver.unmet`/`pick`) live next to the existing manifest parsing and resolution logic in scripts/resolve_deps.py, and their tests sit beside the existing fixtures in scripts/test_resolve_deps.py; no Lean files or imports change.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194851Z-453-placement-8b82b5",
+          "started_at": "2026-12-19T19:48:51Z",
+          "duration_s": 8.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 17910,
+            "cache_read_input_tokens": 23085,
+            "output_tokens": 703,
+            "output_tokens_details": {
+              "thinking_tokens": 151
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17910
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 474,
+                "cache_read_input_tokens": 19775,
+                "cache_creation_input_tokens": 1445,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1445,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.108243,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff touches only the Python dependency resolver and its tests and contains no Lean proofs, so there is nothing for the proof-quality angle to assess.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194857Z-453-proof-quality-c8a9ff",
+          "started_at": "2026-12-19T19:48:57Z",
+          "duration_s": 5.2,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 16137,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 289,
+            "output_tokens_details": {
+              "thinking_tokens": 73
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16137
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 289,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 16137,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 16137,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.087135,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only `scripts/resolve_deps.py` and its tests and adds no Lean declarations, namespaces or notation, so nothing here falls under the naming and notation rubric.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194855Z-453-naming-86871c",
+          "started_at": "2026-12-19T19:48:55Z",
+          "duration_s": 8.9,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 26836,
+            "cache_read_input_tokens": 32502,
+            "output_tokens": 713,
+            "output_tokens_details": {
+              "thinking_tokens": 420
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 26836
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 388,
+                "cache_read_input_tokens": 29192,
+                "cache_creation_input_tokens": 954,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 954,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.154956,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new script helpers (`pins_of`, `dependency_order`, `unmet`, `pick`) have no existing replacement in `scripts/` and reuse the resolver's own `compare`/`fit`; the nearest helpers (`bump_excludes.direct_pins`, `bump_manifest.direct_packages`) keep only non-inherited entries, so they cannot stand in for `pins_of`. No Lean declarations are added, so nothing upstream applies.",
+          "findings": [],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194846Z-453-reuse-70cdba",
+          "started_at": "2026-12-19T19:48:46Z",
+          "duration_s": 22.0,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 34101,
+            "cache_read_input_tokens": 75965,
+            "output_tokens": 2008,
+            "output_tokens_details": {
+              "thinking_tokens": 921
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 34101
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 661,
+                "cache_read_input_tokens": 28457,
+                "cache_creation_input_tokens": 8954,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8954,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.225898,
+          "cost_estimated": null,
+          "approved_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "approved_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new docstrings and the module paragraph describe the dependency-pin rule accurately, but the hold, blocker and summary text present an unknown (HTTP 422) or diverged comparison as a definite 'does not include' or 'needs a newer'. Those messages can be false.",
+          "findings": [
+            {
+              "file": "scripts/resolve_deps.py",
+              "line": 504,
+              "issue": "The blocker reason says every commit 'needs a newer <E> than <chosen>' for every unmet pin. An unmet pin can also come from an unknown comparison or a diverged one, and then the claim is false or misleading. In test_an_unknown_comparison_is_not_met, p3 descends from p2, yet m3 would be blocked with 'needs a newer Physlib than p3'.",
+              "fix": "Have unmet return the status with each pin, and word the reason by status: 'needs a newer' only for behind, 'has diverged from' for diverged, and 'not compared (see unknown_compares)' for None.",
+              "evidence": "unmet (line 438) appends whenever the status is not in (ahead, identical), and an unknown comparison counts as not met per the module docstring at line 79. The blocker text at 504-508 then says 'needs a newer ' + f\"{e} than ...\" whatever the status was."
+            },
+            {
+              "file": "scripts/resolve_deps.py",
+              "line": 617,
+              "issue": "The hold text says 'which the chosen <E> <rev> does not include' even when the comparison was unknown (HTTP 422). It states as fact something that was never checked.",
+              "fix": "Use the per-pin status from unmet and print 'could not be compared with' for an unknown status instead of 'does not include'.",
+              "evidence": "Lines 613-619 build the text from self.unmet(c, chosen['pins']), which lumps an unknown comparison in with an unmet one."
+            },
+            {
+              "file": "scripts/resolve_deps.py",
+              "line": 687,
+              "issue": "The summary prints 'which does not include it (not compared)' when the status is None, which contradicts itself: whether the dependency is included is unknown.",
+              "fix": "When status is None, print 'not compared (GitHub HTTP 422)' and keep 'does not include it' for behind and diverged.",
+              "evidence": "line 687: else f\"which does not include it ({n['status'] or 'not compared'})\""
+            }
+          ],
+          "reviewed_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "reviewed_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T194856Z-453-documentation-695d7c",
+          "started_at": "2026-12-19T19:48:56Z",
+          "duration_s": 48.7,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 30107,
+            "cache_read_input_tokens": 72818,
+            "output_tokens": 4783,
+            "output_tokens_details": {
+              "thinking_tokens": 3003
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 30107
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1658,
+                "cache_read_input_tokens": 30328,
+                "cache_creation_input_tokens": 3089,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3089,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.260799,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4989648179,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABKWf9Mw",
+            "path": "scripts/resolve_deps.py",
+            "published_run_id": "r-20261219T194856Z-453-documentation-695d7c"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7873576068,
+      "published_head_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-19T19:49:45.232115+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "generality",
+            "placement",
+            "proof-quality",
+            "naming",
+            "reuse",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 1.625261,
+          "tokens": {
+            "input_tokens": 56,
+            "cached_input_tokens": 0,
+            "output_tokens": 18594,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "d3cd4aeee4f9abf70f59fb2bb4e8120288596e78",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "e849b20833f3c511da97b22481a22b56c649353b",
+          "merge_base_sha": "878cbe9eaabbbebcbe1adf5a0c066d4daa9fd5ed",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "3e35480787b1e40ad8722772629dd1ba659e4b4536172ba8f67ad0f941ba8f8e",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:d29b3a4245a83956d9475a23f1a6bffdaa361306d27cb246fbb4fb1c36d0e874",
+          "carried": [],
+          "run_ids": [
+            "r-20261219T194723Z-453-correctness-8acac2",
+            "r-20261219T194846Z-453-attribution-c9bf55",
+            "r-20261219T194846Z-453-scope-b62e27",
+            "r-20261219T194846Z-453-api-design-f50686",
+            "r-20261219T194846Z-453-generality-df39de",
+            "r-20261219T194851Z-453-placement-8b82b5",
+            "r-20261219T194857Z-453-proof-quality-c8a9ff",
+            "r-20261219T194855Z-453-naming-86871c",
+            "r-20261219T194846Z-453-reuse-70cdba",
+            "r-20261219T194856Z-453-documentation-695d7c"
           ]
         }
       ]
