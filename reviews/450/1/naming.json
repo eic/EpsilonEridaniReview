@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR changes only `scripts/lint-env.sh`. It adds no Lean declarations, theorem names, namespaces or notation, so there is nothing to review from the naming angle. The new shell names (`LINTERS_DEFAULT_NO_CHECK_TYPE`, `noCheckType`) describe the approved default set, which is what they name, and the script comments explain that the run list still includes `checkType` when that set is selected.\n\nEPSILONERIDANI-VERDICT-9a66b956e0e0c6ad869d9856\n\n{\"verdict\": \"approve\", \"summary\": \"The diff only touches a CI shell script and introduces no Lean declarations, namespaces, or notation, so the naming angle has nothing to flag. The new shell identifiers name the approved default linter set accurately, and the comments state that checkType is still run explicitly.\", \"findings\": []}",
+  "cost_usd": 0.10483,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 18932,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 475,
+    "output_tokens_details": {
+      "thinking_tokens": 190
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 18932
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 475,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 18932,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 18932,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 6.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261219T171218Z-450-naming-ea7a2a",
+  "started_at": "2026-12-19T17:12:18Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.10483,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 18932,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 475,
+        "output_tokens_details": {
+          "thinking_tokens": 190
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 18932
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 475,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 18932,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 18932,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 6.2
+    }
+  ],
+  "prompt_sha256": "616f3d53f64f3acc3e09de65dbcc121230994567cd98f929197ef0f6418892be",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The diff only touches a CI shell script and introduces no Lean declarations, namespaces, or notation, so the naming angle has nothing to flag. The new shell identifiers name the approved default linter set accurately, and the comments state that checkType is still run explicitly.",
+    "findings": []
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/scripts/lint-env.sh",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "This PR only changes the CI lint script `scripts/lint-env.sh`. It adds one approved default linter set for the Lean v4.37.0 dependency bump (#446) and adds no new mathematics, so it needs no roadmap target. It is a single topic, and the deprecated-name switch is left for a later PR.\n\nEPSILONERIDANI-VERDICT-1adcfcad392c268c6a240740\n\n{\"verdict\":\"approve\",\"summary\":\"This is a single-topic CI infrastructure change to scripts/lint-env.sh that approves the post-batteries#2086 default linter set needed by the #446 dependency bump, and it adds no new mathematics, so roadmap fit does not apply. Unrelated changes, such as switching the deprecated Batteries names, are explicitly left out.\",\"findings\":[]}",
+  "cost_usd": 0.06243,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 9980,
+    "cache_read_input_tokens": 16371,
+    "output_tokens": 462,
+    "output_tokens_details": {
+      "thinking_tokens": 54
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 9980
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 270,
+        "cache_read_input_tokens": 13061,
+        "cache_creation_input_tokens": 229,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 229,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 6.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261219T171213Z-450-scope-3857e1",
+  "started_at": "2026-12-19T17:12:13Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.06243019999999999,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 9980,
+        "cache_read_input_tokens": 16371,
+        "output_tokens": 462,
+        "output_tokens_details": {
+          "thinking_tokens": 54
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 9980
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 270,
+            "cache_read_input_tokens": 13061,
+            "cache_creation_input_tokens": 229,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 229,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 6.4
+    }
+  ],
+  "prompt_sha256": "8a9a54218a4d7b8280257c03be74a869942e67ab8cb0621bd7f0b4bb39705bf8",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This is a single-topic CI infrastructure change to scripts/lint-env.sh that approves the post-batteries#2086 default linter set needed by the #446 dependency bump, and it adds no new mathematics, so roadmap fit does not apply. Unrelated changes, such as switching the deprecated Batteries names, are explicitly left out.",
+    "findings": []
+  }
+}

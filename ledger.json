@@ -12,7 +12,8 @@
     "2026-12-15": 0.447263,
     "2026-12-16": 0.954325,
     "2026-12-17": 0.47538,
-    "2026-12-18": 0.431145
+    "2026-12-18": 0.431145,
+    "2026-12-19": 0.759431
   },
   "prs": {
     "280": {
@@ -16245,6 +16246,650 @@
             "r-20261218T211045Z-425-placement-1bbfdc",
             "r-20261218T211045Z-425-documentation-ad1319",
             "r-20261218T211046Z-425-proof-quality-3c1a8c"
+          ]
+        }
+      ]
+    },
+    "450": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only changes the CI script and adds no definitions or theorems, so there is nothing to formalize incorrectly. The new approved set is exactly the tacticAlt set without checkType, and when it is selected the script still runs the full tacticAlt list, so checkType coverage is kept.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171159Z-450-correctness-e82d36",
+          "started_at": "2026-12-19T17:11:59Z",
+          "duration_s": 13.1,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 18199,
+            "cache_read_input_tokens": 30432,
+            "output_tokens": 1026,
+            "output_tokens_details": {
+              "thinking_tokens": 320
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 18199
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 597,
+                "cache_read_input_tokens": 14306,
+                "cache_creation_input_tokens": 7203,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 7203,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.117633,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes CI tooling in scripts/lint-env.sh and adds or changes no Lean declarations, so there are no statements to check for generality. No findings from this angle.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171213Z-450-generality-6a151c",
+          "started_at": "2026-12-19T17:12:13Z",
+          "duration_s": 4.3,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 8927,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 229,
+            "output_tokens_details": {
+              "thinking_tokens": 56
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 8927
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 229,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 8927,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8927,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.049885,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff touches only the CI shell script `scripts/lint-env.sh` and leaves the Lean public surface unchanged. It adds no compatibility layer and no exposed bodies, and no characteristic API or annotation is missing.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171213Z-450-api-design-630b90",
+          "started_at": "2026-12-19T17:12:13Z",
+          "duration_s": 5.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 9759,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 250,
+            "output_tokens_details": {
+              "thinking_tokens": 60
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9759
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 250,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 9759,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9759,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.054465,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This CI-script change draws on no outside mathematical or formal work, and the one upstream change it depends on (batteries#2086) is credited in the code comments at lines 56 and 274.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171213Z-450-attribution-58ea8d",
+          "started_at": "2026-12-19T17:12:13Z",
+          "duration_s": 6.3,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 9378,
+            "cache_read_input_tokens": 15705,
+            "output_tokens": 424,
+            "output_tokens_details": {
+              "thinking_tokens": 58
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9378
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 250,
+                "cache_read_input_tokens": 12395,
+                "cache_creation_input_tokens": 293,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 293,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.058527,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a single-topic CI infrastructure change to scripts/lint-env.sh that approves the post-batteries#2086 default linter set needed by the #446 dependency bump, and it adds no new mathematics, so roadmap fit does not apply. Unrelated changes, such as switching the deprecated Batteries names, are explicitly left out.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171213Z-450-scope-3857e1",
+          "started_at": "2026-12-19T17:12:13Z",
+          "duration_s": 6.4,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 9980,
+            "cache_read_input_tokens": 16371,
+            "output_tokens": 462,
+            "output_tokens_details": {
+              "thinking_tokens": 54
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9980
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 270,
+                "cache_read_input_tokens": 13061,
+                "cache_creation_input_tokens": 229,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 229,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.06243,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Shell-only change to scripts/lint-env.sh adding a third approved default-linter set; no Lean declarations are introduced, and the noCheckType branch reuses the existing LINTERS_TACTIC_ALT run list rather than duplicating it.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171213Z-450-reuse-c3b49f",
+          "started_at": "2026-12-19T17:12:13Z",
+          "duration_s": 8.6,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 11404,
+            "cache_read_input_tokens": 16416,
+            "output_tokens": 696,
+            "output_tokens_details": {
+              "thinking_tokens": 142
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11404
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 458,
+                "cache_read_input_tokens": 13106,
+                "cache_creation_input_tokens": 1608,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1608,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.074239,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only edits scripts/lint-env.sh and adds no Lean declarations, files or imports. The new approved linter set sits next to the existing ones, so there is no placement or import issue.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171217Z-450-placement-d96723",
+          "started_at": "2026-12-19T17:12:17Z",
+          "duration_s": 4.7,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 9514,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 294,
+            "output_tokens_details": {
+              "thinking_tokens": 57
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9514
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 294,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 9514,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9514,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.05412,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes `scripts/lint-env.sh` and adds or changes no Lean proofs, so nothing falls under the proof-quality rubric.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171219Z-450-proof-quality-a0e079",
+          "started_at": "2026-12-19T17:12:19Z",
+          "duration_s": 3.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 9182,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 251,
+            "output_tokens_details": {
+              "thinking_tokens": 79
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9182
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 251,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 9182,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9182,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.0516,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only touches a CI shell script and introduces no Lean declarations, namespaces, or notation, so the naming angle has nothing to flag. The new shell identifiers name the approved default linter set accurately, and the comments state that checkType is still run explicitly.",
+          "findings": [],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171218Z-450-naming-ea7a2a",
+          "started_at": "2026-12-19T17:12:18Z",
+          "duration_s": 6.2,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 18932,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 475,
+            "output_tokens_details": {
+              "thinking_tokens": 190
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 18932
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 475,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 18932,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 18932,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.10483,
+          "cost_estimated": null,
+          "approved_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "approved_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new noCheckType set and its run-list choice are documented accurately, but the header comment gives the wrong contents for the third approved set. The comment above the set definitions still describes two sets.",
+          "findings": [
+            {
+              "file": "scripts/lint-env.sh",
+              "line": 55,
+              "issue": "The header says the approved sets are \"current main's set, that set plus tacticAlt, and that set minus checkType\". Both uses of \"that set\" point back to main's set, so the comment says the third set is LINTERS_BASE minus checkType. The code defines it as LINTERS_TACTIC_ALT minus checkType, so it includes tacticAlt.",
+              "fix": "Name the third set explicitly, e.g. \"...that set plus tacticAlt, and the tacticAlt set minus checkType (batteries#2086 disabled checkType by default)\".",
+              "evidence": "Line 284: LINTERS_DEFAULT_NO_CHECK_TYPE=\"defsWithUnderscore ... synTaut tacticAlt tacticDocs ...\" contains tacticAlt; LINTERS_BASE (line 282) does not."
+            },
+            {
+              "file": "scripts/lint-env.sh",
+              "line": 270,
+              "issue": "This comment is stale now that there are three sets. It still says \"Keeping both during the bump\" and \"collapse these back to a single set\". The added paragraph also never says how LINTERS_DEFAULT_NO_CHECK_TYPE relates to the first two sets.",
+              "fix": "Change \"both\" to cover all three approved sets during the bumps, and add \"The third is the second minus checkType.\"",
+              "evidence": "Lines 268-272 describe only 'the first' and 'the second', and 'Keeping both'; lines 274-281 add the third set without saying how it is derived."
+            }
+          ],
+          "reviewed_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "reviewed_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261219T171219Z-450-documentation-1132aa",
+          "started_at": "2026-12-19T17:12:19Z",
+          "duration_s": 24.8,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 16275,
+            "cache_read_input_tokens": 15714,
+            "output_tokens": 2358,
+            "output_tokens_details": {
+              "thinking_tokens": 1098
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16275
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 1842,
+                "cache_read_input_tokens": 12404,
+                "cache_creation_input_tokens": 7181,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 7181,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.131702,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 4988978799,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABKV3Gbw",
+            "path": "scripts/lint-env.sh",
+            "published_run_id": "r-20261219T171219Z-450-documentation-1132aa"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7871227863,
+      "published_head_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-19T17:12:44.193303+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "generality",
+            "api-design",
+            "attribution",
+            "scope",
+            "reuse",
+            "placement",
+            "proof-quality",
+            "naming",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 0.759431,
+          "tokens": {
+            "input_tokens": 36,
+            "cached_input_tokens": 0,
+            "output_tokens": 6465,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "7ff44516f7627a5b1fc473aa516ebdab776d072e",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "c96e846c94ca9ab5aa674421ac622fe41be6551a",
+          "merge_base_sha": "c96e846c94ca9ab5aa674421ac622fe41be6551a",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "eef19705c908ab988644e4a2da0a0521a9a99ff3bc7e46645e5e09dd0e9efc44",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:709e838df622999b2aca82b362ac2aa309f4d889a2a380a7277b85440de5a812",
+          "carried": [],
+          "run_ids": [
+            "r-20261219T171159Z-450-correctness-e82d36",
+            "r-20261219T171213Z-450-generality-6a151c",
+            "r-20261219T171213Z-450-api-design-630b90",
+            "r-20261219T171213Z-450-attribution-58ea8d",
+            "r-20261219T171213Z-450-scope-3857e1",
+            "r-20261219T171213Z-450-reuse-c3b49f",
+            "r-20261219T171217Z-450-placement-d96723",
+            "r-20261219T171219Z-450-proof-quality-a0e079",
+            "r-20261219T171218Z-450-naming-ea7a2a",
+            "r-20261219T171219Z-450-documentation-1132aa"
           ]
         }
       ]
