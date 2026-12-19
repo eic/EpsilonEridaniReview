@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR only touches the lint tooling in `scripts/`. It adds no new mathematics, so roadmap fit is satisfied without a roadmap claim. It also covers a single topic: updating the lint scripts for the v4.37.0 Batteries bump in #446. It merges the three temporary approved linter sets into one, keeps `checkType` running explicitly, and switches from the deprecated `Batteries.Tactic.Lint` names to `Batteries.Linter`. Both changes follow directly from the same dependency bump, so there's no reason to ask for a split. I have no findings from the scope angle.\n\nEPSILONERIDANI-VERDICT-996bb6c8fe32b9d35adad715\n\n{\"verdict\":\"approve\",\"summary\":\"This is tooling-only cleanup in scripts/ that adds no new mathematics, so roadmap fit is automatic. It is one topic: adapting the lint scripts to the v4.37.0 Batteries from #446 by merging the temporary approved sets into one and moving off the deprecated Batteries.Tactic.Lint names.\",\"findings\":[]}",
+  "cost_usd": 0.070735,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11797,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 554,
+    "output_tokens_details": {
+      "thinking_tokens": 191
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 11797
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 554,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 11797,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 11797,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 6.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261219T181457Z-451-scope-000ce1",
+  "started_at": "2026-12-19T18:14:57Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.070735,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 11797,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 554,
+        "output_tokens_details": {
+          "thinking_tokens": 191
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 11797
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 554,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 11797,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 11797,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 6.7
+    }
+  ],
+  "prompt_sha256": "76842eb6ad1412fff2ef32356d8ef3f4ad31a0506e77732011dfe23702e0ca38",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This is tooling-only cleanup in scripts/ that adds no new mathematics, so roadmap fit is automatic. It is one topic: adapting the lint scripts to the v4.37.0 Batteries from #446 by merging the temporary approved sets into one and moving off the deprecated Batteries.Tactic.Lint names.",
+    "findings": []
+  }
+}
