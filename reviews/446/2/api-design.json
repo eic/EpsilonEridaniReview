@@ -1,0 +1,152 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/Analysis/Analytic/TaylorSeries.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 10,
+    "trace_truncated": false
+  },
+  "text": "Checks are done and I'm approving: none of the public names this PR removes or renames survives as an alias or deprecated shim, and no forwarding module is left behind.\n\nOne limit on how far this goes: the local copies of TauCeti and Mathlib I can search are older than the new pins. `TauCeti.derivative_taylorSeries` and Mathlib's `Matrix.mulVec_extend_zero` don't appear in them. So I couldn't confirm that the upstream replacements match the deleted statements. I relied on the runner's CI result, which confirms they exist and every call site builds.\n\n- **Deleted declarations:** every in-repo use now points to the TauCeti or Mathlib replacement. This covers `taylorSeries_deriv`, `orderTop_laurentSeries`, `re_apply_self_nonneg`, `frobenius_norm_sq_of_mem_unitaryGroup`, `mem_orthogonal_span_pair_iff`, `negISMulEquiv` with both its simp lemmas, `integral_norm_sub_integral_sq`, `extend_zero_dotProduct` and `Measure.fst_smul`.\n- **Deleted module:** `EpsilonEridani.Mathematics.MeasureTheory.Measure.Prod` is gone, and all three importers now import `TauCeti.MeasureTheory.Measure.Prod` instead.\n- **Renames:** `taylorSeries_fun_const_smul` and `PosSemidef.map_rclikeRe` keep their `@[simp]` attribute where they had one, and every caller was updated. `map_rclikeRe` is the `RCLike` generalisation of TauCeti's complex-only `Matrix.PosSemidef.map_re`, so it doesn't duplicate it.\n- **No new exposure:** the PR adds no new `private`, `@[expose]` or public surface.\n- **Correction to my earlier review:** it said `skewAdjoint.negISMulEquiv_apply` was kept. It isn't \u2014 it's deleted along with the rest of the local `negISMulEquiv` API.\n\nEPSILONERIDANI-VERDICT-5da9a37baa010a85c62b922e\n\n{\"verdict\":\"approve\",\"summary\":\"Declarations that TauCeti or Mathlib now provide are deleted, and every in-repo use points to the canonical names; the renames (`taylorSeries_fun_const_smul`, `PosSemidef.map_rclikeRe`) leave no aliases, shims or forwarding modules and add no new private or exposed surface.\",\"findings\":[]}",
+  "cost_usd": 0.623844,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 91336,
+    "cache_read_input_tokens": 432139,
+    "output_tokens": 4034,
+    "output_tokens_details": {
+      "thinking_tokens": 1676
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 91336
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1117,
+        "cache_read_input_tokens": 91569,
+        "cache_creation_input_tokens": 3077,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3077,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 40.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261219T185127Z-446-api-design-f11dce",
+  "started_at": "2026-12-19T18:51:27Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.6238438,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 91336,
+        "cache_read_input_tokens": 432139,
+        "output_tokens": 4034,
+        "output_tokens_details": {
+          "thinking_tokens": 1676
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 91336
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1117,
+            "cache_read_input_tokens": 91569,
+            "cache_creation_input_tokens": 3077,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3077,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 40.6
+    }
+  ],
+  "prompt_sha256": "abc7a3649815cbc682a7eae96b672afe86a4ef9b502bb24c3d926176cefd9faf",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Declarations that TauCeti or Mathlib now provide are deleted, and every in-repo use points to the canonical names; the renames (`taylorSeries_fun_const_smul`, `PosSemidef.map_rclikeRe`) leave no aliases, shims or forwarding modules and add no new private or exposed surface.",
+    "findings": []
+  }
+}

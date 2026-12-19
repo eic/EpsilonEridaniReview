@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "This PR is in scope and covers a single topic, so I'm approving it. All the source edits adapt existing code to the new pins, and none of them adds new mathematics.\n\n- **Renames and import paths:** the source edits follow upstream renames and moved import paths, for example `LinearEquiv.coe_toLinearMap`, `.property`/`.val`, `AddCircle.fourier`, `Real.exp_natCast_mul`, and the moved TauCeti modules.\n- **Declarations that went upstream:** the PR deletes local declarations that the new pins now provide. These are `taylorSeries_deriv`, `orderTop_laurentSeries`, `extend_zero_dotProduct`, `re_apply_self_nonneg`, `frobenius_norm_sq_of_mem_unitaryGroup`, `mem_orthogonal_span_pair_iff`, `negISMulEquiv`, `integral_norm_sub_integral_sq` and `Measure.fst_smul`.\n- **Name clashes:** two lemmas are renamed to avoid clashes with upstream names: `map_re` becomes `map_rclikeRe`, and `taylorSeries_const_smul` becomes `taylorSeries_fun_const_smul`.\n\nI couldn't confirm the moved declarations in the `./upstream` checkouts I had, which may still be at the old pins. They are still used, though: `Measure.fst_smul` at `AcceptReject.lean:305`, for example. Since CI built the PR head, the new pins must supply them.\n\nOne thing outside this review's scope: the description says only `lake-manifest.json` and `lean-toolchain` change, but the diff also edits many source files and deletes `EpsilonEridani/Mathematics/MeasureTheory/Measure/Prod.lean`.\n\nEPSILONERIDANI-VERDICT-0293bc66e75443d56d1f32f6\n\n{\"verdict\":\"approve\",\"summary\":\"Single-topic dependency bump: the source edits only adapt already-merged code to upstream renames, moved imports and declarations now provided by Mathlib/TauCeti, so no roadmap claim is needed.\",\"findings\":[]}",
+  "cost_usd": 0.488182,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 76730,
+    "cache_read_input_tokens": 315459,
+    "output_tokens": 2070,
+    "output_tokens_details": {
+      "thinking_tokens": 607
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 76730
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 796,
+        "cache_read_input_tokens": 79338,
+        "cache_creation_input_tokens": 702,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 702,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 22.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261219T185127Z-446-scope-1e0ad4",
+  "started_at": "2026-12-19T18:51:27Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.48818179999999994,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 76730,
+        "cache_read_input_tokens": 315459,
+        "output_tokens": 2070,
+        "output_tokens_details": {
+          "thinking_tokens": 607
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 76730
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 796,
+            "cache_read_input_tokens": 79338,
+            "cache_creation_input_tokens": 702,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 702,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 22.3
+    }
+  ],
+  "prompt_sha256": "861469d280116aac13bf6bf3771f230e4357aef0de184c653c9c327ecb003ce5",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Single-topic dependency bump: the source edits only adapt already-merged code to upstream renames, moved imports and declarations now provided by Mathlib/TauCeti, so no roadmap claim is needed.",
+    "findings": []
+  }
+}
