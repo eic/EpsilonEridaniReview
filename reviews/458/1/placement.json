@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/docs/dependency-bumps.md",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "No placement or import issues. The PR adds no Lean declarations and no imports. The new `docs-pin` job sits in `.github/workflows/update.yml`, the workflow that already runs `resolve` and `bump`. The new documentation section goes in `docs/dependency-bumps.md:144`, next to the existing sections on resolving and checking bumps.\n\nEPSILONERIDANI-VERDICT-bda68d726b56c46b2f37c5ef\n\n{\"verdict\":\"approve\",\"summary\":\"No Lean declarations or imports are added. The advisory job is in the update workflow that owns the bump, and its write-up is in docs/dependency-bumps.md with the other bump-pipeline sections.\",\"findings\":[]}",
+  "cost_usd": 0.065382,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 10446,
+    "cache_read_input_tokens": 16779,
+    "output_tokens": 489,
+    "output_tokens_details": {
+      "thinking_tokens": 141
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 10446
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 294,
+        "cache_read_input_tokens": 13469,
+        "cache_creation_input_tokens": 287,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 287,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 6.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261220T153316Z-458-placement-e306ae",
+  "started_at": "2026-12-20T15:33:16Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.0653818,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 10446,
+        "cache_read_input_tokens": 16779,
+        "output_tokens": 489,
+        "output_tokens_details": {
+          "thinking_tokens": 141
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 10446
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 294,
+            "cache_read_input_tokens": 13469,
+            "cache_creation_input_tokens": 287,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 287,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 6.4
+    }
+  ],
+  "prompt_sha256": "fac6ce0a78302ba158b83e2868d991b8aa2a5c40f0cdae0565b1742a0f299581",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "No Lean declarations or imports are added. The advisory job is in the update workflow that owns the bump, and its write-up is in docs/dependency-bumps.md with the other bump-pipeline sections.",
+    "findings": []
+  }
+}
