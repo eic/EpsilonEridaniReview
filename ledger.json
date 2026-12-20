@@ -13,7 +13,8 @@
     "2026-12-16": 0.954325,
     "2026-12-17": 0.47538,
     "2026-12-18": 0.431145,
-    "2026-12-19": 15.134959
+    "2026-12-19": 15.134959,
+    "2026-12-20": 0.765813
   },
   "prs": {
     "280": {
@@ -19585,6 +19586,633 @@
             "r-20261219T203725Z-454-proof-quality-d534af",
             "r-20261219T203724Z-454-naming-605f9d",
             "r-20261219T203724Z-454-documentation-fe80f0"
+          ]
+        }
+      ]
+    },
+    "457": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only touches the docbuild tooling (the doc-gen4 pin in docbuild/lakefile.toml and the re-locked docbuild/lake-manifest.json); it adds or changes no Lean definitions or statements, so there is nothing to check for semantic faithfulness.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152725Z-457-correctness-beb217",
+          "started_at": "2026-12-20T15:27:25Z",
+          "duration_s": 5.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11117,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 411,
+            "output_tokens_details": {
+              "thinking_tokens": 130
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11117
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 411,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 11117,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11117,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.064475,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes the doc-gen4 pin and its manifest under docbuild/; it touches no Lean declarations or modules, so the public API is unchanged.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152731Z-457-api-design-b43e0b",
+          "started_at": "2026-12-20T15:27:31Z",
+          "duration_s": 4.2,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11373,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 303,
+            "output_tokens_details": {
+              "thinking_tokens": 80
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11373
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 303,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 11373,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11373,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.063595,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only bumps the doc-gen4 pin in `docbuild/lakefile.toml` and re-locks `docbuild/lake-manifest.json`; it adds or changes no Lean statements, so there are no generality issues.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152731Z-457-generality-22ce4d",
+          "started_at": "2026-12-20T15:27:31Z",
+          "duration_s": 4.3,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10543,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 264,
+            "output_tokens_details": {
+              "thinking_tokens": 39
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10543
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 264,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10543,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10543,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.058665,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Build-infrastructure-only PR on a single topic: it moves the docbuild doc-gen4 pin forward and re-locks the docbuild manifest for Lean v4.37.0, with no new mathematical content. Roadmap fit does not apply and the PR is one coherent unit.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152731Z-457-scope-29097a",
+          "started_at": "2026-12-20T15:27:31Z",
+          "duration_s": 5.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11363,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 399,
+            "output_tokens_details": {
+              "thinking_tokens": 120
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11363
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 399,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 11363,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11363,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.065465,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a dependency pin bump with no new mathematics or adapted formal material; the kim-em doc-gen4 fork and upstream doc-gen4 PR #396 are already credited in docbuild/lakefile.toml:13-14 and named in the PR description.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152731Z-457-attribution-1f09ee",
+          "started_at": "2026-12-20T15:27:31Z",
+          "duration_s": 6.3,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 14739,
+            "cache_read_input_tokens": 17321,
+            "output_tokens": 455,
+            "output_tokens_details": {
+              "thinking_tokens": 112
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 14739
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 313,
+                "cache_read_input_tokens": 14011,
+                "cache_creation_input_tokens": 4038,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4038,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.086283,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only changes the doc-gen4 pin in `docbuild/lakefile.toml` and re-locks `docbuild/lake-manifest.json`. It adds no Lean declarations, proofs, wrappers or compatibility shims, so nothing can duplicate Mathlib, Physlib, TauCeti or EpsilonEridani material.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152731Z-457-reuse-7a4f77",
+          "started_at": "2026-12-20T15:27:31Z",
+          "duration_s": 6.5,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 11701,
+            "cache_read_input_tokens": 18024,
+            "output_tokens": 489,
+            "output_tokens_details": {
+              "thinking_tokens": 124
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11701
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 288,
+                "cache_read_input_tokens": 14714,
+                "cache_creation_input_tokens": 297,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 297,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.071906,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes the doc-gen4 pin in docbuild/lakefile.toml and re-locks docbuild/lake-manifest.json; it adds or moves no Lean declarations, modules or imports. Nothing in the placement or imports angle applies.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152735Z-457-placement-02cb19",
+          "started_at": "2026-12-20T15:27:35Z",
+          "duration_s": 4.1,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11127,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 286,
+            "output_tokens_details": {
+              "thinking_tokens": 53
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11127
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 286,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 11127,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11127,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.062025,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes the doc-gen4 pin and manifest under docbuild/. It introduces no declarations, names, namespaces or notation, so the naming angle has nothing to flag.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152735Z-457-naming-8f9772",
+          "started_at": "2026-12-20T15:27:35Z",
+          "duration_s": 4.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 20543,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 227,
+            "output_tokens_details": {
+              "thinking_tokens": 29
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 20543
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 227,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 20543,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 20543,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.107925,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only docbuild configuration (`docbuild/lakefile.toml` pin and comment, `docbuild/lake-manifest.json` re-lock) and adds or changes no Lean proofs. Nothing in it falls under the proof-quality angle.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152737Z-457-proof-quality-e532a9",
+          "started_at": "2026-12-20T15:27:37Z",
+          "duration_s": 4.3,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10796,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 303,
+            "output_tokens_details": {
+              "thinking_tokens": 57
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10796
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 303,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10796,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10796,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.06071,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The only documentation change is the lakefile comment's Lean version, which now names v4.37.0-rc1; it matches the pinned doc-gen4 branch and the workflow's env vars, and the comment still notes that the root v4.37.0 toolchain is inherited. No new declarations or substantive files need documentation.",
+          "findings": [],
+          "reviewed_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "reviewed_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T152736Z-457-documentation-03bb16",
+          "started_at": "2026-12-20T15:27:36Z",
+          "duration_s": 11.9,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 19715,
+            "cache_read_input_tokens": 17327,
+            "output_tokens": 1135,
+            "output_tokens_details": {
+              "thinking_tokens": 398
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19715
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 718,
+                "cache_read_input_tokens": 14017,
+                "cache_creation_input_tokens": 9008,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9008,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.124764,
+          "cost_estimated": null,
+          "approved_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "approved_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7889334491,
+      "published_head_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-20T15:27:48.337061+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "api-design",
+            "generality",
+            "scope",
+            "attribution",
+            "reuse",
+            "placement",
+            "naming",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 0.765813,
+          "tokens": {
+            "input_tokens": 30,
+            "cached_input_tokens": 0,
+            "output_tokens": 4272,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "56856cac01622033b1fd1d8d33472181e68b6487",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "ac5ef5cceeb4f2d831b578b8d68ad3a6c1a51052",
+          "merge_base_sha": "ac5ef5cceeb4f2d831b578b8d68ad3a6c1a51052",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "9892378b226b8da352becb72ac180aa931a8f246cd6858ea7d8898213f5c8d0a",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:e41f4b7d47b63f7fb1fda958718f9efa77098317d3e3794777e310dd5ca79bfe",
+          "carried": [],
+          "run_ids": [
+            "r-20261220T152725Z-457-correctness-beb217",
+            "r-20261220T152731Z-457-api-design-b43e0b",
+            "r-20261220T152731Z-457-generality-22ce4d",
+            "r-20261220T152731Z-457-scope-29097a",
+            "r-20261220T152731Z-457-attribution-1f09ee",
+            "r-20261220T152731Z-457-reuse-7a4f77",
+            "r-20261220T152735Z-457-placement-02cb19",
+            "r-20261220T152735Z-457-naming-8f9772",
+            "r-20261220T152737Z-457-proof-quality-e532a9",
+            "r-20261220T152736Z-457-documentation-03bb16"
           ]
         }
       ]
