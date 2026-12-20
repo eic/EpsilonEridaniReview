@@ -14,7 +14,7 @@
     "2026-12-17": 0.47538,
     "2026-12-18": 0.431145,
     "2026-12-19": 15.134959,
-    "2026-12-20": 1.711986
+    "2026-12-20": 2.605799
   },
   "prs": {
     "280": {
@@ -20850,6 +20850,633 @@
             "r-20261220T153312Z-458-reuse-addd48",
             "r-20261220T153320Z-458-proof-quality-72be9d",
             "r-20261220T153320Z-458-documentation-8ff185"
+          ]
+        }
+      ]
+    },
+    "459": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only changes the CI workflow (`.github/workflows/pages.yml`) and adds no Lean definitions, theorems or structures, so there is nothing to check for mis-formalization, vacuity or placeholders.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153407Z-459-correctness-ded217",
+          "started_at": "2026-12-20T15:34:07Z",
+          "duration_s": 8.8,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12731,
+            "cache_read_input_tokens": 17956,
+            "output_tokens": 689,
+            "output_tokens_details": {
+              "thinking_tokens": 332
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12731
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 386,
+                "cache_read_input_tokens": 14646,
+                "cache_creation_input_tokens": 1395,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1395,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.081042,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only touches CI infrastructure (`.github/workflows/pages.yml`) and adds no new mathematical content, so it needs no roadmap target. It is a single topic: an API-docs build failure no longer stops the rest of the Pages site from deploying.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153416Z-459-scope-ead3a8",
+          "started_at": "2026-12-20T15:34:16Z",
+          "duration_s": 4.6,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11587,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 313,
+            "output_tokens_details": {
+              "thinking_tokens": 94
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11587
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 313,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 11587,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11587,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.064865,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR is project-internal CI workflow work (it chains the doc-gen4 steps with continue-on-error and restores the last API docs that built) and draws on no identifiable external source that needs credit. The attribution angle is satisfied.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153416Z-459-attribution-ab241c",
+          "started_at": "2026-12-20T15:34:16Z",
+          "duration_s": 4.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10922,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 313,
+            "output_tokens_details": {
+              "thinking_tokens": 59
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10922
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 313,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10922,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10922,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.06154,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only changes the CI workflow `.github/workflows/pages.yml` and adds or changes no Lean declarations, so there is no public Lean API to review from this angle.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153416Z-459-api-design-8397d5",
+          "started_at": "2026-12-20T15:34:16Z",
+          "duration_s": 5.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11601,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 299,
+            "output_tokens_details": {
+              "thinking_tokens": 90
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11601
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 299,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 11601,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11601,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.064655,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only the Pages CI workflow and adds or alters no Lean declarations, so the generality angle has nothing to check. No findings.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153416Z-459-generality-f99a99",
+          "started_at": "2026-12-20T15:34:16Z",
+          "duration_s": 6.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10761,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 403,
+            "output_tokens_details": {
+              "thinking_tokens": 64
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10761
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 403,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10761,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10761,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.062535,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes the CI workflow `.github/workflows/pages.yml` and adds no Lean declarations, modules or imports, so there is nothing to judge for placement or imports.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153421Z-459-placement-89e70f",
+          "started_at": "2026-12-20T15:34:21Z",
+          "duration_s": 3.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11349,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 249,
+            "output_tokens_details": {
+              "thinking_tokens": 72
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11349
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 249,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 11349,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11349,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.062395,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Workflow-only change with no Lean declarations, so nothing duplicates Mathlib, Physlib, PhyslibAlpha, TauCeti or EpsilonEridani. The new 'Restore the last API docs that built' step reuses the existing docs-html-v2 cache key scheme (pages.yml:541) and only adds the broader fallback prefix the stale path needs.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153416Z-459-reuse-c36904",
+          "started_at": "2026-12-20T15:34:16Z",
+          "duration_s": 9.7,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12960,
+            "cache_read_input_tokens": 18246,
+            "output_tokens": 757,
+            "output_tokens_details": {
+              "thinking_tokens": 184
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12960
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 512,
+                "cache_read_input_tokens": 14936,
+                "cache_creation_input_tokens": 1334,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1334,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.083605,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only changes the Pages CI workflow and adds no Lean declarations, namespaces or notation, so there are no naming or notation issues.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153421Z-459-naming-8e4c34",
+          "started_at": "2026-12-20T15:34:21Z",
+          "duration_s": 5.3,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 20766,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 361,
+            "output_tokens_details": {
+              "thinking_tokens": 152
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 20766
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 361,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 20766,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 20766,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.11172,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes the CI workflow `.github/workflows/pages.yml` and touches no Lean proofs, so there is nothing to review from the proof-quality angle.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153423Z-459-proof-quality-0c3a2c",
+          "started_at": "2026-12-20T15:34:23Z",
+          "duration_s": 3.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 11015,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 221,
+            "output_tokens_details": {
+              "thinking_tokens": 43
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11015
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 221,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 11015,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 11015,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.060165,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new workflow comments (the docs-build chain, the deploy decision, the fallback restore, the docs-stale output and the stale-docs error) match what the steps actually do. The fold-step comment was updated for the new path, so nothing is stale or overclaimed.",
+          "findings": [],
+          "reviewed_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "reviewed_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261220T153421Z-459-documentation-16611c",
+          "started_at": "2026-12-20T15:34:21Z",
+          "duration_s": 43.0,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 31282,
+            "cache_read_input_tokens": 48444,
+            "output_tokens": 3758,
+            "output_tokens_details": {
+              "thinking_tokens": 3046
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 31282
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1897,
+                "cache_read_input_tokens": 30891,
+                "cache_creation_input_tokens": 3701,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3701,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.241291,
+          "cost_estimated": null,
+          "approved_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "approved_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 7889437299,
+      "published_head_sha": "034050248578d3697148bba60f145c3af26c91c1",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-20T15:35:04.925284+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "scope",
+            "attribution",
+            "api-design",
+            "generality",
+            "placement",
+            "reuse",
+            "naming",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 0.893813,
+          "tokens": {
+            "input_tokens": 30,
+            "cached_input_tokens": 0,
+            "output_tokens": 7363,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "034050248578d3697148bba60f145c3af26c91c1",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "ac5ef5cceeb4f2d831b578b8d68ad3a6c1a51052",
+          "merge_base_sha": "ac5ef5cceeb4f2d831b578b8d68ad3a6c1a51052",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "125c0bf00e05529938e532d65378251e5bdfdd8d3b1ea294ec626045da51b72c",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:480394e85e383b625ba713e8af05fa054634998733d0fc1a5020a3c5b4b0e1c8",
+          "carried": [],
+          "run_ids": [
+            "r-20261220T153407Z-459-correctness-ded217",
+            "r-20261220T153416Z-459-scope-ead3a8",
+            "r-20261220T153416Z-459-attribution-ab241c",
+            "r-20261220T153416Z-459-api-design-8397d5",
+            "r-20261220T153416Z-459-generality-f99a99",
+            "r-20261220T153421Z-459-placement-89e70f",
+            "r-20261220T153416Z-459-reuse-c36904",
+            "r-20261220T153421Z-459-naming-8e4c34",
+            "r-20261220T153423Z-459-proof-quality-0c3a2c",
+            "r-20261220T153421Z-459-documentation-16611c"
           ]
         }
       ]
