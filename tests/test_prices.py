@@ -48,6 +48,15 @@ def test_require_priced_rejects_unknown_model():
     raise AssertionError("require_priced() should SystemExit on an unpriced model")
 
 
+def test_claude_opus_5_6_is_priced_at_its_list_rate():
+    # Selectable with --claude-model before it becomes the default; platform.claude.com list
+    # rates, 2026-12-21 launch: $4 / $20 per 1M, cache hits $0.20 (0.05x input), as Opus 5.5.
+    review.require_priced({"claude-opus-5-6"})
+    import pricing  # noqa: E402
+    assert pricing.PRICES["claude-opus-5-6"] == (4.0, 20.0), pricing.PRICES["claude-opus-5-6"]
+    assert pricing.CACHE_READ["claude-opus-5-6"] == 0.2, pricing.CACHE_READ["claude-opus-5-6"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:
