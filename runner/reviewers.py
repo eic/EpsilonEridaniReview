@@ -666,6 +666,13 @@ def codex_model_unavailable(res):
     return bool(_CODEX_MODEL_MSG.search(hay))
 
 
+# Reasoning effort for codex reviews. Unset (the default) keeps the historical behaviour: no
+# effort is passed and codex uses its own per-model default, recorded as None. Set
+# EPSILONERIDANI_CODEX_EFFORT (e.g. high, to match CLAUDE_EFFORT in an A/B against the production
+# Claude reviewer) to pass it explicitly as model_reasoning_effort; it is then recorded on the run.
+CODEX_EFFORT = (os.environ.get("EPSILONERIDANI_CODEX_EFFORT") or "").strip() or None
+
+
 def run_codex(prompt, cwd, model, env):
     # Authenticate into this invocation's isolated CODEX_HOME so the credential is not shared.
     # In subscription mode there is no key (and no isolated home): use the inherited codex login.
@@ -676,6 +683,7 @@ def run_codex(prompt, cwd, model, env):
     # OS argument-size limit before codex starts.
     cmd = (["codex", "exec", "--json", "-s", "read-only", "--skip-git-repo-check",
             "-c", "shell_environment_policy.inherit=none"]
+           + (["-c", f"model_reasoning_effort={CODEX_EFFORT}"] if CODEX_EFFORT else [])
            + (["-m", model] if model else []) + ["-"])
     r = sh(cmd, cwd=cwd, env=env, stdin_text=prompt)
     out = {"returncode": r.returncode, "raw_stderr": r.stderr[-3000:]}
@@ -888,13 +896,16 @@ def agy_effort(model):
 
 def run_effort(provider, model):
     """The reasoning effort a reviewer run is launched at, as recorded on its run and judged by the
-    merge gate's acceptance policy. None when the engine does not set one (codex, pi)."""
+    merge gate's acceptance policy. None when the engine does not set one (pi; codex unless
+    EPSILONERIDANI_CODEX_EFFORT is set)."""
     if provider in ("claude", "sonnet"):
         return CLAUDE_EFFORT
     if provider in ("gemini", "agy"):
         return agy_effort(model)
     if provider == "kiro":
         return "high"
+    if provider == "codex":
+        return CODEX_EFFORT
     return None
 
 
