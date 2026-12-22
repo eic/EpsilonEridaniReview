@@ -42,7 +42,7 @@ def test_pr_ref_lookup_does_not_require_new_pr_view_field():
     assert '"headRefOid,baseRefOid"' not in source
 
 
-def test_claude_model_reaches_engine_and_flag_overrides_worker_environment():
+def _check_model_flag_reaches_engine(reviewer, flag, env_var, cases):
     class EngineCalled(Exception):
         def __init__(self, cmd):
             self.cmd = cmd
@@ -52,27 +52,17 @@ def test_claude_model_reaches_engine_and_flag_overrides_worker_environment():
             raise EngineCalled(cmd)
         return types.SimpleNamespace(returncode=0, stdout="", stderr="")
 
-    cases = [
-        ("", [], None),
-        # Whitespace-only is truthy and easy to produce from a CI variable; it must not reach
-        # the engine and fail there as an unpriced model.
-        ("   ", [], None),
-        ("claude-fable-5-1", [], "claude-fable-5-1"),
-        ("", ["--claude-model", "  claude-fable-5-1  "], "claude-fable-5-1"),
-        ("", ["--claude-model", "claude-fable-5-1"], "claude-fable-5-1"),
-        ("claude-fable-5-1", ["--claude-model", "claude-opus-5"], "claude-opus-5"),
-    ]
     for env_model, flags, expected in cases:
         with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
-            argv = ["epsiloneridani-review", "1", "--reviewer", "claude", "--no-archive",
+            argv = ["epsiloneridani-review", "1", "--reviewer", reviewer, "--no-archive",
                     "--no-upstream", "--workdir", tmp, "--store", tmp + "/store",
                     "--submitted-by", "test-reviewer", *flags]
             stack.enter_context(patch.object(sys, "argv", argv))
-            stack.enter_context(patch.dict(os.environ, {"EPSILONERIDANI_CLAUDE_MODEL": env_model}))
+            stack.enter_context(patch.dict(os.environ, {env_var: env_model}))
             stack.enter_context(patch.object(cli, "run", fake_run))
             stack.enter_context(patch.object(cli, "need"))
             stack.enter_context(patch.object(cli.shutil, "which",
-                                            side_effect=lambda name: "/bin/claude" if name == "claude" else None))
+                                            side_effect=lambda name: f"/bin/{reviewer}" if name == reviewer else None))
             stack.enter_context(patch.object(cli.subprocess, "run", return_value=types.SimpleNamespace(
                 returncode=0, stdout=b"diff --git a/x.lean b/x.lean\n+x\n", stderr=b"")))
             stack.enter_context(patch.object(cli, "resolve_repo_dir",
@@ -89,9 +79,34 @@ def test_claude_model_reaches_engine_and_flag_overrides_worker_environment():
                 cmd = call.cmd
             else:
                 raise AssertionError("CLI did not invoke the review engine")
-            actual = cmd[cmd.index("--claude-model") + 1] if "--claude-model" in cmd else None
+            actual = cmd[cmd.index(flag) + 1] if flag in cmd else None
             assert actual == expected, (env_model, flags, cmd)
 
+
+def test_claude_model_reaches_engine_and_flag_overrides_worker_environment():
+    cases = [
+        ("", [], None),
+        # Whitespace-only is truthy and easy to produce from a CI variable; it must not reach
+        # the engine and fail there as an unpriced model.
+        ("   ", [], None),
+        ("claude-fable-5-1", [], "claude-fable-5-1"),
+        ("", ["--claude-model", "  claude-fable-5-1  "], "claude-fable-5-1"),
+        ("", ["--claude-model", "claude-fable-5-1"], "claude-fable-5-1"),
+        ("claude-fable-5-1", ["--claude-model", "claude-opus-5"], "claude-opus-5"),
+    ]
+    _check_model_flag_reaches_engine("claude", "--claude-model", "EPSILONERIDANI_CLAUDE_MODEL", cases)
+
+
+def test_codex_model_reaches_engine_and_flag_overrides_worker_environment():
+    # Unset: no --codex-model reaches the engine, which keeps its default and its auto-fallback.
+    cases = [
+        ("", [], None),
+        ("   ", [], None),
+        ("gpt-6.2-sol", [], "gpt-6.2-sol"),
+        ("", ["--codex-model", "  gpt-6.2-sol  "], "gpt-6.2-sol"),
+        ("gpt-6.2-sol", ["--codex-model", "gpt-5.6-sol"], "gpt-5.6-sol"),
+    ]
+    _check_model_flag_reaches_engine("codex", "--codex-model", "EPSILONERIDANI_CODEX_MODEL", cases)
 
 
 def test_unresolved_merge_base_stops_before_the_diff_or_review():

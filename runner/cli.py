@@ -534,6 +534,11 @@ def main():
     ap.add_argument("--agy-model", default=os.environ.get("EPSILONERIDANI_AGY_MODEL") or None,
                     help="exact agy model; overrides EPSILONERIDANI_AGY_MODEL. "
                          "Unset: keep the selected engine's default.")
+    ap.add_argument("--codex-model", default=os.environ.get("EPSILONERIDANI_CODEX_MODEL") or None,
+                    help="exact codex model; overrides EPSILONERIDANI_CODEX_MODEL. Unset: keep the "
+                         "selected engine's default (with its automatic fallback when the account "
+                         "lacks it). Set: the model is used as chosen, no fallback. Must be priced in "
+                         "runner/prices.json (e.g. gpt-6.2-sol). Effort: EPSILONERIDANI_CODEX_EFFORT")
     ap.add_argument("--kiro-model", default="gpt-5.6-sol",
                     help="exact Kiro model (default: gpt-5.6-sol; e.g. claude-opus-5)")
     ap.add_argument("--no-upstream", action="store_true",
@@ -615,6 +620,7 @@ def main():
     # truthy, so normalise here rather than letting it reach the engine and fail as an
     # unpriced model only after workspace setup and the Mathlib fetch.
     a.claude_model = (a.claude_model or "").strip() or None
+    a.codex_model = (a.codex_model or "").strip() or None
 
     # --sync-only: no review, just drain an existing store's outbox into EpsilonEridaniData and exit. The
     # host runs this after a --no-sync review (e.g. a bubble) to publish with its own creds. Loud:
@@ -909,6 +915,8 @@ def main():
         cmd += ["--claude-model", a.claude_model]
     if a.agy_model:
         cmd += ["--agy-model", a.agy_model]
+    if a.codex_model:
+        cmd += ["--codex-model", a.codex_model]
     if a.rubrics:
         cmd += ["--rubrics", a.rubrics]
     print("\n=== running review (this calls claude/codex per rubric; takes a few minutes) ===\n",
