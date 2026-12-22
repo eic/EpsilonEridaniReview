@@ -8,8 +8,9 @@ caller passes per_request=True for one request's usage."""
 
 import pathlib, sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "runner"))
-import costs  # noqa: E402
+# costs.py imports `runner.pricing`, so the repository root (not runner/) must be importable.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from runner import costs  # noqa: E402
 
 WIN = {"effective": "2026-07-09", "input": 5.0, "output": 30.0, "cache_read": 0.5,
        "long_context": {"threshold": 272000, "input": 10.0, "output": 45.0, "cache_read": 1.0}}
