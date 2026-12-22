@@ -62,7 +62,7 @@ CACHE = Path.home() / ".cache" / "epsiloneridani-review"
 DEFAULT_DB = CACHE / "review-costs.db"
 DEFAULT_OUT = CACHE / "review-costs.svg"
 DEFAULT_REPO = "eic/EpsilonEridani"
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6  # 6: long_context no longer applied to session totals (cost_from_window per_request)
 
 # Cost is DERIVED, not a stored fact. We recompute every *estimated* (codex/pi) review from the
 # token counts — the only immutable fact — applying the cache-aware formula. Crucially we price
@@ -82,12 +82,19 @@ def price_window(history: dict, model: str, date: str) -> dict | None:
     return eligible[-1] if eligible else windows[0]  # before the first window: earliest known
 
 
-def cost_from_window(win: dict, inp: int, cached: int, out: int) -> float:
-    """Cache-aware cost (cached_input is a subset of input billed at the cache-read rate),
-    escalating the WHOLE request to the long-context tier when input crosses its threshold."""
+def cost_from_window(win: dict, inp: int, cached: int, out: int, *, per_request: bool = False) -> float:
+    """Cache-aware cost (cached_input is a subset of input billed at the cache-read rate).
+
+    The `long_context` tier is a PER-REQUEST rate: it applies to the whole request when that one
+    API call's input crosses the threshold. Only pass per_request=True when (inp, cached, out) are
+    a single request's usage. A review run's recorded usage is the whole agentic session summed
+    over many requests (codex `turn.completed`, pi, claude): a run routinely totals 300K-800K
+    input while each request stays far below 272K, so escalating on the total would double-charge
+    exactly the runs that make the most tool calls. Session totals are therefore priced at the
+    base window, as the engine bills them live (reviewers.run_codex)."""
     rates = win
     lc = win.get("long_context")
-    if lc and inp > lc["threshold"]:
+    if per_request and lc and inp > lc["threshold"]:
         rates = lc
     pin, pout = rates["input"], rates["output"]
     cr = rates.get("cache_read", pin)
