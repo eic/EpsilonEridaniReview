@@ -751,6 +751,11 @@ def run_codex(prompt, cwd, model, env):
         pin, pout = PRICES.get(model, DEFAULT_PRICE)
         # cached_input_tokens is a subset of input_tokens billed at the cache-read rate (~10%);
         # charging it at full input rate over-counts (most of an agentic review is cache reads).
+        # Base rates only, deliberately: prices.json's `long_context` tier applies per REQUEST
+        # (input > threshold in one API call), but `turn.completed` usage is the whole agentic
+        # session summed over many requests — a review routinely totals 300K–800K input while each
+        # request stays far below 272K. Escalating on the session total would double-charge most
+        # reviews, and codex exposes no per-request usage to apply the tier correctly.
         inp = usage.get("input_tokens", 0)
         cached = usage.get("cached_input_tokens", 0)
         out["cost_usd"] = round(((inp - cached) * pin + cached * CACHE_READ.get(model, pin)
