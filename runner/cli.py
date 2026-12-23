@@ -402,9 +402,11 @@ def delete_marker(repo, comment_id):
         quiet=True, capture=True, allow_fail=True)
 
 
-# Markers this process owns and must remove on exit. atexit alone misses signals, so SIGTERM/SIGINT are
-# routed through sys.exit (which DOES run atexit); SIGKILL can't be caught, which is what the TTL backs.
+# Markers and workspaces this process owns and must remove on exit. atexit alone misses signals, so
+# SIGTERM/SIGINT are routed through sys.exit (which DOES run atexit); SIGKILL can't be caught, which is
+# what the marker TTL backs (a SIGKILLed run's workspace is left behind).
 _ACTIVE_MARKERS = []
+_ACTIVE_WORKSPACES = []
 _CLEANUP_INSTALLED = False
 
 
@@ -414,14 +416,26 @@ def _delete_active_markers():
         delete_marker(repo, cid)
 
 
-def _install_marker_cleanup():
-    """Arm marker deletion on normal exit and on SIGTERM/SIGINT. Idempotent; installed only once we
-    actually own a marker, so a non-coordinating run never changes signal disposition."""
+def _delete_active_workspaces():
+    """Remove the temp workspaces this process created. Each is ~0.6 GiB (PR checkout plus the pinned
+    upstream sources), so one left behind by every failed or killed run fills /tmp within weeks."""
+    while _ACTIVE_WORKSPACES:
+        # Unregister only once rmtree returns: a SIGTERM/SIGINT mid-delete raises SystemExit here, and
+        # the workspace must still be listed for the atexit pass to finish deleting it.
+        shutil.rmtree(_ACTIVE_WORKSPACES[-1], ignore_errors=True)
+        _ACTIVE_WORKSPACES.pop()
+
+
+def _install_exit_cleanup():
+    """Arm marker and workspace deletion on every exit: a normal return, sys.exit (die(), the
+    provider-down exit), an uncaught exception, and SIGTERM/SIGINT. Idempotent; installed only once we
+    own something to clean up, so a run that owns nothing never changes signal disposition."""
     global _CLEANUP_INSTALLED
     if _CLEANUP_INSTALLED:
         return
     _CLEANUP_INSTALLED = True
     atexit.register(_delete_active_markers)
+    atexit.register(_delete_active_workspaces)
     for sig, code in ((signal.SIGTERM, 143), (signal.SIGINT, 130)):
         try:
             signal.signal(sig, lambda *_a, _c=code: sys.exit(_c))
@@ -495,7 +509,7 @@ def coordinate(repo, pr, head, avail, submitted_by):
         delete_marker(repo, cid)
         return []
     _ACTIVE_MARKERS.append((repo, cid))
-    _install_marker_cleanup()
+    _install_exit_cleanup()
     return run_set
 
 
@@ -561,7 +575,8 @@ def main():
                          "mode; never posts, archives, syncs or coordinates. Prints a final "
                          "`LOCAL-REVIEW: PASS|FAIL` line. Trusted operator use only")
     ap.add_argument("--workdir", default="", help="workspace dir (default: a fresh temp dir)")
-    ap.add_argument("--keep", action="store_true", help="keep the workspace dir after finishing")
+    ap.add_argument("--keep", action="store_true", help="keep the workspace dir after finishing, also when the run fails (by default a temp "
+                         "workspace is deleted on every exit, failures included)")
     ap.add_argument("--store", default="",
                     help="review store dir holding the ledger (scoreboard/thread comment ids + "
                          "per-rubric verdicts). Default: a persistent per-repo store under the "
@@ -731,6 +746,11 @@ def main():
         prefix=f"epsiloneridani-review-{a.pr}-"))
     work.mkdir(parents=True, exist_ok=True)
     print(f"workspace: {work}", file=sys.stderr)
+    # A temp workspace is deleted on EVERY exit, failed or killed runs included (only SIGKILL escapes).
+    # --keep keeps it (re-run with --keep to debug a failure); a caller's --workdir is never deleted.
+    if not a.keep and not a.workdir:
+        _ACTIVE_WORKSPACES.append(work)
+        _install_exit_cleanup()
 
     # PR head, base, diff, and description (author-provided context, no more trusted than the
     # diff). The base/merge-base SHAs are provenance: they pin exactly which diff was reviewed.
@@ -755,8 +775,7 @@ def main():
     if (a.post or not a.no_archive) and not a.shadow and not a.no_coordinate:
         avail = coordinate(a.repo, a.pr, head, avail, a.submitted_by)
         if not avail:
-            if not a.keep and not a.workdir:
-                shutil.rmtree(work, ignore_errors=True)
+            _delete_active_workspaces()
             return
         providers = ",".join(avail)
         print(f"reviewers (after de-contention): {providers}", file=sys.stderr)
@@ -980,9 +999,8 @@ def main():
             print("note: archive sync failed; records remain in the outbox and will sync "
                   "on a later run.", file=sys.stderr)
 
-    if not a.keep and not a.workdir:
-        shutil.rmtree(work, ignore_errors=True)
-    elif a.keep:
+    _delete_active_workspaces()   # now, not at interpreter exit (an in-process caller may run again)
+    if a.keep:
         print(f"workspace kept at {work}", file=sys.stderr)
 
 
