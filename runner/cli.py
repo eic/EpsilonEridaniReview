@@ -420,7 +420,10 @@ def _delete_active_workspaces():
     """Remove the temp workspaces this process created. Each is ~0.6 GiB (PR checkout plus the pinned
     upstream sources), so one left behind by every failed or killed run fills /tmp within weeks."""
     while _ACTIVE_WORKSPACES:
-        shutil.rmtree(_ACTIVE_WORKSPACES.pop(), ignore_errors=True)
+        # Unregister only once rmtree returns: a SIGTERM/SIGINT mid-delete raises SystemExit here, and
+        # the workspace must still be listed for the atexit pass to finish deleting it.
+        shutil.rmtree(_ACTIVE_WORKSPACES[-1], ignore_errors=True)
+        _ACTIVE_WORKSPACES.pop()
 
 
 def _install_exit_cleanup():

@@ -57,6 +57,19 @@ def main():
     case("provider-down exit", ARMED + "sys.exit(cli.PROVIDER_DOWN_EXIT)\n", cli_provider_down())
     case("uncaught exception", ARMED + "raise RuntimeError('boom')\n", 1)
     case("SIGTERM mid-run", ARMED + "time.sleep(30)\n", 143, term_after=0.3)
+    # A signal that lands during the explicit cleanup itself: rmtree raises SystemExit part-way, so the
+    # workspace must stay registered for the atexit pass to finish deleting it.
+    case("SIGTERM during explicit cleanup", ARMED + textwrap.dedent("""
+        real_rmtree, calls = cli.shutil.rmtree, []
+        def interrupted_once(path, *a, **k):
+            calls.append(path)
+            if len(calls) == 1:
+                (pathlib.Path(path) / "code" / "A.lean").unlink()   # partly deleted...
+                raise SystemExit(143)                              # ...when the signal handler fires
+            return real_rmtree(path, *a, **k)
+        cli.shutil.rmtree = interrupted_once
+        cli._delete_active_workspaces()
+    """), 143)
 
     # Through main(): a run that dies right after creating its workspace (the PR head moved,
     # --expect-head mismatch) must not leave it behind; --keep and a caller's --workdir must survive.
@@ -65,7 +78,8 @@ def main():
         cli.shutil.which = lambda name, *a, **k: f"/usr/bin/{name}"
         cli.pr_ref_oids = lambda repo, pr: ("1111111111111111111111111111111111111111", "b" * 40)
         sys.argv = ["epsiloneridani-review", "7", "--reviewer", "claude", "--repo-dir", %r,
-                    "--expect-head", "2222222222222222222222222222222222222222", "--no-upstream"] + EXTRA
+                    "--expect-head", "2222222222222222222222222222222222222222", "--no-upstream",
+                    "--submitted-by", "test-reviewer"] + EXTRA   # else main() asks the real `gh` who we are
         cli.main()
     """) % str(ROOT)
     case("main(): die after workspace setup", stubbed.replace("EXTRA", "[]"), 1)
