@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "The PR adds no Lean declarations or imports, so nothing falls under placement and imports. The new `size` step sits in `.github/workflows/pr-build.yml` right after the size guards it reports on. The readiness mapping, label text and README row each sit in the existing `scripts/pr_status/` file that already holds that information. I found no issues in this angle and approve.\n\nEPSILONERIDANI-VERDICT-060d758484def4e369d2054b\n\n{\"verdict\":\"approve\",\"summary\":\"No Lean declarations or imports are added or moved; the new CI step and readiness logic sit in their existing canonical files (`pr-build.yml`, `scripts/pr_status/readiness.py`, `labels.py`, `README.md`, `test_readiness.py`). Nothing to report under placement and imports.\",\"findings\":[]}",
+  "cost_usd": 0.0605,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 10378,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 397,
+    "output_tokens_details": {
+      "thinking_tokens": 125
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 10378
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 397,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 10378,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 10378,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 5.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261225T151114Z-653-placement-63e869",
+  "started_at": "2026-12-25T15:11:14Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.0605,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 10378,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 397,
+        "output_tokens_details": {
+          "thinking_tokens": 125
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 10378
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 397,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 10378,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 10378,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 5.2
+    }
+  ],
+  "prompt_sha256": "348a046bdd62840924e7eb83f51b689eb90b6e295c98f30ae8ff9ff207f926ae",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "No Lean declarations or imports are added or moved; the new CI step and readiness logic sit in their existing canonical files (`pr-build.yml`, `scripts/pr_status/readiness.py`, `labels.py`, `README.md`, `test_readiness.py`). Nothing to report under placement and imports.",
+    "findings": []
+  }
+}

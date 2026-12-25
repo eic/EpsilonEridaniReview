@@ -18,7 +18,7 @@
     "2026-12-22": 0.899116,
     "2026-12-23": 0.441045,
     "2026-12-24": 0.449521,
-    "2026-12-25": 2.272969
+    "2026-12-25": 3.229267
   },
   "prs": {
     "280": {
@@ -25934,6 +25934,643 @@
             "r-20261225T003808Z-619-reuse-3be533",
             "r-20261225T003814Z-619-proof-quality-5e04b5",
             "r-20261225T003812Z-619-documentation-cd7890"
+          ]
+        }
+      ]
+    },
+    "653": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "No Lean declarations are added, so there is nothing to check for faithfulness; the `size` status logic and the readiness mapping match the stated intent. A red `size` cannot hide a mergeable PR, because `scope` stays red for the same PR and still gates merge.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151047Z-653-correctness-31b890",
+          "started_at": "2026-12-25T15:10:47Z",
+          "duration_s": 22.4,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 24693,
+            "cache_read_input_tokens": 67230,
+            "output_tokens": 2173,
+            "output_tokens_details": {
+              "thinking_tokens": 1171
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 24693
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 689,
+                "cache_read_input_tokens": 26775,
+                "cache_creation_input_tokens": 1228,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1228,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.180411,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Routine CI and status-script changes (a new `size` status, a readiness mapping, a label description, README text and a test) with no external mathematical or formal source to credit. Nothing to report from the attribution angle.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151110Z-653-attribution-92e6aa",
+          "started_at": "2026-12-25T15:11:10Z",
+          "duration_s": 4.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 9955,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 306,
+            "output_tokens_details": {
+              "thinking_tokens": 72
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9955
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 306,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 9955,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9955,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.056565,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "CI/tooling-only change with no new mathematical content, so roadmap fit does not apply. The workflow status, readiness mapping, label/README text and test all serve one topic: an author-fixable `size` status.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151110Z-653-scope-d4e08e",
+          "started_at": "2026-12-25T15:11:10Z",
+          "duration_s": 6.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10620,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 462,
+            "output_tokens_details": {
+              "thinking_tokens": 120
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10620
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 462,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10620,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10620,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.06301,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR changes only CI and scripts and exposes no Lean declarations, so there is no public Lean API to review. The new `size` status contract (description prefix, `awaiting-author` mapping, label and README text) is consistent and adds no obsolete compatibility surface.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151110Z-653-api-design-c0871b",
+          "started_at": "2026-12-25T15:11:10Z",
+          "duration_s": 7.0,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10630,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 517,
+            "output_tokens_details": {
+              "thinking_tokens": 228
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10630
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 517,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10630,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10630,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.06416,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only CI workflow and status-classification scripts, with no Lean declarations whose generality could be judged. The new `size` branch in `classify` reuses the existing status-check pattern and adds no needless abstraction or special-case duplication.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151110Z-653-generality-0cd1b5",
+          "started_at": "2026-12-25T15:11:10Z",
+          "duration_s": 7.7,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 14411,
+            "cache_read_input_tokens": 16414,
+            "output_tokens": 466,
+            "output_tokens_details": {
+              "thinking_tokens": 85
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 14411
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 281,
+                "cache_read_input_tokens": 13104,
+                "cache_creation_input_tokens": 4617,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4617,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.084682,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "No Lean declarations or imports are added or moved; the new CI step and readiness logic sit in their existing canonical files (`pr-build.yml`, `scripts/pr_status/readiness.py`, `labels.py`, `README.md`, `test_readiness.py`). Nothing to report under placement and imports.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151114Z-653-placement-63e869",
+          "started_at": "2026-12-25T15:11:14Z",
+          "duration_s": 5.2,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10378,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 397,
+            "output_tokens_details": {
+              "thinking_tokens": 125
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10378
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 397,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10378,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10378,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.0605,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only CI workflow YAML, Python status scripts and the README, and adds no Lean declarations, notation or namespaces. No naming or notation issues are in scope.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151117Z-653-naming-81fbd9",
+          "started_at": "2026-12-25T15:11:17Z",
+          "duration_s": 3.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 19802,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 246,
+            "output_tokens_details": {
+              "thinking_tokens": 71
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19802
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 246,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 19802,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 19802,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.1046,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff touches only `.github/workflows/pr-build.yml`, `scripts/pr_status/*.py` and the README, with no Lean proofs added or changed. The proof-quality angle has nothing to judge.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151118Z-653-proof-quality-97d519",
+          "started_at": "2026-12-25T15:11:18Z",
+          "duration_s": 3.3,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10056,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 219,
+            "output_tokens_details": {
+              "thinking_tokens": 32
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10056
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 219,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10056,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10056,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.05533,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "No Lean declarations are added. The new `size` step repeats the head-moved check and the retry loop from the report step, but it has to post before the build and bash functions can't be shared between steps, so the duplication is justified.",
+          "findings": [],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151110Z-653-reuse-d27084",
+          "started_at": "2026-12-25T15:11:10Z",
+          "duration_s": 14.4,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 16461,
+            "cache_read_input_tokens": 31678,
+            "output_tokens": 1133,
+            "output_tokens_details": {
+              "thinking_tokens": 569
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16461
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 834,
+                "cache_read_input_tokens": 14398,
+                "cache_creation_input_tokens": 5373,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5373,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.111333,
+          "cost_estimated": null,
+          "approved_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "approved_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "Documentation is mostly accurate, but the new workflow comment misstates the size-status description contract: readiness.py does not read the description prefix, and the fallback description does not start with either documented prefix.",
+          "findings": [
+            {
+              "file": ".github/workflows/pr-build.yml",
+              "line": 429,
+              "issue": "The comment says the `new-file-length:`/`diff-size:` description prefix is 'a contract the worker and scripts/pr_status/readiness.py read', but readiness.py reads only the `size` state. It also says a red `size` description always starts with one of those prefixes, but the fallback at line 439 ('diff or new-file size limit exceeded; see the run') does not.",
+              "fix": "Remove readiness.py from the contract wording; only the worker reads the prefix. Either prefix the fallback description (e.g. 'diff-size: ...'/'new-file-length: ...' as appropriate) or state that the fallback is an exception.",
+              "evidence": "scripts/pr_status/readiness.py:74 `elif statuses.get(\"size\", \"\").lower() in {\"failure\", \"error\"}:` (state only); pr-build.yml:439 `desc=\"${SIZE_DESC:-diff or new-file size limit exceeded; see the run}\"`."
+            }
+          ],
+          "reviewed_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "reviewed_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261225T151117Z-653-documentation-71be29",
+          "started_at": "2026-12-25T15:11:17Z",
+          "duration_s": 29.5,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 19390,
+            "cache_read_input_tokens": 78646,
+            "output_tokens": 3149,
+            "output_tokens_details": {
+              "thinking_tokens": 1598
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19390
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1192,
+                "cache_read_input_tokens": 21609,
+                "cache_creation_input_tokens": 1091,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1091,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.175707,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5055719092,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLVgmtA",
+            "path": ".github/workflows/pr-build.yml",
+            "published_run_id": "r-20261225T151117Z-653-documentation-71be29"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8069520497,
+      "published_head_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-25T15:11:46.805806+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "generality",
+            "placement",
+            "naming",
+            "proof-quality",
+            "reuse",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 0.956298,
+          "tokens": {
+            "input_tokens": 48,
+            "cached_input_tokens": 0,
+            "output_tokens": 9068,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "2c32d5630359099d94edd483f64e6a4030155835",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "68391f8b731e5c098ccafa9d7b4ef1453b80ba85",
+          "merge_base_sha": "6f1efbb0088f6f7cdc884bb510d34290ab5295e0",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "a3e7338d72746267698c2de96cd574e7a9e92e028beb1be1e6623376ce1c68f1",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:bc94cbd5878667f2423bcf66772e16d863de0150d0e65f6fff0d3672c1ec97f8",
+          "carried": [],
+          "run_ids": [
+            "r-20261225T151047Z-653-correctness-31b890",
+            "r-20261225T151110Z-653-attribution-92e6aa",
+            "r-20261225T151110Z-653-scope-d4e08e",
+            "r-20261225T151110Z-653-api-design-c0871b",
+            "r-20261225T151110Z-653-generality-0cd1b5",
+            "r-20261225T151114Z-653-placement-63e869",
+            "r-20261225T151117Z-653-naming-81fbd9",
+            "r-20261225T151118Z-653-proof-quality-97d519",
+            "r-20261225T151110Z-653-reuse-d27084",
+            "r-20261225T151117Z-653-documentation-71be29"
           ]
         }
       ]

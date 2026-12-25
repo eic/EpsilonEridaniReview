@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/scripts/pr_status/readiness.py",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/.github/workflows/pr-build.yml",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/scripts/pr_status",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/.github/workflows/pr-build.yml",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "This PR adds no Lean declarations, so there is no mathematics to check for faithfulness. I checked the CI and readiness logic and found nothing material to report:\n\n- **When `size` is posted:** if the diff guard trips, it sets `TOO_LARGE` before it exits. The new-file guard is then skipped, but a red `size` is still posted. If the guards fail or never run, no `size` status is posted.\n- **Readiness:** `readiness.py` reads `size` from the head commit's status contexts (GraphQL), which is the commit the workflow posts to. The new branch runs after the draft, stacked-base and merge-conflict checks and before the merge decision. That cannot hide a mergeable PR, because `scope` is also red whenever `size` is.\n- **Untrusted file names:** a file name from the PR is copied into the status only if it matches a plain-path regex. Otherwise the description says \"a new .lean file\".\n\nEPSILONERIDANI-VERDICT-21e509a83e73d27f0e5222ce\n\n{\"verdict\":\"approve\",\"summary\":\"No Lean declarations are added, so there is nothing to check for faithfulness; the `size` status logic and the readiness mapping match the stated intent. A red `size` cannot hide a mergeable PR, because `scope` stays red for the same PR and still gates merge.\",\"findings\":[]}",
+  "cost_usd": 0.180411,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24693,
+    "cache_read_input_tokens": 67230,
+    "output_tokens": 2173,
+    "output_tokens_details": {
+      "thinking_tokens": 1171
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24693
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 689,
+        "cache_read_input_tokens": 26775,
+        "cache_creation_input_tokens": 1228,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1228,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 22.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261225T151047Z-653-correctness-31b890",
+  "started_at": "2026-12-25T15:10:47Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.180411,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 24693,
+        "cache_read_input_tokens": 67230,
+        "output_tokens": 2173,
+        "output_tokens_details": {
+          "thinking_tokens": 1171
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24693
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 689,
+            "cache_read_input_tokens": 26775,
+            "cache_creation_input_tokens": 1228,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1228,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 22.4
+    }
+  ],
+  "prompt_sha256": "09dd915f228bf1894cd93c5f6eb8bf6755f281088a8be92cb5126c9e10f9285c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "No Lean declarations are added, so there is nothing to check for faithfulness; the `size` status logic and the readiness mapping match the stated intent. A red `size` cannot hide a mergeable PR, because `scope` stays red for the same PR and still gates merge.",
+    "findings": []
+  }
+}
