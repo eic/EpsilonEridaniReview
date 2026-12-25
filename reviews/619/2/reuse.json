@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "I found no duplication. The PR only adds `@[fun_prop]` and `@[gcongr]` attributes to lemmas that already exist, and widens `contDiff_bkRhs` from order 1 to every order `n`. It creates no new declarations, wrappers or parallel API.\n\n- **Upstream copies:** a grep of Mathlib, Physlib and TauCeti found nothing matching the circle-average strong-measurability lemmas or `clm_apply_restrictScalars`.\n- **Double-tagging:** EpsilonEridani has no `attribute [fun_prop]` or `attribute [gcongr]` lines, so none of these lemmas were already tagged.\n- **`contDiff_bkRhs`:** it is still the only regularity lemma for `bkRhs` in `SmallX.lean`, so the generalisation doesn't overlap anything.\n\nEPSILONERIDANI-VERDICT-8ea7e698d0b2d666e2074c71\n\n{\"verdict\":\"approve\",\"summary\":\"The PR only adds `@[fun_prop]`/`@[gcongr]` tags to existing lemmas and widens `contDiff_bkRhs` to every order `n`, with no new declarations or parallel API. Greps found no upstream copies of the tagged lemmas, no existing `attribute [fun_prop]`/`attribute [gcongr]` lines in EpsilonEridani, and no other regularity lemma for `bkRhs`.\",\"findings\":[]}",
+  "cost_usd": 0.131975,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18505,
+    "cache_read_input_tokens": 62790,
+    "output_tokens": 1343,
+    "output_tokens_details": {
+      "thinking_tokens": 310
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 18505
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 490,
+        "cache_read_input_tokens": 21569,
+        "cache_creation_input_tokens": 246,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 246,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 12.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261225T003808Z-619-reuse-3be533",
+  "started_at": "2026-12-25T00:38:08Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.131975,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 18505,
+        "cache_read_input_tokens": 62790,
+        "output_tokens": 1343,
+        "output_tokens_details": {
+          "thinking_tokens": 310
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 18505
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 490,
+            "cache_read_input_tokens": 21569,
+            "cache_creation_input_tokens": 246,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 246,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 12.6
+    }
+  ],
+  "prompt_sha256": "6e00cb0747573c7c5c213a85433ac13202118e067cd54538225a104c5f4dcf2b",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR only adds `@[fun_prop]`/`@[gcongr]` tags to existing lemmas and widens `contDiff_bkRhs` to every order `n`, with no new declarations or parallel API. Greps found no upstream copies of the tagged lemmas, no existing `attribute [fun_prop]`/`attribute [gcongr]` lines in EpsilonEridani, and no other regularity lemma for `bkRhs`.",
+    "findings": []
+  }
+}

@@ -18,7 +18,7 @@
     "2026-12-22": 0.899116,
     "2026-12-23": 0.441045,
     "2026-12-24": 0.449521,
-    "2026-12-25": 1.120007
+    "2026-12-25": 2.272969
   },
   "prs": {
     "280": {
@@ -25255,21 +25255,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Attribute-only change: 20 `@[fun_prop]`/`@[gcongr]` tags on existing lemmas, with no statement, definition or proof changes, so nothing new needs a faithfulness check.",
+          "summary": "The only statement change, `contDiff_bkRhs` going to `ContDiff \u211d n` for all `n`, is a true strengthening: `bkRhs` is a continuous linear map minus a continuous bilinear form evaluated on the diagonal, so it is analytic, and no hypotheses were added. The other 22 attribute tags leave every statement and definition unchanged, so there is nothing to check for faithfulness.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000914Z-619-correctness-68fa66",
-          "started_at": "2026-12-25T00:09:14Z",
-          "duration_s": 5.2,
+          "run_id": "r-20261225T003757Z-619-correctness-3130d7",
+          "started_at": "2026-12-25T00:37:57Z",
+          "duration_s": 10.7,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 14008,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 328,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 16079,
+            "cache_read_input_tokens": 21662,
+            "output_tokens": 999,
             "output_tokens_details": {
-              "thinking_tokens": 107
+              "thinking_tokens": 277
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25278,17 +25278,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 14008
+              "ephemeral_5m_input_tokens": 16079
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 328,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 14008,
+                "output_tokens": 654,
+                "cache_read_input_tokens": 18352,
+                "cache_creation_input_tokens": 1037,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 14008,
+                  "ephemeral_5m_input_tokens": 1037,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25297,10 +25297,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.07727,
+          "cost_usd": 0.104723,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25311,21 +25311,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas, with no new mathematical content and no adapted formal or informal source, so it has no attribution requirement. The description's `Roadmap: none` line fits routine cleanup.",
+          "summary": "The diff only adds `@[fun_prop]`/`@[gcongr]` tags to existing lemmas and generalises `contDiff_bkRhs` from order 1 to every order `n`. It adapts no paper, upstream PR or prior formalization, so nothing needs credit, and `Roadmap: none` fits this routine cleanup.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000919Z-619-attribution-600864",
-          "started_at": "2026-12-25T00:09:19Z",
-          "duration_s": 4.4,
+          "run_id": "r-20261225T003808Z-619-attribution-82e366",
+          "started_at": "2026-12-25T00:38:08Z",
+          "duration_s": 4.2,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 13593,
+            "cache_creation_input_tokens": 14648,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 272,
+            "output_tokens": 367,
             "output_tokens_details": {
-              "thinking_tokens": 25
+              "thinking_tokens": 80
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25334,17 +25334,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 13593
+              "ephemeral_5m_input_tokens": 14648
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 272,
+                "output_tokens": 367,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 13593,
+                "cache_creation_input_tokens": 14648,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 13593,
+                  "ephemeral_5m_input_tokens": 14648,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25353,10 +25353,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.074075,
+          "cost_usd": 0.08125,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25367,21 +25367,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Attribute-only tagging of existing lemmas for fun_prop/gcongr; no new mathematics, so roadmap fit is automatic for already-merged material. The PR is a single coherent attribute-coverage cleanup topic.",
+          "summary": "Attribute-only tagging of existing lemmas for fun_prop/gcongr, plus a modest order-generalisation of the existing contDiff_bkRhs so its tag covers all orders; no new mathematics, so roadmap fit is automatic. The PR is a single coherent attribute-coverage refactor.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000919Z-619-scope-f75748",
-          "started_at": "2026-12-25T00:09:19Z",
-          "duration_s": 6.2,
+          "run_id": "r-20261225T003808Z-619-scope-dcfd56",
+          "started_at": "2026-12-25T00:38:08Z",
+          "duration_s": 6.5,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 14254,
+            "cache_creation_input_tokens": 15304,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 373,
+            "output_tokens": 481,
             "output_tokens_details": {
-              "thinking_tokens": 108
+              "thinking_tokens": 128
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25390,17 +25390,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 14254
+              "ephemeral_5m_input_tokens": 15304
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 373,
+                "output_tokens": 481,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 14254,
+                "cache_creation_input_tokens": 15304,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 14254,
+                  "ephemeral_5m_input_tokens": 15304,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25409,10 +25409,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.0794,
+          "cost_usd": 0.08681,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25423,21 +25423,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This PR only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas and introduces no new declarations, wrappers or parallel API. Grep found no upstream copies of the tagged lemmas and no existing `attribute [fun_prop]`/`attribute [gcongr]` lines in EpsilonEridani that would double-tag them.",
+          "summary": "The PR only adds `@[fun_prop]`/`@[gcongr]` tags to existing lemmas and widens `contDiff_bkRhs` to every order `n`, with no new declarations or parallel API. Greps found no upstream copies of the tagged lemmas, no existing `attribute [fun_prop]`/`attribute [gcongr]` lines in EpsilonEridani, and no other regularity lemma for `bkRhs`.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000919Z-619-reuse-6f5486",
-          "started_at": "2026-12-25T00:09:19Z",
-          "duration_s": 9.1,
+          "run_id": "r-20261225T003808Z-619-reuse-3be533",
+          "started_at": "2026-12-25T00:38:08Z",
+          "duration_s": 12.6,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 14768,
-            "cache_read_input_tokens": 20915,
-            "output_tokens": 854,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 18505,
+            "cache_read_input_tokens": 62790,
+            "output_tokens": 1343,
             "output_tokens_details": {
-              "thinking_tokens": 202
+              "thinking_tokens": 310
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25446,17 +25446,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 14768
+              "ephemeral_5m_input_tokens": 18505
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 445,
-                "cache_read_input_tokens": 17605,
-                "cache_creation_input_tokens": 473,
+                "output_tokens": 490,
+                "cache_read_input_tokens": 21569,
+                "cache_creation_input_tokens": 246,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 473,
+                  "ephemeral_5m_input_tokens": 246,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25465,10 +25465,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.095119,
+          "cost_usd": 0.131975,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25479,21 +25479,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas: no declarations are added or moved and no import changes. Nothing in it raises a placement or import concern.",
+          "summary": "The diff only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas and generalises `contDiff_bkRhs` where it already lives. It adds or moves no declarations and changes no imports, so there is no placement or import concern.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000924Z-619-placement-71d476",
-          "started_at": "2026-12-25T00:09:24Z",
-          "duration_s": 4.9,
+          "run_id": "r-20261225T003808Z-619-placement-bdfaf0",
+          "started_at": "2026-12-25T00:38:08Z",
+          "duration_s": 4.0,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 14018,
+            "cache_creation_input_tokens": 15053,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 279,
+            "output_tokens": 319,
             "output_tokens_details": {
-              "thinking_tokens": 79
+              "thinking_tokens": 83
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25502,17 +25502,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 14018
+              "ephemeral_5m_input_tokens": 15053
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 279,
+                "output_tokens": 319,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 14018,
+                "cache_creation_input_tokens": 15053,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 14018,
+                  "ephemeral_5m_input_tokens": 15053,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25521,10 +25521,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.07634,
+          "cost_usd": 0.082315,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25535,21 +25535,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR only adds fun_prop/gcongr attributes to existing lemmas, with no statement or hypothesis changes, so no generality issue is introduced. A grep of the Mathlib source finds no existing circleAverage measurability lemma, so the upstream-namespace lemma does not duplicate a more general Mathlib result.",
+          "summary": "Apart from contDiff_bkRhs, the PR only adds attributes; it changes no hypotheses. Raising contDiff_bkRhs from order 1 to every order n is the natural level, and a Mathlib search turns up no existing circleAverage measurability lemma that the upstream-namespace lemma would duplicate.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000919Z-619-generality-22f993",
-          "started_at": "2026-12-25T00:09:19Z",
-          "duration_s": 9.9,
+          "run_id": "r-20261225T003808Z-619-generality-e1838a",
+          "started_at": "2026-12-25T00:38:08Z",
+          "duration_s": 10.8,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 13892,
-            "cache_read_input_tokens": 20051,
-            "output_tokens": 898,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 22293,
+            "cache_read_input_tokens": 21125,
+            "output_tokens": 959,
             "output_tokens_details": {
-              "thinking_tokens": 335
+              "thinking_tokens": 251
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25558,17 +25558,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 13892
+              "ephemeral_5m_input_tokens": 22293
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 446,
-                "cache_read_input_tokens": 16741,
-                "cache_creation_input_tokens": 461,
+                "input_tokens": 4,
+                "output_tokens": 492,
+                "cache_read_input_tokens": 17815,
+                "cache_creation_input_tokens": 7788,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 461,
+                  "ephemeral_5m_input_tokens": 7788,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25577,10 +25577,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.091446,
+          "cost_usd": 0.134894,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25591,21 +25591,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR only adds `@[fun_prop]` and `@[gcongr]` attributes to existing lemmas, with no new declarations, renames or notation, so the naming and notation angle has nothing to judge.",
+          "summary": "The PR only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas and generalises `contDiff_bkRhs` to every order, which its name still fits. It introduces no new names or notation to judge.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000925Z-619-naming-2ffdf1",
-          "started_at": "2026-12-25T00:09:25Z",
-          "duration_s": 4.3,
+          "run_id": "r-20261225T003812Z-619-naming-aaf84c",
+          "started_at": "2026-12-25T00:38:12Z",
+          "duration_s": 5.5,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 23437,
+            "cache_creation_input_tokens": 24475,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 339,
+            "output_tokens": 474,
             "output_tokens_details": {
-              "thinking_tokens": 126
+              "thinking_tokens": 251
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25614,17 +25614,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 23437
+              "ephemeral_5m_input_tokens": 24475
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 339,
+                "output_tokens": 474,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 23437,
+                "cache_creation_input_tokens": 24475,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 23437,
+                  "ephemeral_5m_input_tokens": 24475,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25633,10 +25633,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.124635,
+          "cost_usd": 0.132525,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25647,21 +25647,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas, with no new or edited docstrings. A search of the touched files found no comments about these attributes that the new tags make stale.",
+          "summary": "The diff adds `@[fun_prop]`/`@[gcongr]` attributes and rewrites one docstring, on `contDiff_bkRhs`, which accurately describes the generalised `ContDiff \u211d n` statement. A grep of `SmallX.lean` found no stale `C\u00b9`/order-1 references left by the generalisation.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000928Z-619-documentation-72b4ff",
-          "started_at": "2026-12-25T00:09:28Z",
-          "duration_s": 7.8,
+          "run_id": "r-20261225T003812Z-619-documentation-cd7890",
+          "started_at": "2026-12-25T00:38:12Z",
+          "duration_s": 11.1,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 15044,
-            "cache_read_input_tokens": 20219,
-            "output_tokens": 725,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 16779,
+            "cache_read_input_tokens": 39816,
+            "output_tokens": 905,
             "output_tokens_details": {
-              "thinking_tokens": 238
+              "thinking_tokens": 243
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25670,17 +25670,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 15044
+              "ephemeral_5m_input_tokens": 16779
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 251,
-                "cache_read_input_tokens": 16909,
-                "cache_creation_input_tokens": 1445,
+                "output_tokens": 388,
+                "cache_read_input_tokens": 18557,
+                "cache_creation_input_tokens": 1532,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1445,
+                  "ephemeral_5m_input_tokens": 1532,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25689,10 +25689,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.09378,
+          "cost_usd": 0.109982,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25703,21 +25703,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas and leaves every proof script unchanged, so nothing in it raises a proof-quality issue. CI confirms each attribute is accepted.",
+          "summary": "The diff only adds `@[fun_prop]`/`@[gcongr]` tags; the one changed proof (`contDiff_bkRhs`, now any order `n`) is the same three-step linear/bilinear composition, and its use site sets `(n := 1)` explicitly. No defeq reliance, brittle rewrite chains, or unfactored reasoning were introduced.",
           "findings": [],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000928Z-619-proof-quality-ef242a",
-          "started_at": "2026-12-25T00:09:28Z",
-          "duration_s": 7.7,
+          "run_id": "r-20261225T003814Z-619-proof-quality-5e04b5",
+          "started_at": "2026-12-25T00:38:14Z",
+          "duration_s": 7.6,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 13694,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 683,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 18733,
+            "cache_read_input_tokens": 21358,
+            "output_tokens": 752,
             "output_tokens_details": {
-              "thinking_tokens": 436
+              "thinking_tokens": 226
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25726,17 +25726,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 13694
+              "ephemeral_5m_input_tokens": 18733
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 683,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 13694,
+                "input_tokens": 4,
+                "output_tokens": 415,
+                "cache_read_input_tokens": 18048,
+                "cache_creation_input_tokens": 3995,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 13694,
+                  "ephemeral_5m_input_tokens": 3995,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25745,10 +25745,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.0828,
+          "cost_usd": 0.113001,
           "cost_estimated": null,
-          "approved_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "approved_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -25758,37 +25758,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The new attributes are mostly well-formed, but the new `@[fun_prop]` on `contDiff_bkRhs` only covers order 1 although `bkRhs` is smooth, so it misses goals of any other order. A global `@[fun_prop]` was also put on a private lemma about a private definition, where it can never be used.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Evolution/SmallX.lean",
-              "line": 314,
-              "issue": "`@[fun_prop]` is attached to `contDiff_bkRhs : ContDiff \u211d 1 (bkRhs S)`. Because the order is fixed at 1, `fun_prop` can only use it on literal order-1 goals; `ContDiff \u211d n` / `ContDiff \u211d \u221e` goals for `bkRhs` stay unsolved. Mathlib's `fun_prop` `ContDiff` lemmas are stated for an arbitrary order `n`.",
-              "fix": "Restate as `lemma contDiff_bkRhs {n : WithTop \u2115\u221e} (S : SmallXSystem E) : ContDiff \u211d n (bkRhs S)`. A continuous linear map and the diagonal of a continuous bilinear map are smooth, so the same proof works. The order-1 use at line 329 still unifies.",
-              "evidence": "SmallX.lean:137 `def bkRhs ... := S.bfklKernel N - S.dipolePairing N N`; the proof at line 315 uses `S.bfklKernel.contDiff`, which holds at every order."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Scattering/DIS/Corrections/Vertex/Triangle.lean",
-              "line": 296,
-              "issue": "A global `@[fun_prop]` is added to `private lemma stronglyMeasurable_vertexRadialRemainder`, which is about `private def vertexRadialRemainder` (line 289). No other file can state a goal about this definition, and inside the file the lemma is only called by name (lines 330, 344). The annotation has no possible consumer.",
-              "fix": "Drop the attribute. If `fun_prop` use inside the file is wanted, write `attribute [local fun_prop] stronglyMeasurable_vertexRadialRemainder` instead.",
-              "evidence": "grep in Triangle.lean: the only uses are `(stronglyMeasurable_vertexRadialRemainder m Q2 lam).aestronglyMeasurable` at lines 330 and 344; no `fun_prop` call targets `vertexRadialRemainder`."
-            }
-          ],
-          "reviewed_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
-          "reviewed_digest": "v1:e39c5644201a9fe4616767ed89a034d94b96a6f6928e4d13d54523abc78b0ca7",
+          "verdict": "approve",
+          "summary": "Both earlier findings are fixed: `contDiff_bkRhs` now holds at every order `n` so its `fun_prop` tag covers all `ContDiff` goals for `bkRhs`, and the useless global `fun_prop` tag on the private Triangle lemma is gone. The 17 `fun_prop` and 5 `gcongr` tags are correctly formed and add no new or exposed surface.",
+          "findings": [],
+          "reviewed_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "reviewed_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261225T000919Z-619-api-design-cb0e44",
-          "started_at": "2026-12-25T00:09:19Z",
-          "duration_s": 66.2,
+          "run_id": "r-20261225T003732Z-619-api-design-f0faf5",
+          "started_at": "2026-12-25T00:37:32Z",
+          "duration_s": 25.0,
           "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 31706,
-            "cache_read_input_tokens": 144382,
-            "output_tokens": 6884,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 23212,
+            "cache_read_input_tokens": 48074,
+            "output_tokens": 2489,
             "output_tokens_details": {
-              "thinking_tokens": 4818
+              "thinking_tokens": 1436
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -25797,17 +25782,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 31706
+              "ephemeral_5m_input_tokens": 23212
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1295,
-                "cache_read_input_tokens": 34066,
-                "cache_creation_input_tokens": 950,
+                "output_tokens": 1548,
+                "cache_read_input_tokens": 25568,
+                "cache_creation_input_tokens": 954,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 950,
+                  "ephemeral_5m_input_tokens": 954,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -25816,7 +25801,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.325142,
+          "cost_usd": 0.175487,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5051184147,
@@ -25824,11 +25809,14 @@
             "path": "EpsilonEridani/QFT/Factorization/Evolution/SmallX.lean",
             "published_run_id": "r-20261225T000919Z-619-api-design-cb0e44"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "approved_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8050354211,
-      "published_head_sha": "e2b0c99a63889341f9b6e87c9828a72419c7c448",
+      "published_head_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
       "rounds": [
         {
           "round": 1,
@@ -25887,6 +25875,65 @@
             "r-20261225T000928Z-619-documentation-72b4ff",
             "r-20261225T000928Z-619-proof-quality-ef242a",
             "r-20261225T000919Z-619-api-design-cb0e44"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-25T00:38:23.515146+00:00",
+          "mode": "commit",
+          "ran": [
+            "api-design",
+            "correctness",
+            "placement",
+            "attribution",
+            "scope",
+            "naming",
+            "generality",
+            "reuse",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.152962,
+          "tokens": {
+            "input_tokens": 46,
+            "cached_input_tokens": 0,
+            "output_tokens": 9088,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "f2294f8c86f19ed55397f4c0c365064d4d19dbe8",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "acc7aae7e79843ee210e8cc6dc20b38edd55de9b",
+          "merge_base_sha": "9c5dd0fbd4bf8e32688de2cd4b5b6d0b2337ac41",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "7cdfa2291f1072d02243b861e1529ab0f28133e733a8e7bc34eaa3d0cff4ca2e",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:efbf96bf8bf4074995c4664ce6708f52b580bb5d30f2c4881f18a520f2bd4c8a",
+          "carried": [],
+          "run_ids": [
+            "r-20261225T003732Z-619-api-design-f0faf5",
+            "r-20261225T003757Z-619-correctness-3130d7",
+            "r-20261225T003808Z-619-placement-bdfaf0",
+            "r-20261225T003808Z-619-attribution-82e366",
+            "r-20261225T003808Z-619-scope-dcfd56",
+            "r-20261225T003812Z-619-naming-aaf84c",
+            "r-20261225T003808Z-619-generality-e1838a",
+            "r-20261225T003808Z-619-reuse-3be533",
+            "r-20261225T003814Z-619-proof-quality-5e04b5",
+            "r-20261225T003812Z-619-documentation-cd7890"
           ]
         }
       ]
