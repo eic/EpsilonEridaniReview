@@ -53,6 +53,10 @@ def test_policy():
     check("opus 5.5 at high is accepted", ok(J("claude", "claude-opus-5-5", "high")))
     check("opus 5.5 at xhigh is accepted", ok(J("claude", "claude-opus-5-5", "xhigh")))
     check("opus 5.5 at medium is NOT accepted", not ok(J("claude", "claude-opus-5-5", "medium")))
+    check("opus 5.6 at high is accepted", ok(J("claude", "claude-opus-5-6", "high")))
+    check("opus 5.6 at max is accepted", ok(J("claude", "claude-opus-5-6", "max")))
+    check("opus 5.6 at medium is NOT accepted", not ok(J("claude", "claude-opus-5-6", "medium")))
+    check("opus 5.6 without a recorded effort is NOT accepted (no legacy runs)", not ok(J("claude", "claude-opus-5-6")))
     check("opus 5 at high is accepted", ok(J("claude", "claude-opus-5", "high")))
     for m in ("claude-fable-5", "claude-fable-5-1", "claude-fable-5-2"):
         check(f"{m} at high is accepted", ok(J("claude", m, "max")))
