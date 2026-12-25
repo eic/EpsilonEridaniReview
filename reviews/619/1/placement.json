@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "The PR only adds `@[fun_prop]` and `@[gcongr]` attributes to lemmas that are already in place. It adds, moves and imports nothing, so there is nothing to object to from the placement and imports angle.\n\nEPSILONERIDANI-VERDICT-12c9684c4d3113c0c5151a8b\n\n{\"verdict\": \"approve\", \"summary\": \"The PR only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas: no declarations are added or moved and no import changes. Nothing in it raises a placement or import concern.\", \"findings\": []}",
+  "cost_usd": 0.07634,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 14018,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 279,
+    "output_tokens_details": {
+      "thinking_tokens": 79
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 14018
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 279,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 14018,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 14018,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 4.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261225T000924Z-619-placement-71d476",
+  "started_at": "2026-12-25T00:09:24Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.07634,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 14018,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 279,
+        "output_tokens_details": {
+          "thinking_tokens": 79
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 14018
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 279,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 14018,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 14018,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 4.9
+    }
+  ],
+  "prompt_sha256": "1ef80b91ee628255542f9539562b13f1d03486039b9aab571ce90fa878ae48af",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas: no declarations are added or moved and no import changes. Nothing in it raises a placement or import concern.",
+    "findings": []
+  }
+}

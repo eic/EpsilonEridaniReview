@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I approve this PR from the duplication angle. It adds no new declarations, only `@[fun_prop]` and `@[gcongr]` tags on lemmas that already exist.\n\n- **No upstream copies of the tagged lemmas:** I searched Mathlib, Physlib and TauCeti for `StronglyMeasurable.circleAverage`, `clm_apply_restrictScalars` and `tIntegrate_mono`, and found no matches.\n- **No double tagging:** EpsilonEridani has no separate `attribute [fun_prop]` or `attribute [gcongr]` lines, so none of these lemmas was already tagged somewhere else.\n\nEPSILONERIDANI-VERDICT-e26bad7fdc613e33e005103c\n\n{\"verdict\": \"approve\", \"summary\": \"This PR only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas and introduces no new declarations, wrappers or parallel API. Grep found no upstream copies of the tagged lemmas and no existing `attribute [fun_prop]`/`attribute [gcongr]` lines in EpsilonEridani that would double-tag them.\", \"findings\": []}",
+  "cost_usd": 0.095119,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14768,
+    "cache_read_input_tokens": 20915,
+    "output_tokens": 854,
+    "output_tokens_details": {
+      "thinking_tokens": 202
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 14768
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 445,
+        "cache_read_input_tokens": 17605,
+        "cache_creation_input_tokens": 473,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 473,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 9.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261225T000919Z-619-reuse-6f5486",
+  "started_at": "2026-12-25T00:09:19Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.095119,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 14768,
+        "cache_read_input_tokens": 20915,
+        "output_tokens": 854,
+        "output_tokens_details": {
+          "thinking_tokens": 202
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 14768
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 445,
+            "cache_read_input_tokens": 17605,
+            "cache_creation_input_tokens": 473,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 473,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 9.1
+    }
+  ],
+  "prompt_sha256": "c75cb38d52ab24611110bdeb73892c27e0ea0411fe5b6ea7f00d3a5520a8998f",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This PR only adds `@[fun_prop]`/`@[gcongr]` attributes to existing lemmas and introduces no new declarations, wrappers or parallel API. Grep found no upstream copies of the tagged lemmas and no existing `attribute [fun_prop]`/`attribute [gcongr]` lines in EpsilonEridani that would double-tag them.",
+    "findings": []
+  }
+}

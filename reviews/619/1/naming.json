@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR adds 20 attribute tags (`@[fun_prop]` and `@[gcongr]`) to existing lemmas. It introduces no new declarations, renames nothing, and adds no notation. Within the naming and notation angle, nothing new needs judging.\n\nEPSILONERIDANI-VERDICT-679c0dcc5623aa68ae0d6363\n\n{\"verdict\": \"approve\", \"summary\": \"The PR only adds `@[fun_prop]` and `@[gcongr]` attributes to existing lemmas, with no new declarations, renames or notation, so the naming and notation angle has nothing to judge.\", \"findings\": []}",
+  "cost_usd": 0.124635,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 23437,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 339,
+    "output_tokens_details": {
+      "thinking_tokens": 126
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 23437
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 339,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 23437,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 23437,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 4.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261225T000925Z-619-naming-2ffdf1",
+  "started_at": "2026-12-25T00:09:25Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.124635,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 23437,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 339,
+        "output_tokens_details": {
+          "thinking_tokens": 126
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 23437
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 339,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 23437,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 23437,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 4.3
+    }
+  ],
+  "prompt_sha256": "c4102a4f2cd648fe3457179ba304600a827b94805ab4c49b8e64b31791530c30",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR only adds `@[fun_prop]` and `@[gcongr]` attributes to existing lemmas, with no new declarations, renames or notation, so the naming and notation angle has nothing to judge.",
+    "findings": []
+  }
+}
