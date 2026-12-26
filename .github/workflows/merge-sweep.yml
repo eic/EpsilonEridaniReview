@@ -53,7 +53,7 @@ jobs:
       # see docs/merge-sweep-permissions.md. Other merge/review tokens remain narrower.
       - name: Mint merge-sweep token (EpsilonEridani branch-update permissions)
         id: merge_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v2.2.1; v1 ignores permission-* inputs
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v2.2.1; v1 ignores permission-* inputs
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
