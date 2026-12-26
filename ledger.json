@@ -19,7 +19,7 @@
     "2026-12-23": 0.441045,
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
-    "2026-12-26": 0.613867
+    "2026-12-26": 1.569027
   },
   "prs": {
     "280": {
@@ -27826,6 +27826,706 @@
             "r-20261226T061401Z-679-placement-f72513",
             "r-20261226T061402Z-679-documentation-5582c8",
             "r-20261226T061402Z-679-proof-quality-c0c503"
+          ]
+        }
+      ]
+    },
+    "680": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only updates the pin for actions/create-github-app-token in CI workflow files and adds or changes no Lean definitions or theorems, so there is nothing to check for faithfulness.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061426Z-680-correctness-65516c",
+          "started_at": "2026-12-26T06:14:26Z",
+          "duration_s": 5.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15755,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 433,
+            "output_tokens_details": {
+              "thinking_tokens": 138
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15755
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 433,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15755,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15755,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.088105,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only bumps actions/create-github-app-token SHA pins in .github/workflows and changes no Lean statements, so there is nothing to judge for generality.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061432Z-680-generality-d40abb",
+          "started_at": "2026-12-26T06:14:32Z",
+          "duration_s": 3.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15180,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 252,
+            "output_tokens_details": {
+              "thinking_tokens": 62
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15180
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 252,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15180,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15180,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.08161,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes the actions/create-github-app-token SHA pin in .github/workflows; no Lean declarations, modules, or annotations are added, removed, or exposed. Nothing in this change falls within the public-API angle.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061432Z-680-api-design-2bb6de",
+          "started_at": "2026-12-26T06:14:32Z",
+          "duration_s": 4.2,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 16016,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 237,
+            "output_tokens_details": {
+              "thinking_tokens": 61
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16016
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 237,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 16016,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 16016,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.08549,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a Dependabot SHA bump of actions/create-github-app-token in CI workflows. It draws on no mathematical or formal source, so nothing needs credit.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061432Z-680-attribution-40de6f",
+          "started_at": "2026-12-26T06:14:32Z",
+          "duration_s": 4.7,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15338,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 254,
+            "output_tokens_details": {
+              "thinking_tokens": 62
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15338
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 254,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15338,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15338,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.08244,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This dependency bump only changes the pinned action SHA in workflow YAML files and adds no Lean declarations, so there is nothing to duplicate. The reuse and duplication angle is satisfied.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061432Z-680-reuse-eba570",
+          "started_at": "2026-12-26T06:14:32Z",
+          "duration_s": 5.0,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 16047,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 363,
+            "output_tokens_details": {
+              "thinking_tokens": 107
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16047
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 363,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 16047,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 16047,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.088165,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "A Dependabot bump that only changes the pinned SHA of one GitHub Action across the workflows: one topic, no new mathematics, so roadmap fit is not in question. All 16 uses were updated consistently.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061432Z-680-scope-bed828",
+          "started_at": "2026-12-26T06:14:32Z",
+          "duration_s": 5.9,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 17515,
+            "cache_read_input_tokens": 22621,
+            "output_tokens": 533,
+            "output_tokens_details": {
+              "thinking_tokens": 105
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17515
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 303,
+                "cache_read_input_tokens": 19311,
+                "cache_creation_input_tokens": 1514,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1514,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.102775,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only updates the pinned SHA for actions/create-github-app-token across the GitHub workflow files. It adds, moves and imports no Lean declarations or modules, so nothing falls under placement or imports.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061435Z-680-placement-5d6f4a",
+          "started_at": "2026-12-26T06:14:35Z",
+          "duration_s": 4.1,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15765,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 244,
+            "output_tokens_details": {
+              "thinking_tokens": 63
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15765
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 244,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15765,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15765,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.084375,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only re-pins actions/create-github-app-token in CI workflow files and changes no Lean proofs, so nothing falls within the proof-quality rubric.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061437Z-680-proof-quality-7c98b4",
+          "started_at": "2026-12-26T06:14:37Z",
+          "duration_s": 4.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15439,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 225,
+            "output_tokens_details": {
+              "thinking_tokens": 60
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15439
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 225,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15439,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15439,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.082365,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes the pinned SHA of actions/create-github-app-token in .github/workflows files; it adds no Lean declarations, names or notation, so there is nothing to judge from the naming and notation angle.",
+          "findings": [],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061436Z-680-naming-5470db",
+          "started_at": "2026-12-26T06:14:36Z",
+          "duration_s": 6.0,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 25182,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 408,
+            "output_tokens_details": {
+              "thinking_tokens": 145
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25182
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 408,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 25182,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 25182,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.13474,
+          "cost_estimated": null,
+          "approved_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "approved_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The PR updates 13 `create-github-app-token` SHA pins to v3.5.0 but leaves their version comment as `# v2.2.1`, which names the wrong release for the pinned commit. The other three updated lines correctly say `# v3.5.0`.",
+          "findings": [
+            {
+              "file": ".github/workflows/housekeeping.yml",
+              "line": 33,
+              "issue": "The comment `# v2.2.1; v1 ignores permission-* inputs` labels SHA acaece7\u2026 (v3.5.0) with the wrong version.",
+              "fix": "Change the comment to `# v3.5.0` and keep the `v1 ignores permission-* inputs` rationale if wanted.",
+              "evidence": "PR description: acaece7 is 'chore(main): release 3.5.0'. claims-access.yml:80 pins the same SHA with `# v3.5.0`."
+            },
+            {
+              "file": ".github/workflows/lint-full.yml",
+              "line": 256,
+              "issue": "Same wrong `# v2.2.1` label on the v3.5.0 SHA.",
+              "fix": "Change the comment to `# v3.5.0`.",
+              "evidence": "grep: lint-full.yml:256 `@acaece7\u2026 # v2.2.1`"
+            },
+            {
+              "file": ".github/workflows/mattermost-pr-backfill.yml",
+              "line": 33,
+              "issue": "Same wrong `# v2.2.1` label.",
+              "fix": "Change the comment to `# v3.5.0`.",
+              "evidence": "grep hit at line 33"
+            },
+            {
+              "file": ".github/workflows/mattermost-pr-status.yml",
+              "line": 36,
+              "issue": "Same wrong `# v2.2.1` label.",
+              "fix": "Change the comment to `# v3.5.0`.",
+              "evidence": "grep hit at line 36"
+            },
+            {
+              "file": ".github/workflows/mattermost-pr.yml",
+              "line": 37,
+              "issue": "Same wrong `# v2.2.1` label.",
+              "fix": "Change the comment to `# v3.5.0`.",
+              "evidence": "grep hit at line 37"
+            },
+            {
+              "file": ".github/workflows/pick-runner.yml",
+              "line": 70,
+              "issue": "Same wrong `# v2.2.1` label.",
+              "fix": "Change the comment to `# v3.5.0`.",
+              "evidence": "grep hit at line 70"
+            },
+            {
+              "file": ".github/workflows/pr-board.yml",
+              "line": 79,
+              "issue": "Same wrong `# v2.2.1` label.",
+              "fix": "Change the comment to `# v3.5.0`.",
+              "evidence": "grep hit at line 79"
+            },
+            {
+              "file": ".github/workflows/pr-labels.yml",
+              "line": 84,
+              "issue": "Same wrong `# v2.2.1` label. It also appears at lines 138, 192 and 242.",
+              "fix": "Change all four comments to `# v3.5.0`.",
+              "evidence": "grep hits at pr-labels.yml:84,138,192,242"
+            },
+            {
+              "file": ".github/workflows/roadmap-label.yml",
+              "line": 39,
+              "issue": "Same wrong `# v2.2.1` label.",
+              "fix": "Change the comment to `# v3.5.0`.",
+              "evidence": "grep hit at line 39"
+            },
+            {
+              "file": ".github/workflows/update.yml",
+              "line": 208,
+              "issue": "Same wrong `# v2.2.1` label.",
+              "fix": "Change the comment to `# v3.5.0`.",
+              "evidence": "grep hit at line 208"
+            }
+          ],
+          "reviewed_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "reviewed_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261226T061437Z-680-documentation-3db1e9",
+          "started_at": "2026-12-26T06:14:37Z",
+          "duration_s": 15.5,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 16977,
+            "cache_read_input_tokens": 21969,
+            "output_tokens": 1790,
+            "output_tokens_details": {
+              "thinking_tokens": 320
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16977
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1446,
+                "cache_read_input_tokens": 18659,
+                "cache_creation_input_tokens": 1628,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1628,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.125095,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5059162243,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLYywgw",
+            "path": ".github/workflows/housekeeping.yml",
+            "published_run_id": "r-20261226T061437Z-680-documentation-3db1e9"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8086313601,
+      "published_head_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-26T06:14:52.600355+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "generality",
+            "api-design",
+            "attribution",
+            "reuse",
+            "scope",
+            "placement",
+            "proof-quality",
+            "naming",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 0.95516,
+          "tokens": {
+            "input_tokens": 24,
+            "cached_input_tokens": 0,
+            "output_tokens": 4739,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "4e43c1dc5d3b",
+          "halted_at": null,
+          "head_sha": "fab4e537bed5cd6bfeb53cb1347e4f42a506c2ee",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "574e5bece28c501d9c9137c03b895b7a329d2ccf",
+          "merge_base_sha": "574e5bece28c501d9c9137c03b895b7a329d2ccf",
+          "rubrics_sha": "77d1f6ad8efbc7fc26196bbf61841d2dfe7a45f0",
+          "diff_sha256": "2f84fec0a5761e6a1c6acbdf422cc423a455fda7c4b712cade686a953032ab43",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:9b16c8f403b9983b12f792b0349cda53f0e2a763eed978fe54e11f30de1f27a5",
+          "carried": [],
+          "run_ids": [
+            "r-20261226T061426Z-680-correctness-65516c",
+            "r-20261226T061432Z-680-generality-d40abb",
+            "r-20261226T061432Z-680-api-design-2bb6de",
+            "r-20261226T061432Z-680-attribution-40de6f",
+            "r-20261226T061432Z-680-reuse-eba570",
+            "r-20261226T061432Z-680-scope-bed828",
+            "r-20261226T061435Z-680-placement-5d6f4a",
+            "r-20261226T061437Z-680-proof-quality-7c98b4",
+            "r-20261226T061436Z-680-naming-5470db",
+            "r-20261226T061437Z-680-documentation-3db1e9"
           ]
         }
       ]
