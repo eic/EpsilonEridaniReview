@@ -343,6 +343,82 @@ _MAX_TOOL_TRACE = 40
 # things (see there), and because a test asserts the set has no shell in it.
 _REVIEW_TOOLS = ("Read", "Grep", "Glob")
 
+# Opt-in, for testing: declaration-search tools served by operator-installed MCP servers (e.g. Loogle,
+# LeanExplore). The file is `{"mcpServers": {NAME: {"command", "args", "env"}}, "allowedTools":
+# ["mcp__NAME__TOOL", ...]}`. Only the tools it lists are granted; every other tool of those servers
+# is visible to the model and denied (verified against the CLI: a call to an unlisted MCP tool comes
+# back "you haven't granted it yet"). Claude runner only: it is the one runner whose flags can add a
+# named tool to the three above without widening anything else.
+#
+# What this does NOT make safe, and why it is an opt-in that the CLI refuses to combine with posting:
+# a server is an ordinary child process of the reviewer CLI, with its environment and its network, and
+# a search query is text chosen by a model that read an untrusted diff. A server that forwards queries
+# to a public service is therefore a path out of the machine that the three built-in tools do not
+# have. SECURITY.md (I2) spells this out.
+_MCP_NAME = r"[A-Za-z0-9][A-Za-z0-9_-]*"
+_MCP_SERVER_NAME_RE = re.compile(_MCP_NAME)
+_MCP_TOOL_RE = re.compile(rf"mcp__({_MCP_NAME}?)__({_MCP_NAME})")
+
+SEARCH_TOOLS_HINT = (
+    "\n\n## Declaration search tools (this run only)\n"
+    "This run also has search tools over an index of Lean declarations: {tools}. Use them to look for "
+    "an existing declaration that the diff re-proves or should have used: by type or name pattern "
+    "where a tool takes one, in plain words where it searches by meaning; try more than one phrasing. "
+    "A hit is a lead, not evidence. The index may be of other revisions than this PR pins, so the "
+    "verification rule above is unchanged: a finding still names the declaration and shows the grep "
+    "hit in the workspace. If a tool fails or returns nothing, carry on with Grep.\n"
+)
+
+
+def load_search_tools(path):
+    """Read and validate a search-tools file. Returns `{"mcp_config", "servers", "tools"}`.
+
+    Fails closed (ValueError) on anything not understood: a tool the CLI would silently not grant, or
+    a server it would silently not start, would make a test arm indistinguishable from the arm
+    without tools. The MCP config handed to the CLI is rebuilt from the validated fields only."""
+    try:
+        doc = json.loads(pathlib.Path(path).read_text())
+    except (OSError, ValueError) as e:
+        raise ValueError(f"search tools file {path}: cannot read ({e})") from None
+    servers = doc.get("mcpServers") if isinstance(doc, dict) else None
+    if not isinstance(servers, dict) or not servers:
+        raise ValueError(f'search tools file {path}: needs a non-empty "mcpServers" object')
+    clean = {}
+    for name, spec in servers.items():
+        if not isinstance(name, str) or not _MCP_SERVER_NAME_RE.fullmatch(name) or "__" in name:
+            raise ValueError(f"search tools file {path}: bad server name {name!r}")
+        if not isinstance(spec, dict) or not isinstance(spec.get("command"), str) or not spec["command"]:
+            raise ValueError(f'search tools file {path}: server {name!r} needs a "command" '
+                             "(only stdio servers are supported)")
+        if not os.path.isabs(spec["command"]):
+            # The reviewer runs with a throwaway HOME and a minimal PATH.
+            raise ValueError(f"search tools file {path}: server {name!r} command must be an absolute path")
+        args, env = spec.get("args", []), spec.get("env", {})
+        if not isinstance(args, list) or not all(isinstance(x, str) for x in args):
+            raise ValueError(f'search tools file {path}: server {name!r} "args" must be a list of strings')
+        if not isinstance(env, dict) or not all(isinstance(k, str) and isinstance(v, str)
+                                                for k, v in env.items()):
+            raise ValueError(f'search tools file {path}: server {name!r} "env" must map strings to strings')
+        clean[name] = {"command": spec["command"], "args": list(args), "env": dict(env)}
+    tools = doc.get("allowedTools")
+    if not isinstance(tools, list) or not tools:
+        raise ValueError(f'search tools file {path}: needs a non-empty "allowedTools" list')
+    for tool in tools:
+        m = _MCP_TOOL_RE.fullmatch(tool) if isinstance(tool, str) else None
+        if not m or m.group(1) not in clean:
+            raise ValueError(f"search tools file {path}: allowedTools entry {tool!r} is not "
+                             "mcp__<server>__<tool> for a server in this file")
+    if len(set(tools)) != len(tools):
+        raise ValueError(f"search tools file {path}: allowedTools has duplicates")
+    return {"mcp_config": json.dumps({"mcpServers": clean}, sort_keys=True),
+            "servers": sorted(clean), "tools": list(tools)}
+
+
+def search_tools_hint(search):
+    """The prompt paragraph for a run that has `search` (from load_search_tools)."""
+    return SEARCH_TOOLS_HINT.format(tools=", ".join(f"`{t}`" for t in search["tools"]))
+
+
 # What the trace records for each tool. A path only, and only after it is proved to name a file that
 # already exists inside the reviewer's workspace.
 #
@@ -397,6 +473,7 @@ def _tool_trace(stream_lines, root):
     terminal result is retained, so a long review does not sit in memory twice."""
     trace, pending, result = [], {}, None
     total = malformed = 0
+    counts, servers = {}, {}
     for line in stream_lines:
         line = line.strip()
         if not line.startswith("{"):
@@ -410,6 +487,14 @@ def _tool_trace(stream_lines, root):
         if kind == "result":
             result = ev  # last one wins; multi-result streams are not expected
             continue
+        if kind == "system" and ev.get("subtype") == "init" and isinstance(ev.get("mcp_servers"), list):
+            # Whether each MCP server started. Without it, "the server never came up" and "the
+            # reviewer chose not to search" look the same in a comparison. Names and statuses are
+            # the CLI's and the operator's, not the model's.
+            for srv in ev["mcp_servers"]:
+                if isinstance(srv, dict) and isinstance(srv.get("name"), str):
+                    servers[srv["name"][:40]] = str(srv.get("status") or "?")[:20]
+            continue
         msg = ev.get("message")
         # Only assistant/user events carry the message objects this trace reads. Other stream
         # events may use `message` for diagnostics instead: Claude 2.1.233, for example, emitted a
@@ -422,9 +507,13 @@ def _tool_trace(stream_lines, root):
                 if block.get("type") != "tool_use":
                     continue
                 total += 1
+                name = str(block.get("name") or "?")[:40]
+                # Counted past the trace cap, so a long run still says how often it searched. Only
+                # names of the expected shape are keys; anything else a model emits is one bucket.
+                key = name if name in _REVIEW_TOOLS or _MCP_TOOL_RE.fullmatch(name) else "<other>"
+                counts[key] = counts.get(key, 0) + 1
                 if len(trace) >= _MAX_TOOL_TRACE:
                     continue
-                name = str(block.get("name") or "?")[:40]
                 target = _trace_target(name, block.get("input"), root)
                 trace.append({"tool": name, "target": target} if target else {"tool": name})
                 pending[block.get("id")] = trace[-1]
@@ -438,6 +527,10 @@ def _tool_trace(stream_lines, root):
                 if entry is not None:
                     entry["ok"] = not block.get("is_error")
     meta = {"total_calls": total, "trace_truncated": total > len(trace)}
+    if counts:
+        meta["calls_by_tool"] = dict(sorted(counts.items()))
+    if servers:
+        meta["mcp_servers"] = dict(sorted(servers.items()))
     if malformed:
         meta["malformed_events"] = malformed
     return trace, meta, result
@@ -551,7 +644,9 @@ def _journal_claude_call(stream_lines, result, returncode, started, model):
         pass
 
 
-def run_claude(prompt, cwd, model, env):
+def run_claude(prompt, cwd, model, env, search=None):
+    # `search` (load_search_tools) adds the opt-in declaration-search tools; None is the default and
+    # leaves the argv exactly as it was.
     # --disable-slash-commands drops skills entirely; read-only tools only. With the clean HOME in
     # reviewer_env this keeps the review independent of the runner's personal claude config. Stream
     # the prompt over stdin: large PR diffs can make a rendered rubric exceed the OS argv limit.
@@ -582,7 +677,13 @@ def run_claude(prompt, cwd, model, env):
             # prompting. --disallowedTools was the other candidate and is worse — it blocks Bash but
             # leaves Write and Edit in the set.
             "--tools", *_REVIEW_TOOLS,
-            "--allowedTools", *_REVIEW_TOOLS],
+            "--allowedTools", *_REVIEW_TOOLS,
+            # Opt-in search tools. They are NOT added to --tools (that flag is the built-in set);
+            # --allowedTools grants the listed MCP tools and no other tool of those servers.
+            # --strict-mcp-config: only the servers of this file. Both list flags take several
+            # values, so each is followed by another flag.
+            *([*search["tools"], "--mcp-config", search["mcp_config"], "--strict-mcp-config"]
+              if search else [])],
            cwd=cwd, env=env, stdin_text=prompt)
     out = {"returncode": r.returncode, "raw_stderr": r.stderr[-3000:]}
     trace, meta, d = [], {}, None

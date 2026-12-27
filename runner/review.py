@@ -9,7 +9,7 @@ run stay deferred until the block clears. With `--auto-subset`, a re-review runs
 rubrics whose last round was not `approve`. The workflow commits the store after the run.
 """
 
-import argparse, datetime, hashlib, json, os, pathlib, random, re, secrets, sys, time
+import argparse, datetime, functools, hashlib, json, os, pathlib, random, re, secrets, sys, time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 import acceptance
@@ -24,7 +24,7 @@ from pricing import CLAUDE_MODEL, CODEX_FALLBACK_MODEL, CODEX_MODEL, KIRO_MODEL,
 from pricing import PRICES, _PRICE_WINDOWS, dispatch_models  # noqa: F401
 from verdict import extract_verdict, has_new_contest, is_blocking, is_unresolved, newest_reply_id, overall_label, posts_review_thread, state_of, today
 from merge import changed_paths, decide_merge, read_paths
-from reviewers import build_prompt, ci_status_block, cleanup_rev_home, codex_model_unavailable, exact_kiro_model, reject_retired_opus, reviewer_env, run_claude, run_codex, run_effort, run_kiro, run_pi_local, run_pi, run_agy, sweep_rev_homes
+from reviewers import build_prompt, ci_status_block, cleanup_rev_home, codex_model_unavailable, exact_kiro_model, load_search_tools, reject_retired_opus, reviewer_env, run_claude, run_codex, run_effort, run_kiro, run_pi_local, run_pi, run_agy, search_tools_hint, sweep_rev_homes
 from casefile import build_reactivation_block, carry_forward, normalize_finding_path, patch_digest, pick_anchor, update_case_file
 from render import meta_block, render_contest_reply, render_scoreboard, render_thread, rubrics_fingerprint, thread_meta
 
@@ -328,6 +328,8 @@ class RunContext:
     spent_today: float
     pr_state: dict = field(default_factory=dict)  # PR-level publication write-ahead marker
     codex_model_explicit: bool = False   # --codex-model was passed → honor the pin, skip auto-fallback
+    search: dict | None = None           # --search-tools: load_search_tools() result, or None
+    search_rubrics: frozenset = frozenset()  # the rubrics that get them
     ran: list = field(default_factory=list)
     run_results: list = field(default_factory=list)
     # Consecutive provider-down ATTEMPTS per provider, and the kind each was last down for. Keyed by
@@ -390,6 +392,7 @@ class RubricJob:
     attempts: list = field(default_factory=list)
     requested: str = ""
     downgraded: bool = False
+    search: dict | None = None   # the search tools this job's reviewer was given, if any
 
 
 def run_rubric(ctx, rubric):
@@ -410,8 +413,6 @@ def prepare_rubric(ctx, rubric):
     marker = "EPSILONERIDANI-VERDICT-" + secrets.token_hex(12)  # one-time, unforgeable channel
     is_reply = (a.mode == "reply" and rubric == a.reply_rubric)
     reblock = build_reactivation_block(cf_prev, ctx.reply_text if is_reply else None)
-    prompt = build_prompt(pathlib.Path(a.rubrics_dir), rubric, ctx.base_context, marker,
-                          followup=reblock)
     # Pin the provider to whoever first reviewed this rubric, so a follow-up audits its own
     # prior finding (and an author can't shop for a softer model); else roll at random over
     # the available providers. A pinned provider that is no longer available is re-drawn.
@@ -427,8 +428,16 @@ def prepare_rubric(ctx, rubric):
         if accepted and provider not in accepted:
             provider = random.choice(accepted)
     fn, model = ctx.runners[provider]
+    # Opt-in search tools: only for the named rubrics, and only when the drawn runner is the Claude
+    # CLI. The hint rides in `followup`, after the rubric's angle, so the shared cached prefix and
+    # every rubric file are byte-identical to a run without it.
+    search = ctx.search if (ctx.search and rubric in ctx.search_rubrics and fn is run_claude) else None
+    prompt = build_prompt(pathlib.Path(a.rubrics_dir), rubric, ctx.base_context, marker,
+                          followup=reblock + (search_tools_hint(search) if search else ""))
+    if search:
+        fn = functools.partial(run_claude, search=search)
     return RubricJob(rubric=rubric, marker=marker, reblock=reblock, is_reply=is_reply,
-                     prompt=prompt, provider=provider, fn=fn, model=model)
+                     prompt=prompt, provider=provider, fn=fn, model=model, search=search)
 
 
 def dispatch_rubric(ctx, job):
@@ -576,6 +585,10 @@ def fold_rubric(ctx, job):
             # checkable after the fact instead of taken on trust.
             "tool_trace": res.get("tool_trace") or None,
             "tool_trace_meta": res.get("tool_trace_meta") or None,
+            # The opt-in search tools this reviewer was given (server and tool names from the
+            # operator's file; never a query). Absent on every ordinary run.
+            "search_tools": ({"servers": job.search["servers"], "tools": job.search["tools"]}
+                             if job.search else None),
             "attempts": public_record(attempts),
             "usage": res.get("usage"), "cost_usd": res.get("cost_usd"),
             "cost_estimated": res.get("cost_estimated"), "prices_sha": PRICES_SHA,
@@ -820,6 +833,14 @@ def main():
                          "merge decision — there is structurally nothing for a posting step to "
                          "act on. Requires --archive-dir and --arm shadow:<label>, and the store "
                          "must be a scratch directory, never the production ledger")
+    ap.add_argument("--search-tools", default="",
+                    help="OPT-IN, for testing: a JSON file naming stdio MCP servers and the "
+                         "declaration-search tools of theirs to grant ({\"mcpServers\": {...}, "
+                         "\"allowedTools\": [\"mcp__<server>__<tool>\", ...]}). Only Claude-CLI "
+                         "reviewers of the --search-tools-rubrics get them. Refused with "
+                         "--auto-merge; see SECURITY.md")
+    ap.add_argument("--search-tools-rubrics", default="reuse",
+                    help="comma-separated rubrics whose reviewer gets --search-tools (default: reuse)")
     ap.add_argument("--ci-build", default="",
                     help="conclusion of CI's build check for the head commit (e.g. 'success'), as "
                          "fetched by the trusted caller. When 'success', the prompt asserts the "
@@ -929,6 +950,18 @@ def main():
         if a.mode != "manual":
             sys.exit("--shadow requires --mode manual: arms must judge every requested rubric "
                      "fresh, with no carried-forward case files, to be comparable")
+
+    search = None
+    if a.search_tools:
+        # A test arm, not a way to review: a reviewer with tools outside the audited three must not
+        # be the reviewer whose approval merges a PR.
+        if a.auto_merge:
+            sys.exit("--search-tools is an opt-in for testing and cannot be combined with --auto-merge")
+        try:
+            search = load_search_tools(a.search_tools)
+        except ValueError as e:
+            sys.exit(str(e))
+    search_rubrics = frozenset(r.strip() for r in a.search_tools_rubrics.split(",") if r.strip())
 
     subscription = a.auth == "subscription"
     if subscription:  # no keys: reviewers use the runner's logged-in claude/codex subscription
@@ -1207,7 +1240,8 @@ def main():
                      head=head, providers=providers, runners=runners, keys=keys,
                      subscription=subscription, rubrics_version=rubrics_version, round_num=round_num,
                      prov=prov, diff_full=diff_full, outdir=outdir, day=day, ledger=led,
-                     spent_today=spent_today, codex_model_explicit=a.codex_model is not None)
+                     spent_today=spent_today, codex_model_explicit=a.codex_model is not None,
+                     search=search, search_rubrics=search_rubrics)
 
     # Phase 1: the queued rubrics, the lead alone and then in parallel (run_rubrics). Reserve
     # before spending so a call can't breach the cap.

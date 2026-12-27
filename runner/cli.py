@@ -531,6 +531,16 @@ def main():
                     help="exact direct-Claude model; overrides EPSILONERIDANI_CLAUDE_MODEL. "
                          "Unset: keep the selected engine's default. Model must be priced in "
                          "runner/prices.json (e.g. claude-fable-5-1)")
+    ap.add_argument("--search-tools", default=os.environ.get("EPSILONERIDANI_REVIEW_SEARCH_MCP") or None,
+                    help="OPT-IN, for testing: a JSON file of stdio MCP servers and the declaration-"
+                         "search tools of theirs to grant ({\"mcpServers\": {...}, \"allowedTools\": "
+                         "[\"mcp__<server>__<tool>\", ...]}); overrides "
+                         "EPSILONERIDANI_REVIEW_SEARCH_MCP. Only Claude-CLI reviewers of "
+                         "--search-tools-rubrics get them. Needs --shadow or --fresh, and is refused "
+                         "with --post: a review made with them never reaches a PR or the persistent "
+                         "store. See SECURITY.md")
+    ap.add_argument("--search-tools-rubrics", default=None,
+                    help="comma-separated rubrics whose reviewer gets --search-tools (default: reuse)")
     ap.add_argument("--agy-model", default=os.environ.get("EPSILONERIDANI_AGY_MODEL") or None,
                     help="exact agy model; overrides EPSILONERIDANI_AGY_MODEL. "
                          "Unset: keep the selected engine's default.")
@@ -650,6 +660,21 @@ def main():
 
     if a.shadow and not a.label:
         die("--shadow requires --label <name> (it tags every archived record).")
+    a.search_tools = (a.search_tools or "").strip() or None
+    if a.search_tools:
+        # A test arm: its verdicts must not reach the PR, and must not land in the persistent store
+        # where a later ordinary round would carry an approval forward.
+        if a.post:
+            die("--search-tools is an opt-in for testing and is never posted; drop --post "
+                "(use --shadow --label <name> to archive it as an A/B arm).")
+        if not (a.shadow or a.fresh):
+            die("--search-tools needs --shadow (an archived A/B arm) or --fresh (a scratch store): "
+                "a review made with extra tools must not enter the persistent review store.")
+        a.search_tools = str(pathlib.Path(a.search_tools).expanduser().resolve())
+        if not pathlib.Path(a.search_tools).is_file():
+            die(f"--search-tools: no such file: {a.search_tools}")
+    elif a.search_tools_rubrics:
+        die("--search-tools-rubrics needs --search-tools.")
     if a.shadow and a.post:
         die("--shadow and --post are mutually exclusive: shadow arms are never posted.")
     if a.shadow and a.no_archive:
@@ -919,6 +944,11 @@ def main():
         cmd += ["--codex-model", a.codex_model]
     if a.rubrics:
         cmd += ["--rubrics", a.rubrics]
+    if a.search_tools:
+        # Forwarded only when set, so an older engine pinned by --rubrics-sha never sees the flag.
+        cmd += ["--search-tools", a.search_tools]
+        if a.search_tools_rubrics:
+            cmd += ["--search-tools-rubrics", a.search_tools_rubrics]
     print("\n=== running review (this calls claude/codex per rubric; takes a few minutes) ===\n",
           file=sys.stderr)
     r = run(cmd, allow_fail=True)
