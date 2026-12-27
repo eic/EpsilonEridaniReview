@@ -17,7 +17,7 @@ import archive
 import local_endpoint
 from dataclasses import dataclass, field
 
-from ledger import Ledger
+from ledger import Ledger, is_search_tools_store, mark_search_tools_store
 from pricing import CLAUDE_MODEL, CODEX_FALLBACK_MODEL, CODEX_MODEL, KIRO_MODEL, OPENROUTER_MODELS, PRICES_SHA, SONNET_MODEL, AGY_MODEL, require_priced, sum_usage
 # Re-exported for merge_from_scoreboard (changed_paths/decide_merge/DEFAULT_RUBRICS) and the price
 # tests, which read these as review.X — kept importable here though review.py no longer uses them.
@@ -993,6 +993,21 @@ def main():
     ledger_path = store / "ledger.json"
     led = Ledger(ledger_path)
     ledger = led.data   # the rest of main mutates this dict directly; led.persist() writes it
+    if search:
+        # Scratch only, and enforced here, not just by the CLI that usually calls this: a verdict
+        # made with extra tools must not be mixed into existing review state, carried forward by a
+        # later ordinary round, or posted. The store is marked so that the last two stay true after
+        # this process exits; no post plan is written (below).
+        if ledger["prs"]:
+            sys.exit("--search-tools refused: this store already holds review state. A test run "
+                     "with search tools takes an EMPTY scratch --store.")
+        mark_search_tools_store(store)
+        if a.post_plan_file:
+            print("[search-tools] no post plan is written: a test run with search tools is never posted.")
+            a.post_plan_file = ""
+    elif is_search_tools_store(store):
+        sys.exit(f"refused: {store} was written by a --search-tools test run, and its verdicts "
+                 "must not be carried into an ordinary review. Use another --store.")
     if a.shadow and ledger["prs"]:
         sys.exit("--shadow refused: this store already holds review state. A shadow arm takes "
                  "an EMPTY scratch --store — reusing any ledger would corrupt live review/"

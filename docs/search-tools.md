@@ -70,6 +70,10 @@ epsiloneridani-review 139 --shadow --label reuse-search --rubrics reuse --review
 A shadow arm posts nothing on the PR and archives its records publicly. For a private try,
 use `--fresh --no-archive --no-coordinate` without `--post` instead of `--shadow`.
 
+Either way the run uses a scratch store: `--store` is refused with `--search-tools`. The engine
+marks the store it used and writes no post plan, so the verdicts can neither be posted nor
+picked up by a later ordinary round.
+
 - Only a Claude-CLI reviewer (`claude`, `sonnet`) gets the tools; with another reviewer drawn,
   the rubric runs as usual.
 - `--search-tools-rubrics reuse,generality` chooses the rubrics (default: `reuse`).

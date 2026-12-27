@@ -460,7 +460,7 @@ def _trace_target(name, tool_input, root):
         return _OUTSIDE
 
 
-def _tool_trace(stream_lines, root):
+def _tool_trace(stream_lines, root, search=None):
     """Which tools a reviewer used, on what, and whether the call worked.
 
     The engine kept only the final answer, so nothing said whether a finding came from reading the
@@ -469,11 +469,15 @@ def _tool_trace(stream_lines, root):
     unfalsifiable. A request is not an inspection, so each entry carries the paired tool_result's
     outcome: a denied or failed Read must not read as a successful one.
 
+    `search` is the run's load_search_tools() result, if any: its tool names are the only MCP
+    names counted under their own name.
+
     Returns `(trace, meta, result_event)`. Events are consumed as they are parsed and only the
     terminal result is retained, so a long review does not sit in memory twice."""
     trace, pending, result = [], {}, None
     total = malformed = 0
     counts, servers = {}, {}
+    counted = frozenset(_REVIEW_TOOLS) | frozenset(search["tools"] if search else ())
     for line in stream_lines:
         line = line.strip()
         if not line.startswith("{"):
@@ -490,10 +494,11 @@ def _tool_trace(stream_lines, root):
         if kind == "system" and ev.get("subtype") == "init" and isinstance(ev.get("mcp_servers"), list):
             # Whether each MCP server started. Without it, "the server never came up" and "the
             # reviewer chose not to search" look the same in a comparison. Names and statuses are
-            # the CLI's and the operator's, not the model's.
+            # the CLI's and the operator's, not the model's; a name is kept whole, so that two
+            # servers cannot share a key and the keys are those of the search-tools file.
             for srv in ev["mcp_servers"]:
                 if isinstance(srv, dict) and isinstance(srv.get("name"), str):
-                    servers[srv["name"][:40]] = str(srv.get("status") or "?")[:20]
+                    servers[srv["name"]] = str(srv.get("status") or "?")[:20]
             continue
         msg = ev.get("message")
         # Only assistant/user events carry the message objects this trace reads. Other stream
@@ -507,10 +512,12 @@ def _tool_trace(stream_lines, root):
                 if block.get("type") != "tool_use":
                     continue
                 total += 1
-                name = str(block.get("name") or "?")[:40]
-                # Counted past the trace cap, so a long run still says how often it searched. Only
-                # names of the expected shape are keys; anything else a model emits is one bucket.
-                key = name if name in _REVIEW_TOOLS or _MCP_TOOL_RE.fullmatch(name) else "<other>"
+                full = str(block.get("name") or "?")
+                name = full[:40]
+                # Counted past the trace cap, so a long run still says how often it searched. A
+                # key is a tool this run was given, by its whole name; anything else a model
+                # emits, whatever its shape, is one bucket.
+                key = full if full in counted else "<other>"
                 counts[key] = counts.get(key, 0) + 1
                 if len(trace) >= _MAX_TOOL_TRACE:
                     continue
@@ -691,7 +698,7 @@ def run_claude(prompt, cwd, model, env, search=None):
     try:
         # Keep the external stream parse inside this boundary so an unforeseen event shape becomes
         # a diagnosable failed attempt rather than unwinding the whole review round.
-        trace, meta, d = _tool_trace(r.stdout.splitlines(), cwd or ".")
+        trace, meta, d = _tool_trace(r.stdout.splitlines(), cwd or ".", search)
         # A stream that ends without its terminal event is as unusable as a malformed json document
         # was, and takes the same path — but say so, because an empty diagnosis is what made
         # EpsilonEridaniReview#105 unreadable.

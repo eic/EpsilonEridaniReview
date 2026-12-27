@@ -101,18 +101,21 @@ def refused(tmp, what, doc):
         check(f"refused: {what}", False, "accepted")
 
 
-def engine(tmp, extra, runner):
+def engine(tmp, extra, runner, store=None):
+    """Run the engine once; `engine.store` is then the store it used (a new one unless given)."""
     d = pathlib.Path(tempfile.mkdtemp(prefix="search-tools-", dir=tmp))
     rd = d / "rubrics"; rd.mkdir()
     (rd / "_common.md").write_text("common rubric preamble\n")
     for r in ("correctness", "reuse", "scope"):
         (rd / f"{r}.md").write_text(f"ANGLE:{r}\nreview angle for {r}\n")
     (d / "diff.txt").write_text("diff --git a/code/x.lean b/code/x.lean\n+x\n")
-    (d / "store").mkdir()
+    engine.store = pathlib.Path(store) if store else d / "store"
+    engine.store.mkdir(exist_ok=True)
+    engine.plan = d / "plan.json"
     argv = ["review", "--pr", "1", "--repo", "Owner/Repo", "--rubrics", "correctness,reuse,scope",
             "--rubrics-dir", str(rd), "--tool-cwd", str(d / "code"), "--diff-file", str(d / "diff.txt"),
-            "--store", str(d / "store"), "--head-sha", "b" * 40, "--mode", "manual",
-            "--auth", "subscription", "--no-post", "--providers", "claude", "--jobs", "1", *extra]
+            "--store", str(engine.store), "--head-sha", "b" * 40, "--mode", "manual",
+            "--post-plan-file", str(engine.plan), "--auth", "subscription", "--no-post", "--providers", "claude", "--jobs", "1", *extra]
     code, err = None, io.StringIO()
     with contextlib.ExitStack() as stack:
         stack.enter_context(patch.object(sys, "argv", argv))
@@ -142,7 +145,9 @@ def cli_run(tmp, flags, env=None):
 
     work = tempfile.mkdtemp(prefix="cli-", dir=tmp)
     argv = ["epsiloneridani-review", "1", "--reviewer", "claude", "--no-upstream", "--workdir", work,
-            "--store", work + "/store", "--submitted-by", "test-reviewer", *flags]
+            "--submitted-by", "test-reviewer", *flags]
+    if "--fresh" not in flags and "--store" not in flags:
+        argv += ["--store", work + "/store"]  # never the operator's real store; --fresh has its own
     environ = {k: v for k, v in os.environ.items() if k != "EPSILONERIDANI_REVIEW_SEARCH_MCP"} | (env or {})
     with contextlib.ExitStack() as stack:
         stack.enter_context(patch.object(sys, "argv", argv))
@@ -241,7 +246,15 @@ def main():
              use(1, "mcp__leanexplore__search", {"query": SECRET, "limit": 5}), result(1, True),
              use(2, SECRET, {}), result(2, True)]
     lines += [x for i in range(3, 3 + 60) for x in (use(i, "Grep", {"pattern": SECRET, "path": "."}), result(i))]
-    trace, meta, _ = reviewers._tool_trace(lines, tmp)
+    # Two configured tools that share their first 40 characters, and one MCP-shaped name the run
+    # was not given.
+    long_a, long_b = ("mcp__loogle__" + "x" * 40 + suffix for suffix in ("a", "b"))
+    lines += [use(100, long_a, {}), result(100), use(101, long_b, {}), result(101),
+              use(102, "mcp__loogle__not_configured", {}), result(102)]
+    lines.insert(0, json.dumps({"type": "system", "subtype": "init", "mcp_servers": [
+        {"name": "s" * 45 + "a", "status": "connected"}, {"name": "s" * 45 + "b", "status": "failed"}]}))
+    given = {"tools": [*GOOD["allowedTools"], long_a, long_b]}
+    trace, meta, _ = reviewers._tool_trace(lines, tmp, given)
     blob = json.dumps([trace, meta])
     check("search calls are in the trace by name",
           [e["tool"] for e in trace[:2]] == ["mcp__loogle__lean_loogle", "mcp__leanexplore__search"])
@@ -251,9 +264,16 @@ def main():
           meta)
     check("search calls counted", meta["calls_by_tool"].get("mcp__loogle__lean_loogle") == 1
           and meta["calls_by_tool"].get("mcp__leanexplore__search") == 1, meta)
-    check("an unexpected tool name is one bucket", set(meta["calls_by_tool"]) ==
-          {"Grep", "mcp__loogle__lean_loogle", "mcp__leanexplore__search", "<other>"}, meta)
-    check("server start status recorded", meta.get("mcp_servers") == {"leanexplore": "failed", "loogle": "connected"},
+    check("only the tools the run was given are keys, by their whole names", set(meta["calls_by_tool"]) ==
+          {"Grep", "mcp__loogle__lean_loogle", "mcp__leanexplore__search", long_a, long_b, "<other>"}, meta)
+    check("an MCP-shaped name the run was not given is in the one bucket",
+          meta["calls_by_tool"]["<other>"] == 2 and meta["calls_by_tool"][long_a] == 1, meta)
+    _, bare, _ = reviewers._tool_trace(lines, tmp)
+    check("with no search tools, no MCP name is a key",
+          set(bare["calls_by_tool"]) == {"Grep", "<other>"}, bare)
+    check("server start status recorded, by whole name",
+          meta.get("mcp_servers") == {"leanexplore": "failed", "loogle": "connected",
+                                      "s" * 45 + "a": "connected", "s" * 45 + "b": "failed"},
           meta.get("mcp_servers"))
     check("no query text in the count keys or the server statuses",
           SECRET not in json.dumps([meta.get("calls_by_tool"), meta.get("mcp_servers")]), blob)
@@ -271,8 +291,34 @@ def main():
     code, err = engine(tmp, [], runner)
     plain = dict(seen); seen.clear()
     check("off: no reviewer gets tools", code is None and all(s is None for s, _ in plain.values()), (code, err[-300:]))
+    check("off: the post plan is written, the store is not marked",
+          engine.plan.is_file() and not (engine.store / "SEARCH_TOOLS_RUN").exists())
+    plain_store = engine.store
     code, err = engine(tmp, ["--search-tools", good], runner)
     check("on: the run completes", code is None, (code, err[-300:]))
+    check("on: no post plan is written", not engine.plan.exists())
+    check("on: the store is marked", (engine.store / "SEARCH_TOOLS_RUN").is_file())
+    marked = engine.store
+    calls = dict(seen)
+    code, err = engine(tmp, [], runner, store=marked)
+    check("an ordinary run refuses a marked store, before any reviewer",
+          code not in (None, 0) and "--search-tools" in str(code) + err and seen == calls, (code, err[-200:]))
+    code, err = engine(tmp, ["--search-tools", good], runner, store=plain_store)
+    check("a run with search tools refuses a store that holds review state",
+          code not in (None, 0) and "EMPTY" in str(code) + err and seen == calls, (code, err[-200:]))
+    check("and leaves it unmarked", not (plain_store / "SEARCH_TOOLS_RUN").exists())
+    import post  # noqa: PLC0415 - only this check needs it
+    (marked / "plan.json").write_text("{}")
+    with patch.object(sys, "argv", ["post", "--repo", "Owner/Repo", "--pr", "1", "--plan",
+                                    str(marked / "plan.json"), "--store", str(marked)]), \
+            patch.dict(os.environ, {"GH_TOKEN": "x"}), contextlib.redirect_stderr(io.StringIO()) as post_err:
+        try:
+            post.main()
+            posted = "no exit"
+        except SystemExit as e:
+            posted = e.code
+    check("post.py refuses a marked store", posted == 1 and "--search-tools" in post_err.getvalue(),
+          (posted, post_err.getvalue()))
     check("reuse gets the tools", seen["reuse"][0] is not None and seen["reuse"][0]["tools"] == GOOD["allowedTools"])
     check("the other rubrics do not", seen["correctness"][0] is None and seen["scope"][0] is None)
     check("the other rubrics' prompts are unchanged",
@@ -298,6 +344,8 @@ def main():
     check("without --shadow or --fresh: refused", cmd is None and "--fresh" in (msg or ""), msg)
     cmd, msg = cli_run(tmp, ["--fresh", "--post", "--search-tools", good])
     check("with --post: refused", cmd is None and "--post" in (msg or ""), msg)
+    cmd, msg = cli_run(tmp, ["--no-archive", "--fresh", "--store", os.path.join(tmp, "kept"), "--search-tools", good])
+    check("with --fresh and a named --store: refused", cmd is None and "--store" in (msg or ""), msg)
     cmd, msg = cli_run(tmp, ["--no-archive", "--fresh", "--search-tools", good])
     check("with --fresh: reaches the engine",
           cmd is not None and cmd[cmd.index("--search-tools") + 1] == str(pathlib.Path(good).resolve()), msg)

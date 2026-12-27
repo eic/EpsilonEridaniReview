@@ -670,6 +670,10 @@ def main():
         if not (a.shadow or a.fresh):
             die("--search-tools needs --shadow (an archived A/B arm) or --fresh (a scratch store): "
                 "a review made with extra tools must not enter the persistent review store.")
+        if a.store and not a.shadow:
+            # --store wins over --fresh when the store is chosen below, so the two together would
+            # put the verdicts in the named store. (--shadow ignores --store.)
+            die("--search-tools runs in a scratch store; drop --store.")
         a.search_tools = str(pathlib.Path(a.search_tools).expanduser().resolve())
         if not pathlib.Path(a.search_tools).is_file():
             die(f"--search-tools: no such file: {a.search_tools}")
