@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "The diff only changes the Physlib `rev` in `lake-manifest.json`. No proof scripts were added or modified, so nothing falls under the proof-quality rubric. CI confirms the build passes at the new pin.\n\nEPSILONERIDANI-VERDICT-934d7717037a3551fca5da09\n\n{\"verdict\": \"approve\", \"summary\": \"Dependency-only bump that changes the Physlib rev in lake-manifest.json and touches no proof scripts. Nothing falls under the proof-quality rubric.\", \"findings\": []}",
+  "cost_usd": 0.036145,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 6107,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 247,
+    "output_tokens_details": {
+      "thinking_tokens": 66
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 6107
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 247,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 6107,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6107,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 4.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261227T213730Z-734-proof-quality-c6af49",
+  "started_at": "2026-12-27T21:37:30Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.036145,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6107,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 247,
+        "output_tokens_details": {
+          "thinking_tokens": 66
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 6107
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 247,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 6107,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6107,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 4.4
+    }
+  ],
+  "prompt_sha256": "105381d93e9c663cfcab2832259acdf138d91b4ef3ea66c44bc191bc0b8dda13",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Dependency-only bump that changes the Physlib rev in lake-manifest.json and touches no proof scripts. Nothing falls under the proof-quality rubric.",
+    "findings": []
+  }
+}

@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 33.919131
+    "2026-12-27": 34.360632
   },
   "prs": {
     "280": {
@@ -38151,6 +38151,633 @@
             "r-20261227T213635Z-732-placement-097509",
             "r-20261227T213646Z-732-documentation-c7bce3",
             "r-20261227T213648Z-732-proof-quality-c9421e"
+          ]
+        }
+      ]
+    },
+    "734": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Pure dependency bump of the Physlib pin with no new or changed definitions or theorems, so there is no statement whose faithfulness could fail; manifest pins match the stated set and CI confirms the build.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213715Z-734-correctness-919da5",
+          "started_at": "2026-12-27T21:37:15Z",
+          "duration_s": 9.8,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 7459,
+            "cache_read_input_tokens": 13050,
+            "output_tokens": 671,
+            "output_tokens_details": {
+              "thinking_tokens": 186
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7459
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 368,
+                "cache_read_input_tokens": 9740,
+                "cache_creation_input_tokens": 1029,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1029,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.053341,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a dependency pin bump that only changes the Physlib rev in lake-manifest.json. It adds no mathematical content or source material, so no attribution is required.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213725Z-734-attribution-627612",
+          "started_at": "2026-12-27T21:37:25Z",
+          "duration_s": 3.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6012,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 253,
+            "output_tokens_details": {
+              "thinking_tokens": 61
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6012
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 253,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 6012,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6012,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.03579,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This dependency bump changes only the Physlib rev in lake-manifest.json and adds or changes no Lean declarations. There is nothing to assess for generality.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213725Z-734-generality-97cd7d",
+          "started_at": "2026-12-27T21:37:25Z",
+          "duration_s": 4.0,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5854,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 288,
+            "output_tokens_details": {
+              "thinking_tokens": 83
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 5854
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 288,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 5854,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5854,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.0357,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a dependency bump that only moves the Physlib pin in lake-manifest.json and adds no new mathematical content. It is a single coherent maintenance topic, so roadmap fit does not apply.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213725Z-734-scope-5dd597",
+          "started_at": "2026-12-27T21:37:25Z",
+          "duration_s": 4.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6677,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 286,
+            "output_tokens_details": {
+              "thinking_tokens": 86
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6677
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 286,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 6677,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6677,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.039775,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a dependency-pin bump that touches only lake-manifest.json and changes no EpsilonEridani declarations, modules or annotations. No public-API surface is added, removed or exposed.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213725Z-734-api-design-01f7a4",
+          "started_at": "2026-12-27T21:37:25Z",
+          "duration_s": 5.3,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6690,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 361,
+            "output_tokens_details": {
+              "thinking_tokens": 134
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6690
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 361,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 6690,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6690,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.04134,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only moves the Physlib pin in lake-manifest.json and adds no Lean declarations, definitions or proofs, so it introduces no duplication or reuse issue.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213725Z-734-reuse-46262e",
+          "started_at": "2026-12-27T21:37:25Z",
+          "duration_s": 5.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6720,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 387,
+            "output_tokens_details": {
+              "thinking_tokens": 217
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6720
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 387,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 6720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6720,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.04201,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only changes the Physlib pin in lake-manifest.json; it adds, moves or deletes no declarations, files or imports. Nothing in it affects placement or imports.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213729Z-734-placement-9d7a61",
+          "started_at": "2026-12-27T21:37:29Z",
+          "duration_s": 3.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6438,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 247,
+            "output_tokens_details": {
+              "thinking_tokens": 57
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6438
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 247,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 6438,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6438,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.0378,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This dependency bump only changes the Physlib revision in lake-manifest.json and introduces no declarations, names, namespaces, or notation. Nothing in the naming angle needs review.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213729Z-734-naming-fd636c",
+          "started_at": "2026-12-27T21:37:29Z",
+          "duration_s": 3.9,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15858,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 192,
+            "output_tokens_details": {
+              "thinking_tokens": 25
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15858
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 192,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15858,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15858,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.0838,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a dependency pin bump that only changes the Physlib rev in lake-manifest.json, so it adds or edits no Lean files and no documentation. Nothing in this diff needs a documentation fix.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213729Z-734-documentation-5f6024",
+          "started_at": "2026-12-27T21:37:29Z",
+          "duration_s": 4.2,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6022,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 251,
+            "output_tokens_details": {
+              "thinking_tokens": 74
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6022
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 251,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 6022,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6022,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.0358,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Dependency-only bump that changes the Physlib rev in lake-manifest.json and touches no proof scripts. Nothing falls under the proof-quality rubric.",
+          "findings": [],
+          "reviewed_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "reviewed_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213730Z-734-proof-quality-c6af49",
+          "started_at": "2026-12-27T21:37:30Z",
+          "duration_s": 4.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6107,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 247,
+            "output_tokens_details": {
+              "thinking_tokens": 66
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 6107
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 247,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 6107,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6107,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.036145,
+          "cost_estimated": null,
+          "approved_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "approved_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8131042295,
+      "published_head_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-27T21:37:35.085526+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "generality",
+            "scope",
+            "api-design",
+            "reuse",
+            "placement",
+            "naming",
+            "documentation",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 0.441501,
+          "tokens": {
+            "input_tokens": 22,
+            "cached_input_tokens": 0,
+            "output_tokens": 3183,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "9b61fc7f9a8b144eacf77ae4f8364c4a790e1b2d",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "62f03a2848c29abbbd5f28531e68f2123b7311c1",
+          "merge_base_sha": "62f03a2848c29abbbd5f28531e68f2123b7311c1",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "be2a4434e9077e59465e1999a2dcef6d7f6712e0465c62a337e0ad0c44ed74ed",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:e3f197d0f2a8911908b472f336e385bccd83ca478eaed3defb080faf1d3b7f27",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T213715Z-734-correctness-919da5",
+            "r-20261227T213725Z-734-attribution-627612",
+            "r-20261227T213725Z-734-generality-97cd7d",
+            "r-20261227T213725Z-734-scope-5dd597",
+            "r-20261227T213725Z-734-api-design-01f7a4",
+            "r-20261227T213725Z-734-reuse-46262e",
+            "r-20261227T213729Z-734-placement-9d7a61",
+            "r-20261227T213729Z-734-naming-fd636c",
+            "r-20261227T213729Z-734-documentation-5f6024",
+            "r-20261227T213730Z-734-proof-quality-c6af49"
           ]
         }
       ]
