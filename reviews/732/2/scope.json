@@ -1,0 +1,138 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/Photoproduction/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/Diffractive/GoodWalker/IndependentScatterers.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Scattering/Photoproduction/Coherence.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/Photoproduction/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/Photoproduction/README.md",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false
+  },
+  "text": "I'm approving. The PR adds one thing: the transverse marginal of the single-nucleon position law, which comes out as `T_A/A` with two lemmas around it.\n\n**Roadmap fit.** `Photoproduction/README.md` \u00a74.3 (lines 764\u2013774) asks for a configuration space of \"nucleon positions distributed according to the density of 1.2\", and amplitudes there depend on the transverse position of each nucleon. The new lemma `integral_comp_snd_slice_productionPointMeasure` turns those averages into integrals against `T_A/A`. That is a direct prerequisite for \u00a74.3, not a long chain.\n\n**Earlier stages exist on main.**\n- The \u00a71.2 density profile and thickness function are in `Particles/Nuclei/Density/Thickness.lean`.\n- The Good\u2013Walker independent-nucleon theorems that \u00a74.3 must apply rather than reprove are in `QFT/Scattering/Diffractive/GoodWalker/IndependentScatterers.lean`. For example, `incoherentCrossSection_pi_sum_eq_mul` takes a configuration measure `\u03bd`, which this marginal supplies.\n- Layer 4 also lists Layer 3 as a dependency, but the \u00a74.3 configuration measure doesn't need the dipole amplitude.\n\n**Single topic.** The three small helper lemmas in `Thickness.lean` (`thickness_div_massNumber_nonneg`, `integrable_thickness_div_massNumber`, `integral_thickness_div_massNumber`) exist only to support the marginal theorem. That makes them part of the same topic, not a bundled refactor.\n\nI couldn't check the git history to see whether other recent PRs citing \u00a74.3 are piling up around it without reaching it. Nothing in the tree suggests they are, and this PR is something \u00a74.3 itself needs.\n\nEPSILONERIDANI-VERDICT-feed436121aac815e4af5432\n\n{\"verdict\":\"approve\",\"summary\":\"The transverse marginal T_A/A of the production-point (single-nucleon position) law is a direct prerequisite for the Photoproduction \u00a74.3 configuration space of nucleons distributed by the \u00a71.2 density. Both of its prerequisites are on main (the thickness function and Good\u2013Walker IndependentScatterers), and the three Thickness.lean helpers serve only this single topic.\",\"findings\":[]}",
+  "cost_usd": 0.199732,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 25111,
+    "cache_read_input_tokens": 123024,
+    "output_tokens": 2475,
+    "output_tokens_details": {
+      "thinking_tokens": 626
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 25111
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1027,
+        "cache_read_input_tokens": 27935,
+        "cache_creation_input_tokens": 486,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 486,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 30.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T221621Z-732-scope-46aa3a",
+  "started_at": "2026-12-27T22:16:21Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.19973180000000004,
+      "usage": {
+        "input_tokens": 18,
+        "cache_creation_input_tokens": 25111,
+        "cache_read_input_tokens": 123024,
+        "output_tokens": 2475,
+        "output_tokens_details": {
+          "thinking_tokens": 626
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 25111
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1027,
+            "cache_read_input_tokens": 27935,
+            "cache_creation_input_tokens": 486,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 486,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 30.5
+    }
+  ],
+  "prompt_sha256": "b7a94a6127d60053c4a89062a8c5335248124cb730499fc8093833ee93b31094",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The transverse marginal T_A/A of the production-point (single-nucleon position) law is a direct prerequisite for the Photoproduction \u00a74.3 configuration space of nucleons distributed by the \u00a71.2 density. Both of its prerequisites are on main (the thickness function and Good\u2013Walker IndependentScatterers), and the three Thickness.lean helpers serve only this single topic.",
+    "findings": []
+  }
+}

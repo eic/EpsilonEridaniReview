@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 36.730455
+    "2026-12-27": 37.992601
   },
   "prs": {
     "280": {
@@ -37519,21 +37519,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Both new theorems are correct: the transverse marginal of \u03c1/A under the same `Space.slice 2` split that defines `thickness` has density T_A/A, and the expectation identity needs only AE-strong measurability. Neither statement is vacuous, has a hidden hypothesis or narrows the claim.",
+          "summary": "The transverse marginal of \u03c1/A under the same `Space.slice 2` split that defines `thickness` correctly has density T_A/A, and the expectation identity needs only a sufficient measurability hypothesis. No new statement is vacuous, hides content in hypotheses, or narrows the claim.",
           "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213605Z-732-correctness-cafb47",
-          "started_at": "2026-12-27T21:36:05Z",
-          "duration_s": 15.9,
+          "run_id": "r-20261227T221609Z-732-correctness-7a8d74",
+          "started_at": "2026-12-27T22:16:09Z",
+          "duration_s": 11.9,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 17836,
-            "cache_read_input_tokens": 15286,
-            "output_tokens": 1497,
+            "cache_creation_input_tokens": 11653,
+            "cache_read_input_tokens": 16478,
+            "output_tokens": 1037,
             "output_tokens_details": {
-              "thinking_tokens": 398
+              "thinking_tokens": 259
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37542,17 +37542,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 17836
+              "ephemeral_5m_input_tokens": 11653
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1159,
-                "cache_read_input_tokens": 11976,
-                "cache_creation_input_tokens": 9170,
+                "output_tokens": 829,
+                "cache_read_input_tokens": 13168,
+                "cache_creation_input_tokens": 1795,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 9170,
+                  "ephemeral_5m_input_tokens": 1795,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -37561,10 +37561,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.122193,
+          "cost_usd": 0.082317,
           "cost_estimated": null,
-          "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "approved_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "approved_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -37575,21 +37575,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new marginal theorems are routine Fubini arguments built on existing `Space.integral_integral_slice_symm` and TauCeti withDensity lemmas, with no vendored or closely followed source requiring extra credit. The module already cites Accardi et al. for the production-point law, `Thickness.lean` cites Glauber for `T_A`, and the roadmap is credited only in the PR description's `Roadmap:` line.",
+          "summary": "The transverse-marginal theorems are a routine Fubini argument built on existing `Space.integral_integral_slice_symm` and TauCeti withDensity lemmas, and draw on no identifiable source that needs credit. The module already credits Accardi et al. for the production-point law, `Thickness.lean` credits Glauber for `T_A`, and the roadmap is credited only in the description's `Roadmap:` line.",
           "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213621Z-732-attribution-5ac3fd",
-          "started_at": "2026-12-27T21:36:21Z",
-          "duration_s": 14.0,
+          "run_id": "r-20261227T221621Z-732-attribution-d1a43d",
+          "started_at": "2026-12-27T22:16:21Z",
+          "duration_s": 9.8,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 15337,
-            "cache_read_input_tokens": 27558,
-            "output_tokens": 1144,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 10525,
+            "cache_read_input_tokens": 16097,
+            "output_tokens": 766,
             "output_tokens_details": {
-              "thinking_tokens": 327
+              "thinking_tokens": 68
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37598,17 +37598,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 15337
+              "ephemeral_5m_input_tokens": 10525
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 513,
-                "cache_read_input_tokens": 12689,
-                "cache_creation_input_tokens": 5958,
+                "input_tokens": 2,
+                "output_tokens": 446,
+                "cache_read_input_tokens": 12787,
+                "cache_creation_input_tokens": 1048,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5958,
+                  "ephemeral_5m_input_tokens": 1048,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -37617,10 +37617,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.105109,
+          "cost_usd": 0.07118,
           "cost_estimated": null,
-          "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "approved_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "approved_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -37630,22 +37630,30 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "approve",
-          "summary": "The two new public theorems state the transverse marginal of the production-point law, by push-forward and by expectation, alongside the existing production-point API; neither duplicates existing API or adds a compatibility surface. No definitions are added, so there is no missing characteristic API, and neither theorem is a simp or grind normal form.",
-          "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "verdict": "request_changes",
+          "summary": "The two marginal theorems fit the production-point API, and no compatibility surface or duplicate is added. The new `IsProbabilityMeasure` instance for the `T_A / A` transverse measure is thickness-only infrastructure but sits in the path-length module instead of `Thickness.lean`.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Nuclear/Medium/Geometry/PathLength/Production.lean",
+              "line": 126,
+              "issue": "The anonymous instance `IsProbabilityMeasure (volume.withDensity fun b => ENNReal.ofReal (\u03c1.thickness b / nuc.massNumber))` mentions only `DensityProfile.thickness` and `massNumber`, and its proof uses only `thickness_div_massNumber_nonneg` and `integral_thickness_div_massNumber` from `Thickness.lean`. It is general thickness infrastructure stranded in a path-length module, so a consumer of `T_A / A` (e.g. the \u00a74.2 Glauber amplitude, building on `Density/Thickness`/`Overlap`) must import `PathLength.Production` to get it.",
+              "fix": "Move the instance into `EpsilonEridani/Particles/Nuclei/Density/Thickness.lean` next to `integral_thickness_div_massNumber`, adding `import TauCeti.MeasureTheory.Integral.Bochner.WithDensity` there, and keep only the two production-point marginal theorems in `Production.lean`.",
+              "evidence": "Production.lean:126-129: instance proved by `isProbabilityMeasure_withDensity_ofReal (ae_of_all _ \u03c1.thickness_div_massNumber_nonneg) \u03c1.integral_thickness_div_massNumber`. Both lemmas are added in Thickness.lean:127-139, and Thickness.lean's imports (lines 8-17) contain no withDensity material yet."
+            }
+          ],
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213621Z-732-api-design-807ca2",
-          "started_at": "2026-12-27T21:36:21Z",
-          "duration_s": 17.7,
+          "run_id": "r-20261227T221621Z-732-api-design-a0faf0",
+          "started_at": "2026-12-27T22:16:21Z",
+          "duration_s": 33.5,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 17306,
-            "cache_read_input_tokens": 34612,
-            "output_tokens": 1707,
+            "cache_creation_input_tokens": 14787,
+            "cache_read_input_tokens": 47692,
+            "output_tokens": 3278,
             "output_tokens_details": {
-              "thinking_tokens": 852
+              "thinking_tokens": 1527
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37654,17 +37662,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 17306
+              "ephemeral_5m_input_tokens": 14787
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 437,
-                "cache_read_input_tokens": 19067,
-                "cache_creation_input_tokens": 1549,
+                "output_tokens": 1628,
+                "cache_read_input_tokens": 16980,
+                "cache_creation_input_tokens": 1117,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1549,
+                  "ephemeral_5m_input_tokens": 1117,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -37673,12 +37681,17 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.127624,
+          "cost_usd": 0.149065,
           "cost_estimated": null,
           "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
           "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
           "approved_rubrics_version": "30e3cfe49d22c07d",
-          "thread": null,
+          "thread": {
+            "comment_id": 5068759823,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLh8jDw",
+            "path": "EpsilonEridani/Nuclear/Medium/Geometry/PathLength/Production.lean",
+            "published_run_id": "r-20261227T221621Z-732-api-design-a0faf0"
+          },
           "author_replies": []
         },
         "generality": {
@@ -37687,21 +37700,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Both theorems hold for any `nuc.DensityProfile`, reuse `\u03c1.thickness` and `Space.integral_integral_slice_symm`, and fix the third axis only because `thickness` is itself defined along `Space.slice 2`. A general marginal-of-a-density lemma would have no other user, so the current level is the natural one.",
+          "summary": "Both theorems hold for any `nuc.DensityProfile`; the third axis is fixed only because `thickness` is defined along `Space.slice 2`, and the only added hypothesis, `AEStronglyMeasurable f`, is used. The `T_A / A` helper lemmas are corollaries of the existing thickness API, and a general marginal-of-a-density lemma would have no other user.",
           "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213621Z-732-generality-7e7213",
-          "started_at": "2026-12-27T21:36:21Z",
-          "duration_s": 25.2,
+          "run_id": "r-20261227T221621Z-732-generality-975684",
+          "started_at": "2026-12-27T22:16:21Z",
+          "duration_s": 14.4,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 16467,
-            "cache_read_input_tokens": 28548,
-            "output_tokens": 2311,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12535,
+            "cache_read_input_tokens": 15918,
+            "output_tokens": 1275,
             "output_tokens_details": {
-              "thinking_tokens": 1324
+              "thinking_tokens": 453
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37710,17 +37723,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 16467
+              "ephemeral_5m_input_tokens": 12535
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 1649,
-                "cache_read_input_tokens": 13837,
-                "cache_creation_input_tokens": 5940,
+                "input_tokens": 2,
+                "output_tokens": 558,
+                "cache_read_input_tokens": 12608,
+                "cache_creation_input_tokens": 3237,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5940,
+                  "ephemeral_5m_input_tokens": 3237,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -37729,10 +37742,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.134297,
+          "cost_usd": 0.091375,
           "cost_estimated": null,
-          "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "approved_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "approved_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -37743,21 +37756,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Searches of EpsilonEridani, Mathlib, Physlib and TauCeti found no existing transverse-marginal or transverse-expectation result for the production-point law; TauCeti's `Measure.fst_withDensity_prod` only covers explicit product measures and cannot replace these theorems. The proofs reuse `Space.integral_integral_slice_symm`, `productionPointMeasure_real_apply`, `integral_map` and TauCeti's `integral_withDensity_ofReal` rather than re-deriving them.",
+          "summary": "Searches of EpsilonEridani, Mathlib, Physlib and TauCeti found no existing transverse-marginal or thickness-weighted expectation for the production-point law; TauCeti's `Measure.fst_withDensity_prod` only covers explicit product measures, and Physlib has no measure-preserving lemma for `Space.slice` that would let it replace these theorems. The proofs reuse `Space.integral_integral_slice_symm`, `productionPointMeasure_real_apply`, `integral_map` and TauCeti's `*_withDensity_ofReal` lemmas, and the new nonnegativity and integrability helpers follow the existing `productionPointDensity` pattern and are used several times in the PR.",
           "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213621Z-732-reuse-95cdce",
-          "started_at": "2026-12-27T21:36:21Z",
-          "duration_s": 27.1,
+          "run_id": "r-20261227T221621Z-732-reuse-b687af",
+          "started_at": "2026-12-27T22:16:21Z",
+          "duration_s": 31.7,
           "usage": {
-            "input_tokens": 16,
-            "cache_creation_input_tokens": 38656,
-            "cache_read_input_tokens": 136792,
-            "output_tokens": 2729,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 24739,
+            "cache_read_input_tokens": 75719,
+            "output_tokens": 2508,
             "output_tokens_details": {
-              "thinking_tokens": 1013
+              "thinking_tokens": 930
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37766,17 +37779,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 38656
+              "ephemeral_5m_input_tokens": 24739
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 923,
-                "cache_read_input_tokens": 38199,
-                "cache_creation_input_tokens": 3767,
+                "output_tokens": 815,
+                "cache_read_input_tokens": 22973,
+                "cache_creation_input_tokens": 5076,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3767,
+                  "ephemeral_5m_input_tokens": 5076,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -37785,10 +37798,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.275282,
+          "cost_usd": 0.189039,
           "cost_estimated": null,
-          "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "approved_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "approved_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -37799,21 +37812,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The transverse marginal T_A/A of the single-nucleon position law is the configuration measure \u00a74.3 of Photoproduction/README.md needs to apply the existing Good\u2013Walker independent-nucleon result (GoodWalker/IndependentScatterers.lean) to the \u00a71.2 density. It builds on the thickness function already on main, and the PR is a single coherent topic.",
+          "summary": "The transverse marginal T_A/A of the production-point (single-nucleon position) law is a direct prerequisite for the Photoproduction \u00a74.3 configuration space of nucleons distributed by the \u00a71.2 density. Both of its prerequisites are on main (the thickness function and Good\u2013Walker IndependentScatterers), and the three Thickness.lean helpers serve only this single topic.",
           "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213621Z-732-scope-9c7184",
-          "started_at": "2026-12-27T21:36:21Z",
-          "duration_s": 32.6,
+          "run_id": "r-20261227T221621Z-732-scope-46aa3a",
+          "started_at": "2026-12-27T22:16:21Z",
+          "duration_s": 30.5,
           "usage": {
-            "input_tokens": 16,
-            "cache_creation_input_tokens": 29835,
-            "cache_read_input_tokens": 107184,
-            "output_tokens": 2913,
+            "input_tokens": 18,
+            "cache_creation_input_tokens": 25111,
+            "cache_read_input_tokens": 123024,
+            "output_tokens": 2475,
             "output_tokens_details": {
-              "thinking_tokens": 1100
+              "thinking_tokens": 626
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37822,17 +37835,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 29835
+              "ephemeral_5m_input_tokens": 25111
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 995,
-                "cache_read_input_tokens": 30777,
-                "cache_creation_input_tokens": 2368,
+                "output_tokens": 1027,
+                "cache_read_input_tokens": 27935,
+                "cache_creation_input_tokens": 486,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2368,
+                  "ephemeral_5m_input_tokens": 486,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -37841,10 +37854,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.228936,
+          "cost_usd": 0.199732,
           "cost_estimated": null,
-          "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "approved_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "approved_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -37855,21 +37868,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Both new theorem names read their conclusions outward and match the file's existing `integral_productionPointMeasure` and Mathlib's `map_fst_prod` pattern. The namespace is correct and no notation is introduced.",
+          "summary": "The new names `map_snd_slice_productionPointMeasure`, `integral_comp_snd_slice_productionPointMeasure`, `thickness_div_massNumber_nonneg`, `integrable_thickness_div_massNumber` and `integral_thickness_div_massNumber` describe their conclusions in the terms the adjacent declarations and Mathlib already use (`map_snd_prod`, `integral_comp`, `integral_thickness`). Every declaration sits in an EpsilonEridani-owned namespace (`EpsilonEridani.Nuclear.Medium.Geometry` or `Nucleus.DensityProfile`), and the PR adds no notation.",
           "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213639Z-732-naming-ac8622",
-          "started_at": "2026-12-27T21:36:39Z",
-          "duration_s": 18.3,
+          "run_id": "r-20261227T221635Z-732-naming-5d034e",
+          "started_at": "2026-12-27T22:16:35Z",
+          "duration_s": 12.5,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 21608,
-            "cache_read_input_tokens": 47980,
-            "output_tokens": 1459,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 21301,
+            "cache_read_input_tokens": 25879,
+            "output_tokens": 1245,
             "output_tokens_details": {
-              "thinking_tokens": 476
+              "thinking_tokens": 498
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37878,17 +37891,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 21608
+              "ephemeral_5m_input_tokens": 21301
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 543,
-                "cache_read_input_tokens": 23263,
-                "cache_creation_input_tokens": 1655,
+                "output_tokens": 791,
+                "cache_read_input_tokens": 22569,
+                "cache_creation_input_tokens": 2042,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1655,
+                  "ephemeral_5m_input_tokens": 2042,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -37897,10 +37910,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.14684,
+          "cost_usd": 0.136597,
           "cost_estimated": null,
-          "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "approved_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "approved_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -37910,22 +37923,30 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "approve",
-          "summary": "The two new theorems about productionPointMeasure are placed next to its definition and use only the thickness API from Density/Thickness. Swapping Density.Basic for Density.Thickness is correct, and the new PolarExtensions import is needed because Thickness.lean imports it only privately.",
-          "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "verdict": "request_changes",
+          "summary": "The two theorems are placed correctly next to `productionPointMeasure`, and both import changes are needed. The new `IsProbabilityMeasure` instance for the `T_A / A` transverse law involves only thickness, so it belongs in `Density/Thickness.lean`, not in the path-length production module.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Nuclear/Medium/Geometry/PathLength/Production.lean",
+              "line": 126,
+              "issue": "The instance `IsProbabilityMeasure (volume.withDensity fun b => ofReal (\u03c1.thickness b / A))` doesn't mention production points; it depends only on thickness lemmas. Placing it here means users of `Density/Thickness` (e.g. the Glauber \u00a74.2 work) don't get it unless they import a Nuclear.Medium path-length module.",
+              "fix": "Move the instance to `EpsilonEridani/Particles/Nuclei/Density/Thickness.lean` right after `integral_thickness_div_massNumber`, adding a private `import TauCeti.MeasureTheory.Integral.Bochner.WithDensity` there. Production.lean already imports Thickness, so its theorems still see the instance.",
+              "evidence": "The instance is proved from `\u03c1.thickness_div_massNumber_nonneg` and `\u03c1.integral_thickness_div_massNumber` alone, both new in Thickness.lean:138 and the lines before it. Grepping `withDensity|IsProbabilityMeasure` in EpsilonEridani/Particles/Nuclei finds no matches, so the transverse law has no home in the thickness module."
+            }
+          ],
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213635Z-732-placement-097509",
-          "started_at": "2026-12-27T21:36:35Z",
-          "duration_s": 22.0,
+          "run_id": "r-20261227T221631Z-732-placement-9ab761",
+          "started_at": "2026-12-27T22:16:31Z",
+          "duration_s": 25.6,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 17937,
-            "cache_read_input_tokens": 52887,
-            "output_tokens": 2306,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 11958,
+            "cache_read_input_tokens": 45450,
+            "output_tokens": 2268,
             "output_tokens_details": {
-              "thinking_tokens": 1060
+              "thinking_tokens": 685
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37934,17 +37955,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 17937
+              "ephemeral_5m_input_tokens": 11958
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 853,
-                "cache_read_input_tokens": 20443,
-                "cache_creation_input_tokens": 804,
+                "output_tokens": 1043,
+                "cache_read_input_tokens": 14855,
+                "cache_creation_input_tokens": 413,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 804,
+                  "ephemeral_5m_input_tokens": 413,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -37953,12 +37974,17 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.146422,
+          "cost_usd": 0.114272,
           "cost_estimated": null,
           "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
           "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
           "approved_rubrics_version": "30e3cfe49d22c07d",
-          "thread": null,
+          "thread": {
+            "comment_id": 5068759883,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLh8jSw",
+            "path": "EpsilonEridani/Nuclear/Medium/Geometry/PathLength/Production.lean",
+            "published_run_id": "r-20261227T221631Z-732-placement-9ab761"
+          },
           "author_replies": []
         },
         "documentation": {
@@ -37967,21 +37993,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The module-docstring paragraph and both theorem docstrings accurately describe the transverse-marginal results, and `T_A` is confirmed as the third-axis integral via `Space.slice 2`. No proof narration, process content or overclaiming.",
+          "summary": "The new module-docstring paragraph, the two theorem docstrings, the instance docstring and the helper-lemma docstrings each accurately describe their statements, and `T_A` is confirmed as the third-axis integral via `Space.slice 2`. The `Thickness.lean` Main-statements list is updated, and there is no proof narration, process content or overclaiming.",
           "findings": [],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213646Z-732-documentation-c7bce3",
-          "started_at": "2026-12-27T21:36:46Z",
-          "duration_s": 12.4,
+          "run_id": "r-20261227T221648Z-732-documentation-864967",
+          "started_at": "2026-12-27T22:16:48Z",
+          "duration_s": 10.8,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 16449,
-            "cache_read_input_tokens": 14882,
-            "output_tokens": 1183,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 18606,
+            "cache_read_input_tokens": 34184,
+            "output_tokens": 1059,
             "output_tokens_details": {
-              "thinking_tokens": 475
+              "thinking_tokens": 191
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -37990,17 +38016,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 16449
+              "ephemeral_5m_input_tokens": 18606
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 592,
-                "cache_read_input_tokens": 11572,
-                "cache_creation_input_tokens": 8187,
+                "input_tokens": 2,
+                "output_tokens": 597,
+                "cache_read_input_tokens": 18138,
+                "cache_creation_input_tokens": 3778,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 8187,
+                  "ephemeral_5m_input_tokens": 3778,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -38009,10 +38035,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.108905,
+          "cost_usd": 0.121079,
           "cost_estimated": null,
-          "approved_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "approved_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "approved_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "approved_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -38022,37 +38048,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "Both theorems re-derive the same facts about `T_A / A` (nonnegative, integrable, probability density), and the fact that `T_A / A` defines a probability measure is hidden in a local `have` instead of being a lemma. The final Fubini step closes by unfolding `Set.indicator` inside `simp`.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Nuclear/Medium/Geometry/PathLength/Production.lean",
-              "line": 132,
-              "issue": "`hnonneg`, `hint` and the inline proof that `\u222b T_A/A = 1` (lines 132-139) are local to `map_snd_slice_productionPointMeasure`. Lines 165-166 of `integral_comp_snd_slice_productionPointMeasure` re-derive the same nonnegativity and integrability. This duplicates reasoning, and the fact that `volume.withDensity (ofReal (T_A/A))` is a probability measure is hidden inside a `have`.",
-              "fix": "Add named lemmas for `T_A / A`: nonnegativity, integrability, and integral equal to `1` (the last via `integral_div`, `integral_thickness` and `div_self`). Add the probability-measure instance for the withDensity law, following the existing `productionPointDensity_nonneg`, `integrable_productionPointDensity`, `integral_productionPointDensity` and instance. Use them in both theorems.",
-              "evidence": "Line 133: `div_nonneg (\u03c1.thickness_nonneg b) (Nat.cast_nonneg _)`. Line 166 repeats it: `fun b => div_nonneg (\u03c1.thickness_nonneg b) (Nat.cast_nonneg _)`. Line 135 `\u03c1.integrable_thickness.div_const _` is repeated at line 165. Lines 136-139 have the form `have : IsProbabilityMeasure (volume.withDensity \u2026)`."
-            },
-            {
-              "file": "EpsilonEridani/Nuclear/Medium/Geometry/PathLength/Production.lean",
-              "line": 151,
-              "issue": "`simp [hb, indicator, Nucleus.DensityProfile.thickness_def]` passes the definition `indicator` itself to `simp`, so the per-line step only closes by unfolding the definition, not through its API.",
-              "fix": "Rewrite with the API lemmas instead, e.g. `simp [hb, Set.indicator_apply, Nucleus.DensityProfile.thickness_def]`, or use `Set.indicator_of_mem`/`Set.indicator_of_notMem` in each `by_cases` branch.",
-              "evidence": "Line 151: `by_cases hb : b \u2208 s <;> simp [hb, indicator, Nucleus.DensityProfile.thickness_def]`. The goal after line 150 compares `(fun x => (slice 2 x).2) \u207b\u00b9' s).indicator \u03c1.density` along a slice line with `s.indicator \u03c1.thickness b`."
-            }
-          ],
-          "reviewed_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
-          "reviewed_digest": "v1:96595efe4579c57ae261f4b6113d169ee40d5afbe5a48d792711d7b1c5d5fb99",
+          "verdict": "approve",
+          "summary": "Earlier findings are resolved: the facts about `T_A / A` (non-negative, integrable, integrates to one) are now lemmas in `Thickness.lean`, the probability-measure fact is an instance, and the Fubini step's `simp` no longer unfolds `indicator`. The remaining proofs are short, commented where needed, and rely on no undocumented definitional equality.",
+          "findings": [],
+          "reviewed_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "reviewed_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T213648Z-732-proof-quality-c9421e",
-          "started_at": "2026-12-27T21:36:48Z",
-          "duration_s": 27.0,
+          "run_id": "r-20261227T221556Z-732-proof-quality-8aff86",
+          "started_at": "2026-12-27T22:15:56Z",
+          "duration_s": 12.7,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 20611,
-            "cache_read_input_tokens": 36707,
-            "output_tokens": 3012,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 16046,
+            "cache_read_input_tokens": 16781,
+            "output_tokens": 1194,
             "output_tokens_details": {
-              "thinking_tokens": 1360
+              "thinking_tokens": 370
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -38061,17 +38072,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 20611
+              "ephemeral_5m_input_tokens": 16046
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 2003,
-                "cache_read_input_tokens": 21736,
-                "cache_creation_input_tokens": 2185,
+                "input_tokens": 4,
+                "output_tokens": 636,
+                "cache_read_input_tokens": 13471,
+                "cache_creation_input_tokens": 5885,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2185,
+                  "ephemeral_5m_input_tokens": 5885,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -38080,7 +38091,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.170668,
+          "cost_usd": 0.10749,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5068600504,
@@ -38088,11 +38099,14 @@
             "path": "EpsilonEridani/Nuclear/Medium/Geometry/PathLength/Production.lean",
             "published_run_id": "r-20261227T213648Z-732-proof-quality-c9421e"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "approved_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8131019522,
-      "published_head_sha": "cc19d9a182437ba9958b16c44c01f4555653989b",
+      "published_head_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
       "rounds": [
         {
           "round": 1,
@@ -38151,6 +38165,65 @@
             "r-20261227T213635Z-732-placement-097509",
             "r-20261227T213646Z-732-documentation-c7bce3",
             "r-20261227T213648Z-732-proof-quality-c9421e"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-27T22:16:58.930315+00:00",
+          "mode": "commit",
+          "ran": [
+            "proof-quality",
+            "correctness",
+            "attribution",
+            "generality",
+            "naming",
+            "scope",
+            "reuse",
+            "api-design",
+            "placement",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "blocking_request",
+            "generality": "green",
+            "placement": "blocking_request",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.262146,
+          "tokens": {
+            "input_tokens": 74,
+            "cached_input_tokens": 0,
+            "output_tokens": 17105,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "058d0108abf714c3fe2bde46f2d44e299dce0445",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "62f03a2848c29abbbd5f28531e68f2123b7311c1",
+          "merge_base_sha": "c81dd64bffcbbb3e76deb71f5341d8164a6b1c5f",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "c213d5256bc44745aed8039f4a496b50f440c763de8b5cc13f6d75a184fa8a2f",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:46e7da2c40de8a02b504e142311f0119f0de58161c0a0e8ef0d146ef6009767a",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T221556Z-732-proof-quality-8aff86",
+            "r-20261227T221609Z-732-correctness-7a8d74",
+            "r-20261227T221621Z-732-attribution-d1a43d",
+            "r-20261227T221621Z-732-generality-975684",
+            "r-20261227T221635Z-732-naming-5d034e",
+            "r-20261227T221621Z-732-scope-46aa3a",
+            "r-20261227T221621Z-732-reuse-b687af",
+            "r-20261227T221621Z-732-api-design-a0faf0",
+            "r-20261227T221631Z-732-placement-9ab761",
+            "r-20261227T221648Z-732-documentation-864967"
           ]
         }
       ]
