@@ -4,7 +4,9 @@
 The reviewer's tool set is a security property (test_reviewer_no_shell.py), so this pins what the
 opt-in may and may not change:
 
-  A. Off (the default), run_claude's argv has no MCP flag at all.
+  A. Off (the default), run_claude's argv names no MCP config and grants no MCP tool, and
+     --strict-mcp-config keeps the CLI from loading any other server (the account's claude.ai
+     connectors).
   B. On, the built-in set (--tools) is still exactly Read/Grep/Glob; --allowedTools gains only the
      tools the file lists; the servers are exactly the file's (--strict-mcp-config); nothing bypasses
      permissions; the MCP config handed to the CLI carries only validated fields.
@@ -180,10 +182,10 @@ def main():
     tmp = tempfile.mkdtemp(prefix="search-tools-test-")
     good = write(tmp, "good.json", GOOD)
 
-    print("A. off: the argv has no MCP flag")
+    print("A. off: no MCP server at all")
     base = captured_argv()
     check("no --mcp-config", "--mcp-config" not in base)
-    check("no --strict-mcp-config", "--strict-mcp-config" not in base)
+    check("--strict-mcp-config: not even the account's connectors", "--strict-mcp-config" in base)
     check("no MCP tool granted", not any(t.startswith("mcp__") for t in base))
 
     print("B. on: only the listed tools are added")
