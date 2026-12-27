@@ -1,0 +1,138 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "<not-found>",
+      "ok": false
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Basic.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false
+  },
+  "text": "I've finished reviewing the public API; my verdict is **approve**.\n\n- **Characteristic API is complete:** every operation (`zero`, `add`, `neg`, `sub`, `smul`) has a `@[simp]` lemma in both the per-nucleon and per-nucleus conventions, and the per-nucleon ones use `(rfl)`.\n- **Smul instances agree:** the group's natural and integer multiples come from the one general `SMul` instance, so they are the same operation as the module's scalar multiplication.\n- **No free data:** the structure keeps `@[ext]`, because the support condition is a proposition.\n- **No exposed bodies, no compatibility leftovers:** nothing is marked `@[expose]`, and the PR leaves no aliases or shims behind.\n\nI considered two possible findings and left both out as below the bar:\n- **`perNucleon_inj` is missing**, even though the file pairs `perNucleus_injective` with `perNucleus_inj`. The existing `NuclearPdf.ext_iff` already covers what it would provide.\n- **There is no bundled linear map** for `perNucleon` or `perNucleus`. Nothing defines the forward map `T` (roadmap \u00a75.2) yet, so nothing needs it.\n\nEPSILONERIDANI-VERDICT-3fec2ddd122f3eba3ba70a6a\n\n{\"verdict\":\"approve\",\"summary\":\"The new AddCommGroup and Module instances on NuclearPdf are pulled back along perNucleon, with @[simp] lemmas for every operation in both conventions, `(rfl)` proofs, one shared scalar-multiplication instance and no free data. The API is complete and properly annotated for this angle.\",\"findings\":[]}",
+  "cost_usd": 0.259121,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 31804,
+    "cache_read_input_tokens": 134826,
+    "output_tokens": 3654,
+    "output_tokens_details": {
+      "thinking_tokens": 2007
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 31804
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1004,
+        "cache_read_input_tokens": 34513,
+        "cache_creation_input_tokens": 601,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 601,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 33.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261227T203252Z-724-api-design-bb9fde",
+  "started_at": "2026-12-27T20:32:52Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2591212,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 31804,
+        "cache_read_input_tokens": 134826,
+        "output_tokens": 3654,
+        "output_tokens_details": {
+          "thinking_tokens": 2007
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 31804
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1004,
+            "cache_read_input_tokens": 34513,
+            "cache_creation_input_tokens": 601,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 601,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 33.9
+    }
+  ],
+  "prompt_sha256": "64748da1bf01ea856f210598358a17be5829e921107d07e9971271e54c37dc49",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new AddCommGroup and Module instances on NuclearPdf are pulled back along perNucleon, with @[simp] lemmas for every operation in both conventions, `(rfl)` proofs, one shared scalar-multiplication instance and no free data. The API is complete and properly annotated for this angle.",
+    "findings": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR from the documentation angle; there are no findings.\n\n- **Module docstring:** I read the updated header in `Particles/Parton/PDF/Nuclear/Basic.lean`. It describes the new group and vector-space instances and lists every new simp lemma, covering `zero`, `add`, `neg`, `sub` and `smul` in both conventions. It doesn't mention the roadmap or the PR process.\n- **No stale wording:** nothing left in the header or elsewhere in the library still describes subtraction as the only operation.\n- **New declarations:** each one carries an accurate mathematical docstring.\n- **`SMul` instance:** its docstring explains why the scalars are general, and the claim matches the code.\n- **Undocumented instances:** the `AddCommGroup` and `Module` instances have no docstrings, but their purpose is clear from the name.\n- **`Module \u211d` vs `Module R`:** the header names the real case, while the instance is stated for any `R`. That is the main use, not an overclaim.\n\nEPSILONERIDANI-VERDICT-b1de0b45544bc4c3ab911e14\n\n{\"verdict\": \"approve\", \"summary\": \"The module docstring now accurately describes the vector-space structure and lists its lemmas, and every new declaration has an accurate mathematical docstring with no process narrative.\", \"findings\": []}",
+  "cost_usd": 0.116039,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 17144,
+    "cache_read_input_tokens": 16275,
+    "output_tokens": 1352,
+    "output_tokens_details": {
+      "thinking_tokens": 627
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 17144
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 653,
+        "cache_read_input_tokens": 12965,
+        "cache_creation_input_tokens": 7489,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 7489,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 12.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20261227T203311Z-724-documentation-fe3a96",
+  "started_at": "2026-12-27T20:33:11Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.116039,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 17144,
+        "cache_read_input_tokens": 16275,
+        "output_tokens": 1352,
+        "output_tokens_details": {
+          "thinking_tokens": 627
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 17144
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 653,
+            "cache_read_input_tokens": 12965,
+            "cache_creation_input_tokens": 7489,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 7489,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 12.1
+    }
+  ],
+  "prompt_sha256": "2ec385b3e3d57df7a8c1b9a1a7b31a2af3860020c4c624ea2f4409b209e893c8",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The module docstring now accurately describes the vector-space structure and lists its lemmas, and every new declaration has an accurate mathematical docstring with no process narrative.",
+    "findings": []
+  }
+}

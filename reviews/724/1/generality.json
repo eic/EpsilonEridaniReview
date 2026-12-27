@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "The scalar and module instances use the right hypotheses: `SMulZeroClass R \u211d` is the minimum needed to keep the support condition (`c \u2022 0 = 0`). `perNucleus` is `A\u00b2 * f(A\u00b7x)`, so `perNucleus_smul` genuinely needs `SMulCommClass R \u211d \u211d`, and `Module R` with `[Semiring R] [Module R \u211d]` follows Mathlib's `Pi.module` pattern. No unused or too-strong assumptions and no special-case duplication.\n\nEPSILONERIDANI-VERDICT-812c52a6d0d4e0ffca25350c\n\n{\"verdict\":\"approve\",\"summary\":\"Every new hypothesis is used and is the standard one: `SMulZeroClass R \u211d` for the scalar action, `SMulCommClass R \u211d \u211d` because `perNucleus` is `A^2 * f(A\u00b7x)`, and `Module R \u211d` for the module, as in Mathlib's `Pi.module`. A single general `SMul` instance covers the \u2115, \u2124 and \u211d multiples, and no special case is proved twice.\",\"findings\":[]}",
+  "cost_usd": 0.098233,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 13263,
+    "cache_read_input_tokens": 16109,
+    "output_tokens": 1434,
+    "output_tokens_details": {
+      "thinking_tokens": 868
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 13263
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1003,
+        "cache_read_input_tokens": 12799,
+        "cache_creation_input_tokens": 3774,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3774,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20261227T203252Z-724-generality-1f90ed",
+  "started_at": "2026-12-27T20:32:52Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.0982328,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 13263,
+        "cache_read_input_tokens": 16109,
+        "output_tokens": 1434,
+        "output_tokens_details": {
+          "thinking_tokens": 868
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 13263
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1003,
+            "cache_read_input_tokens": 12799,
+            "cache_creation_input_tokens": 3774,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3774,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.2
+    }
+  ],
+  "prompt_sha256": "1ed1e4f8089d7239bf1aa939372f4514db4ab11bd77261d1dabeb1ae5e3bf40b",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Every new hypothesis is used and is the standard one: `SMulZeroClass R \u211d` for the scalar action, `SMulCommClass R \u211d \u211d` because `perNucleus` is `A^2 * f(A\u00b7x)`, and `Module R \u211d` for the module, as in Mathlib's `Pi.module`. A single general `SMul` instance covers the \u2115, \u2124 and \u211d multiples, and no special case is proved twice.",
+    "findings": []
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": false
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Helicity.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Isospin.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 8,
+    "trace_truncated": false
+  },
+  "text": "I checked the PR's new instances and lemmas against Mathlib, Physlib, TauCeti and EpsilonEridani, and found no duplication, so I'm approving.\n\n- **Existing API reused:** the vector-space structure on the densities is built with Mathlib's `Function.Injective.addCommGroup` and `Function.Injective.module` rather than written out by hand.\n- **No existing copies:** nothing elsewhere already gives the densities a zero, addition, negation, scalar multiplication or module structure, or states `perNucleon_injective`. The only matches for those lemma names are in this file.\n- **Not reported (pre-existing code):** `effectivePolarizationConvolve` (`Nuclear/Helicity.lean:193`) proves by hand that a weighted combination of densities still vanishes outside its allowed range. With this PR's instances it could simply be written as that combination. That code predates the PR and isn't a duplicate the PR introduces, so I left it out.\n\nEPSILONERIDANI-VERDICT-03e9aea6c5eddfe763995a39\n\n{\"verdict\":\"approve\",\"summary\":\"The new Zero/Add/Neg/SMul instances, the AddCommGroup and Module structures, `perNucleon_injective` and the `perNucleon_*`/`perNucleus_*` simp lemmas have no existing counterpart in EpsilonEridani or upstream, and the structures reuse Mathlib's `Function.Injective.addCommGroup` and `Function.Injective.module` pullbacks.\",\"findings\":[]}",
+  "cost_usd": 0.248264,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 32776,
+    "cache_read_input_tokens": 132538,
+    "output_tokens": 2891,
+    "output_tokens_details": {
+      "thinking_tokens": 1152
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 32776
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 715,
+        "cache_read_input_tokens": 34682,
+        "cache_creation_input_tokens": 1404,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1404,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 27.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261227T203252Z-724-reuse-b5bf09",
+  "started_at": "2026-12-27T20:32:52Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2482636,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 32776,
+        "cache_read_input_tokens": 132538,
+        "output_tokens": 2891,
+        "output_tokens_details": {
+          "thinking_tokens": 1152
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 32776
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 715,
+            "cache_read_input_tokens": 34682,
+            "cache_creation_input_tokens": 1404,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1404,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 27.5
+    }
+  ],
+  "prompt_sha256": "56afb2497463f3d5fbf7cde5e6de4cbb88923f8470611a1e575b6234e63d63ca",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new Zero/Add/Neg/SMul instances, the AddCommGroup and Module structures, `perNucleon_injective` and the `perNucleon_*`/`perNucleus_*` simp lemmas have no existing counterpart in EpsilonEridani or upstream, and the structures reuse Mathlib's `Function.Injective.addCommGroup` and `Function.Injective.module` pullbacks.",
+    "findings": []
+  }
+}

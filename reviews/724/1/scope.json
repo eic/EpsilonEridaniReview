@@ -1,0 +1,156 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "<not-found>",
+      "ok": false
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/PROGRESS.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Isospin.lean",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Evolution.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 11,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR on scope. It is one topic: a full vector-space structure on the nuclear parton densities, extending the subtraction already on `main`. It has a real, short path to the roadmap's Layer 5.\n\n- **The path to the target holds up.** Roadmap \u00a75.2 (`roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md:991`) states that the forward map `T` \"is linear in the absolute shape\". \u00a75.1 (line 965) says the sum rules are linear constraints. Neither can be stated as linearity on the space of densities without a `Module \u211d` structure on `NuclearPdf`.\n- **Earlier layers are in place.** Layers 0\u20134 are on `main`: `Nuclear/Basic.lean`, `Isospin.lean` and `Evolution.lean`, which holds the difference theorem.\n- **One wrinkle, not a blocker.** The \u00a75.1 density model that \u00a75.2 also builds on is not on `main` yet. I'm not counting that against the PR, because \u00a75.1 needs this same linear structure itself.\n- **The description slightly overstates the PR's role.** It cites \u00a70.4 and \u00a74.2 as further uses. Both are already merged without a module structure: `Isospin.lean` works on the plain densities (`Pdf`), not on `NuclearPdf`, and \u00a74.2 uses only the existing subtraction. So the real justification is Layer 5. That doesn't change the verdict.\n\nNo other PRs citing \u00a75.2 have built up around the target, and nothing else is bundled in.\n\nEPSILONERIDANI-VERDICT-5bd1c79438d82fa07b4a2fa0\n\n{\"verdict\": \"approve\", \"summary\": \"Single-topic completion of the existing `Sub` on `NuclearPdf` into `AddCommGroup`/`Module R`, a direct prerequisite for stating the linearity claims of NuclearPartonDistributions \u00a75.1\u2013\u00a75.2 on the space of densities; Layers 0\u20134 are already on main.\", \"findings\": []}",
+  "cost_usd": 0.212345,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 22479,
+    "cache_read_input_tokens": 153852,
+    "output_tokens": 3455,
+    "output_tokens_details": {
+      "thinking_tokens": 1212
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 22479
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1252,
+        "cache_read_input_tokens": 24724,
+        "cache_creation_input_tokens": 1065,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1065,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 43.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T203252Z-724-scope-24bbf0",
+  "started_at": "2026-12-27T20:32:52Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.21234540000000002,
+      "usage": {
+        "input_tokens": 20,
+        "cache_creation_input_tokens": 22479,
+        "cache_read_input_tokens": 153852,
+        "output_tokens": 3455,
+        "output_tokens_details": {
+          "thinking_tokens": 1212
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 22479
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1252,
+            "cache_read_input_tokens": 24724,
+            "cache_creation_input_tokens": 1065,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1065,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 43.6
+    }
+  ],
+  "prompt_sha256": "55c7673a91ef9a8cdfce5ce719882f23b8ffce1abe805192dfc6e1c24c7a8613",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Single-topic completion of the existing `Sub` on `NuclearPdf` into `AddCommGroup`/`Module R`, a direct prerequisite for stating the linearity claims of NuclearPartonDistributions \u00a75.1\u2013\u00a75.2 on the space of densities; Layers 0\u20134 are already on main.",
+    "findings": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I approve this PR on placement. Everything new lives in `Particles/Parton/PDF/Nuclear/Basic.lean`, the file that defines `NuclearPdf` (line 96), and the diff changes no imports.\n\n- **Placement:** the new instances (`Zero`, `Add`, `Neg`, `SMul`, `AddCommGroup`, `Module`) and the `perNucleon_*`/`perNucleus_*` simp lemmas sit in one section next to the existing `Sub` instance and its lemmas. That is their natural home.\n- **`perNucleon_injective`:** it sits just before the structure built from it (line 225), in the same file as `perNucleus_injective`.\n- **Duplicates:** I grepped `EpsilonEridani` for other `AddCommGroup` or `Module` instances on `NuclearPdf` and found none outside this file.\n\nEPSILONERIDANI-VERDICT-d9f2a5efc4a35fa384ea2326\n\n{\"verdict\":\"approve\",\"summary\":\"All new instances and simp lemmas are in `Nuclear/Basic.lean`, the file that defines `NuclearPdf`, next to the existing `Sub` instance and its lemmas. The diff changes no imports.\",\"findings\":[]}",
+  "cost_usd": 0.077715,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 11348,
+    "cache_read_input_tokens": 16695,
+    "output_tokens": 881,
+    "output_tokens_details": {
+      "thinking_tokens": 171
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 11348
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 484,
+        "cache_read_input_tokens": 13385,
+        "cache_creation_input_tokens": 1273,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1273,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 10.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261227T203301Z-724-placement-1324f8",
+  "started_at": "2026-12-27T20:33:01Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.077715,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 11348,
+        "cache_read_input_tokens": 16695,
+        "output_tokens": 881,
+        "output_tokens_details": {
+          "thinking_tokens": 171
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 11348
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 484,
+            "cache_read_input_tokens": 13385,
+            "cache_creation_input_tokens": 1273,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1273,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 10.6
+    }
+  ],
+  "prompt_sha256": "fa08a71c609045f6daa2f6e67da6a07667c9577fc7f16ec3113d656306fc058c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "All new instances and simp lemmas are in `Nuclear/Basic.lean`, the file that defines `NuclearPdf`, next to the existing `Sub` instance and its lemmas. The diff changes no imports.",
+    "findings": []
+  }
+}
