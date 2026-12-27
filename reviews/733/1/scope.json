@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR. It belongs in the library now and is a single topic.\n\n**Roadmap fit.** I checked both cited sections in the roadmap checkout.\n- `CollinearEvolution/README.md` \u00a70.1 (lines 330\u2013342) makes local integrability on the *open* interval the standing hypothesis. It also defines both endpoint behaviours as `IsBigO` statements.\n- \u00a70.4 (line 389) asks for holomorphy \"in the strip of convergence, with the strip determined by the endpoint behaviour of Layer 0.1\".\n- Before this PR, the criteria in `Strip.lean:257` (`mellinDisConvergent_of_isBigO_rpow`) required local integrability on `(0, 1]`. That already includes the endpoint `x = 1`, so it didn't match the \u00a70.1 hypothesis.\n- This PR closes that gap. It works directly on the \u00a70.4 holomorphy statement, not on material around it.\n\n**Earlier stages exist on `main`.** Layer 0 is already built there: the convolution theorem `mellinDis_convolveAt` (`Algebra.lean:432`), the plus functionals, and the `Strip.lean` criteria. So nothing here is built ahead of a missing stage.\n\n**Single topic.** Every piece serves one goal, convergence and holomorphy from the behaviour at both endpoints:\n- The `HalfLine` lemma `locallyIntegrableOn_Ioc_iff` and `PDF.HasLargeXExponent.isTheta` are small prerequisites used directly by the new theorems.\n- The `Convolution/LargeX.lean` module specialises the result to `HasLargeXExponent`.\n\nThere's no unrelated refactor bundled in.\n\nEPSILONERIDANI-VERDICT-9f901c26363ff174b315d934\n\n{\"verdict\":\"approve\",\"summary\":\"The PR works directly on the CollinearEvolution \u00a70.4 holomorphy target under the open-interval standing hypothesis of \u00a70.1, which the `(0, 1]` criteria on `main` did not cover. The HalfLine and PDF.isTheta additions are direct prerequisites of the same single topic.\",\"findings\":[]}",
+  "cost_usd": 0.14399,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 20606,
+    "cache_read_input_tokens": 62902,
+    "output_tokens": 1417,
+    "output_tokens_details": {
+      "thinking_tokens": 253
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 20606
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 803,
+        "cache_read_input_tokens": 22645,
+        "cache_creation_input_tokens": 1271,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1271,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 17.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T213844Z-733-scope-63c92c",
+  "started_at": "2026-12-27T21:38:44Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.14399040000000002,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 20606,
+        "cache_read_input_tokens": 62902,
+        "output_tokens": 1417,
+        "output_tokens_details": {
+          "thinking_tokens": 253
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 20606
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 803,
+            "cache_read_input_tokens": 22645,
+            "cache_creation_input_tokens": 1271,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1271,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 17.5
+    }
+  ],
+  "prompt_sha256": "28f9b02c2256956d9a8d7709247116755b6107aa0f04d23e80c4ef1e5f74279c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR works directly on the CollinearEvolution \u00a70.4 holomorphy target under the open-interval standing hypothesis of \u00a70.1, which the `(0, 1]` criteria on `main` did not cover. The HalfLine and PDF.isTheta additions are direct prerequisites of the same single topic.",
+    "findings": []
+  }
+}

@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 34.360632
+    "2026-12-27": 36.730455
   },
   "prs": {
     "280": {
@@ -38778,6 +38778,677 @@
             "r-20261227T213729Z-734-naming-fd636c",
             "r-20261227T213729Z-734-documentation-5f6024",
             "r-20261227T213730Z-734-proof-quality-c6af49"
+          ]
+        }
+      ]
+    },
+    "733": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "All new statements (endpoint-split integrability iff, (1-x)^\u03b2 integrability iff -1<\u03b2, necessity of integrability near 1 for convergence at any N, two-endpoint convergence/holomorphy, and the HasLargeXExponent equivalence) are mathematically correct, non-vacuous, and faithful to roadmap \u00a70.1/\u00a70.4. No hypotheses smuggle content and no placeholders are introduced.",
+          "findings": [],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213825Z-733-correctness-ab6c7d",
+          "started_at": "2026-12-27T21:38:25Z",
+          "duration_s": 19.4,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 23909,
+            "cache_read_input_tokens": 69933,
+            "output_tokens": 2222,
+            "output_tokens_details": {
+              "thinking_tokens": 931
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 23909
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 935,
+                "cache_read_input_tokens": 24828,
+                "cache_creation_input_tokens": 2391,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2391,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.178012,
+          "cost_estimated": null,
+          "approved_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "approved_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Routine asymptotic/integrability work built from Mathlib lemmas, which the code names (`mellin`, `hasMellin_cpow_Ioc`, and the power-integrability step at Strip.lean:318). It doesn't vendor or closely follow any external source, and the roadmap is credited only in the PR description.",
+          "findings": [],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213844Z-733-attribution-aa8c92",
+          "started_at": "2026-12-27T21:38:44Z",
+          "duration_s": 11.4,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 15903,
+            "cache_read_input_tokens": 20974,
+            "output_tokens": 1002,
+            "output_tokens_details": {
+              "thinking_tokens": 212
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15903
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 549,
+                "cache_read_input_tokens": 17664,
+                "cache_creation_input_tokens": 1549,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1549,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.103766,
+          "cost_estimated": null,
+          "approved_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "approved_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR works directly on the CollinearEvolution \u00a70.4 holomorphy target under the open-interval standing hypothesis of \u00a70.1, which the `(0, 1]` criteria on `main` did not cover. The HalfLine and PDF.isTheta additions are direct prerequisites of the same single topic.",
+          "findings": [],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213844Z-733-scope-63c92c",
+          "started_at": "2026-12-27T21:38:44Z",
+          "duration_s": 17.5,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 20606,
+            "cache_read_input_tokens": 62902,
+            "output_tokens": 1417,
+            "output_tokens_details": {
+              "thinking_tokens": 253
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 20606
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 803,
+                "cache_read_input_tokens": 22645,
+                "cache_creation_input_tokens": 1271,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1271,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.14399,
+          "cost_estimated": null,
+          "approved_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "approved_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "Two new lemmas are general real-analysis facts but are exported under the physics namespace `EpsilonEridani.QFT.Factorization.Convolution` in `Convolution/Strip.lean`, not in the `MeasureTheory` section of `Mathematics/HalfLine.lean`, where the PR already adds their companion `locallyIntegrableOn_Ioc_iff`. The rest of the new API (`HasLargeXExponent.isTheta`, `MellinDisConvergent.integrableAtFilter_nhdsLT_one`, and the two-endpoint convergence/holomorphy criteria) is appropriately public and placed.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+              "line": 316,
+              "issue": "`integrableAtFilter_one_sub_rpow_nhdsLT_one_iff` mentions only Mathlib types (`IntegrableAtFilter`, `rpow`, `\ud835\udcdd[<] 1`) and does not use `mellinDis`. It is general infrastructure but is exported as `EpsilonEridani.QFT.Factorization.Convolution.integrableAtFilter_one_sub_rpow_nhdsLT_one_iff`.",
+              "fix": "Move it to the `namespace MeasureTheory` section of `Mathematics/HalfLine.lean`, next to `locallyIntegrableOn_Ioc_iff`. Update the uses in `Strip.lean` and `Convolution/LargeX.lean:47` and the module docstrings.",
+              "evidence": "`Strip.lean:83-86` opens `namespace EpsilonEridani`/`QFT`/`Factorization`/`Convolution`. `HalfLine.lean:51` says \"Nothing in this file is physics-specific\" and `HalfLine.lean:162` opens `namespace MeasureTheory`, where this PR adds `locallyIntegrableOn_Ioc_iff`. `Strip.lean:9` already imports `EpsilonEridani.Mathematics.HalfLine`."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+              "line": 332,
+              "issue": "`locallyIntegrableOn_Ioc_of_isBigO_one_sub_rpow` is the same kind of misplacement: a pure `LocallyIntegrableOn`/`IsBigO`/`rpow` fact with nothing Mellin-specific, exported under the physics namespace.",
+              "fix": "Move it to `HalfLine.lean`'s `MeasureTheory` section as a dot-notation lemma on `LocallyIntegrableOn` (for example `LocallyIntegrableOn.Ioc_of_isBigO_one_sub_rpow`). Update the callers at `Strip.lean:346,356`.",
+              "evidence": "Its proof only combines `locallyIntegrableOn_Ioc_iff` (`HalfLine.lean:184`), `IsBigO.integrableAtFilter` and `integrableAtFilter_one_sub_rpow_nhdsLT_one_iff`; no `mellinDis` or `MellinDisConvergent` appears in the statement or proof."
+            }
+          ],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213844Z-733-api-design-d06f16",
+          "started_at": "2026-12-27T21:38:44Z",
+          "duration_s": 32.5,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 30938,
+            "cache_read_input_tokens": 79157,
+            "output_tokens": 3891,
+            "output_tokens_details": {
+              "thinking_tokens": 1543
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 30938
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2016,
+                "cache_read_input_tokens": 31717,
+                "cache_creation_input_tokens": 2531,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2531,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.248381,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068610910,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhzdXg",
+            "path": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+            "published_run_id": "r-20261227T213844Z-733-api-design-d06f16"
+          },
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The statements are generally at the natural level, but the general real-analysis lemma integrableAtFilter_one_sub_rpow_nhdsLT_one_iff is fixed at the point 1 for no reason and filed under the QFT Convolution namespace.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+              "line": 316,
+              "issue": "`integrableAtFilter_one_sub_rpow_nhdsLT_one_iff` is a general real-analysis fact, but it is fixed at the point `1` and placed in `EpsilonEridani.QFT.Factorization.Convolution`. Neither the statement nor the proof depends on `1`.",
+              "fix": "Prove `integrableAtFilter_sub_rpow_nhdsLT_iff {c \u03b2 : \u211d} : IntegrableAtFilter (fun x => (c - x) ^ \u03b2) (\ud835\udcdd[<] c) \u2194 -1 < \u03b2` in the `MeasureTheory` section of `Mathematics/HalfLine.lean`, then use it at `c = 1` in `locallyIntegrableOn_Ioc_of_isBigO_one_sub_rpow` and `neg_one_lt_of_mellinDisConvergent_of_hasLargeXExponent`.",
+              "evidence": "The proof reflects the interval via `volume.measurePreserving_sub_left (1 : \u211d)` and `preimage_const_sub_Ioo`, then applies Mathlib's `intervalIntegral.integrableOn_Ioo_rpow_iff` (Mathlib/Analysis/SpecialFunctions/Integrability/Basic.lean:75). The same steps work with any `c`. Grep finds no general version in the code repo or Mathlib."
+            }
+          ],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213844Z-733-generality-be6cec",
+          "started_at": "2026-12-27T21:38:44Z",
+          "duration_s": 36.1,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 23350,
+            "cache_read_input_tokens": 63280,
+            "output_tokens": 3772,
+            "output_tokens_details": {
+              "thinking_tokens": 1822
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 23350
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 2069,
+                "cache_read_input_tokens": 21846,
+                "cache_creation_input_tokens": 4814,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4814,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.204886,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068610965,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhzdlQ",
+            "path": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+            "published_run_id": "r-20261227T213844Z-733-generality-be6cec"
+          },
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "New names describe their conclusions in standard terminology, follow the patterns of adjacent declarations and Mathlib's `integrableAtFilter_rpow_atTop_iff`, and every `_iff` is a genuine equivalence. No new notation; the only change is `open scoped Asymptotics`.",
+          "findings": [],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213902Z-733-naming-d28609",
+          "started_at": "2026-12-27T21:39:02Z",
+          "duration_s": 27.0,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 27589,
+            "cache_read_input_tokens": 60988,
+            "output_tokens": 2796,
+            "output_tokens_details": {
+              "thinking_tokens": 1738
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 27589
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 940,
+                "cache_read_input_tokens": 30166,
+                "cache_creation_input_tokens": 733,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 733,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.206087,
+          "cost_estimated": null,
+          "approved_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "approved_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new module and every new public declaration have accurate docstrings that match their statements, with no overclaiming and no process or roadmap narrative. The module docstring additions to Strip.lean and HalfLine.lean correctly reflect the new results and their hypotheses.",
+          "findings": [],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213917Z-733-documentation-6a2e6b",
+          "started_at": "2026-12-27T21:39:17Z",
+          "duration_s": 19.4,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 21301,
+            "cache_read_input_tokens": 20983,
+            "output_tokens": 2184,
+            "output_tokens_details": {
+              "thinking_tokens": 1309
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 21301
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 1073,
+                "cache_read_input_tokens": 17673,
+                "cache_creation_input_tokens": 6938,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6938,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.154406,
+          "cost_estimated": null,
+          "approved_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "approved_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Searches of Mathlib, Physlib, TauCeti and EpsilonEridani found no existing copy of `locallyIntegrableOn_Ioc_iff`, `integrableAtFilter_one_sub_rpow_nhdsLT_one_iff`, `HasLargeXExponent.isTheta`, `MellinDisConvergent.integrableAtFilter_nhdsLT_one`, or the two-endpoint Mellin criteria. The new results reduce to existing API: `IsBigO.integrableAtFilter`, `integrableOn_Ioo_rpow_iff`, `mellinDisConvergent_of_isBigO_rpow`, `mellinDisConvergent_iff_integrableOn_rpow_mul`.",
+          "findings": [],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213844Z-733-reuse-3e50e5",
+          "started_at": "2026-12-27T21:38:44Z",
+          "duration_s": 53.5,
+          "usage": {
+            "input_tokens": 22,
+            "cache_creation_input_tokens": 56656,
+            "cache_read_input_tokens": 389699,
+            "output_tokens": 5349,
+            "output_tokens_details": {
+              "thinking_tokens": 2105
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 56656
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1257,
+                "cache_read_input_tokens": 57856,
+                "cache_creation_input_tokens": 2110,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2110,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.468288,
+          "cost_estimated": null,
+          "approved_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "approved_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "Two Mellin-independent real-analysis lemmas about `(1 - x)^\u03b2` near `x = 1` are placed in the Mellin file `Convolution/Strip.lean` under a QFT namespace instead of in the generic Mathematics layer; the remaining placement (`locallyIntegrableOn_Ioc_iff` in `HalfLine.lean`, `isTheta` in `PDF/LargeX.lean`, new `Convolution/LargeX.lean`) fits.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+              "line": 316,
+              "issue": "`integrableAtFilter_one_sub_rpow_nhdsLT_one_iff` is pure real analysis (integrability of `(1 - x)^\u03b2` near `1\u207b` iff `-1 < \u03b2`) with no Mellin content, yet it lives in the Mellin file `Strip.lean` under `EpsilonEridani.QFT.Factorization.Convolution`.",
+              "fix": "Move it to `EpsilonEridani/Mathematics/Analysis/SpecialFunctions/Integrability/BasicExtensions.lean` under `EpsilonEridani`, next to `integrableOn_sub_rpow_Icc`, and import it from `Strip.lean`.",
+              "evidence": "`Integrability/BasicExtensions.lean:45: theorem integrableOn_sub_rpow_Icc {s : \u211d} (hs : -1 < s) (a b : \u211d) : IntegrableOn (fun x : \u211d => (b - x) ^ s) (Icc a b)` is the same family of `(b - x)^s` integrability facts; the new lemma uses only Mathlib's `intervalIntegral.integrableOn_Ioo_rpow_iff` and a reflection, with no dependency on `Strip.lean`."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+              "line": 332,
+              "issue": "`locallyIntegrableOn_Ioc_of_isBigO_one_sub_rpow` is also Mellin-independent: it combines `locallyIntegrableOn_Ioc_iff` (in `Mathematics/HalfLine.lean`) with the lemma above, yet it is placed in the QFT Mellin file.",
+              "fix": "Move it alongside `integrableAtFilter_one_sub_rpow_nhdsLT_one_iff` into the Mathematics layer, either in `Integrability/BasicExtensions.lean` (importing `HalfLine`) or in `HalfLine.lean` next to `locallyIntegrableOn_Ioc_iff`.",
+              "evidence": "Its statement and proof mention only `LocallyIntegrableOn`, `IsBigO`, `(1 - x) ^ \u03b2`, `locallyIntegrableOn_Ioc_iff` and `integrableAtFilter_one_sub_rpow_nhdsLT_one_iff`; nothing in it involves `mellinDis` or `MellinDisConvergent`."
+            }
+          ],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213856Z-733-placement-4e9732",
+          "started_at": "2026-12-27T21:38:56Z",
+          "duration_s": 47.2,
+          "usage": {
+            "input_tokens": 18,
+            "cache_creation_input_tokens": 54066,
+            "cache_read_input_tokens": 305733,
+            "output_tokens": 5730,
+            "output_tokens_details": {
+              "thinking_tokens": 2505
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 54066
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2134,
+                "cache_read_input_tokens": 56639,
+                "cache_creation_input_tokens": 737,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 737,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.446149,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068611016,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhzdyA",
+            "path": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+            "published_run_id": "r-20261227T213856Z-733-placement-4e9732"
+          },
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The proofs are short and rely on existing lemmas, with no undocumented definitional-equality steps and no `change`/`show`; the one rewrite chain (the reflection in `integrableAtFilter_one_sub_rpow_nhdsLT_one_iff`) is commented and stated as a reusable lemma. Nothing in this angle needs changing.",
+          "findings": [],
+          "reviewed_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "reviewed_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213920Z-733-proof-quality-546abe",
+          "started_at": "2026-12-27T21:39:20Z",
+          "duration_s": 28.6,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 28769,
+            "cache_read_input_tokens": 76363,
+            "output_tokens": 2835,
+            "output_tokens_details": {
+              "thinking_tokens": 1572
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 28769
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 571,
+                "cache_read_input_tokens": 30678,
+                "cache_creation_input_tokens": 1401,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1401,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.215858,
+          "cost_estimated": null,
+          "approved_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "approved_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8131062815,
+      "published_head_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-27T21:39:49.522788+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "generality",
+            "naming",
+            "documentation",
+            "reuse",
+            "placement",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "blocking_request",
+            "generality": "blocking_request",
+            "placement": "blocking_request",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 2.369823,
+          "tokens": {
+            "input_tokens": 106,
+            "cached_input_tokens": 0,
+            "output_tokens": 31198,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "aa159166a2f48754aa9ad3209e76856bccbc9bad",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "62f03a2848c29abbbd5f28531e68f2123b7311c1",
+          "merge_base_sha": "c81dd64bffcbbb3e76deb71f5341d8164a6b1c5f",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "9228ff7030fedf2ca80707f1227cb1c284e1b1d615758df46159732e7b803463",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:3536a721256ee5d8aac5cf260f78d7e0f1472439624ee302f5b8494d1f4ce4c0",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T213825Z-733-correctness-ab6c7d",
+            "r-20261227T213844Z-733-attribution-aa8c92",
+            "r-20261227T213844Z-733-scope-63c92c",
+            "r-20261227T213844Z-733-api-design-d06f16",
+            "r-20261227T213844Z-733-generality-be6cec",
+            "r-20261227T213902Z-733-naming-d28609",
+            "r-20261227T213917Z-733-documentation-6a2e6b",
+            "r-20261227T213844Z-733-reuse-3e50e5",
+            "r-20261227T213856Z-733-placement-4e9732",
+            "r-20261227T213920Z-733-proof-quality-546abe"
           ]
         }
       ]
