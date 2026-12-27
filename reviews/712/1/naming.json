@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "From the naming angle, this PR is fine and I'm approving it. It adds no Lean declarations or notation, so there are no theorem names, namespaces or `scoped` notation to check. The new script names follow the conventions already in `scripts/`:\n\n- **Shell scripts use hyphens:** `loogle-setup.sh` matches the existing `loogle-index-get.sh`.\n- **Python modules use underscores:** `loogle_mcp.py` matches the existing `loogle_index.py`.\n- **Tests use a `test_` prefix:** `test_loogle_mcp.py` matches the existing `test_loogle_index.py`.\n\nEPSILONERIDANI-VERDICT-5d0c44b1d70364d0beb6c7df\n\n{\"verdict\": \"approve\", \"summary\": \"No Lean declarations or notation are introduced; the new script names (`loogle-setup.sh`, `loogle_mcp.py`, `test_loogle_mcp.py`) follow the existing hyphen-for-shell, underscore-for-Python convention beside `loogle-index-get.sh`, `loogle_index.py` and `test_loogle_index.py`.\", \"findings\": []}",
+  "cost_usd": 0.164179,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 28977,
+    "cache_read_input_tokens": 35292,
+    "output_tokens": 611,
+    "output_tokens_details": {
+      "thinking_tokens": 120
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 28977
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 407,
+        "cache_read_input_tokens": 31982,
+        "cache_creation_input_tokens": 305,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 305,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 9.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261227T150428Z-712-naming-03af21",
+  "started_at": "2026-12-27T15:04:28Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1641794,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 28977,
+        "cache_read_input_tokens": 35292,
+        "output_tokens": 611,
+        "output_tokens_details": {
+          "thinking_tokens": 120
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 28977
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 407,
+            "cache_read_input_tokens": 31982,
+            "cache_creation_input_tokens": 305,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 305,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 9.3
+    }
+  ],
+  "prompt_sha256": "79ca1fe50cdf96b603795b8f624ad33ffdf6e7b2584c17943bd2dae202659ccc",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "No Lean declarations or notation are introduced; the new script names (`loogle-setup.sh`, `loogle_mcp.py`, `test_loogle_mcp.py`) follow the existing hyphen-for-shell, underscore-for-Python convention beside `loogle-index-get.sh`, `loogle_index.py` and `test_loogle_index.py`.",
+    "findings": []
+  }
+}
