@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/Hadronization/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "This belongs in EpsilonEridani now, and it is one topic, so the verdict is approve.\n\n- **Roadmap fit:** the PR states the target and it checks out. Hadronization \u00a70.4 (README lines 430\u2013432) asks for \"the non-singlet combination that evolves without gluon mixing\". \u00a72.4 (lines 627\u2013630) asks that \"the non-singlet combinations of 0.2 evolve independently\". The PR proves both directly in `z`, starting from `IsLOTimelikeDGLAPLogScaleEquation`, which is already on main (`Timelike.lean:191`).\n- **Advancement:** main previously reached this result only through the moment-space hypothesis in `IsMomentSolution.hasDerivAt_zMoment_favored_sub_zMoment_unfavored` (`FragmentationSumRule.lean:181`). This PR proves the target statement itself, so it moves the target forward rather than adding material around it.\n- **Single topic:** the new lemmas in `Generator.lean` and `NormalForm.lean` are direct prerequisites of the new `Timelike.lean` theorems. The `isMomentSolution_momentVector` refactor only pulls out the lemma that the new derivative theorems reuse, so it is not a separate refactor bundled in.\n\nEPSILONERIDANI-VERDICT-02d230acd1a1ca826712e376\n\n{\"verdict\":\"approve\",\"summary\":\"Proves Hadronization \u00a70.4 (difference evolves without gluon mixing) and \u00a72.4 (non-singlet combinations evolve independently) directly from the z-space timelike equation already on main, so the target itself advances. The Generator/NormalForm lemmas and the isMomentSolution_momentVector refactor are direct supports of this one topic.\",\"findings\":[]}",
+  "cost_usd": 0.191631,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 32499,
+    "cache_read_input_tokens": 35601,
+    "output_tokens": 1100,
+    "output_tokens_details": {
+      "thinking_tokens": 182
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 32499
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 759,
+        "cache_read_input_tokens": 32291,
+        "cache_creation_input_tokens": 3518,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3518,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 11.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T224144Z-730-scope-a3e8e3",
+  "started_at": "2026-12-27T22:41:44Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1916312,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 32499,
+        "cache_read_input_tokens": 35601,
+        "output_tokens": 1100,
+        "output_tokens_details": {
+          "thinking_tokens": 182
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 32499
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 759,
+            "cache_read_input_tokens": 32291,
+            "cache_creation_input_tokens": 3518,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3518,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 11.7
+    }
+  ],
+  "prompt_sha256": "5acdf63918576520bc55fc0e4510349eb873d906d5744a7d7c0ddb2b694622cf",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Proves Hadronization \u00a70.4 (difference evolves without gluon mixing) and \u00a72.4 (non-singlet combinations evolve independently) directly from the z-space timelike equation already on main, so the target itself advances. The Generator/NormalForm lemmas and the isMomentSolution_momentVector refactor are direct supports of this one topic.",
+    "findings": []
+  }
+}
