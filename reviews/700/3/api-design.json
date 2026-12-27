@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/lakefile.toml",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "Nothing in this PR falls under the Public API rubric, so I'm approving. It changes no `EpsilonEridani/` module and adds no Lean library declarations, so there is no public surface to judge.\n\n- **No new library module:** `scripts/LakeFileHash.lean` is a standalone script run with `lean --run`. In `code/lakefile.toml`, the only library is `lean_lib \"EpsilonEridani\"` (globs `EpsilonEridani.*`). The two executables point at `scripts.Axioms` and `scripts.ModuleSystem`, so nothing builds or exposes the new file as a library.\n- **No compatibility layer:** the endpoint defaults, service config and curl-wrapper setup moved from `scripts/lake-cache-get.sh` into the new shared `scripts/lake-cache-common.sh`. The old inline code was deleted in the same PR, not left behind as a wrapper.\n\nEPSILONERIDANI-VERDICT-435c11a4051c070747738fa5\n\n{\"verdict\": \"approve\", \"summary\": \"Infrastructure-only PR (workflow, fetch/naming scripts, a standalone `lean --run` script, docs) with no change under `EpsilonEridani/`, so no library API is exposed; `scripts/LakeFileHash.lean` is not a library root (lakefile `lean_lib` globs only `EpsilonEridani.*`). The shared-script extraction removes the old inline code without leaving any compatibility layer.\", \"findings\": []}",
+  "cost_usd": 0.219627,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 37709,
+    "cache_read_input_tokens": 76251,
+    "output_tokens": 790,
+    "output_tokens_details": {
+      "thinking_tokens": 78
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 37709
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 516,
+        "cache_read_input_tokens": 36662,
+        "cache_creation_input_tokens": 4357,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4357,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 8.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261227T044351Z-700-api-design-4cd5ad",
+  "started_at": "2026-12-27T04:43:51Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.21962719999999997,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 37709,
+        "cache_read_input_tokens": 76251,
+        "output_tokens": 790,
+        "output_tokens_details": {
+          "thinking_tokens": 78
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 37709
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 516,
+            "cache_read_input_tokens": 36662,
+            "cache_creation_input_tokens": 4357,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4357,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 8.4
+    }
+  ],
+  "prompt_sha256": "331260ddec96ae15b1d1cd3daf190836cc509ab4f7fd662989f1fdad50b90a30",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Infrastructure-only PR (workflow, fetch/naming scripts, a standalone `lean --run` script, docs) with no change under `EpsilonEridani/`, so no library API is exposed; `scripts/LakeFileHash.lean` is not a library root (lakefile `lean_lib` globs only `EpsilonEridani.*`). The shared-script extraction removes the old inline code without leaving any compatibility layer.",
+    "findings": []
+  }
+}
