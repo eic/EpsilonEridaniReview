@@ -61,6 +61,11 @@ def test_policy():
     for m in ("claude-fable-5", "claude-fable-5-1", "claude-fable-5-2"):
         check(f"{m} at high is accepted", ok(J("claude", m, "max")))
     check("codex gpt-5.6-sol is accepted (effort not set by the engine)", ok(J("codex", "gpt-5.6-sol")))
+    check("codex gpt-6.2-sol at high is accepted", ok(J("codex", "gpt-6.2-sol", "high")))
+    check("codex gpt-6.2-sol at xhigh is accepted", ok(J("codex", "gpt-6.2-sol", "xhigh")))
+    check("codex gpt-6.2-sol at medium is NOT accepted", not ok(J("codex", "gpt-6.2-sol", "medium")))
+    check("codex gpt-6.2-sol without a recorded effort is NOT accepted", not ok(J("codex", "gpt-6.2-sol")))
+    check("gpt-6.2-sol through another provider is NOT accepted", not ok(J("kiro", "gpt-6.2-sol", "high")))
     check("haiku is NOT accepted", not ok(J("claude", "claude-haiku-4-5", "high")))
     check("the sonnet arm is NOT accepted", not ok(J("sonnet", "claude-sonnet-4-6", "high")))
     check("a local model is NOT accepted", not ok(J("local", "glm-5")))
