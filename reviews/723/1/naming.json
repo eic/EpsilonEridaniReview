@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR doesn't add or rename any Lean declarations and doesn't add any notation. It only changes the CI workflow, a shell script, Python tests and docs, so nothing falls under the naming rubric.\n\nEPSILONERIDANI-VERDICT-d05a34d01e2c4d9de270ed30\n\n{\"verdict\": \"approve\", \"summary\": \"The diff changes only CI, a shell script, Python tests and docs, with no Lean declarations or notation, so naming and notation have nothing to review.\", \"findings\": []}",
+  "cost_usd": 0.09946,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 18874,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 221,
+    "output_tokens_details": {
+      "thinking_tokens": 48
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 18874
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 221,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 18874,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 18874,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 4.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261227T200938Z-723-naming-78d21f",
+  "started_at": "2026-12-27T20:09:38Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.09945999999999999,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 18874,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 221,
+        "output_tokens_details": {
+          "thinking_tokens": 48
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 18874
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 221,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 18874,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 18874,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 4.1
+    }
+  ],
+  "prompt_sha256": "998abdaae7c59d9838ba99a39ced27b0b69d00bc404ebb92b67ebb8a7818cc26",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The diff changes only CI, a shell script, Python tests and docs, with no Lean declarations or notation, so naming and notation have nothing to review.",
+    "findings": []
+  }
+}
