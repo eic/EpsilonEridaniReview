@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 7.07936
+    "2026-12-27": 8.399972
   },
   "prs": {
     "280": {
@@ -30556,6 +30556,660 @@
             "r-20261227T150428Z-712-naming-03af21",
             "r-20261227T150419Z-712-reuse-da43c6",
             "r-20261227T150430Z-712-documentation-e45c96"
+          ]
+        }
+      ]
+    },
+    "714": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "No Lean declarations change, so there is no mathematics to check; the workflow has one defect that stops every build. The embedding-precision benchmark reuses the model-name variable as its loop variable, so it tries to load a model called \"default\" and the job fails before it embeds or publishes anything.",
+          "findings": [
+            {
+              "file": ".github/workflows/physlib-search-index.yml",
+              "line": 218,
+              "issue": "`for name, kwargs in ((\"default\", {}), (\"float32\", ...))` replaces `name = \"Qwen/Qwen3-Embedding-0.6B\"` (line 211), so line 219 calls `SentenceTransformer(\"default\", revision=model_revision(\"default\"))`. The step fails, and Embed, index and publish never run.",
+              "fix": "Rename the loop variable (e.g. `for label, kwargs in ...`) and key `rates` and the printed output by `label`. Keep `name` for the model passed to `SentenceTransformer` and `model_revision`.",
+              "evidence": "grep: line 211 `name = \"Qwen/Qwen3-Embedding-0.6B\"`; line 218 `for name, kwargs in ((\"default\", {}), ...)`; line 219 `model = SentenceTransformer(name, device=\"cpu\", revision=model_revision(name), **kwargs)`. The PR says the workflow itself was never run here."
+            }
+          ],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152610Z-714-correctness-c839f1",
+          "started_at": "2026-12-27T15:26:10Z",
+          "duration_s": 23.8,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 17390,
+            "cache_read_input_tokens": 22711,
+            "output_tokens": 2204,
+            "output_tokens_details": {
+              "thinking_tokens": 1174
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17390
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1026,
+                "cache_read_input_tokens": 19401,
+                "cache_creation_input_tokens": 1299,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1299,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.135588,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5067032330,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLgTHCg",
+            "path": ".github/workflows/physlib-search-index.yml",
+            "published_run_id": "r-20261227T152610Z-714-correctness-c839f1"
+          },
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds a CI workflow (`.github/workflows/physlib-search-index.yml`) and a docs section, with no Lean declarations, modules, or exports. There is no public Lean surface to judge from the API angle.",
+          "findings": [],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152633Z-714-api-design-c35947",
+          "started_at": "2026-12-27T15:26:33Z",
+          "duration_s": 5.0,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 16354,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 251,
+            "output_tokens_details": {
+              "thinking_tokens": 70
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16354
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 251,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 16354,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 16354,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.08746,
+          "cost_estimated": null,
+          "approved_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "approved_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds only a CI workflow and documentation, with no Lean declarations, so there are no assumptions, special cases or abstraction levels to judge for generality.",
+          "findings": [],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152633Z-714-generality-4e5e26",
+          "started_at": "2026-12-27T15:26:33Z",
+          "duration_s": 5.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15515,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 222,
+            "output_tokens_details": {
+              "thinking_tokens": 61
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15515
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 222,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15515,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15515,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.082685,
+          "cost_estimated": null,
+          "approved_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "approved_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The workflow says it copies the existing workflow in eic/lean-explore, and both the workflow and the docs link LeanExplore; the builder and the embedding model are named at pinned versions. No uncredited source was found from the attribution angle.",
+          "findings": [],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152633Z-714-attribution-e2988f",
+          "started_at": "2026-12-27T15:26:33Z",
+          "duration_s": 7.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15675,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 569,
+            "output_tokens_details": {
+              "thinking_tokens": 268
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15675
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 569,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15675,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15675,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.090425,
+          "cost_estimated": null,
+          "approved_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "approved_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "CI and documentation infrastructure with no mathematical content, so roadmap fit does not apply; it follows the existing loogle-index.yml pattern. The workflow and its docs section form a single coherent topic.",
+          "findings": [],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152633Z-714-scope-c0f738",
+          "started_at": "2026-12-27T15:26:33Z",
+          "duration_s": 10.7,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 16984,
+            "cache_read_input_tokens": 22960,
+            "output_tokens": 895,
+            "output_tokens_details": {
+              "thinking_tokens": 230
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16984
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 483,
+                "cache_read_input_tokens": 19650,
+                "cache_creation_input_tokens": 644,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 644,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.107428,
+          "cost_estimated": null,
+          "approved_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "approved_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "No Lean declarations or imports change; the new workflow sits in .github/workflows/, and its docs section is in docs/cache-infrastructure.md next to the matching Loogle index section. Nothing to report from the placement angle.",
+          "findings": [],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152638Z-714-placement-635733",
+          "started_at": "2026-12-27T15:26:38Z",
+          "duration_s": 7.8,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 22475,
+            "cache_read_input_tokens": 22722,
+            "output_tokens": 512,
+            "output_tokens_details": {
+              "thinking_tokens": 149
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 22475
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 312,
+                "cache_read_input_tokens": 19412,
+                "cache_creation_input_tokens": 6373,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6373,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.127175,
+          "cost_estimated": null,
+          "approved_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "approved_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds only a CI workflow and docs, with no Lean declarations, theorem names or notation to review. The new workflow and repository-variable names match the existing `loogle-index.yml` / `LOOGLE_INDEX` pattern.",
+          "findings": [],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152639Z-714-naming-dd023d",
+          "started_at": "2026-12-27T15:26:39Z",
+          "duration_s": 8.2,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 25928,
+            "cache_read_input_tokens": 32137,
+            "output_tokens": 559,
+            "output_tokens_details": {
+              "thinking_tokens": 142
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25928
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 324,
+                "cache_read_input_tokens": 28827,
+                "cache_creation_input_tokens": 411,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 411,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.147263,
+          "cost_estimated": null,
+          "approved_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "approved_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only `.github/workflows/physlib-search-index.yml` and `docs/cache-infrastructure.md`, with no Lean source or proofs, so there is nothing to review from the proof-quality angle.",
+          "findings": [],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152644Z-714-proof-quality-cb5c0b",
+          "started_at": "2026-12-27T15:26:44Z",
+          "duration_s": 6.0,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 15773,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 417,
+            "output_tokens_details": {
+              "thinking_tokens": 126
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15773
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 417,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 15773,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 15773,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.087875,
+          "cost_estimated": null,
+          "approved_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "approved_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "No Lean declarations are added; the workflow's upload loop matches the inline copies already in loogle-index.yml and publish-lake-cache.yml, and no shared composite action exists to reuse instead. Keeping it self-contained fits the stated plan to move the workflow back to eic/lean-explore by deleting the file.",
+          "findings": [],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152633Z-714-reuse-f57f67",
+          "started_at": "2026-12-27T15:26:33Z",
+          "duration_s": 17.7,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 23125,
+            "cache_read_input_tokens": 43926,
+            "output_tokens": 1119,
+            "output_tokens_details": {
+              "thinking_tokens": 383
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 23125
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 702,
+                "cache_read_input_tokens": 20922,
+                "cache_creation_input_tokens": 5513,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5513,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.146822,
+          "cost_estimated": null,
+          "approved_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "approved_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new 'Physlib search index' docs section overstates the trust boundary by leaving out the Actions-cache seed the build draws from. It also gives an incomplete account of when the workflow runs, omitting that a forced run overwrites an already-published index.",
+          "findings": [
+            {
+              "file": "docs/cache-infrastructure.md",
+              "line": 344,
+              "issue": "The 'Trust' bullet says an index is as trustworthy as the pinned builder and the bucket's writer. Line 334 says a build 'starts from the newest published index'. In fact the index job first seeds `data` from the GitHub Actions cache (unfinished runs), with a fallback restore key `physlib-search-index-` that can match a different Physlib commit, so both statements are inaccurate.",
+              "fix": "Say that a build first resumes an unfinished run from the Actions cache (possibly from an earlier Physlib commit), and only otherwise starts from the published index. Add the repository's Actions cache to the list of things an index trusts.",
+              "evidence": "physlib-search-index.yml 'Restore an unfinished run': `uses: actions/cache/restore@v6` with `restore-keys: physlib-search-index-${{ env.PHYSLIB_REF }}-` and `physlib-search-index-`. 'Restore the published index' exits early: `if ls data/*/lean_explore.db ...; then echo \"an unfinished run's data is already here\"; exit 0`."
+            },
+            {
+              "file": "docs/cache-infrastructure.md",
+              "line": 330,
+              "issue": "The 'Keyed by the Physlib commit' bullet says the workflow runs when lake-manifest.json changes and stops early when an index is public. It omits the push trigger on the workflow file and the manual `force` run, which re-uploads and overwrites `<Physlib commit>.tar.gz` in place. A consumer holding an earlier sha256 would then hit a mismatch.",
+              "fix": "List all three triggers, and state that `force` replaces the published archive and `latest.json` for the same commit, so these objects are not immutable.",
+              "evidence": "Workflow `on.push.paths` includes `.github/workflows/physlib-search-index.yml`. `workflow_dispatch.inputs.force` makes resolve emit `build=true` even on HTTP 200. publish then PUTs to `$base/$PHYSLIB_REF.tar.gz` unconditionally."
+            }
+          ],
+          "reviewed_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "reviewed_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T152641Z-714-documentation-0113e0",
+          "started_at": "2026-12-27T15:26:41Z",
+          "duration_s": 48.1,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 38519,
+            "cache_read_input_tokens": 118440,
+            "output_tokens": 4578,
+            "output_tokens_details": {
+              "thinking_tokens": 2678
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 38519
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1280,
+                "cache_read_input_tokens": 40383,
+                "cache_creation_input_tokens": 1446,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1446,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.307891,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5067032396,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLgTHTA",
+            "path": "docs/cache-infrastructure.md",
+            "published_run_id": "r-20261227T152641Z-714-documentation-0113e0"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8123738312,
+      "published_head_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-27T15:27:29.445219+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "api-design",
+            "generality",
+            "attribution",
+            "scope",
+            "placement",
+            "naming",
+            "proof-quality",
+            "reuse",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "blocking_request",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 1.320612,
+          "tokens": {
+            "input_tokens": 44,
+            "cached_input_tokens": 0,
+            "output_tokens": 11326,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "7f8525b50ec207145c5d8bebad5f0fcb7350cc8a",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "18562dec2be2d5c1109c032a2f77f22312bdb896",
+          "merge_base_sha": "18562dec2be2d5c1109c032a2f77f22312bdb896",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "a071c88ac6097860e7e9c6cc6718b6c2c3a742e78dc3ffc25fe86396f895c169",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:1ea950a2e32fb7abe0299eb421ee75f1f521bad9199810b04386a89829c20638",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T152610Z-714-correctness-c839f1",
+            "r-20261227T152633Z-714-api-design-c35947",
+            "r-20261227T152633Z-714-generality-4e5e26",
+            "r-20261227T152633Z-714-attribution-e2988f",
+            "r-20261227T152633Z-714-scope-c0f738",
+            "r-20261227T152638Z-714-placement-635733",
+            "r-20261227T152639Z-714-naming-dd023d",
+            "r-20261227T152644Z-714-proof-quality-cb5c0b",
+            "r-20261227T152633Z-714-reuse-f57f67",
+            "r-20261227T152641Z-714-documentation-0113e0"
           ]
         }
       ]
