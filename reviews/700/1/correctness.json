@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR adds only CI workflow, shell, Python and Lean-script infrastructure. It contains no Lean definitions or theorems, so there is nothing for this correctness-and-faithfulness angle to check, and I'm approving with no findings.\n\n- **Nothing to test against the math:** no definitions, statements, structures or `Prop`-valued predicates are added or changed.\n- **Out of my lane:** whether the workflow and scripts work correctly (the cache keys, map validation and secret handling) belongs to other reviewers. I did not check it.\n- **One claim I could not check:** the PR says the index is keyed by the value Loogle itself compares before reading an index. That is about Loogle's behaviour, not mathematics, and Loogle's source is not in the sources I can search, so I did not confirm it.\n\nEPSILONERIDANI-VERDICT-df0f022458d2d1407a809b4e\n\n{\"verdict\": \"approve\", \"summary\": \"This PR adds only CI workflow, shell, Python and Lean-script infrastructure, with no new or changed definitions or theorems, so there is nothing for this angle to check. No findings.\", \"findings\": []}",
+  "cost_usd": 0.149655,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 26677,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 780,
+    "output_tokens_details": {
+      "thinking_tokens": 400
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 26677
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 780,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 26677,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 26677,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 8.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261227T040631Z-700-correctness-2830c2",
+  "started_at": "2026-12-27T04:06:31Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.149655,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 26677,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 780,
+        "output_tokens_details": {
+          "thinking_tokens": 400
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 26677
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 780,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 26677,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 26677,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 8.8
+    }
+  ],
+  "prompt_sha256": "731d45edfcef7a370a47bacedd7b9c49462bed1747c107271a43b950dc4c1fff",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This PR adds only CI workflow, shell, Python and Lean-script infrastructure, with no new or changed definitions or theorems, so there is nothing for this angle to check. No findings.",
+    "findings": []
+  }
+}

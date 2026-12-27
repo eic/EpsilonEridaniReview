@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "From the scope angle, this PR is fine to approve. It adds no mathematics. The roadmap-fit test only covers new mathematical content (definitions, theorems, instances or `EpsilonEridani/` files), so the \"Roadmap: none\" line is acceptable for a CI and tooling change.\n\nIt is also a single topic. Every changed file is part of building, publishing or fetching the Loogle index:\n- the workflow;\n- the naming-contract module;\n- the fetch script;\n- the Lake hash helper;\n- the unit tests and the two lines that add them to the CI test lists;\n- the documentation section.\n\nA search for \"loogle\" outside the upstream checkouts finds nothing in the PR beyond these files. Whether the paths it touches under `.github/` and `scripts/` are acceptable is for the human reviewers to decide; that is not a scope question.\n\nEPSILONERIDANI-VERDICT-5572cb71cdc3aa0e801a86c6\n\n{\"verdict\":\"approve\",\"summary\":\"This PR adds infrastructure only (a workflow, scripts, tests and docs for a Loogle index of the pinned Mathlib) and no mathematics, so the roadmap-fit requirement does not apply. Every changed file serves that one purpose, so the PR is a single topic.\",\"findings\":[]}",
+  "cost_usd": 0.158471,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 27353,
+    "cache_read_input_tokens": 33549,
+    "output_tokens": 749,
+    "output_tokens_details": {
+      "thinking_tokens": 169
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 27353
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 464,
+        "cache_read_input_tokens": 30239,
+        "cache_creation_input_tokens": 424,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 424,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 9.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T040640Z-700-scope-1be332",
+  "started_at": "2026-12-27T04:06:40Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1584708,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 27353,
+        "cache_read_input_tokens": 33549,
+        "output_tokens": 749,
+        "output_tokens_details": {
+          "thinking_tokens": 169
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 27353
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 464,
+            "cache_read_input_tokens": 30239,
+            "cache_creation_input_tokens": 424,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 424,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 9.7
+    }
+  ],
+  "prompt_sha256": "cf0a634af4620ed2f19e33ded0d14b66e869779a0808969cdd2aff34b05cc3ad",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This PR adds infrastructure only (a workflow, scripts, tests and docs for a Loogle index of the pinned Mathlib) and no mathematics, so the roadmap-fit requirement does not apply. Every changed file serves that one purpose, so the PR is a single topic.",
+    "findings": []
+  }
+}
