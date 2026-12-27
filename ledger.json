@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 30.616603
+    "2026-12-27": 32.352855
   },
   "prs": {
     "280": {
@@ -36809,6 +36809,667 @@
             "r-20261227T213003Z-730-generality-f52568",
             "r-20261227T213043Z-730-proof-quality-0e628b",
             "r-20261227T213038Z-730-documentation-7441ea"
+          ]
+        }
+      ]
+    },
+    "731": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The complex-N supersymmetric relation and both left-eigenvector statements are correct: the harmonic sums cancel identically, the excluded points are exactly the rational poles, and `(1,1) \u1d65* singletGluonMatrix` gives the column sums the roadmap asks for (with the singlet-normalised `\u03b3_qg`). No vacuity, no hypotheses doing the theorem's work, and no new predicates.",
+          "findings": [],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213247Z-731-correctness-bdfe33",
+          "started_at": "2026-12-27T21:32:47Z",
+          "duration_s": 25.5,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 21059,
+            "cache_read_input_tokens": 73465,
+            "output_tokens": 2714,
+            "output_tokens_details": {
+              "thinking_tokens": 867
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 21059
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 951,
+                "cache_read_input_tokens": 23274,
+                "cache_creation_input_tokens": 1095,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1095,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.174316,
+          "cost_estimated": null,
+          "approved_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "approved_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Directly proves the CollinearEvolution \u00a71.3 target 'The supersymmetric relation' at every complex N from the \u00a71.5 closed forms; main previously had it only for real N > 1. The two matrix-form corollaries, unpolarised and polarised, restate the same relation and keep the PR a single topic.",
+          "findings": [],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213313Z-731-scope-cd7a9d",
+          "started_at": "2026-12-27T21:33:13Z",
+          "duration_s": 13.5,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 19805,
+            "cache_read_input_tokens": 38946,
+            "output_tokens": 1472,
+            "output_tokens_details": {
+              "thinking_tokens": 461
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19805
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 636,
+                "cache_read_input_tokens": 21879,
+                "cache_creation_input_tokens": 1236,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1236,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.136278,
+          "cost_estimated": null,
+          "approved_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "approved_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds three public theorems, the supersymmetric relation at complex N and its matrix forms for \u03b3^S and \u0394\u03b3^S; these feed the roadmap's evolution results directly and duplicate nothing in the library. No definitions, exposed bodies, compatibility artifacts or annotation issues are introduced.",
+          "findings": [],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213313Z-731-api-design-1ba834",
+          "started_at": "2026-12-27T21:33:13Z",
+          "duration_s": 15.3,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 21768,
+            "cache_read_input_tokens": 34979,
+            "output_tokens": 1668,
+            "output_tokens_details": {
+              "thinking_tokens": 509
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 21768
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 996,
+                "cache_read_input_tokens": 17899,
+                "cache_creation_input_tokens": 7179,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 7179,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.149228,
+          "cost_estimated": null,
+          "approved_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "approved_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The complex-N supersymmetric relation for the closed-form anomalous dimensions and the two left-eigenvector matrix forms are not available anywhere in EpsilonEridani or upstream; the existing results cover only real-N kernel moments or N = 2. The polarised matrix form reuses the existing helicity relation, and no Mathlib or EpsilonEridani column-sum lemma could replace the short case-split proofs.",
+          "findings": [],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213313Z-731-reuse-419047",
+          "started_at": "2026-12-27T21:33:13Z",
+          "duration_s": 23.9,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 26305,
+            "cache_read_input_tokens": 92265,
+            "output_tokens": 2348,
+            "output_tokens_details": {
+              "thinking_tokens": 611
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 26305
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1122,
+                "cache_read_input_tokens": 28035,
+                "cache_creation_input_tokens": 1580,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1580,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.196986,
+          "cost_estimated": null,
+          "approved_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "approved_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The three new theorem names describe their conclusions and match the existing supersymmetric-relation and `one_vecMul_*` names next to them; no notation is added and no namespace is misplaced.",
+          "findings": [],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213328Z-731-naming-a92ae4",
+          "started_at": "2026-12-27T21:33:28Z",
+          "duration_s": 10.8,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 24248,
+            "cache_read_input_tokens": 26245,
+            "output_tokens": 998,
+            "output_tokens_details": {
+              "thinking_tokens": 438
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 24248
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 756,
+                "cache_read_input_tokens": 22935,
+                "cache_creation_input_tokens": 4623,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4623,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.146465,
+          "cost_estimated": null,
+          "approved_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "approved_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Each new theorem sits in the module that defines its matrix, next to the existing `one_vecMul_gammaS_two_eq_zero` and the polarised supersymmetric relation, so the unpolarised and polarised files match. No imports are added or changed.",
+          "findings": [],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213326Z-731-placement-fe928e",
+          "started_at": "2026-12-27T21:33:26Z",
+          "duration_s": 13.1,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 13778,
+            "cache_read_input_tokens": 32645,
+            "output_tokens": 1079,
+            "output_tokens_details": {
+              "thinking_tokens": 290
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 13778
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 404,
+                "cache_read_input_tokens": 15816,
+                "cache_creation_input_tokens": 1272,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1272,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.097023,
+          "cost_estimated": null,
+          "approved_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "approved_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new complex-N supersymmetric relation and its matrix forms don't cite its sources (Dokshitzer 1977; Antoniadis\u2013Floratos 1981), although `Kernel/Consistency.lean` already credits them for the real-N version of the same relation.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+              "line": 111,
+              "issue": "The new section and module-doc paragraph state the supersymmetric relation of \u03b3^S(N), but the References (Altarelli\u2013Parisi, ESW \u00a74.3, Bl\u00fcmlein) don't name a source for it.",
+              "fix": "Add Yu. L. Dokshitzer, Sov. Phys. JETP 46 (1977) 641 ('for the supersymmetric relation') and I. Antoniadis and E. G. Floratos, Nucl. Phys. B 191 (1981) 217 to the References, as Consistency.lean does.",
+              "evidence": "Kernel/Consistency.lean:84-88 credits both papers for the real-N relation `...of_isSupersymmetric`. Grep for Dokshitzer|Antoniadis in AnomalousDimension.lean finds nothing."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/Helicity/AnomalousDimension.lean",
+              "line": 83,
+              "issue": "Same gap: the PR adds `one_vecMul_deltaGammaS_of_isSupersymmetric` and extends the module doc for the polarised supersymmetric relation, but the References (Altarelli\u2013Parisi, GRSV) don't name a source for the relation.",
+              "fix": "Cite the source of the supersymmetric relation (Dokshitzer 1977 / Antoniadis\u2013Floratos 1981, or whichever polarised-case reference the relation actually follows) in this file's References.",
+              "evidence": "Helicity/AnomalousDimension.lean:83-89 lists only Altarelli\u2013Parisi and Gl\u00fcck\u2013Reya\u2013Stratmann\u2013Vogelsang."
+            }
+          ],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213313Z-731-attribution-12c2d6",
+          "started_at": "2026-12-27T21:33:13Z",
+          "duration_s": 29.8,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 18298,
+            "cache_read_input_tokens": 49523,
+            "output_tokens": 2713,
+            "output_tokens_details": {
+              "thinking_tokens": 956
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 18298
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 1361,
+                "cache_read_input_tokens": 17641,
+                "cache_creation_input_tokens": 3967,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3967,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.155695,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068587581,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhyCPQ",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+            "published_run_id": "r-20261227T213313Z-731-attribution-12c2d6"
+          },
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The four pole exclusions and the `IsSupersymmetric` hypothesis are all needed, but the two matrix-form theorems each repeat the same 2\u00d72 column-sum proof for one case of `Species.singletGluonMatrix`. That fact should be proved once in `SingletDecomposition` and used for both.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+              "line": 705,
+              "issue": "`one_vecMul_gammaS_of_isSupersymmetric` proves a fact about the general matrix `singletGluonMatrix` (columns sum to `qq + gq` and `2 nf qg + gg`) by hand with `ext; fin_cases; simp [vecMul, dotProduct, Fin.sum_univ_two]`, for the unpolarised case only. `SingletDecomposition` has no column-sum lemma for `singletGluonMatrix`.",
+              "fix": "Add `Species.one_vecMul_singletGluonMatrix : 1 \u1d65* singletGluonMatrix qq qg gq gg nf = ![qq + gq, 2 * nf * qg + gg]` to `Particles/Parton/SingletDecomposition.lean`, and maybe `(h : qq + gq = 2 * nf * qg + gg) : \u2026 = (qq + gq) \u2022 1`. Derive this theorem from it with `gammaS_apply`.",
+              "evidence": "grep `singletGluonMatrix` in SingletDecomposition.lean finds only `_def`, the entry lemmas (513\u2013530) and `singletGluonMatrix_mulVec` (534), with no `vecMul` lemma. The flavour-blind analogue `one_vecMul_flavorBlindMatrix` exists at SingletDecomposition.lean:575."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/Helicity/AnomalousDimension.lean",
+              "line": 402,
+              "issue": "`one_vecMul_deltaGammaS_of_isSupersymmetric` repeats the same `ext; fin_cases; simp [vecMul, \u2026]` proof for the polarised case of `singletGluonMatrix`, so the same matrix fact is now proved twice in this PR.",
+              "fix": "Derive it from the general `Species.one_vecMul_singletGluonMatrix` with `deltaGammaS_apply` and the existing `gammaQQ_add_deltaGammaGQ_eq_deltaGammaQGSinglet_add_deltaGammaGG_of_isSupersymmetric`.",
+              "evidence": "Lines 404\u2013408 match AnomalousDimension.lean:708\u2013712 except for the matrix name. `deltaGammaS` is defined as `Particles.Parton.Species.singletGluonMatrix \u2026` (Helicity/AnomalousDimension.lean:297)."
+            }
+          ],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213313Z-731-generality-ffb190",
+          "started_at": "2026-12-27T21:33:13Z",
+          "duration_s": 42.7,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 25904,
+            "cache_read_input_tokens": 105917,
+            "output_tokens": 4400,
+            "output_tokens_details": {
+              "thinking_tokens": 2154
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25904
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1718,
+                "cache_read_input_tokens": 28105,
+                "cache_creation_input_tokens": 1109,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1109,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.238751,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068587632,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhyCcA",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+            "published_run_id": "r-20261227T213313Z-731-generality-ffb190"
+          },
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new proofs are short and robust: one rewrite step followed by `field_simp; ring` for the scalar relation, and the same `ext`/`fin_cases`/`simp` pattern already used in the file for the two matrix forms, with no undocumented definitional unfolding. No proof-quality issues found.",
+          "findings": [],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213339Z-731-proof-quality-92abd2",
+          "started_at": "2026-12-27T21:33:39Z",
+          "duration_s": 20.0,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 20552,
+            "cache_read_input_tokens": 37969,
+            "output_tokens": 1869,
+            "output_tokens_details": {
+              "thinking_tokens": 922
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 20552
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 706,
+                "cache_read_input_tokens": 21475,
+                "cache_creation_input_tokens": 2387,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2387,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.147758,
+          "cost_estimated": null,
+          "approved_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "approved_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new matrix-form theorems and the complex-N relation are documented accurately: the excluded points match the poles of the entries, the N = 2 eigenvalue note matches the existing momentum sum rule, and the cross-referenced IsMomentSolution lemma exists with a matching hypothesis. The module docstrings and lists of main results are updated without overclaiming.",
+          "findings": [],
+          "reviewed_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "reviewed_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213337Z-731-documentation-f14044",
+          "started_at": "2026-12-27T21:33:37Z",
+          "duration_s": 29.6,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 40669,
+            "cache_read_input_tokens": 109995,
+            "output_tokens": 3418,
+            "output_tokens_details": {
+              "thinking_tokens": 1895
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 40669
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 769,
+                "cache_read_input_tokens": 39492,
+                "cache_creation_input_tokens": 4487,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4487,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.293752,
+          "cost_estimated": null,
+          "approved_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "approved_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8130956251,
+      "published_head_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-27T21:34:06.961565+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "scope",
+            "api-design",
+            "reuse",
+            "naming",
+            "placement",
+            "attribution",
+            "generality",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "blocking_request",
+            "api-design": "green",
+            "generality": "blocking_request",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.736252,
+          "tokens": {
+            "input_tokens": 88,
+            "cached_input_tokens": 0,
+            "output_tokens": 22679,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "2cffc5da1e20ef2b906bc8190227e20838ab7159",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "62f03a2848c29abbbd5f28531e68f2123b7311c1",
+          "merge_base_sha": "c81dd64bffcbbb3e76deb71f5341d8164a6b1c5f",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "552107a6c577e29f9b8153dbd6cc48c8adf5bc39a0636c446738af79093ad410",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:8263c7cf1d55efdffdb58166dff4b3096c4512b98e07077865e3760ea5d71416",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T213247Z-731-correctness-bdfe33",
+            "r-20261227T213313Z-731-scope-cd7a9d",
+            "r-20261227T213313Z-731-api-design-1ba834",
+            "r-20261227T213313Z-731-reuse-419047",
+            "r-20261227T213328Z-731-naming-a92ae4",
+            "r-20261227T213326Z-731-placement-fe928e",
+            "r-20261227T213313Z-731-attribution-12c2d6",
+            "r-20261227T213313Z-731-generality-ffb190",
+            "r-20261227T213339Z-731-proof-quality-92abd2",
+            "r-20261227T213337Z-731-documentation-f14044"
           ]
         }
       ]

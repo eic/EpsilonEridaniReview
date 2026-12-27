@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/QCD/Basic.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "The new declarations are in the right files: each sits next to `gammaS` or `deltaGammaS` and their existing `one_vecMul` results. The unpolarised placement copies where the polarised relation already lives (`Helicity/AnomalousDimension.lean`), and the PR changes no imports.\n\nEPSILONERIDANI-VERDICT-3732a7faceb197a0b11fdd8f\n\n{\"verdict\":\"approve\",\"summary\":\"Each new theorem sits in the module that defines its matrix, next to the existing `one_vecMul_gammaS_two_eq_zero` and the polarised supersymmetric relation, so the unpolarised and polarised files match. No imports are added or changed.\",\"findings\":[]}",
+  "cost_usd": 0.097023,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13778,
+    "cache_read_input_tokens": 32645,
+    "output_tokens": 1079,
+    "output_tokens_details": {
+      "thinking_tokens": 290
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 13778
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 404,
+        "cache_read_input_tokens": 15816,
+        "cache_creation_input_tokens": 1272,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1272,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 13.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261227T213326Z-731-placement-fe928e",
+  "started_at": "2026-12-27T21:33:26Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.097023,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 13778,
+        "cache_read_input_tokens": 32645,
+        "output_tokens": 1079,
+        "output_tokens_details": {
+          "thinking_tokens": 290
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 13778
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 404,
+            "cache_read_input_tokens": 15816,
+            "cache_creation_input_tokens": 1272,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1272,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 13.1
+    }
+  ],
+  "prompt_sha256": "854ea5f836e14bfe87076e907c017cd640fcbbf5c45d9786e59b0ffceb185e8c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Each new theorem sits in the module that defines its matrix, next to the existing `one_vecMul_gammaS_two_eq_zero` and the polarised supersymmetric relation, so the unpolarised and polarised files match. No imports are added or changed.",
+    "findings": []
+  }
+}

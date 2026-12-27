@@ -1,0 +1,143 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "I've checked the hypotheses and the existing API. All four pole exclusions are needed, but there's one duplication issue, so I'm writing up the verdict now.\n\n**Hypotheses.** I ran the four points through Lean's `1/0 = 0` convention, assuming non-zero colour factors.\n- At `N = 1` the two sides come to `1/2` and `\u22121`.\n- At `N = 0` they come to `0` and `\u22121`.\n- At `N = \u22121` they come to `0` and `\u22121`.\n- At `N = \u22122` they come to `\u22121/6` and `\u22125/3`.\n\nSo the relation fails at each point and none of the exclusions can be dropped. `IsSupersymmetric` is also the minimal colour hypothesis: the constant parts `3/2 C_F` versus `11/6 C_A \u2212 2/3 n_f T_F` need both of its equalities.\n\n**The issue.** The two new matrix-form theorems repeat the same 2\u00d72 `vecMul` proof, once for the unpolarised matrix and once for the polarised one. The existing `one_vecMul_gammaS_two_eq_zero` contains the same computation a third time. Each is a special case of a fact about `Species.singletGluonMatrix` that the library doesn't have yet, although `one_vecMul_flavorBlindMatrix` already covers the matching fact for the flavour-blind matrix.\n\nEPSILONERIDANI-VERDICT-225b91378cf7e19033c6b4c4\n\n{\"verdict\":\"request_changes\",\"summary\":\"The four pole exclusions and the `IsSupersymmetric` hypothesis are all needed, but the two matrix-form theorems each repeat the same 2\u00d72 column-sum proof for one case of `Species.singletGluonMatrix`. That fact should be proved once in `SingletDecomposition` and used for both.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean\",\"line\":705,\"issue\":\"`one_vecMul_gammaS_of_isSupersymmetric` proves a fact about the general matrix `singletGluonMatrix` (columns sum to `qq + gq` and `2 nf qg + gg`) by hand with `ext; fin_cases; simp [vecMul, dotProduct, Fin.sum_univ_two]`, for the unpolarised case only. `SingletDecomposition` has no column-sum lemma for `singletGluonMatrix`.\",\"fix\":\"Add `Species.one_vecMul_singletGluonMatrix : 1 \u1d65* singletGluonMatrix qq qg gq gg nf = ![qq + gq, 2 * nf * qg + gg]` to `Particles/Parton/SingletDecomposition.lean`, and maybe `(h : qq + gq = 2 * nf * qg + gg) : \u2026 = (qq + gq) \u2022 1`. Derive this theorem from it with `gammaS_apply`.\",\"evidence\":\"grep `singletGluonMatrix` in SingletDecomposition.lean finds only `_def`, the entry lemmas (513\u2013530) and `singletGluonMatrix_mulVec` (534), with no `vecMul` lemma. The flavour-blind analogue `one_vecMul_flavorBlindMatrix` exists at SingletDecomposition.lean:575.\"},{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Kernel/Helicity/AnomalousDimension.lean\",\"line\":402,\"issue\":\"`one_vecMul_deltaGammaS_of_isSupersymmetric` repeats the same `ext; fin_cases; simp [vecMul, \u2026]` proof for the polarised case of `singletGluonMatrix`, so the same matrix fact is now proved twice in this PR.\",\"fix\":\"Derive it from the general `Species.one_vecMul_singletGluonMatrix` with `deltaGammaS_apply` and the existing `gammaQQ_add_deltaGammaGQ_eq_deltaGammaQGSinglet_add_deltaGammaGG_of_isSupersymmetric`.\",\"evidence\":\"Lines 404\u2013408 match AnomalousDimension.lean:708\u2013712 except for the matrix name. `deltaGammaS` is defined as `Particles.Parton.Species.singletGluonMatrix \u2026` (Helicity/AnomalousDimension.lean:297).\"}]}",
+  "cost_usd": 0.238751,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25904,
+    "cache_read_input_tokens": 105917,
+    "output_tokens": 4400,
+    "output_tokens_details": {
+      "thinking_tokens": 2154
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 25904
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1718,
+        "cache_read_input_tokens": 28105,
+        "cache_creation_input_tokens": 1109,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1109,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 42.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20261227T213313Z-731-generality-ffb190",
+  "started_at": "2026-12-27T21:33:13Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2387514,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 25904,
+        "cache_read_input_tokens": 105917,
+        "output_tokens": 4400,
+        "output_tokens_details": {
+          "thinking_tokens": 2154
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 25904
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1718,
+            "cache_read_input_tokens": 28105,
+            "cache_creation_input_tokens": 1109,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1109,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 42.7
+    }
+  ],
+  "prompt_sha256": "7d1fb852e5818edb06f9b68a86b62ed7cebb3f47aa89be310a786c20ab68affc",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The four pole exclusions and the `IsSupersymmetric` hypothesis are all needed, but the two matrix-form theorems each repeat the same 2\u00d72 column-sum proof for one case of `Species.singletGluonMatrix`. That fact should be proved once in `SingletDecomposition` and used for both.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+        "line": 705,
+        "issue": "`one_vecMul_gammaS_of_isSupersymmetric` proves a fact about the general matrix `singletGluonMatrix` (columns sum to `qq + gq` and `2 nf qg + gg`) by hand with `ext; fin_cases; simp [vecMul, dotProduct, Fin.sum_univ_two]`, for the unpolarised case only. `SingletDecomposition` has no column-sum lemma for `singletGluonMatrix`.",
+        "fix": "Add `Species.one_vecMul_singletGluonMatrix : 1 \u1d65* singletGluonMatrix qq qg gq gg nf = ![qq + gq, 2 * nf * qg + gg]` to `Particles/Parton/SingletDecomposition.lean`, and maybe `(h : qq + gq = 2 * nf * qg + gg) : \u2026 = (qq + gq) \u2022 1`. Derive this theorem from it with `gammaS_apply`.",
+        "evidence": "grep `singletGluonMatrix` in SingletDecomposition.lean finds only `_def`, the entry lemmas (513\u2013530) and `singletGluonMatrix_mulVec` (534), with no `vecMul` lemma. The flavour-blind analogue `one_vecMul_flavorBlindMatrix` exists at SingletDecomposition.lean:575."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/Helicity/AnomalousDimension.lean",
+        "line": 402,
+        "issue": "`one_vecMul_deltaGammaS_of_isSupersymmetric` repeats the same `ext; fin_cases; simp [vecMul, \u2026]` proof for the polarised case of `singletGluonMatrix`, so the same matrix fact is now proved twice in this PR.",
+        "fix": "Derive it from the general `Species.one_vecMul_singletGluonMatrix` with `deltaGammaS_apply` and the existing `gammaQQ_add_deltaGammaGQ_eq_deltaGammaQGSinglet_add_deltaGammaGG_of_isSupersymmetric`.",
+        "evidence": "Lines 404\u2013408 match AnomalousDimension.lean:708\u2013712 except for the matrix name. `deltaGammaS` is defined as `Particles.Parton.Species.singletGluonMatrix \u2026` (Helicity/AnomalousDimension.lean:297)."
+      }
+    ]
+  }
+}

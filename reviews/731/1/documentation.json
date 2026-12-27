@@ -1,0 +1,133 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/Helicity/Basic.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false
+  },
+  "text": "The new docstrings and module notes are accurate. Each new theorem is documented, and the module summaries and lists of main results are updated, so I'm approving.\n\n- **Excluded points:** the unpolarised statement leaves out `N = 1, 0, -1, -2`. Those are exactly the poles of the rational parts of the entries in `gammaQQ_apply`, `gammaGQ_apply`, `gammaQG_apply` and `gammaGG_apply`.\n- **Eigenvalue at `N = 2`:** the module note says the common column sum vanishes there. That matches `gammaQQ_two_add_gammaGQ_two_eq_zero` and `one_vecMul_gammaS_two_eq_zero`.\n- **Cross-reference:** `IsMomentSolution.hasDerivAt_dotProduct_of_vecMul_eq_smul` exists at `MomentSpace.lean:438`, and its hypothesis has the same form as the new theorems' conclusions.\n- **Polarised claim \"at every complex `N`\":** this matches the theorem, which takes `N` with no exclusions.\n- **No stale text:** the existing notes on the real-`N` relation in `Kernel/Consistency.lean` and `Helicity/Basic.lean` describe what those files prove and are still accurate.\n\nEPSILONERIDANI-VERDICT-9e03a658f69bf82830fc9bae\n\n{\"verdict\":\"approve\",\"summary\":\"Both new matrix-form theorems and the complex-N relation are documented accurately: the excluded points match the poles of the entries, the N = 2 eigenvalue note matches the existing momentum sum rule, and the cross-referenced IsMomentSolution lemma exists with a matching hypothesis. The module docstrings and lists of main results are updated without overclaiming.\",\"findings\":[]}",
+  "cost_usd": 0.293752,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 40669,
+    "cache_read_input_tokens": 109995,
+    "output_tokens": 3418,
+    "output_tokens_details": {
+      "thinking_tokens": 1895
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 40669
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 769,
+        "cache_read_input_tokens": 39492,
+        "cache_creation_input_tokens": 4487,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4487,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 29.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20261227T213337Z-731-documentation-f14044",
+  "started_at": "2026-12-27T21:33:37Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.293752,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 40669,
+        "cache_read_input_tokens": 109995,
+        "output_tokens": 3418,
+        "output_tokens_details": {
+          "thinking_tokens": 1895
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 40669
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 769,
+            "cache_read_input_tokens": 39492,
+            "cache_creation_input_tokens": 4487,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4487,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 29.6
+    }
+  ],
+  "prompt_sha256": "616ce060f470d5d9d6512e8900c7a1064bdd441c42ad8404fc26ebc058bc805d",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Both new matrix-form theorems and the complex-N relation are documented accurately: the excluded points match the poles of the entries, the N = 2 eigenvalue note matches the existing momentum sum rule, and the cross-referenced IsMomentSolution lemma exists with a matching hypothesis. The module docstrings and lists of main results are updated without overclaiming.",
+    "findings": []
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/Helicity/AnomalousDimension.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/Consistency.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "The PR states the supersymmetric relation at complex `N` but does not credit the papers it comes from. I'm requesting changes for that; nothing else in the attribution angle needs fixing.\n\n- **Unpolarised file:** the new \"supersymmetric relation\" section of `AnomalousDimension.lean` has no source for the relation. Its References list only Altarelli\u2013Parisi, Ellis\u2013Stirling\u2013Webber \u00a74.3 and Bl\u00fcmlein.\n- **Existing precedent:** the version of the same relation for real `N > 1` is in `Kernel/Consistency.lean`. Lines 84\u201388 of that file credit Dokshitzer 1977 (\"for the supersymmetric relation\") and Antoniadis\u2013Floratos 1981, so the library already names the source.\n- **Polarised file:** `Helicity/AnomalousDimension.lean` has the same gap. The PR adds a matrix form and extends the module doc for the polarised relation, but that file's References (Altarelli\u2013Parisi, Gl\u00fcck\u2013Reya\u2013Stratmann\u2013Vogelsang) don't name a source for the relation either.\n\nEPSILONERIDANI-VERDICT-7123e608f48771fa1441390b\n\n{\"verdict\":\"request_changes\",\"summary\":\"The new complex-N supersymmetric relation and its matrix forms don't cite its sources (Dokshitzer 1977; Antoniadis\u2013Floratos 1981), although `Kernel/Consistency.lean` already credits them for the real-N version of the same relation.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean\",\"line\":111,\"issue\":\"The new section and module-doc paragraph state the supersymmetric relation of \u03b3^S(N), but the References (Altarelli\u2013Parisi, ESW \u00a74.3, Bl\u00fcmlein) don't name a source for it.\",\"fix\":\"Add Yu. L. Dokshitzer, Sov. Phys. JETP 46 (1977) 641 ('for the supersymmetric relation') and I. Antoniadis and E. G. Floratos, Nucl. Phys. B 191 (1981) 217 to the References, as Consistency.lean does.\",\"evidence\":\"Kernel/Consistency.lean:84-88 credits both papers for the real-N relation `...of_isSupersymmetric`. Grep for Dokshitzer|Antoniadis in AnomalousDimension.lean finds nothing.\"},{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Kernel/Helicity/AnomalousDimension.lean\",\"line\":83,\"issue\":\"Same gap: the PR adds `one_vecMul_deltaGammaS_of_isSupersymmetric` and extends the module doc for the polarised supersymmetric relation, but the References (Altarelli\u2013Parisi, GRSV) don't name a source for the relation.\",\"fix\":\"Cite the source of the supersymmetric relation (Dokshitzer 1977 / Antoniadis\u2013Floratos 1981, or whichever polarised-case reference the relation actually follows) in this file's References.\",\"evidence\":\"Helicity/AnomalousDimension.lean:83-89 lists only Altarelli\u2013Parisi and Gl\u00fcck\u2013Reya\u2013Stratmann\u2013Vogelsang.\"}]}",
+  "cost_usd": 0.155695,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 18298,
+    "cache_read_input_tokens": 49523,
+    "output_tokens": 2713,
+    "output_tokens_details": {
+      "thinking_tokens": 956
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 18298
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 1361,
+        "cache_read_input_tokens": 17641,
+        "cache_creation_input_tokens": 3967,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3967,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 29.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261227T213313Z-731-attribution-12c2d6",
+  "started_at": "2026-12-27T21:33:13Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.15569460000000002,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 18298,
+        "cache_read_input_tokens": 49523,
+        "output_tokens": 2713,
+        "output_tokens_details": {
+          "thinking_tokens": 956
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 18298
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 1361,
+            "cache_read_input_tokens": 17641,
+            "cache_creation_input_tokens": 3967,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3967,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 29.8
+    }
+  ],
+  "prompt_sha256": "a7bf7114a558ca79c0f687cfd33a47a8a463d06bb72eb50fa0141cd576811ea7",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The new complex-N supersymmetric relation and its matrix forms don't cite its sources (Dokshitzer 1977; Antoniadis\u2013Floratos 1981), although `Kernel/Consistency.lean` already credits them for the real-N version of the same relation.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+        "line": 111,
+        "issue": "The new section and module-doc paragraph state the supersymmetric relation of \u03b3^S(N), but the References (Altarelli\u2013Parisi, ESW \u00a74.3, Bl\u00fcmlein) don't name a source for it.",
+        "fix": "Add Yu. L. Dokshitzer, Sov. Phys. JETP 46 (1977) 641 ('for the supersymmetric relation') and I. Antoniadis and E. G. Floratos, Nucl. Phys. B 191 (1981) 217 to the References, as Consistency.lean does.",
+        "evidence": "Kernel/Consistency.lean:84-88 credits both papers for the real-N relation `...of_isSupersymmetric`. Grep for Dokshitzer|Antoniadis in AnomalousDimension.lean finds nothing."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Kernel/Helicity/AnomalousDimension.lean",
+        "line": 83,
+        "issue": "Same gap: the PR adds `one_vecMul_deltaGammaS_of_isSupersymmetric` and extends the module doc for the polarised supersymmetric relation, but the References (Altarelli\u2013Parisi, GRSV) don't name a source for the relation.",
+        "fix": "Cite the source of the supersymmetric relation (Dokshitzer 1977 / Antoniadis\u2013Floratos 1981, or whichever polarised-case reference the relation actually follows) in this file's References.",
+        "evidence": "Helicity/AnomalousDimension.lean:83-89 lists only Altarelli\u2013Parisi and Gl\u00fcck\u2013Reya\u2013Stratmann\u2013Vogelsang."
+      }
+    ]
+  }
+}
