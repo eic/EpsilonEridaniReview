@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "I found no proof-quality issues. All the new proofs unfold through explicit `_apply` lemmas, not definitional equality.\n\n- **Scalar relation:** the proof of `gammaQQ_add_gammaGQ_eq_gammaQGSinglet_add_gammaGG_of_isSupersymmetric` turns the pole exclusions into non-zero conditions, rewrites with the `_apply` lemmas and the colour equalities, then closes with `field_simp; ring`.\n- **Matrix forms:** `one_vecMul_gammaS_of_isSupersymmetric` and `one_vecMul_deltaGammaS_of_isSupersymmetric` both go through the shared lemma `one_vecMul_singletGluonMatrix_eq_smul_one`. That lemma lives in `SingletDecomposition.lean`, so the two proofs don't repeat the same reasoning.\n- **Refactored proof:** `one_vecMul_gammaS_two_eq_zero` now uses that shared lemma too. Its five-step rewrite chain only uses lemmas from this repository and ends in `simp`, so I didn't treat it as brittle.\n- **No `change` or `show`:** I confirmed that `gammaS_apply`, `gammaQGSinglet_apply`, `deltaGammaS_apply` and `deltaGammaQGSinglet_apply` exist and are proved by `rfl`.\n\nEPSILONERIDANI-VERDICT-ee4608bdb3785be3fd6b0529\n\n{\"verdict\": \"approve\", \"summary\": \"The new proofs are short and robust: explicit `_apply` rewrites followed by `field_simp; ring` for the scalar relation, and both matrix forms factored through the shared lemma `one_vecMul_singletGluonMatrix_eq_smul_one`, with no `change`/`show` or undocumented defeq. No proof-quality issues found.\", \"findings\": []}",
+  "cost_usd": 0.11015,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 16404,
+    "cache_read_input_tokens": 19171,
+    "output_tokens": 1214,
+    "output_tokens_details": {
+      "thinking_tokens": 332
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 16404
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 901,
+        "cache_read_input_tokens": 15861,
+        "cache_creation_input_tokens": 3853,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3853,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 11.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261227T221743Z-731-proof-quality-80a5f0",
+  "started_at": "2026-12-27T22:17:43Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.11015020000000002,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 16404,
+        "cache_read_input_tokens": 19171,
+        "output_tokens": 1214,
+        "output_tokens_details": {
+          "thinking_tokens": 332
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 16404
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 901,
+            "cache_read_input_tokens": 15861,
+            "cache_creation_input_tokens": 3853,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3853,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 11.4
+    }
+  ],
+  "prompt_sha256": "2f13d35f442f171a62eead8f102d4d978a425ebaa9743a9c6a14af2c5847a280",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new proofs are short and robust: explicit `_apply` rewrites followed by `field_simp; ring` for the scalar relation, and both matrix forms factored through the shared lemma `one_vecMul_singletGluonMatrix_eq_smul_one`, with no `change`/`show` or undocumented defeq. No proof-quality issues found.",
+    "findings": []
+  }
+}

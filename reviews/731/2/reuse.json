@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/Data/Matrix",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "I found no duplication. The three new results and the two general lemmas in `SingletDecomposition.lean` add material that does not already exist in EpsilonEridani or the upstream sources.\n\n- **Complex-`N` relation is new.** The closest existing results are `moment_pqq_add_moment_pgq_eq_moment_pqgSinglet_add_moment_pgg_of_isSupersymmetric` in `Consistency.lean:207`, which covers only real `N > 1`, and `one_vecMul_gammaS_two_eq_zero`, which covers only `N = 2`.\n- **Polarised matrix form reuses existing work.** It is derived from the existing `gammaQQ_add_deltaGammaGQ_eq_deltaGammaQGSinglet_add_deltaGammaGG_of_isSupersymmetric` rather than reproved.\n- **Column-sum lemmas are justified.** Mathlib's `Matrix.one_vecMul` (`Mul.lean:1023`) is the closest general lemma, but it doesn't give the column sums of `singletGluonMatrix`. The new specialisation is used three times in the diff, and `one_vecMul_gammaS_two_eq_zero` now uses it instead of its own case split.\n\nEPSILONERIDANI-VERDICT-32fe8ae5824aa640bbfb7836\n\n{\"verdict\":\"approve\",\"summary\":\"The complex-N supersymmetric relation and its left-eigenvector forms for \u03b3^S and \u0394\u03b3^S do not exist in EpsilonEridani or upstream: existing results cover only real-N kernel moments (Consistency.lean:207) or N = 2. The polarised form reuses the existing helicity relation, and the new singletGluonMatrix column-sum lemmas specialise Mathlib's `Matrix.one_vecMul`, are used three times in the diff, and replace a hand-written case split in `one_vecMul_gammaS_two_eq_zero`.\",\"findings\":[]}",
+  "cost_usd": 0.166889,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24136,
+    "cache_read_input_tokens": 65745,
+    "output_tokens": 1651,
+    "output_tokens_details": {
+      "thinking_tokens": 360
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24136
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 695,
+        "cache_read_input_tokens": 26800,
+        "cache_creation_input_tokens": 646,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 646,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 16.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261227T221730Z-731-reuse-8f68f1",
+  "started_at": "2026-12-27T22:17:30Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.16688899999999998,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 24136,
+        "cache_read_input_tokens": 65745,
+        "output_tokens": 1651,
+        "output_tokens_details": {
+          "thinking_tokens": 360
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24136
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 695,
+            "cache_read_input_tokens": 26800,
+            "cache_creation_input_tokens": 646,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 646,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 16.0
+    }
+  ],
+  "prompt_sha256": "19eaf8dd14afb3a8498cf63ea30c9d40a7ec2bdd79eef4477d89ca6139f3dfc3",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The complex-N supersymmetric relation and its left-eigenvector forms for \u03b3^S and \u0394\u03b3^S do not exist in EpsilonEridani or upstream: existing results cover only real-N kernel moments (Consistency.lean:207) or N = 2. The polarised form reuses the existing helicity relation, and the new singletGluonMatrix column-sum lemmas specialise Mathlib's `Matrix.one_vecMul`, are used three times in the diff, and replace a hand-written case split in `one_vecMul_gammaS_two_eq_zero`.",
+    "findings": []
+  }
+}

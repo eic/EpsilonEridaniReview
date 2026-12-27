@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Kernel/AnomalousDimension.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/SingletDecomposition.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The new statements match the mathematics, and I couldn't find a way to break them.\n\n**The relation is correct.**\n- I set `C_F = C_A = C` and `n_f T_F = C/2` and expanded both sides.\n- The harmonic sums `\u22122C\u00b7S\u2081` cancel exactly between the two sides.\n- The constant terms also match: `11/6 \u2212 1/3 = 3/2` on one side against `3/2` on the other.\n- That leaves an identity between rational functions, which `field_simp; ring` closes.\n\n**The excluded points are the right ones.** `1, 0, \u22121, \u22122` are the poles of the rational parts of the entries. The hypotheses don't secretly carry the result: they only clear denominators. Since `complexHarmonic` cancels identically, its poles at the other negative integers don't matter.\n\n**The matrix form is correct.**\n- `singletGluonMatrix` is `!![qq, 2\u00b7nf\u00b7qg; gq, gg]` (`SingletDecomposition.lean:516-517`).\n- So `1 \u1d65* M = ![qq + gq, 2\u00b7nf\u00b7qg + gg]`, which are the column sums.\n- This matches the textbook relation `\u03b3_qq + \u03b3_gq = \u03b3_qg + \u03b3_gg`, where `\u03b3_qg` there already includes the `2n_f` factor (here `gammaQGSinglet`, `AnomalousDimension.lean:166-167`).\n\n**The rest checks out.**\n- The polarised version follows directly from the theorem already on main.\n- The rewritten `one_vecMul_gammaS_two_eq_zero` still states the same thing.\n- The new docstring says the eigenvalue vanishes at `N = 2`. That is true: it is the momentum sum rule, `gammaQQ_two_add_gammaGQ_two_eq_zero`.\n- The PR adds no new predicates, no placeholders and no extra typeclass assumptions.\n\nEPSILONERIDANI-VERDICT-d87bd178fddddc35dde4c448\n\n{\"verdict\":\"approve\",\"summary\":\"The complex-N supersymmetric relation is correct: the harmonic sums and the constant terms cancel exactly, the excluded points are exactly the rational poles, and `1 \u1d65* singletGluonMatrix` gives the intended column sums with the singlet-normalised `\u03b3_qg`. The polarised matrix form follows directly from the existing relation; there is no vacuity, no hypothesis that carries the result, and no new predicate.\",\"findings\":[]}",
+  "cost_usd": 0.121216,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 15251,
+    "cache_read_input_tokens": 19527,
+    "output_tokens": 2052,
+    "output_tokens_details": {
+      "thinking_tokens": 797
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 15251
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1613,
+        "cache_read_input_tokens": 16217,
+        "cache_creation_input_tokens": 2344,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2344,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 19.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261227T221710Z-731-correctness-85abbf",
+  "started_at": "2026-12-27T22:17:10Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1212164,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 15251,
+        "cache_read_input_tokens": 19527,
+        "output_tokens": 2052,
+        "output_tokens_details": {
+          "thinking_tokens": 797
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 15251
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1613,
+            "cache_read_input_tokens": 16217,
+            "cache_creation_input_tokens": 2344,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2344,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 19.9
+    }
+  ],
+  "prompt_sha256": "eee58437a0d531bac99a0fc00058eb44f7cd2e39b1c01099ff6aace9852ffc29",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The complex-N supersymmetric relation is correct: the harmonic sums and the constant terms cancel exactly, the excluded points are exactly the rational poles, and `1 \u1d65* singletGluonMatrix` gives the intended column sums with the singlet-normalised `\u03b3_qg`. The polarised matrix form follows directly from the existing relation; there is no vacuity, no hypothesis that carries the result, and no new predicate.",
+    "findings": []
+  }
+}
