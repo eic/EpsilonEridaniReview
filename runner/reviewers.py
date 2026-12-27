@@ -652,8 +652,8 @@ def _journal_claude_call(stream_lines, result, returncode, started, model):
 
 
 def run_claude(prompt, cwd, model, env, search=None):
-    # `search` (load_search_tools) adds the opt-in declaration-search tools; None is the default and
-    # leaves the argv exactly as it was.
+    # `search` (load_search_tools) adds the opt-in declaration-search tools; None is the default:
+    # no MCP server at all (--strict-mcp-config with no --mcp-config).
     # --disable-slash-commands drops skills entirely; read-only tools only. With the clean HOME in
     # reviewer_env this keeps the review independent of the runner's personal claude config. Stream
     # the prompt over stdin: large PR diffs can make a rendered rubric exceed the OS argv limit.
@@ -666,6 +666,14 @@ def run_claude(prompt, cwd, model, env, search=None):
     r = sh(["claude", "-p", "--output-format", "stream-json", "--verbose", "--model", model,
             "--effort", CLAUDE_EFFORT,  # explicit: the CLI's default effort varies by model
             "--disable-slash-commands",
+            # No MCP server but those of --mcp-config, so none unless search tools are given.
+            # Without it the CLI loads every server the login brings: the claude.ai connectors of
+            # the subscription account (Gmail, Drive, Calendar, ... about 26), which the clean HOME
+            # does not remove because they come with the account, not from a config file. Each
+            # adds tool definitions to every request, and an authenticated one would hand the
+            # reviewer tools that reach the account's mail and files. Before the other list flags:
+            # --tools and --allowedTools each take several values.
+            "--strict-mcp-config",
             # --tools RESTRICTS the built-in set; --allowedTools only grants permission within
             # whatever set exists. With --allowedTools alone the reviewer still had Bash, and used
             # it: of 427 traced tool calls, 295 were Bash and 278 of those SUCCEEDED. Reproduced
@@ -687,10 +695,9 @@ def run_claude(prompt, cwd, model, env, search=None):
             "--allowedTools", *_REVIEW_TOOLS,
             # Opt-in search tools. They are NOT added to --tools (that flag is the built-in set);
             # --allowedTools grants the listed MCP tools and no other tool of those servers.
-            # --strict-mcp-config: only the servers of this file. Both list flags take several
-            # values, so each is followed by another flag.
-            *([*search["tools"], "--mcp-config", search["mcp_config"], "--strict-mcp-config"]
-              if search else [])],
+            # With --strict-mcp-config above, the servers are only this file's. --allowedTools
+            # takes several values, so the tools are followed by another flag.
+            *([*search["tools"], "--mcp-config", search["mcp_config"]] if search else [])],
            cwd=cwd, env=env, stdin_text=prompt)
     out = {"returncode": r.returncode, "raw_stderr": r.stderr[-3000:]}
     trace, meta, d = [], {}, None

@@ -44,7 +44,9 @@ so safety rests entirely on breaking links 1–2: removing the reviewer's *acces
   diff) with a minimal **per-provider** env: only that provider's key, never the other key and
   never a GitHub token. Keys are staged to files, read into memory, and unlinked before any
   reviewer runs. `persist-credentials: false` on every checkout. codex uses
-  `shell_environment_policy.inherit=none`.
+  `shell_environment_policy.inherit=none`. A Claude reviewer runs with `--strict-mcp-config`, so
+  it loads no MCP server: not even the claude.ai connectors (mail, files, calendars) a
+  subscription login brings with the account, which the clean HOME alone does not remove.
   - **Opt-in exception, for testing only: `--search-tools`.** It gives a Claude reviewer named
     search tools from operator-installed MCP servers (see `docs/search-tools.md`). This weakens I2
     and is not part of the audited configuration:
