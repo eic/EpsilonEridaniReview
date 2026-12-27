@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 19.984841
+    "2026-12-27": 20.886071
   },
   "prs": {
     "280": {
@@ -33365,6 +33365,633 @@
             "r-20261227T192708Z-720-naming-b772c9",
             "r-20261227T192710Z-720-proof-quality-5a9cb5",
             "r-20261227T192703Z-720-attribution-802543"
+          ]
+        }
+      ]
+    },
+    "722": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Putting TauCeti first in the project-scope registry does what the PR says: only the project scope's order changes, the test and docs match it, and the premise checks out (Physlib's source has copies of TauCeti modules under PhyslibAlpha/Mathematics/TauCeti). The 21 Physlib declarations now left out of the index are an acknowledged trade-off, and the PR describes it accurately.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200207Z-722-correctness-ecaf45",
+          "started_at": "2026-12-27T20:02:07Z",
+          "duration_s": 24.4,
+          "usage": {
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 23615,
+            "cache_read_input_tokens": 128393,
+            "output_tokens": 2539,
+            "output_tokens_details": {
+              "thinking_tokens": 1123
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 23615
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 638,
+                "cache_read_input_tokens": 26518,
+                "cache_creation_input_tokens": 407,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 407,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.194598,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is routine CI work: it changes the registry order in `scripts/physlib_search_index.py` and updates the test and docs to match. It draws on no paper, formalization or upstream PR, so no attribution is required.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200232Z-722-attribution-caa1b5",
+          "started_at": "2026-12-27T20:02:32Z",
+          "duration_s": 4.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 7392,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 245,
+            "output_tokens_details": {
+              "thinking_tokens": 52
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7392
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 245,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 7392,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 7392,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.04253,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only reorders the search-index registry in scripts/physlib_search_index.py and updates its test and docs; it introduces no Lean declarations, so the generality angle has nothing to flag.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200232Z-722-generality-5ffc07",
+          "started_at": "2026-12-27T20:02:32Z",
+          "duration_s": 6.2,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 11212,
+            "cache_read_input_tokens": 13849,
+            "output_tokens": 493,
+            "output_tokens_details": {
+              "thinking_tokens": 143
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11212
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 286,
+                "cache_read_input_tokens": 10539,
+                "cache_creation_input_tokens": 3983,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3983,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.068714,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "A single-topic tooling change: it reorders the project-scope search-index registry so a name TauCeti and Physlib both declare is listed for TauCeti, and updates the matching test and docs. It adds no new mathematics, so roadmap fit does not apply.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200232Z-722-scope-e28a17",
+          "started_at": "2026-12-27T20:02:32Z",
+          "duration_s": 7.8,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 8452,
+            "cache_read_input_tokens": 14676,
+            "output_tokens": 673,
+            "output_tokens_details": {
+              "thinking_tokens": 144
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 8452
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 376,
+                "cache_read_input_tokens": 11366,
+                "cache_creation_input_tokens": 396,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 396,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.058671,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a CI-only change that moves TauCeti to the front of the project scope's package list. It adds no declarations, wrappers or parallel scaffolding, so there is no duplication to report.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200232Z-722-reuse-f5eb71",
+          "started_at": "2026-12-27T20:02:32Z",
+          "duration_s": 9.1,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 8800,
+            "cache_read_input_tokens": 26558,
+            "output_tokens": 593,
+            "output_tokens_details": {
+              "thinking_tokens": 114
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 8800
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 246,
+                "cache_read_input_tokens": 11843,
+                "cache_creation_input_tokens": 267,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 267,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.061196,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff touches only `scripts/physlib_search_index.py`, its test and `docs/cache-infrastructure.md`, and adds no Lean declarations, namespaces or notation. There is nothing to judge from the naming and notation angle.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200238Z-722-naming-291e41",
+          "started_at": "2026-12-27T20:02:38Z",
+          "duration_s": 3.6,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 17235,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 243,
+            "output_tokens_details": {
+              "thinking_tokens": 55
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17235
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 243,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 17235,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 17235,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.091705,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only the CI search-index script, its test and the docs, and adds or alters no Lean declaration, so there is no public API to judge. The registry order change is internal, and the Physlib entry stays identical to the Physlib scope's (test_physlib_search.py:87-88).",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200232Z-722-api-design-17202e",
+          "started_at": "2026-12-27T20:02:32Z",
+          "duration_s": 10.1,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 15876,
+            "cache_read_input_tokens": 29652,
+            "output_tokens": 822,
+            "output_tokens_details": {
+              "thinking_tokens": 191
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15876
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 417,
+                "cache_read_input_tokens": 14967,
+                "cache_creation_input_tokens": 4219,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4219,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.101782,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "No Lean declarations, files or imports are added or moved; the only changes are to the search-index script, its test and the index section of docs/cache-infrastructure.md, where the new caveat bullet fits next to the existing ones.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200236Z-722-placement-4a3266",
+          "started_at": "2026-12-27T20:02:36Z",
+          "duration_s": 6.2,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 11874,
+            "cache_read_input_tokens": 14434,
+            "output_tokens": 480,
+            "output_tokens_details": {
+              "thinking_tokens": 121
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11874
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 267,
+                "cache_read_input_tokens": 11124,
+                "cache_creation_input_tokens": 4060,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4060,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.071881,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only touches `scripts/physlib_search_index.py`, `scripts/test_physlib_search.py` and `docs/cache-infrastructure.md`, and contains no Lean proofs. Nothing falls within the proof-quality angle.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200241Z-722-proof-quality-4f9fd6",
+          "started_at": "2026-12-27T20:02:41Z",
+          "duration_s": 4.1,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 7483,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 222,
+            "output_tokens_details": {
+              "thinking_tokens": 32
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 7483
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 222,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 7483,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 7483,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.042525,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The updated docs, script comment and test comment correctly describe the new precedence for shared names in the project index (TauCeti, then Physlib, then the project), and the stated reason is confirmed by PhyslibAlpha's copies under PhyslibAlpha/Mathematics/TauCeti. No stale description of the old order remains, and the counts are marked as a snapshot like the doc's other figures.",
+          "findings": [],
+          "reviewed_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "reviewed_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T200240Z-722-documentation-ae1b6b",
+          "started_at": "2026-12-27T20:02:40Z",
+          "duration_s": 27.9,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 19269,
+            "cache_read_input_tokens": 94337,
+            "output_tokens": 2618,
+            "output_tokens_details": {
+              "thinking_tokens": 1228
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19269
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 528,
+                "cache_read_input_tokens": 21928,
+                "cache_creation_input_tokens": 651,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 651,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.167628,
+          "cost_estimated": null,
+          "approved_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "approved_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8129206083,
+      "published_head_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-27T20:03:08.034399+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "generality",
+            "scope",
+            "reuse",
+            "naming",
+            "api-design",
+            "placement",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 0.90123,
+          "tokens": {
+            "input_tokens": 66,
+            "cached_input_tokens": 0,
+            "output_tokens": 8928,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "c6cc490d9edd565c6e7ad98ac2f3c6377a9976f7",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "33ddaf3676df5e6f073c691f08928769e1f62e6f",
+          "merge_base_sha": "33ddaf3676df5e6f073c691f08928769e1f62e6f",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "cf078183504919377d7e53f8ac3aac309efaa6173f503dede22301fbeaddbddb",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:96139b15e2132d86f6cb439f8d2df99c306c989dd3e082203841edc15ad74870",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T200207Z-722-correctness-ecaf45",
+            "r-20261227T200232Z-722-attribution-caa1b5",
+            "r-20261227T200232Z-722-generality-5ffc07",
+            "r-20261227T200232Z-722-scope-e28a17",
+            "r-20261227T200232Z-722-reuse-f5eb71",
+            "r-20261227T200238Z-722-naming-291e41",
+            "r-20261227T200232Z-722-api-design-17202e",
+            "r-20261227T200236Z-722-placement-4a3266",
+            "r-20261227T200241Z-722-proof-quality-4f9fd6",
+            "r-20261227T200240Z-722-documentation-ae1b6b"
           ]
         }
       ]

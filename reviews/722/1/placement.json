@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/docs/cache-infrastructure.md",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "The PR adds no Lean declarations, imports or files. It changes only the human-owned search-index script, its test, and the matching section of `docs/cache-infrastructure.md`. The new docs bullet sits with the search index's other caveats (lines 456\u2013467) and nowhere else, so there is nothing to flag for placement or imports.\n\nEPSILONERIDANI-VERDICT-45383baaef5925cbd289c717\n\n{\"verdict\":\"approve\",\"summary\":\"No Lean declarations, files or imports are added or moved; the only changes are to the search-index script, its test and the index section of docs/cache-infrastructure.md, where the new caveat bullet fits next to the existing ones.\",\"findings\":[]}",
+  "cost_usd": 0.071881,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 11874,
+    "cache_read_input_tokens": 14434,
+    "output_tokens": 480,
+    "output_tokens_details": {
+      "thinking_tokens": 121
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 11874
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 267,
+        "cache_read_input_tokens": 11124,
+        "cache_creation_input_tokens": 4060,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4060,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 6.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261227T200236Z-722-placement-4a3266",
+  "started_at": "2026-12-27T20:02:36Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.0718808,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 11874,
+        "cache_read_input_tokens": 14434,
+        "output_tokens": 480,
+        "output_tokens_details": {
+          "thinking_tokens": 121
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 11874
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 267,
+            "cache_read_input_tokens": 11124,
+            "cache_creation_input_tokens": 4060,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4060,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 6.2
+    }
+  ],
+  "prompt_sha256": "6ab4b460c6bb0ab3c4fbbaf0453c7a8465ca8b0d9c8ab8b46316efd8b80aaf17",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "No Lean declarations, files or imports are added or moved; the only changes are to the search-index script, its test and the index section of docs/cache-infrastructure.md, where the new caveat bullet fits next to the existing ones.",
+    "findings": []
+  }
+}
