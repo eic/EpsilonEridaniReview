@@ -1,0 +1,178 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/Analysis/SpecialFunctions/Integrability/Rpow.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/LargeX.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/LargeX.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics/HalfLine.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/MeasureTheory",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 15,
+    "trace_truncated": false
+  },
+  "text": "No existing declaration duplicates the new material, and I'm approving the PR from the reuse angle.\n\n**New declarations searched for, none found elsewhere.** I grepped Mathlib, Physlib, TauCeti and EpsilonEridani for copies of each of these:\n- `integrableAtFilter_sub_rpow_nhdsLT_iff`\n- `LocallyIntegrableOn.Ioc_of_isBigO_sub_rpow`\n- `locallyIntegrableOn_Ioc_iff`\n- `HasLargeXExponent.isTheta`\n- `MellinDisConvergent.integrableAtFilter_nhdsLT_one`\n- the two-endpoint Mellin criteria and the large-`x` exponent criteria\n\n**Nearest match.** TauCeti's `integrableOn_Ioo_sub_rpow_iff` (`TauCeti/Analysis/SpecialFunctions/Integrability/Rpow.lean:105`) is the closest, but it covers `(t - a)^s` at the left endpoint. The PR's lemma covers `(c - x)^s` at the right endpoint, so a reflection is needed either way. Using it would not shorten the proof.\n\n**The proofs build on existing results rather than re-deriving them.** They call:\n- Mathlib: `Asymptotics.IsBigO.integrableAtFilter` and `intervalIntegral.integrableOn_Ioo_rpow_iff`\n- existing EpsilonEridani: `integrableOn_sub_rpow_Icc`, `mellinDisConvergent_of_isBigO_rpow`, `mellinDis_differentiableOn_of_isBigO_rpow`, `mellinDisConvergent_iff_integrableOn_rpow_mul` and `hasLargeXExponent_iff_exists_isEquivalent`\n\n**Thin wrappers.** The two-endpoint Mellin wrappers are short compositions of existing lemmas. They give the two-endpoint statement that the roadmap's \u00a70.4 asks for, so I did not count them as duplication.\n\nEPSILONERIDANI-VERDICT-ee8f6a8265c2382d92ea7c22\n\n{\"verdict\":\"approve\",\"summary\":\"Searches of Mathlib, Physlib, TauCeti and EpsilonEridani found no existing copy of the new integrability, local-integrability, isTheta or Mellin endpoint results. The closest hit, TauCeti's left-endpoint `integrableOn_Ioo_sub_rpow_iff`, does not replace the right-endpoint lemma, and the proofs reuse `IsBigO.integrableAtFilter`, `integrableOn_Ioo_rpow_iff`, `integrableOn_sub_rpow_Icc` and the existing Mellin strip criteria.\",\"findings\":[]}",
+  "cost_usd": 0.454307,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 55633,
+    "cache_read_input_tokens": 377232,
+    "output_tokens": 5030,
+    "output_tokens_details": {
+      "thinking_tokens": 1791
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 55633
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1257,
+        "cache_read_input_tokens": 58377,
+        "cache_creation_input_tokens": 566,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 566,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 45.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261227T222029Z-733-reuse-8659dd",
+  "started_at": "2026-12-27T22:20:29Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.45430740000000003,
+      "usage": {
+        "input_tokens": 24,
+        "cache_creation_input_tokens": 55633,
+        "cache_read_input_tokens": 377232,
+        "output_tokens": 5030,
+        "output_tokens_details": {
+          "thinking_tokens": 1791
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 55633
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1257,
+            "cache_read_input_tokens": 58377,
+            "cache_creation_input_tokens": 566,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 566,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 45.7
+    }
+  ],
+  "prompt_sha256": "365b49690d2fefbcaac6d45911015b5ec49e303bc2aeb6fa1f1c3c20ac737aec",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Searches of Mathlib, Physlib, TauCeti and EpsilonEridani found no existing copy of the new integrability, local-integrability, isTheta or Mellin endpoint results. The closest hit, TauCeti's left-endpoint `integrableOn_Ioo_sub_rpow_iff`, does not replace the right-endpoint lemma, and the proofs reuse `IsBigO.integrableAtFilter`, `integrableOn_Ioo_rpow_iff`, `integrableOn_sub_rpow_Icc` and the existing Mellin strip criteria.",
+    "findings": []
+  }
+}

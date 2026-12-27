@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "This PR fits the CollinearEvolution roadmap and covers a single topic, so I'm approving it with no findings.\n\n- **Roadmap fit:** It advances the \u00a70.4 target: holomorphy in the strip set by the endpoint behaviour of \u00a70.1. Roadmap lines 332\u2013342 require local integrability on the open interval and state both endpoint behaviours as `IsBigO` bounds. The criteria already on `main` assume local integrability on `(0, 1]`, so this is new capability rather than a refactor. The \u00a70.1 material it builds on (`Strip.lean`, `PDF.HasLargeXExponent`) is already on `main`.\n- **Single topic:** The supporting additions (`locallyIntegrableOn_Ioc_iff`, `integrableAtFilter_sub_rpow_nhdsLT_iff`, `LocallyIntegrableOn.Ioc_of_isBigO_sub_rpow`, `HasLargeXExponent.isTheta`) are each used directly by the new Mellin statements. Nothing unrelated is bundled in.\n\nEPSILONERIDANI-VERDICT-a817a905f70be4b67074a49a\n\n{\"verdict\":\"approve\",\"summary\":\"New material directly advances CollinearEvolution \u00a70.4 (holomorphy in the strip set by the endpoint behaviour) under \u00a70.1's open-interval standing hypothesis, which the `(0, 1]` criteria on main did not cover. The HalfLine, BasicExtensions and `PDF.HasLargeXExponent.isTheta` additions are proximate prerequisites of this one topic.\",\"findings\":[]}",
+  "cost_usd": 0.164173,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24262,
+    "cache_read_input_tokens": 69815,
+    "output_tokens": 1443,
+    "output_tokens_details": {
+      "thinking_tokens": 299
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24262
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 604,
+        "cache_read_input_tokens": 24479,
+        "cache_creation_input_tokens": 3093,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3093,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T222029Z-733-scope-aee97f",
+  "started_at": "2026-12-27T22:20:29Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.16417299999999999,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 24262,
+        "cache_read_input_tokens": 69815,
+        "output_tokens": 1443,
+        "output_tokens_details": {
+          "thinking_tokens": 299
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24262
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 604,
+            "cache_read_input_tokens": 24479,
+            "cache_creation_input_tokens": 3093,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3093,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.9
+    }
+  ],
+  "prompt_sha256": "b7ac1bb2945fb64ca3f1ee09e9eff20b396d91a74a7a519203a390e5e66746e3",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New material directly advances CollinearEvolution \u00a70.4 (holomorphy in the strip set by the endpoint behaviour) under \u00a70.1's open-interval standing hypothesis, which the `(0, 1]` criteria on main did not cover. The HalfLine, BasicExtensions and `PDF.HasLargeXExponent.isTheta` additions are proximate prerequisites of this one topic.",
+    "findings": []
+  }
+}
