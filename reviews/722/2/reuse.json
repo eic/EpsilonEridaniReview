@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/scripts/physlib_search_index.py",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "From the reuse angle there's nothing to report, so I approve. The PR adds no Lean declarations. It only moves TauCeti to the front of the project-scope package list in `scripts/physlib_search_index.py:124` and updates the test and the docs to match. There's no new wrapper, helper or copied logic in the script.\n\nEPSILONERIDANI-VERDICT-45b22bfaea95426578311476\n\n{\"verdict\": \"approve\", \"summary\": \"This CI-only change moves TauCeti to the front of the project scope's package list (`packages.insert(0, tauceti)` at scripts/physlib_search_index.py:124) and updates the test and docs to match. It adds no declarations, wrappers or parallel scaffolding, so there is no duplication to report.\", \"findings\": []}",
+  "cost_usd": 0.073476,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 12209,
+    "cache_read_input_tokens": 14936,
+    "output_tokens": 471,
+    "output_tokens_details": {
+      "thinking_tokens": 86
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 12209
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 293,
+        "cache_read_input_tokens": 11626,
+        "cache_creation_input_tokens": 3893,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3893,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261227T204657Z-722-reuse-5cfcbc",
+  "started_at": "2026-12-27T20:46:57Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.0734762,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 12209,
+        "cache_read_input_tokens": 14936,
+        "output_tokens": 471,
+        "output_tokens_details": {
+          "thinking_tokens": 86
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 12209
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 293,
+            "cache_read_input_tokens": 11626,
+            "cache_creation_input_tokens": 3893,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3893,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 7.1
+    }
+  ],
+  "prompt_sha256": "476d640af52d445f16584d1d82ca4fb9fc8590ceb45316c06f1c80d5904410e7",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This CI-only change moves TauCeti to the front of the project scope's package list (`packages.insert(0, tauceti)` at scripts/physlib_search_index.py:124) and updates the test and docs to match. It adds no declarations, wrappers or parallel scaffolding, so there is no duplication to report.",
+    "findings": []
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/docs/cache-infrastructure.md",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "The PR adds, moves and imports no Lean code, so there is nothing to place or import-check. The new bullet about names declared by two packages sits with the other caveats for this index in `docs/cache-infrastructure.md` (lines 456\u2013468). The script and test changes stay in the files they already lived in.\n\nEPSILONERIDANI-VERDICT-854255e13e099e86f93f4f84\n\n{\"verdict\":\"approve\",\"summary\":\"No Lean declarations, modules or imports are added or moved; the diff only reorders the search-index registry in scripts/physlib_search_index.py, updates its test, and adds a bullet about duplicate names next to the other index caveats in docs/cache-infrastructure.md, where it fits.\",\"findings\":[]}",
+  "cost_usd": 0.071607,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 11926,
+    "cache_read_input_tokens": 14667,
+    "output_tokens": 451,
+    "output_tokens_details": {
+      "thinking_tokens": 80
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 11926
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 256,
+        "cache_read_input_tokens": 11357,
+        "cache_creation_input_tokens": 3879,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3879,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 5.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261227T204702Z-722-placement-76871a",
+  "started_at": "2026-12-27T20:47:02Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.07160739999999999,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 11926,
+        "cache_read_input_tokens": 14667,
+        "output_tokens": 451,
+        "output_tokens_details": {
+          "thinking_tokens": 80
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 11926
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 256,
+            "cache_read_input_tokens": 11357,
+            "cache_creation_input_tokens": 3879,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3879,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 5.6
+    }
+  ],
+  "prompt_sha256": "c3fbd7259bc96750a0e53b6ce7b41ca3e486cb8ad4d7fe06db39cd38c696ef3f",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "No Lean declarations, modules or imports are added or moved; the diff only reorders the search-index registry in scripts/physlib_search_index.py, updates its test, and adds a bullet about duplicate names next to the other index caveats in docs/cache-infrastructure.md, where it fits.",
+    "findings": []
+  }
+}
