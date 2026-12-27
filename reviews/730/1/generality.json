@@ -1,0 +1,153 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": false
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false
+  },
+  "text": "The PR has two generality issues. `convolve_pqq_pairing_dotProduct` is stated only for `P_qq`, although its proof works for any kernel in normal form. The moment evolution is proved only for the favoured-minus-unfavoured combination, although the `z`-space result it depends on holds for any non-singlet `w`.\n\n1. **`convolve_pqq_pairing_dotProduct` (`Generator.lean:368`) should take any `KernelForm`.**\n   - **Problem:** the proof uses only one fact about `P_qq`: `intervalIntegrable_pqq_regular_mul`, which says its regular part is integrable against every integrable test function. Everything else is general: `pairing_apply_sub`, `pairing_apply_smul`, `convolve_finsetSum_right`, and the private `convolve_pairing_one`.\n   - **Fix:** state it for `P : KernelForm` with a hypothesis `hreg : \u2200 \u03c6, IntervalIntegrable \u03c6 volume 0 1 \u2192 IntervalIntegrable (fun z => P.regular z * \u03c6 z) volume 0 1`. Recover the `P_qq` case with `intervalIntegrable_pqq_regular_mul c`.\n   - **Why it matters:** the same `*_regular_mul` lemmas already exist for `deltaTPqq` (`Transversity.lean:103`) and for the helicity kernels (`Helicity/Basic.lean:187-203`). The roadmap requires non-singlet transversity evolution (CollinearEvolution README:901, SpinStructure README:609).\n\n2. **The moment theorem in `Timelike.lean` (around line 337) should be proved for any non-singlet `w`.**\n   - **Problem:** `IsLOTimelikeDGLAPLogScaleEquation.hasDerivAt_zMoment_favored_sub_zMoment_unfavored` covers only the favoured-minus-unfavoured combination. Yet `dotProduct_of_loTimelikeKernelMatrix` already gives the scalar `P_qq` equation for every non-singlet `w`, and Hadronization README:627 asks that \"the non-singlet combinations of 0.2 evolve independently\" (plural).\n   - **Fix:** prove a general version first, for any `w \u2208 nonSingletSector`. Its hypotheses should cover only the species with `w s \u2260 0`, and it should show that the moment of `w \u2b1d\u1d65 f` evolves by `\u03b3_qq(n+1)`. Then derive the favoured-minus-unfavoured case from it, using `favored_sub_unfavored_eq_favoredSubUnfavoredVector_dotProduct`.\n   - **Evidence:** a search found no lemma in the repo for a general-`w` moment step. The step that turns a difference of moments into the moment of the difference (`hmom`, `hfav`, `hunf`) is written specifically for `favored` and `unfavored`, but it is just linearity of the integral over the weights `w s`.\n\nEPSILONERIDANI-VERDICT-6d6b2416e633df8a3b993094\n\n{\"verdict\":\"request_changes\",\"summary\":\"`convolve_pqq_pairing_dotProduct` is stated only for `P_qq`, although its proof works for any kernel in normal form whose regular part is integrable against every integrable test function. The moment evolution is proved only for favoured-minus-unfavoured, although the z-space result it relies on holds for every non-singlet `w`.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Generator.lean\",\"line\":368,\"issue\":\"`convolve_pqq_pairing_dotProduct` is stated for `pqq c` only. Its proof uses nothing specific to `P_qq` except `intervalIntegrable_pqq_regular_mul`; `pairing_apply_sub`, `pairing_apply_smul`, `convolve_finsetSum_right` and `convolve_pairing_one` all work for any `KernelForm`.\",\"fix\":\"State it for `P : KernelForm` with `hreg : \u2200 \u03c6, IntervalIntegrable \u03c6 volume 0 1 \u2192 IntervalIntegrable (fun z => P.regular z * \u03c6 z) volume 0 1`, and recover the `P_qq` case via `intervalIntegrable_pqq_regular_mul c`.\",\"evidence\":\"Matching `*_regular_mul` lemmas already exist for `deltaTPqq` (Transversity.lean:103) and `deltaPgq`/`deltaPqgSinglet`/`deltaPgg` (Helicity/Basic.lean:187-203). The roadmap requires non-singlet transversity evolution (CollinearEvolution README:901, SpinStructure README:609).\"},{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean\",\"line\":337,\"issue\":\"`hasDerivAt_zMoment_favored_sub_zMoment_unfavored` proves moment evolution only for the favoured-minus-unfavoured combination. The z-space input `dotProduct_of_loTimelikeKernelMatrix` holds for every non-singlet `w`, and \u00a72.4 asks that 'the non-singlet combinations evolve independently'.\",\"fix\":\"First prove, for any `w \u2208 nonSingletSector`, that the n-th moment of `w \u2b1d\u1d65 f` evolves by `\u03b3_qq(n+1)`, with hypotheses only on the species where `w s \u2260 0`. Then derive the favoured-minus-unfavoured case via `favored_sub_unfavored_eq_favoredSubUnfavoredVector_dotProduct`.\",\"evidence\":\"A search for a general-`w` moment step (`theorem (mellinMoment_dotProduct|...hasDerivAt...dotProduct...)`) found nothing. The `hmom`/`hfav`/`hunf` steps are written specifically for `favored`/`unfavored` but are just linearity of the integral over the weights.\"}]}",
+  "cost_usd": 0.35458,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 41884,
+    "cache_read_input_tokens": 146302,
+    "output_tokens": 5793,
+    "output_tokens_details": {
+      "thinking_tokens": 2660
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 41884
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2479,
+        "cache_read_input_tokens": 43513,
+        "cache_creation_input_tokens": 1681,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1681,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 53.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20261227T213003Z-730-generality-f52568",
+  "started_at": "2026-12-27T21:30:03Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3545804,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 41884,
+        "cache_read_input_tokens": 146302,
+        "output_tokens": 5793,
+        "output_tokens_details": {
+          "thinking_tokens": 2660
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 41884
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2479,
+            "cache_read_input_tokens": 43513,
+            "cache_creation_input_tokens": 1681,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1681,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 53.2
+    }
+  ],
+  "prompt_sha256": "57b7f26ec1e18ce5f965b971a7bf49cdc727235ebbb19e19579ec3ddde205f2d",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "`convolve_pqq_pairing_dotProduct` is stated only for `P_qq`, although its proof works for any kernel in normal form whose regular part is integrable against every integrable test function. The moment evolution is proved only for favoured-minus-unfavoured, although the z-space result it relies on holds for every non-singlet `w`.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+        "line": 368,
+        "issue": "`convolve_pqq_pairing_dotProduct` is stated for `pqq c` only. Its proof uses nothing specific to `P_qq` except `intervalIntegrable_pqq_regular_mul`; `pairing_apply_sub`, `pairing_apply_smul`, `convolve_finsetSum_right` and `convolve_pairing_one` all work for any `KernelForm`.",
+        "fix": "State it for `P : KernelForm` with `hreg : \u2200 \u03c6, IntervalIntegrable \u03c6 volume 0 1 \u2192 IntervalIntegrable (fun z => P.regular z * \u03c6 z) volume 0 1`, and recover the `P_qq` case via `intervalIntegrable_pqq_regular_mul c`.",
+        "evidence": "Matching `*_regular_mul` lemmas already exist for `deltaTPqq` (Transversity.lean:103) and `deltaPgq`/`deltaPqgSinglet`/`deltaPgg` (Helicity/Basic.lean:187-203). The roadmap requires non-singlet transversity evolution (CollinearEvolution README:901, SpinStructure README:609)."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+        "line": 337,
+        "issue": "`hasDerivAt_zMoment_favored_sub_zMoment_unfavored` proves moment evolution only for the favoured-minus-unfavoured combination. The z-space input `dotProduct_of_loTimelikeKernelMatrix` holds for every non-singlet `w`, and \u00a72.4 asks that 'the non-singlet combinations evolve independently'.",
+        "fix": "First prove, for any `w \u2208 nonSingletSector`, that the n-th moment of `w \u2b1d\u1d65 f` evolves by `\u03b3_qq(n+1)`, with hypotheses only on the species where `w s \u2260 0`. Then derive the favoured-minus-unfavoured case via `favored_sub_unfavored_eq_favoredSubUnfavoredVector_dotProduct`.",
+        "evidence": "A search for a general-`w` moment step (`theorem (mellinMoment_dotProduct|...hasDerivAt...dotProduct...)`) found nothing. The `hmom`/`hfav`/`hunf` steps are written specifically for `favored`/`unfavored` but are just linearity of the integral over the weights."
+      }
+    ]
+  }
+}

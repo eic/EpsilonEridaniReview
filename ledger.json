@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 27.660441
+    "2026-12-27": 30.616603
   },
   "prs": {
     "280": {
@@ -36128,6 +36128,687 @@
             "r-20261227T211231Z-726-attribution-422cc2",
             "r-20261227T211231Z-726-naming-60215e",
             "r-20261227T211238Z-726-proof-quality-f22c41"
+          ]
+        }
+      ]
+    },
+    "730": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new statements faithfully formalize gluon decoupling of non-singlet combinations in z and their moment evolution by \u03b3_qq(n+1); the index convention (gammaQQ_eq_complexMoment), the non-singlet sector (gluon weight 0, singlet 0) and the qq entry of loTimelikeKernelMatrix_eq_flavorBlindMatrix all check out. The regularity hypotheses are satisfiable for Lipschitz densities and say nothing about the gluon, and the z = 1 case is handled correctly via dependsOn_pairing.",
+          "findings": [],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T212920Z-730-correctness-0b08f6",
+          "started_at": "2026-12-27T21:29:20Z",
+          "duration_s": 42.7,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 33657,
+            "cache_read_input_tokens": 120826,
+            "output_tokens": 4745,
+            "output_tokens_details": {
+              "thinking_tokens": 2804
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 33657
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1301,
+                "cache_read_input_tokens": 34831,
+                "cache_creation_input_tokens": 2136,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2136,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.28739,
+          "cost_estimated": null,
+          "approved_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "approved_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new non-singlet decoupling results are standard textbook DGLAP material, already credited in the References sections of Timelike.lean and Generator.lean (Altarelli, Ellis\u2013Stirling\u2013Webber, Collins, Altarelli\u2013Parisi). The formal dependencies are in-repo (#614, #634), and no upstream or prior formalization was found that would need credit.",
+          "findings": [],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213003Z-730-attribution-d36810",
+          "started_at": "2026-12-27T21:30:03Z",
+          "duration_s": 14.3,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 23718,
+            "cache_read_input_tokens": 54345,
+            "output_tokens": 957,
+            "output_tokens_details": {
+              "thinking_tokens": 158
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 23718
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 479,
+                "cache_read_input_tokens": 26638,
+                "cache_creation_input_tokens": 390,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 390,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.148623,
+          "cost_estimated": null,
+          "approved_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "approved_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "New z-space derivation of non-singlet decoupling advances Hadronization \u00a70.4 (difference evolves without gluon mixing) and \u00a72.4 (non-singlet combinations evolve independently), whose prerequisite equation and favoured/unfavoured definitions are on main. The Generator.lean lemmas and the isMomentSolution_momentVector refactor are direct supports of the same single topic.",
+          "findings": [],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213003Z-730-scope-1636d3",
+          "started_at": "2026-12-27T21:30:03Z",
+          "duration_s": 15.4,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 27133,
+            "cache_read_input_tokens": 85561,
+            "output_tokens": 1557,
+            "output_tokens_details": {
+              "thinking_tokens": 258
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 27133
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 863,
+                "cache_read_input_tokens": 29941,
+                "cache_creation_input_tokens": 502,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 502,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.183957,
+          "cost_estimated": null,
+          "approved_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "approved_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new public surface is otherwise appropriate, but `convolve_pairing_one`, a general fact about `KernelForm` that does not depend on the generator, is hidden as `private` in `Generator.lean` instead of living publicly next to the other `KernelForm.convolve_pairing_*` lemmas.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+              "line": 351,
+              "issue": "`private theorem convolve_pairing_one (P : KernelForm) (f : \u211d \u2192 \u211d)` states that convolving with any kernel in normal form at `x = 1` multiplies by `f 1`. Its statement and proof involve only `KernelForm`, `CoefficientFunctional.convolve`, `dependsOn_pairing` and `pairing_apply_smul`, not the generator. It is general kernel infrastructure hidden in a downstream file.",
+              "fix": "Move it to `Evolution/Kernel/NormalForm.lean` as a public `KernelForm.convolve_pairing_one`, next to `KernelForm.convolve_pairing_of_mem`, list it in that file's API docstring, and use it from `convolve_pqq_pairing_dotProduct` through dot notation.",
+              "evidence": "`Kernel/NormalForm.lean:297` already hosts the public `theorem convolve_pairing_of_mem (P : KernelForm) (f : \u211d \u2192 \u211d) {x : \u211d} (hx : x \u2208 Ioc (0 : \u211d) 1) : CoefficientFunctional.convolve P.pairing f x = ...`, along with `dependsOn_pairing` (:196) and `pairing_apply_smul` (:204), which are the only ingredients of the helper's proof."
+            }
+          ],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213003Z-730-api-design-eada94",
+          "started_at": "2026-12-27T21:30:03Z",
+          "duration_s": 35.1,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 36555,
+            "cache_read_input_tokens": 122968,
+            "output_tokens": 3204,
+            "output_tokens_details": {
+              "thinking_tokens": 1644
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 36555
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1520,
+                "cache_read_input_tokens": 38244,
+                "cache_creation_input_tokens": 1621,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1621,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.271497,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068575851,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhxUaw",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+            "published_run_id": "r-20261227T213003Z-730-api-design-eada94"
+          },
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "New declaration names describe their conclusions and match adjacent precedents (`dotProduct_mellinDis_dglapGenerator_flavorBlindMatrix_of_mem_nonSingletSector`, `IsDGLAPGeneratorLogScaleEquation.sub_of_loKernelMatrix`, `IsMomentSolution.hasDerivAt_zMoment_favored_sub_zMoment_unfavored`, `convolve_finsetSum_right`). No notation is introduced and namespaces are appropriate.",
+          "findings": [],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213018Z-730-naming-f40fa9",
+          "started_at": "2026-12-27T21:30:18Z",
+          "duration_s": 25.0,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 39153,
+            "cache_read_input_tokens": 37553,
+            "output_tokens": 2769,
+            "output_tokens_details": {
+              "thinking_tokens": 1743
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 39153
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1223,
+                "cache_read_input_tokens": 34243,
+                "cache_creation_input_tokens": 8220,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8220,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.258672,
+          "cost_estimated": null,
+          "approved_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "approved_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new pointwise non-singlet identity, the P_qq linearity lemma and the moment-derivative lemmas have no existing counterpart in EpsilonEridani or upstream, and their proofs reuse `convolve_finsetSum_right`, `convolve_const_mul_right`, `KernelForm.pairing_apply_sub`/`pairing_apply_smul` and `mellinTestFunction_*`. The refactor of `isMomentSolution_momentVector` removes the code it used to repeat instead of keeping a parallel copy.",
+          "findings": [],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213003Z-730-reuse-5d7720",
+          "started_at": "2026-12-27T21:30:03Z",
+          "duration_s": 44.9,
+          "usage": {
+            "input_tokens": 18,
+            "cache_creation_input_tokens": 68796,
+            "cache_read_input_tokens": 320596,
+            "output_tokens": 5108,
+            "output_tokens_details": {
+              "thinking_tokens": 2218
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 68796
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1545,
+                "cache_read_input_tokens": 62396,
+                "cache_creation_input_tokens": 9710,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9710,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.510331,
+          "cost_estimated": null,
+          "approved_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "approved_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "Two declarations added to the direction-free `Generator.lean` belong in earlier kernel files: the `P_qq` linearity lemma belongs in `Kernel/LeadingOrder.lean`, and the general `KernelForm` lemma at `x = 1`, which is hidden as `private`, belongs in `Kernel/NormalForm.lean`.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+              "line": 368,
+              "issue": "`convolve_pqq_pairing_dotProduct` only states that convolution with `P_qq` is linear. It uses no generator material, and nothing in `Generator.lean` uses it (only `Timelike.lean` and the docstring do), so it is misplaced in the generator file.",
+              "fix": "Move it to `Kernel/LeadingOrder.lean` next to `pairing_pqq`/`intervalIntegrable_pqq_regular_mul` and list it in that module's docstring.",
+              "evidence": "`pqq` is at LeadingOrder.lean:119 and `intervalIntegrable_pqq_regular_mul` at LeadingOrder.lean:240. `convolve_finsetSum_right` is at Functional.lean:555, and `mellinTestFunction_one`/`_const_mul` are at Functional.lean:197/270. LeadingOrder.lean imports NormalForm.lean, which imports Convolution.Functional."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+              "line": 353,
+              "issue": "`private theorem convolve_pairing_one` holds for every `KernelForm`, not just the leading-order kernels, and is hidden with `private` in a downstream file instead of being placed with the other `KernelForm` convolution lemmas.",
+              "fix": "Move it to `Kernel/NormalForm.lean` next to `KernelForm.convolve_pairing_of_mem` as a public `KernelForm.convolve_pairing_one`.",
+              "evidence": "`convolve_pairing_of_mem` is at NormalForm.lean:297, and `dependsOn_pairing`/`pairing_apply_smul` are at NormalForm.lean:196/204. `mellinTestFunction_of_lt` is at Functional.lean:182, which NormalForm.lean imports publicly."
+            }
+          ],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213017Z-730-placement-a6ff91",
+          "started_at": "2026-12-27T21:30:17Z",
+          "duration_s": 37.4,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 42630,
+            "cache_read_input_tokens": 143634,
+            "output_tokens": 4587,
+            "output_tokens_details": {
+              "thinking_tokens": 1753
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 42630
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2054,
+                "cache_read_input_tokens": 44494,
+                "cache_creation_input_tokens": 1446,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1446,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.333665,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068575966,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhxU3g",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+            "published_run_id": "r-20261227T213017Z-730-placement-a6ff91"
+          },
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "`convolve_pqq_pairing_dotProduct` is stated only for `P_qq`, although its proof works for any kernel in normal form whose regular part is integrable against every integrable test function. The moment evolution is proved only for favoured-minus-unfavoured, although the z-space result it relies on holds for every non-singlet `w`.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+              "line": 368,
+              "issue": "`convolve_pqq_pairing_dotProduct` is stated for `pqq c` only. Its proof uses nothing specific to `P_qq` except `intervalIntegrable_pqq_regular_mul`; `pairing_apply_sub`, `pairing_apply_smul`, `convolve_finsetSum_right` and `convolve_pairing_one` all work for any `KernelForm`.",
+              "fix": "State it for `P : KernelForm` with `hreg : \u2200 \u03c6, IntervalIntegrable \u03c6 volume 0 1 \u2192 IntervalIntegrable (fun z => P.regular z * \u03c6 z) volume 0 1`, and recover the `P_qq` case via `intervalIntegrable_pqq_regular_mul c`.",
+              "evidence": "Matching `*_regular_mul` lemmas already exist for `deltaTPqq` (Transversity.lean:103) and `deltaPgq`/`deltaPqgSinglet`/`deltaPgg` (Helicity/Basic.lean:187-203). The roadmap requires non-singlet transversity evolution (CollinearEvolution README:901, SpinStructure README:609)."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+              "line": 337,
+              "issue": "`hasDerivAt_zMoment_favored_sub_zMoment_unfavored` proves moment evolution only for the favoured-minus-unfavoured combination. The z-space input `dotProduct_of_loTimelikeKernelMatrix` holds for every non-singlet `w`, and \u00a72.4 asks that 'the non-singlet combinations evolve independently'.",
+              "fix": "First prove, for any `w \u2208 nonSingletSector`, that the n-th moment of `w \u2b1d\u1d65 f` evolves by `\u03b3_qq(n+1)`, with hypotheses only on the species where `w s \u2260 0`. Then derive the favoured-minus-unfavoured case via `favored_sub_unfavored_eq_favoredSubUnfavoredVector_dotProduct`.",
+              "evidence": "A search for a general-`w` moment step (`theorem (mellinMoment_dotProduct|...hasDerivAt...dotProduct...)`) found nothing. The `hmom`/`hfav`/`hunf` steps are written specifically for `favored`/`unfavored` but are just linearity of the integral over the weights."
+            }
+          ],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213003Z-730-generality-f52568",
+          "started_at": "2026-12-27T21:30:03Z",
+          "duration_s": 53.2,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 41884,
+            "cache_read_input_tokens": 146302,
+            "output_tokens": 5793,
+            "output_tokens_details": {
+              "thinking_tokens": 2660
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 41884
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2479,
+                "cache_read_input_tokens": 43513,
+                "cache_creation_input_tokens": 1681,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1681,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.35458,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068575918,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhxUrg",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+            "published_run_id": "r-20261227T213003Z-730-generality-f52568"
+          },
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "Proofs are mostly short and use explicit lemmas, but `convolve_pqq_pairing_dotProduct` proves additivity of a normal-form kernel pairing inline, via a `(-1) \u2022 \u03c8` trick through `pairing_apply_sub`, instead of as a lemma.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+              "line": 378,
+              "issue": "`convolve_pqq_pairing_dotProduct` builds an ad hoc `AddSubmonoid S` and proves additivity of `(pqq c).pairing` inline (`hneg`, `hreg`, `hadd`). It encodes `\u03c6 + \u03c8` as `\u03c6 - (-1)\u2022\u03c8` and closes with `simpa [sub_eq_add_neg]`. This hides a general additivity fact about `KernelForm.pairing` behind an encoding trick.",
+              "fix": "Add `KernelForm.pairing_apply_add` in `Kernel/NormalForm.lean` next to `pairing_apply_sub`, with the same hypotheses and proved via `plusOneMinus_add`. Optionally add a named submonoid of plus-convergent test functions. Then use these in `convolve_pqq_pairing_dotProduct` instead of `hneg`/`hadd`.",
+              "evidence": "`NormalForm.lean:214` has only `pairing_apply_sub` and no add variant; `plusOneMinus_add` already exists at `Mathematics/Distribution/PlusFunctional/Basic.lean:362`; Generator.lean:385-393 recovers additivity through `hneg` and `pairing_apply_smul`."
+            }
+          ],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213043Z-730-proof-quality-0e628b",
+          "started_at": "2026-12-27T21:30:43Z",
+          "duration_s": 35.6,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 35128,
+            "cache_read_input_tokens": 156907,
+            "output_tokens": 3607,
+            "output_tokens_details": {
+              "thinking_tokens": 1407
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 35128
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1284,
+                "cache_read_input_tokens": 37429,
+                "cache_creation_input_tokens": 1009,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1009,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.279217,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5068576019,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLhxVEw",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+            "published_run_id": "r-20261227T213043Z-730-proof-quality-0e628b"
+          },
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "All touched modules have accurate module docstrings, and every new public theorem has a docstring that matches its statement without overclaiming (\u03b3_qq(1)=0, flavorPair = {quark i, antiquark i}, and no gluon hypotheses all check out). No process or roadmap narrative was added to module docs.",
+          "findings": [],
+          "reviewed_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "reviewed_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T213038Z-730-documentation-7441ea",
+          "started_at": "2026-12-27T21:30:38Z",
+          "duration_s": 41.5,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 40187,
+            "cache_read_input_tokens": 141933,
+            "output_tokens": 4943,
+            "output_tokens_details": {
+              "thinking_tokens": 3614
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 40187
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 714,
+                "cache_read_input_tokens": 42373,
+                "cache_creation_input_tokens": 1124,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1124,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.32823,
+          "cost_estimated": null,
+          "approved_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "approved_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8130890017,
+      "published_head_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-27T21:31:19.979725+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "naming",
+            "reuse",
+            "placement",
+            "generality",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "blocking_request",
+            "generality": "blocking_request",
+            "placement": "blocking_request",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "blocking_request"
+          },
+          "cost": 2.956162,
+          "tokens": {
+            "input_tokens": 108,
+            "cached_input_tokens": 0,
+            "output_tokens": 37270,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "961d07d796557bf5978c5cc8000f779b52860ece",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "62f03a2848c29abbbd5f28531e68f2123b7311c1",
+          "merge_base_sha": "c81dd64bffcbbb3e76deb71f5341d8164a6b1c5f",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "1c8a34dd9f677cf5eb28fea44692fbd3eec5bd3686da4bcd486bbfaea91d4ab5",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:aa98427bc7f696f7d27506b029dd8bea67b4f0c93fcb28a10a4b587febd3fe9f",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T212920Z-730-correctness-0b08f6",
+            "r-20261227T213003Z-730-attribution-d36810",
+            "r-20261227T213003Z-730-scope-1636d3",
+            "r-20261227T213003Z-730-api-design-eada94",
+            "r-20261227T213018Z-730-naming-f40fa9",
+            "r-20261227T213003Z-730-reuse-5d7720",
+            "r-20261227T213017Z-730-placement-a6ff91",
+            "r-20261227T213003Z-730-generality-f52568",
+            "r-20261227T213043Z-730-proof-quality-0e628b",
+            "r-20261227T213038Z-730-documentation-7441ea"
           ]
         }
       ]

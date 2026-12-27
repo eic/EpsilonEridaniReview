@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "I found no faithfulness defects in PR #730. Every new statement matches the intended mathematics, and none of them is vacuous.\n\n- **Non-singlet sector:** `mem_nonSingletSector` gives `singlet v = 0 \u2227 v gluon = 0`. So the gluon has weight zero and the common `qg \u2297 f_g` terms cancel at every `x`. That is the physical reason the gluon decouples.\n- **Kernel entry:** `loTimelikeKernelMatrix_eq_flavorBlindMatrix` (`Timelike.lean:136`) puts `(pqq c).pairing` in the quark-quark slot, which is the correct LO timelike entry.\n- **Moment index:** `gammaQQ_eq_complexMoment` gives `gammaQQ c N = (pqq c).complexMoment N`. With `zMoment n = \u222b z^n D`, the moment equation `d/d\u03c4 D_n = \u03b1_s/2\u03c0 \u00b7 P(n+1) \u00b7 D_n` matches the stated `\u03b3_qq(n+1)`. At `n = 0` this reads `\u03b3_qq(1) = 0`, i.e. quark-number conservation, as expected.\n- **Hypotheses are satisfiable:** `hplus` and `hplusN` only ask that the plus integrand converge near `z = 1`. Lipschitz densities meet this, and the library already proves it (`integrableOn_plusConvolveIntegrand_inv_one_sub_of_rpow_neg_mul_lipschitzOnWith`). The regularity conditions cover only the quark and antiquark of flavour `i`.\n- **Case `x = 1`:** `mellinTestFunction f 1` is supported at `z = 1`, and `dependsOn_pairing` gives `DependsOn P.pairing (Ioc 0 1)`. So `convolve_pairing_one` holds, and excluding `z = 1` from the convergence hypothesis is justified rather than a gap. The equation's value at `z = 1` follows the library's existing `convolve` convention; this PR doesn't introduce it.\n- **Refactor:** `isMomentSolution_momentVector` keeps its statement unchanged.\n\nEPSILONERIDANI-VERDICT-5d19614ce4a3ab5219a17ce3\n\n{\"verdict\":\"approve\",\"summary\":\"The new statements faithfully formalize gluon decoupling of non-singlet combinations in z and their moment evolution by \u03b3_qq(n+1); the index convention (gammaQQ_eq_complexMoment), the non-singlet sector (gluon weight 0, singlet 0) and the qq entry of loTimelikeKernelMatrix_eq_flavorBlindMatrix all check out. The regularity hypotheses are satisfiable for Lipschitz densities and say nothing about the gluon, and the z = 1 case is handled correctly via dependsOn_pairing.\",\"findings\":[]}",
+  "cost_usd": 0.28739,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 33657,
+    "cache_read_input_tokens": 120826,
+    "output_tokens": 4745,
+    "output_tokens_details": {
+      "thinking_tokens": 2804
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 33657
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1301,
+        "cache_read_input_tokens": 34831,
+        "cache_creation_input_tokens": 2136,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2136,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 42.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261227T212920Z-730-correctness-0b08f6",
+  "started_at": "2026-12-27T21:29:20Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2873902,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 33657,
+        "cache_read_input_tokens": 120826,
+        "output_tokens": 4745,
+        "output_tokens_details": {
+          "thinking_tokens": 2804
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 33657
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1301,
+            "cache_read_input_tokens": 34831,
+            "cache_creation_input_tokens": 2136,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2136,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 42.7
+    }
+  ],
+  "prompt_sha256": "e2746ff35e2bde493d2955a41efbe1b21243f2784a71400f97deda39502cef8c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new statements faithfully formalize gluon decoupling of non-singlet combinations in z and their moment evolution by \u03b3_qq(n+1); the index convention (gammaQQ_eq_complexMoment), the non-singlet sector (gluon weight 0, singlet 0) and the qq entry of loTimelikeKernelMatrix_eq_flavorBlindMatrix all check out. The regularity hypotheses are satisfiable for Lipschitz densities and say nothing about the gluon, and the z = 1 case is handled correctly via dependsOn_pairing.",
+    "findings": []
+  }
+}
