@@ -9,6 +9,22 @@ and `.data` is the same dict the rest of the runner reads and mutates directly.
 """
 import json
 
+# A store written by a --search-tools run (an opt-in test arm whose reviewers had tools outside the
+# audited set) carries this file. Its verdicts must not be posted, and must not be carried forward
+# by an ordinary round, so the engine refuses to continue such a store and post.py refuses to post
+# from it. A file beside the ledger rather than a key inside it: the ledger's format is unchanged.
+SEARCH_TOOLS_MARKER = "SEARCH_TOOLS_RUN"
+
+
+def is_search_tools_store(store):
+    return (store / SEARCH_TOOLS_MARKER).exists()
+
+
+def mark_search_tools_store(store):
+    (store / SEARCH_TOOLS_MARKER).write_text(
+        "This review store was written by a --search-tools test run. Its verdicts are not posted\n"
+        "and not reused: delete the directory rather than reviewing with it again.\n")
+
 
 class Ledger:
     def __init__(self, path):

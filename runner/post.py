@@ -22,6 +22,7 @@ current-head scoreboard never names a blocker that lacks its contestable inline 
 import argparse, datetime, hashlib, json, os, pathlib, re, subprocess, sys
 
 import archive
+from ledger import is_search_tools_store
 
 REPLY_MARKER_RE = re.compile(r"<!--epsiloneridani-reply:([a-z][a-z-]*):through:(\d+)-->")
 RUBRIC_MARKER_RE = re.compile(r"<!--epsiloneridani-rubric:([a-z][a-z-]*)-->")
@@ -453,6 +454,10 @@ def main():
     a = ap.parse_args()
     if not os.environ.get("GH_TOKEN"):
         print("post.py: GH_TOKEN not set", file=sys.stderr)
+        sys.exit(1)
+    if is_search_tools_store(pathlib.Path(a.store)):
+        print(f"post.py: refused: {a.store} was written by a --search-tools test run, which is "
+              "never posted", file=sys.stderr)
         sys.exit(1)
     plan = json.loads(pathlib.Path(a.plan).read_text())
     status = execute_post(a.repo, a.pr, plan, pathlib.Path(a.store) / "ledger.json",

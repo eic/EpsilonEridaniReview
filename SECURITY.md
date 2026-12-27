@@ -45,6 +45,28 @@ so safety rests entirely on breaking links 1–2: removing the reviewer's *acces
   never a GitHub token. Keys are staged to files, read into memory, and unlinked before any
   reviewer runs. `persist-credentials: false` on every checkout. codex uses
   `shell_environment_policy.inherit=none`.
+  - **Opt-in exception, for testing only: `--search-tools`.** It gives a Claude reviewer named
+    search tools from operator-installed MCP servers (see `docs/search-tools.md`). This weakens I2
+    and is not part of the audited configuration:
+    - A server is a child process of the reviewer CLI. It runs with the reviewer's own minimal
+      environment (observed: a variable missing from that environment is missing in the server),
+      so in `--auth api` mode it holds the provider credential, and it has the host's network.
+      Nothing in this repo confines it.
+    - A query is text chosen by a model that has read an untrusted diff. With a server that
+      forwards queries to a public service, an injected reviewer can send what it can read
+      (including its own key, R6) to that service. With a local index, a query stays on the
+      machine. Use local servers for anything but a throwaway test.
+    - An index must be built from trusted revisions (the base pins), never from the PR head (I1).
+    - What bounds it: only the listed `mcp__<server>__<tool>` tools are granted and the built-in
+      set stays `Read`/`Grep`/`Glob`; queries are never written to a record, and only the
+      granted tools are counted by name. The CLI refuses the flag with `--post`, requires
+      `--shadow` or `--fresh`, and refuses a named `--store`. The engine enforces the same on its
+      own, for a caller that is not the CLI: it refuses `--auto-merge`, takes only an empty
+      store, writes no post plan, and marks the store (`SEARCH_TOOLS_RUN`), after which an
+      ordinary round refuses to continue it and `post.py` refuses to post from it. So such a
+      review cannot post, merge, or be carried forward from a persistent review store.
+    - It is not wired into any workflow. Do not add it to CI without confining the servers
+      (no network, scrubbed environment) and reviewing this section again.
 - **I3** — the App token is split into two narrowly-scoped tokens (EpsilonEridani `pull-requests:write`
   to comment; EpsilonEridaniReview `contents:write` to persist), minted only *after* reviewers finish.
 - **I4** — `/review` requires an exact command line (not a substring); per-PR daily round cap.
