@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/scripts/roadmap_progress.py",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this from the scope angle: the PR adds no mathematics, so the roadmap-target test doesn't apply. It is a single topic and follows the pattern of the repository's existing script tooling.\n\n**Roadmap fit.** Nothing in `EpsilonEridani/` changes. The new files are a Lean script that writes out the declaration graph (`scripts/DeclGraph.lean`), a stdlib-only Python ranker (`scripts/decl_leads.py`), and unit tests, plus workflow wiring. There's precedent for this kind of tooling: `scripts/Axioms.lean`, `scripts/module_graph.py` and `scripts/test_module_graph.py` already exist. The ranker reuses `load_prs`, `area_of` and `git_head` from `scripts/roadmap_progress.py`, and I confirmed all three are defined there.\n\n**Single topic.** Every part serves one feature: publishing `decl-leads.json` alongside the API docs. That covers the extractor, the ranker, its tests, the `pages.yml` steps, and the one-line test registration in `ci.yml` and `lint-full.yml`. Nothing unrelated is bundled in.\n\nEPSILONERIDANI-VERDICT-7e19afbf28a9cc9eede022b1\n\n{\"verdict\":\"approve\",\"summary\":\"Pure CI/scripts infrastructure (declaration-graph extractor, stdlib ranker, tests, pages.yml wiring) adding no mathematics, so the roadmap-target requirement does not apply. All parts serve one feature, publishing decl-leads.json with the docs, so this is a single topic.\",\"findings\":[]}",
+  "cost_usd": 0.12499,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 20227,
+    "cache_read_input_tokens": 26297,
+    "output_tokens": 929,
+    "output_tokens_details": {
+      "thinking_tokens": 145
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 20227
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 574,
+        "cache_read_input_tokens": 22987,
+        "cache_creation_input_tokens": 550,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 550,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 11.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T205048Z-726-scope-f3089c",
+  "started_at": "2026-12-27T20:50:48Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1249904,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 20227,
+        "cache_read_input_tokens": 26297,
+        "output_tokens": 929,
+        "output_tokens_details": {
+          "thinking_tokens": 145
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 20227
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 574,
+            "cache_read_input_tokens": 22987,
+            "cache_creation_input_tokens": 550,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 550,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 11.3
+    }
+  ],
+  "prompt_sha256": "307cd7a4fd0fc89d5b368cf8727177c379a093b5721a65aae7ecd9f589d6597f",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Pure CI/scripts infrastructure (declaration-graph extractor, stdlib ranker, tests, pages.yml wiring) adding no mathematics, so the roadmap-target requirement does not apply. All parts serve one feature, publishing decl-leads.json with the docs, so this is a single topic.",
+    "findings": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/scripts",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/scripts/Axioms.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR on attribution. It names everything it draws on, and nothing in the diff closely follows an outside source without credit.\n\n- **Ranking method:** `scripts/decl_leads.py` names the Adamic-Adar index and spells out the formula. Its twin check is an idf-weighted cosine, a textbook measure that needs no citation.\n- **Prior work:** the ranking and the isospin test case both point back to #719, where the ranking was developed.\n- **Library-loading code:** `withImportedEnv` in `scripts/DeclGraph.lean` says it follows `scripts/Axioms.lean`. That file credits the original source, importGraph's `Core.withImportModules` by Kim Morrison and Paul Lezeau (`scripts/Axioms.lean:28`). The new version loads the library a different way (`importModules` with `loadExts := true`), so a reference to `Axioms.lean` is enough credit.\n- **Roadmap line:** the description has `Roadmap: none`, which is correct for infrastructure work.\n\nEPSILONERIDANI-VERDICT-3c0a68010ff8fd66f4306d90\n\n{\"verdict\":\"approve\",\"summary\":\"The PR credits what it draws on: it names the Adamic-Adar index, points to #719 for the ranking and the isospin case, and says its library-loading code follows scripts/Axioms.lean, which credits the importGraph original. Nothing closely follows an outside source without credit.\",\"findings\":[]}",
+  "cost_usd": 0.15486,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 23895,
+    "cache_read_input_tokens": 48665,
+    "output_tokens": 1281,
+    "output_tokens_details": {
+      "thinking_tokens": 598
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 23895
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 855,
+        "cache_read_input_tokens": 23036,
+        "cache_creation_input_tokens": 4169,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4169,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 13.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261227T205048Z-726-attribution-163a66",
+  "started_at": "2026-12-27T20:50:48Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.15486,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 23895,
+        "cache_read_input_tokens": 48665,
+        "output_tokens": 1281,
+        "output_tokens_details": {
+          "thinking_tokens": 598
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 23895
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 855,
+            "cache_read_input_tokens": 23036,
+            "cache_creation_input_tokens": 4169,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4169,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 13.1
+    }
+  ],
+  "prompt_sha256": "80d722bfa2bb3e5fa8634a23e2b5639666a668ab0a8951a566d97a0d30b9174c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR credits what it draws on: it names the Adamic-Adar index, points to #719 for the ranking and the isospin case, and says its library-loading code follows scripts/Axioms.lean, which credits the importGraph original. Nothing closely follows an outside source without credit.",
+    "findings": []
+  }
+}

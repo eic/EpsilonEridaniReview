@@ -1,0 +1,121 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/scripts",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I found one generality problem. `DeclGraph.lean` writes two kinds of record that nothing reads. The rest of the PR is CI and script infrastructure with no Lean mathematics, so the other generality checks don't apply. The helper functions copied from `scripts/Axioms.lean` follow how the existing standalone scripts are already written, so I am not raising them.\n\nEPSILONERIDANI-VERDICT-4eec6984d910ed7c84b57993\n\n{\"verdict\":\"request_changes\",\"summary\":\"`DeclGraph.lean` writes `inst` records (for every instance in the full Mathlib/Physlib environment) and `ext` frontier records, but nothing reads either. That is extra generality with no consumer and no roadmap need. Everything else is infrastructure with no API-level concern.\",\"findings\":[{\"file\":\"scripts/DeclGraph.lean\",\"line\":118,\"issue\":\"The extractor scans every instance in the imported environment, upstream included, and writes `{\\\"k\\\":\\\"inst\\\",...}` records (with `instShape`/`headOf`). After the main loop it also writes `{\\\"k\\\":\\\"ext\\\",...}` frontier records. Its only consumer, `decl_leads.load`, keeps only `k == \\\"decl\\\"`, so all this work and output is thrown away in every Pages deploy.\",\"fix\":\"Remove the `inst` branch, `instShape`, `headOf`, the `frontier` set and the `ext` loop, and update the module docstring to match. Add them back when a consumer that needs them lands.\",\"evidence\":\"`decl_leads.py` `load`: `if r[\\\"k\\\"] == \\\"decl\\\":`. A grep for `\\\"inst\\\"`/`\\\"ext\\\"`/`decl-graph` finds no other reader; the only hit outside DeclGraph.lean and pages.yml is `test_decl_leads.py:95`, which checks that `ext` records are skipped.\"}]}",
+  "cost_usd": 0.142989,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20768,
+    "cache_read_input_tokens": 48526,
+    "output_tokens": 1471,
+    "output_tokens_details": {
+      "thinking_tokens": 579
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 20768
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 743,
+        "cache_read_input_tokens": 23057,
+        "cache_creation_input_tokens": 1021,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1021,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 15.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20261227T205048Z-726-generality-461275",
+  "started_at": "2026-12-27T20:50:48Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1429892,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 20768,
+        "cache_read_input_tokens": 48526,
+        "output_tokens": 1471,
+        "output_tokens_details": {
+          "thinking_tokens": 579
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 20768
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 743,
+            "cache_read_input_tokens": 23057,
+            "cache_creation_input_tokens": 1021,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1021,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 15.7
+    }
+  ],
+  "prompt_sha256": "973f2eebbfd5919641eaab9f5407d5f5b1a34e524c98184e712ace3648c4d869",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "`DeclGraph.lean` writes `inst` records (for every instance in the full Mathlib/Physlib environment) and `ext` frontier records, but nothing reads either. That is extra generality with no consumer and no roadmap need. Everything else is infrastructure with no API-level concern.",
+    "findings": [
+      {
+        "file": "scripts/DeclGraph.lean",
+        "line": 118,
+        "issue": "The extractor scans every instance in the imported environment, upstream included, and writes `{\"k\":\"inst\",...}` records (with `instShape`/`headOf`). After the main loop it also writes `{\"k\":\"ext\",...}` frontier records. Its only consumer, `decl_leads.load`, keeps only `k == \"decl\"`, so all this work and output is thrown away in every Pages deploy.",
+        "fix": "Remove the `inst` branch, `instShape`, `headOf`, the `frontier` set and the `ext` loop, and update the module docstring to match. Add them back when a consumer that needs them lands.",
+        "evidence": "`decl_leads.py` `load`: `if r[\"k\"] == \"decl\":`. A grep for `\"inst\"`/`\"ext\"`/`decl-graph` finds no other reader; the only hit outside DeclGraph.lean and pages.yml is `test_decl_leads.py:95`, which checks that `ext` records are skipped."
+      }
+    ]
+  }
+}
