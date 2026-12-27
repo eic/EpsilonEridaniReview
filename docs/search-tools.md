@@ -41,6 +41,22 @@ their own revisions of Mathlib and Physlib, not the PR's pins. Both servers have
 mode: `--loogle-local` for lean-lsp-mcp, and `--backend local` with a downloaded or
 self-built index for LeanExplore.
 
+### Loogle at the PR base's pins, with no network
+
+EpsilonEridani publishes a Loogle index of its pinned Mathlib with its Lake cache. In an
+EpsilonEridani checkout that has Mathlib's oleans,
+
+```bash
+bash scripts/loogle-setup.sh . > loogle-mcp.json
+```
+
+builds Loogle, fetches the index and prints an `mcpServers` object with one server, `loogle`,
+whose only tool is `loogle`. Add `"allowedTools": ["mcp__loogle__loogle"]` to make it a file
+for `--search-tools`. The server makes no network requests and needs nothing in `env`: every
+path, the toolchain's library included, is in its `args`. It reads the checkout it was set
+up in, so it covers Mathlib at that checkout's pins, not a PR that moves them. See "Using
+the index" in that repository's `docs/cache-infrastructure.md`.
+
 ## Running a comparison
 
 Two shadow arms on the same head, both fresh, differing only in the tools:
