@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 8.399972
+    "2026-12-27": 9.812876
   },
   "prs": {
     "280": {
@@ -29907,21 +29907,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR only adds tooling (an MCP server, a setup script, tests, CI test lists and docs) with no Lean definitions or theorems, so nothing in the correctness rubric applies. The setup script reads the workflow's pins correctly and calls loogle-index-get.sh the same way the workflow does.",
+          "summary": "Tooling-only PR (MCP server, setup/build scripts, tests, CI lists, docs) with no Lean definitions or theorems, so the correctness rubric has nothing to check. The setup script reads the workflow pins (lines 46-48) correctly and calls loogle-index-get.sh with the same arguments the workflow uses (line 168).",
           "findings": [],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150408Z-712-correctness-c6ca6d",
-          "started_at": "2026-12-27T15:04:08Z",
-          "duration_s": 11.4,
+          "run_id": "r-20261227T153854Z-712-correctness-291317",
+          "started_at": "2026-12-27T15:38:54Z",
+          "duration_s": 9.0,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 24249,
-            "cache_read_input_tokens": 25861,
-            "output_tokens": 938,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 22605,
+            "cache_read_input_tokens": 28369,
+            "output_tokens": 832,
             "output_tokens_details": {
-              "thinking_tokens": 226
+              "thinking_tokens": 190
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29930,17 +29930,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 24249
+              "ephemeral_5m_input_tokens": 22605
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 533,
-                "cache_read_input_tokens": 22551,
-                "cache_creation_input_tokens": 5008,
+                "input_tokens": 2,
+                "output_tokens": 444,
+                "cache_read_input_tokens": 25059,
+                "cache_creation_input_tokens": 856,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5008,
+                  "ephemeral_5m_input_tokens": 856,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29949,10 +29949,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.145201,
+          "cost_usd": 0.135355,
           "cost_estimated": null,
-          "approved_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "approved_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29963,21 +29963,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR touches only scripts, CI workflows and docs; it adds or changes no Lean declarations, so there is no public Lean API to judge. No earlier Loogle MCP server or setup script in scripts/ is duplicated.",
+          "summary": "The PR changes only scripts, CI workflows and docs and adds or changes no Lean declarations, so there is no public Lean API to judge. The inline Loogle build moved from loogle-index.yml into scripts/loogle-build.sh, which the workflow now calls, so the build is not duplicated and no compatibility leftover remains.",
           "findings": [],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150419Z-712-api-design-ab7e64",
-          "started_at": "2026-12-27T15:04:19Z",
-          "duration_s": 6.6,
+          "run_id": "r-20261227T153903Z-712-api-design-683066",
+          "started_at": "2026-12-27T15:39:03Z",
+          "duration_s": 9.0,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 19833,
-            "cache_read_input_tokens": 26122,
-            "output_tokens": 519,
+            "cache_creation_input_tokens": 22496,
+            "cache_read_input_tokens": 28601,
+            "output_tokens": 646,
             "output_tokens_details": {
-              "thinking_tokens": 127
+              "thinking_tokens": 146
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29986,17 +29986,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 19833
+              "ephemeral_5m_input_tokens": 22496
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 330,
-                "cache_read_input_tokens": 22812,
-                "cache_creation_input_tokens": 331,
+                "output_tokens": 433,
+                "cache_read_input_tokens": 25291,
+                "cache_creation_input_tokens": 515,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 331,
+                  "ephemeral_5m_input_tokens": 515,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30005,10 +30005,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.114785,
+          "cost_usd": 0.131136,
           "cost_estimated": null,
-          "approved_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "approved_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -30019,21 +30019,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Tooling-only PR adding the client side (setup script, MCP server, tests, CI test-list entries, docs) for the Loogle index workflow and fetch script already present in the repo; it adds no new mathematics, so roadmap fit does not apply. Single coherent topic with no bundled unrelated refactor.",
+          "summary": "Tooling-only PR adding the client side (setup script, MCP server, tests, CI test-list entries, docs) for the Loogle index workflow and fetch script already in the repo; it adds no mathematics, so roadmap fit does not apply. The workflow's switch to the shared scripts/loogle-build.sh is part of the same topic (writer and reader must build Loogle identically), not a bundled refactor.",
           "findings": [],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150419Z-712-scope-dad74e",
-          "started_at": "2026-12-27T15:04:19Z",
-          "duration_s": 9.0,
+          "run_id": "r-20261227T153903Z-712-scope-b9413d",
+          "started_at": "2026-12-27T15:39:03Z",
+          "duration_s": 7.5,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 20017,
-            "cache_read_input_tokens": 26110,
-            "output_tokens": 880,
+            "cache_creation_input_tokens": 22270,
+            "cache_read_input_tokens": 28622,
+            "output_tokens": 673,
             "output_tokens_details": {
-              "thinking_tokens": 228
+              "thinking_tokens": 132
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -30042,17 +30042,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 20017
+              "ephemeral_5m_input_tokens": 22270
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 526,
-                "cache_read_input_tokens": 22800,
-                "cache_creation_input_tokens": 527,
+                "output_tokens": 487,
+                "cache_read_input_tokens": 25312,
+                "cache_creation_input_tokens": 268,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 527,
+                  "ephemeral_5m_input_tokens": 268,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30061,10 +30061,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.122923,
+          "cost_usd": 0.13055,
           "cost_estimated": null,
-          "approved_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "approved_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -30075,21 +30075,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR changes only scripts, CI and docs, so it has no Lean statements to over- or under-generalize. The Loogle pins come from the single workflow source, and every parameter is set by the config that loogle-setup.sh prints.",
+          "summary": "The PR touches only scripts, CI and docs, so it has no Lean statements to over- or under-generalize. The Loogle build is shared by the workflow and setup (loogle-index.yml:121), the pins come only from the workflow, and every server option is set by the printed config.",
           "findings": [],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150419Z-712-generality-353fe8",
-          "started_at": "2026-12-27T15:04:19Z",
-          "duration_s": 10.5,
+          "run_id": "r-20261227T153903Z-712-generality-4e242f",
+          "started_at": "2026-12-27T15:39:03Z",
+          "duration_s": 8.2,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 19042,
-            "cache_read_input_tokens": 25290,
-            "output_tokens": 707,
+            "cache_creation_input_tokens": 21669,
+            "cache_read_input_tokens": 27768,
+            "output_tokens": 709,
             "output_tokens_details": {
-              "thinking_tokens": 181
+              "thinking_tokens": 198
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -30098,17 +30098,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 19042
+              "ephemeral_5m_input_tokens": 21669
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 440,
-                "cache_read_input_tokens": 21980,
-                "cache_creation_input_tokens": 372,
+                "output_tokens": 359,
+                "cache_read_input_tokens": 24458,
+                "cache_creation_input_tokens": 521,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 372,
+                  "ephemeral_5m_input_tokens": 521,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30117,10 +30117,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.114424,
+          "cost_usd": 0.128095,
           "cost_estimated": null,
-          "approved_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "approved_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -30131,21 +30131,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This PR adds infrastructure scripts around Loogle, which is already credited with a link in docs/cache-infrastructure.md and named as the source repository in loogle-index.yml. The MCP server shows no identifiable source that would need further credit.",
+          "summary": "Infrastructure scripts wrapping Loogle, which is credited with a link in docs/cache-infrastructure.md:251 and named as the source repository in loogle-index.yml:46. The MCP server, setup and build scripts show no other identifiable source that needs credit.",
           "findings": [],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150419Z-712-attribution-e9be0b",
-          "started_at": "2026-12-27T15:04:19Z",
-          "duration_s": 12.2,
+          "run_id": "r-20261227T153903Z-712-attribution-306269",
+          "started_at": "2026-12-27T15:39:03Z",
+          "duration_s": 11.9,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 19339,
-            "cache_read_input_tokens": 25447,
-            "output_tokens": 908,
+            "cache_creation_input_tokens": 21716,
+            "cache_read_input_tokens": 27929,
+            "output_tokens": 1033,
             "output_tokens_details": {
-              "thinking_tokens": 306
+              "thinking_tokens": 397
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -30154,17 +30154,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 19339
+              "ephemeral_5m_input_tokens": 21716
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 616,
-                "cache_read_input_tokens": 22137,
-                "cache_creation_input_tokens": 512,
+                "output_tokens": 750,
+                "cache_read_input_tokens": 24619,
+                "cache_creation_input_tokens": 407,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 512,
+                  "ephemeral_5m_input_tokens": 407,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30173,10 +30173,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.11996,
+          "cost_usd": 0.134842,
           "cost_estimated": null,
-          "approved_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "approved_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -30187,21 +30187,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff touches only shell and Python scripts, CI workflow lists and documentation; it contains no Lean proofs, so the proof-quality angle has nothing to flag.",
+          "summary": "The diff changes only shell and Python scripts, CI workflow lists and documentation, and contains no Lean proofs. There is nothing for the proof-quality angle to flag.",
           "findings": [],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150431Z-712-proof-quality-468081",
-          "started_at": "2026-12-27T15:04:31Z",
-          "duration_s": 3.5,
+          "run_id": "r-20261227T153912Z-712-proof-quality-355881",
+          "started_at": "2026-12-27T15:39:12Z",
+          "duration_s": 4.0,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 18928,
+            "cache_creation_input_tokens": 21389,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 213,
+            "output_tokens": 203,
             "output_tokens_details": {
-              "thinking_tokens": 33
+              "thinking_tokens": 29
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -30210,17 +30210,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 18928
+              "ephemeral_5m_input_tokens": 21389
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 213,
+                "output_tokens": 203,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 18928,
+                "cache_creation_input_tokens": 21389,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 18928,
+                  "ephemeral_5m_input_tokens": 21389,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30229,10 +30229,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.09957,
+          "cost_usd": 0.111675,
           "cost_estimated": null,
-          "approved_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "approved_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -30243,21 +30243,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new scripts follow the existing Loogle script names in scripts/ (hyphens for shell, underscores for Python), and the docs extend the only file that already covers Loogle. No Lean declarations or imports change, so there is nothing to misplace.",
+          "summary": "The new Loogle client scripts sit in scripts/ next to the existing Loogle index scripts and use the same naming, and the usage docs extend the existing Loogle section of docs/cache-infrastructure.md. No Lean declarations or imports change, so nothing is misplaced.",
           "findings": [],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150426Z-712-placement-da711a",
-          "started_at": "2026-12-27T15:04:26Z",
-          "duration_s": 10.6,
+          "run_id": "r-20261227T153903Z-712-placement-4d4c40",
+          "started_at": "2026-12-27T15:39:03Z",
+          "duration_s": 9.6,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 19732,
-            "cache_read_input_tokens": 25874,
-            "output_tokens": 750,
+            "cache_creation_input_tokens": 22312,
+            "cache_read_input_tokens": 28356,
+            "output_tokens": 694,
             "output_tokens_details": {
-              "thinking_tokens": 116
+              "thinking_tokens": 129
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -30266,17 +30266,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 19732
+              "ephemeral_5m_input_tokens": 22312
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 446,
-                "cache_read_input_tokens": 22564,
-                "cache_creation_input_tokens": 478,
+                "output_tokens": 431,
+                "cache_read_input_tokens": 25046,
+                "cache_creation_input_tokens": 576,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 478,
+                  "ephemeral_5m_input_tokens": 576,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30285,10 +30285,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.118851,
+          "cost_usd": 0.131127,
           "cost_estimated": null,
-          "approved_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "approved_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -30299,21 +30299,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "No Lean declarations or notation are introduced; the new script names (`loogle-setup.sh`, `loogle_mcp.py`, `test_loogle_mcp.py`) follow the existing hyphen-for-shell, underscore-for-Python convention beside `loogle-index-get.sh`, `loogle_index.py` and `test_loogle_index.py`.",
+          "summary": "No Lean declarations or notation are introduced, so the naming and notation rubric has nothing to apply to. The new script names (`loogle-build.sh`, `loogle-setup.sh`, `loogle_mcp.py`, `test_loogle_mcp.py`) match the existing hyphen-for-shell, underscore-for-Python names of `loogle-index-get.sh`, `loogle_index.py` and `test_loogle_index.py`.",
           "findings": [],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150428Z-712-naming-03af21",
-          "started_at": "2026-12-27T15:04:28Z",
-          "duration_s": 9.3,
+          "run_id": "r-20261227T153911Z-712-naming-8fd6df",
+          "started_at": "2026-12-27T15:39:11Z",
+          "duration_s": 8.2,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 28977,
-            "cache_read_input_tokens": 35292,
-            "output_tokens": 611,
+            "cache_creation_input_tokens": 31458,
+            "cache_read_input_tokens": 37814,
+            "output_tokens": 440,
             "output_tokens_details": {
-              "thinking_tokens": 120
+              "thinking_tokens": 49
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -30322,17 +30322,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 28977
+              "ephemeral_5m_input_tokens": 31458
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 407,
-                "cache_read_input_tokens": 31982,
-                "cache_creation_input_tokens": 305,
+                "output_tokens": 292,
+                "cache_read_input_tokens": 34504,
+                "cache_creation_input_tokens": 264,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 305,
+                  "ephemeral_5m_input_tokens": 264,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30341,10 +30341,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.164179,
+          "cost_usd": 0.173669,
           "cost_estimated": null,
-          "approved_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "approved_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -30354,37 +30354,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The MCP server is new (no MCP server, LEAN_PATH builder or Loogle client exists in the repo or upstream), but loogle-setup.sh copies the workflow's Loogle build verbatim and re-implements the pin checks that loogle_index.py already enforces, with a looser ROOT rule.",
-          "findings": [
-            {
-              "file": "scripts/loogle-setup.sh",
-              "line": 56,
-              "issue": "The Loogle clone/verify/build block (git init, fetch --depth 1 at LOOGLE_REV, checkout FETCH_HEAD, rev-parse check, ELAN_TOOLCHAIN=\u2026 LAKE_ARTIFACT_CACHE=false lake build loogle) is a copy of the publisher's build step. The reader must build exactly what the writer built, so if the two copies drift the client builds a binary that cannot read the published index.",
-              "fix": "Move the build into one shared script (e.g. scripts/loogle-build.sh <dest> <toolchain>) and call it from both the 'Build Loogle at the pinned commit' step in loogle-index.yml and loogle-setup.sh.",
-              "evidence": ".github/workflows/loogle-index.yml:118-126 has the same git init/fetch/checkout/rev-parse lines and `ELAN_TOOLCHAIN=\"$(cat \u2026/lean-toolchain)\" LAKE_ARTIFACT_CACHE=false lake build loogle`; grep `lake build loogle` hits only these two files."
-            },
-            {
-              "file": "scripts/loogle-setup.sh",
-              "line": 40,
-              "issue": "The grep checks for LOOGLE_REV and ROOT_MODULE re-implement rules that loogle_index.py already defines and enforces through `scope`, which loogle-index-get.sh calls. The copy also differs: setup accepts dotted roots ([A-Za-z0-9_.]*) but the contract does not.",
-              "fix": "Remove the two grep checks and validate with `python3 \"$HERE/loogle_index.py\" scope \"$LOOGLE_REV\" \"$ROOT\" >/dev/null` before building, so a single contract applies.",
-              "evidence": "scripts/loogle_index.py:36-37 `LOOGLE_REV = re.compile(r\"\\A[0-9a-f]{40}\\Z\")`, `ROOT = re.compile(r\"\\A[A-Za-z][A-Za-z0-9_]*\\Z\")`; scope() at :63-68 raises Refused on either; loogle-index-get.sh:46 calls it."
-            }
-          ],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "verdict": "approve",
+          "summary": "Both earlier duplication findings are fixed: the Loogle build is now one script, `scripts/loogle-build.sh`, used by both the workflow and the setup script, and the setup script checks the pins with `loogle_index.py scope` instead of its own grep rules. No existing MCP server, LEAN_PATH builder or workflow-pin parser in the repo duplicates the new code.",
+          "findings": [],
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150419Z-712-reuse-da43c6",
-          "started_at": "2026-12-27T15:04:19Z",
-          "duration_s": 41.9,
+          "run_id": "r-20261227T153825Z-712-reuse-783e73",
+          "started_at": "2026-12-27T15:38:25Z",
+          "duration_s": 13.1,
           "usage": {
-            "input_tokens": 16,
-            "cache_creation_input_tokens": 34020,
-            "cache_read_input_tokens": 188643,
-            "output_tokens": 3619,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 25668,
+            "cache_read_input_tokens": 57897,
+            "output_tokens": 939,
             "output_tokens_details": {
-              "thinking_tokens": 1183
+              "thinking_tokens": 239
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -30393,17 +30378,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 34020
+              "ephemeral_5m_input_tokens": 25668
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1766,
-                "cache_read_input_tokens": 37058,
-                "cache_creation_input_tokens": 272,
+                "output_tokens": 430,
+                "cache_read_input_tokens": 28676,
+                "cache_creation_input_tokens": 302,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 272,
+                  "ephemeral_5m_input_tokens": 302,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30412,7 +30397,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.280273,
+          "cost_usd": 0.158723,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5066933731,
@@ -30420,44 +30405,32 @@
             "path": "scripts/loogle-setup.sh",
             "published_run_id": "r-20261227T150419Z-712-reuse-da43c6"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "documentation": {
           "rubric": "documentation",
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The docs are mostly accurate, but the rerun-after-bump text in the docs and the setup script header says a Mathlib bump rebuilds Loogle. Loogle is rebuilt only when the toolchain or the pinned Loogle commit changes.",
-          "findings": [
-            {
-              "file": "docs/cache-infrastructure.md",
-              "line": 306,
-              "issue": "Says that after 'a toolchain or Mathlib bump: Loogle and the index are then rebuilt and refetched'. A Mathlib-only bump refetches the index and reuses the existing Loogle build. The docs also never say that a change to `LOOGLE_REV` in the workflow needs a rerun.",
-              "fix": "Say that the index is refetched after any Mathlib or toolchain bump, and that Loogle is rebuilt only when the toolchain or the workflow's `LOOGLE_REV` changes; list a `LOOGLE_REV` change as another reason to rerun.",
-              "evidence": "scripts/loogle-setup.sh: `BUILD=\"$LOOGLE_HOME/${LOOGLE_REV:0:12}-$(... $TOOLCHAIN ...)\"`; `if [ ! -x \"$BIN\" ]` skips the build when that directory already exists, and the name contains no Mathlib pin."
-            },
-            {
-              "file": "scripts/loogle-setup.sh",
-              "line": 15,
-              "issue": "Same inaccuracy in the header: '...run this again after a bump of either [toolchain or Mathlib]: the build and the fetch are then redone'. The build is not redone after a Mathlib-only bump.",
-              "fix": "Change it to: 'the fetch is redone; the build is redone only when the toolchain or LOOGLE_REV changes'.",
-              "evidence": "Same `BUILD` naming as above: the build directory depends only on LOOGLE_REV and TOOLCHAIN."
-            }
-          ],
-          "reviewed_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
-          "reviewed_digest": "v1:413eeedd258c501c3fcf34aba7659e560ee00b64136d24e5ce16bfa88ce3658b",
+          "verdict": "approve",
+          "summary": "The new scripts open with accurate docstrings, and the 'Using the index' section matches the code; the earlier rebuild-on-Mathlib-bump inaccuracy is fixed in both the docs and the setup script header. The stale-index claim matches the depHash refusal already documented in loogle-index-get.sh.",
+          "findings": [],
+          "reviewed_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "reviewed_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T150430Z-712-documentation-e45c96",
-          "started_at": "2026-12-27T15:04:30Z",
-          "duration_s": 35.4,
+          "run_id": "r-20261227T153838Z-712-documentation-1f4fc5",
+          "started_at": "2026-12-27T15:38:38Z",
+          "duration_s": 16.4,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 27490,
-            "cache_read_input_tokens": 54907,
-            "output_tokens": 3626,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 28081,
+            "cache_read_input_tokens": 28317,
+            "output_tokens": 1582,
             "output_tokens_details": {
-              "thinking_tokens": 2373
+              "thinking_tokens": 959
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -30466,17 +30439,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 27490
+              "ephemeral_5m_input_tokens": 28081
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 974,
-                "cache_read_input_tokens": 29450,
-                "cache_creation_input_tokens": 1350,
+                "input_tokens": 4,
+                "output_tokens": 586,
+                "cache_read_input_tokens": 25007,
+                "cache_creation_input_tokens": 6384,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1350,
+                  "ephemeral_5m_input_tokens": 6384,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -30485,7 +30458,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.220983,
+          "cost_usd": 0.177732,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5066933787,
@@ -30493,11 +30466,14 @@
             "path": "docs/cache-infrastructure.md",
             "published_run_id": "r-20261227T150430Z-712-documentation-e45c96"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "approved_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8123293377,
-      "published_head_sha": "4d366ae4c5361461f120aff0f9aae6a18ae3c8fc",
+      "published_head_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
       "rounds": [
         {
           "round": 1,
@@ -30556,6 +30532,65 @@
             "r-20261227T150428Z-712-naming-03af21",
             "r-20261227T150419Z-712-reuse-da43c6",
             "r-20261227T150430Z-712-documentation-e45c96"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-27T15:39:19.493493+00:00",
+          "mode": "commit",
+          "ran": [
+            "reuse",
+            "documentation",
+            "correctness",
+            "scope",
+            "generality",
+            "api-design",
+            "placement",
+            "attribution",
+            "proof-quality",
+            "naming"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.412904,
+          "tokens": {
+            "input_tokens": 42,
+            "cached_input_tokens": 0,
+            "output_tokens": 7751,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "63565f9a0cba1e7e7a60e14b8e0f2ee552dbc84d",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "18562dec2be2d5c1109c032a2f77f22312bdb896",
+          "merge_base_sha": "18562dec2be2d5c1109c032a2f77f22312bdb896",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "165493fc27b2538918e88e9ddb6938e0269d38ac9f723ab67a1f73613ef937be",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:92f6205029bc08db1aa9c8a50d02f3142bac3743acd6771511f37113d27564a3",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T153825Z-712-reuse-783e73",
+            "r-20261227T153838Z-712-documentation-1f4fc5",
+            "r-20261227T153854Z-712-correctness-291317",
+            "r-20261227T153903Z-712-scope-b9413d",
+            "r-20261227T153903Z-712-generality-4e242f",
+            "r-20261227T153903Z-712-api-design-683066",
+            "r-20261227T153903Z-712-placement-4d4c40",
+            "r-20261227T153903Z-712-attribution-306269",
+            "r-20261227T153912Z-712-proof-quality-355881",
+            "r-20261227T153911Z-712-naming-8fd6df"
           ]
         }
       ]
