@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 46.427289
+    "2026-12-27": 48.277652
   },
   "prs": {
     "280": {
@@ -39702,6 +39702,633 @@
             "r-20261227T222029Z-733-naming-5c70f0",
             "r-20261227T222040Z-733-proof-quality-edec4b",
             "r-20261227T222029Z-733-reuse-8659dd"
+          ]
+        }
+      ]
+    },
+    "735": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only adds tooling (the declaration-graph export, a Python converter and in-browser analyses); it introduces no Lean definitions or theorems whose faithfulness could be wrong. The analyses match their stated descriptions and say they are places to look, not findings.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234510Z-735-correctness-a10869",
+          "started_at": "2026-12-27T23:45:10Z",
+          "duration_s": 15.1,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 25713,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 1405,
+            "output_tokens_details": {
+              "thinking_tokens": 867
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25713
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1405,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 25713,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 25713,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.157335,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Routine in-repo tooling (declaration-graph export and browser analyses) that builds only on the project's own decl_leads.py and module graph viewer, which it names. No identifiable outside source is followed, so no credit is needed.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234525Z-735-attribution-d16843",
+          "started_at": "2026-12-27T23:45:25Z",
+          "duration_s": 6.2,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 25294,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 448,
+            "output_tokens_details": {
+              "thinking_tokens": 141
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25294
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 448,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 25294,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 25294,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.1361,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR is site tooling only: it publishes the declaration graph that the docs build already extracts and adds an Analysis menu to the module graph page, with no new Lean library content, so the roadmap test does not apply. Every change serves that one feature, so it is a single topic.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234525Z-735-scope-ce7d97",
+          "started_at": "2026-12-27T23:45:25Z",
+          "duration_s": 10.5,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 26463,
+            "cache_read_input_tokens": 32586,
+            "output_tokens": 857,
+            "output_tokens_details": {
+              "thinking_tokens": 273
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 26463
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 493,
+                "cache_read_input_tokens": 29276,
+                "cache_creation_input_tokens": 497,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 497,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.155988,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only tooling (workflows, Python/Lean scripts and static web files) and adds or changes no library declarations, so it exposes no public Lean API to judge. Nothing in the public-API angle needs changing.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234531Z-735-api-design-28cb39",
+          "started_at": "2026-12-27T23:45:31Z",
+          "duration_s": 6.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 25975,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 417,
+            "output_tokens_details": {
+              "thinking_tokens": 159
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25975
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 417,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 25975,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 25975,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.138885,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only adds tooling (Lean metaprogram extraction, Python export, browser analyses) and no library mathematics, so there are no statements whose generality needs checking. The export reuses `load`/`contract`/`AUTO` from `decl_leads.py` instead of copying them.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234535Z-735-generality-3c3ac1",
+          "started_at": "2026-12-27T23:45:35Z",
+          "duration_s": 10.0,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 25519,
+            "cache_read_input_tokens": 31755,
+            "output_tokens": 682,
+            "output_tokens_details": {
+              "thinking_tokens": 204
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25519
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 371,
+                "cache_read_input_tokens": 28445,
+                "cache_creation_input_tokens": 384,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 384,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.147602,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new export and page code reuse the existing helpers (`load`, `contract` and `AUTO` from decl_leads.py, `git_head` from roadmap_progress.py, and the page's `esc`, `ext` and `groupOf`). None of the five analyses copies an existing script or page.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234525Z-735-reuse-0c3663",
+          "started_at": "2026-12-27T23:45:25Z",
+          "duration_s": 26.2,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 33036,
+            "cache_read_input_tokens": 169085,
+            "output_tokens": 1993,
+            "output_tokens_details": {
+              "thinking_tokens": 536
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 33036
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 461,
+                "cache_read_input_tokens": 36058,
+                "cache_creation_input_tokens": 288,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 288,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.238913,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only tooling (scripts, JS, workflows) and adds no library declarations or notation; the one new Lean helper, `shape`, sits in `scripts/DeclGraph.lean` and is named like the script functions next to it (`resultOf`, `kindOf`). Nothing to report on naming or notation.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234551Z-735-naming-2aab70",
+          "started_at": "2026-12-27T23:45:51Z",
+          "duration_s": 7.7,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 35142,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 553,
+            "output_tokens_details": {
+              "thinking_tokens": 236
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 35142
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 553,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 35142,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 35142,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.18744,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new script, test and static JS files follow the existing flat layout of `scripts/` and `web/static_files/`, and every import in `decl_graph.py` is used and exists (`decl_leads.AUTO/load/contract`, `roadmap_progress.git_head`). No Lean library material is added or moved.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234545Z-735-placement-865fde",
+          "started_at": "2026-12-27T23:45:45Z",
+          "duration_s": 13.4,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 26811,
+            "cache_read_input_tokens": 61692,
+            "output_tokens": 984,
+            "output_tokens_details": {
+              "thinking_tokens": 251
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 26811
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 495,
+                "cache_read_input_tokens": 29350,
+                "cache_creation_input_tokens": 771,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 771,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.166097,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds no theorems or tactic proofs. The only Lean change is a metaprogram in scripts/DeclGraph.lean (a `partial def shape` and extra JSON fields), so there is nothing to review for proof quality.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234559Z-735-proof-quality-81c338",
+          "started_at": "2026-12-27T23:45:59Z",
+          "duration_s": 4.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 25391,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 298,
+            "output_tokens_details": {
+              "thinking_tokens": 77
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25391
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 298,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 25391,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 25391,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.133585,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Every new script and the JS module opens with a header saying what it holds and why, and the descriptions of the decl-graph.json format, the DeclGraph.lean output and the five analyses on the page match the code. No overclaiming or stale documentation found.",
+          "findings": [],
+          "reviewed_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "reviewed_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261227T234559Z-735-documentation-3d9286",
+          "started_at": "2026-12-27T23:45:59Z",
+          "duration_s": 80.7,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 42365,
+            "cache_read_input_tokens": 113365,
+            "output_tokens": 7694,
+            "output_tokens_details": {
+              "thinking_tokens": 6622
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 42365
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 945,
+                "cache_read_input_tokens": 43477,
+                "cache_creation_input_tokens": 2198,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2198,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.388418,
+          "cost_estimated": null,
+          "approved_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "approved_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8133470352,
+      "published_head_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-27T23:47:19.991404+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "generality",
+            "reuse",
+            "naming",
+            "placement",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.850363,
+          "tokens": {
+            "input_tokens": 48,
+            "cached_input_tokens": 0,
+            "output_tokens": 15331,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "bb1b18c6f8d25cab5d6e25d6033b502b2f0c6aff",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "78ff9334bebefffc72def63836abb808ba61a63b",
+          "merge_base_sha": "78ff9334bebefffc72def63836abb808ba61a63b",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "e3648e70c1d246d20b4bb3649ee863e6f3d4b3823d0a05a3d027b2dc37fe9f44",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:d55974eab58e715f29782bc25ec35a2cbd3cf5575278818017698d088b82dc6a",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T234510Z-735-correctness-a10869",
+            "r-20261227T234525Z-735-attribution-d16843",
+            "r-20261227T234525Z-735-scope-ce7d97",
+            "r-20261227T234531Z-735-api-design-28cb39",
+            "r-20261227T234535Z-735-generality-3c3ac1",
+            "r-20261227T234525Z-735-reuse-0c3663",
+            "r-20261227T234551Z-735-naming-2aab70",
+            "r-20261227T234545Z-735-placement-865fde",
+            "r-20261227T234559Z-735-proof-quality-81c338",
+            "r-20261227T234559Z-735-documentation-3d9286"
           ]
         }
       ]

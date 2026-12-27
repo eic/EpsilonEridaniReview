@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "I'm approving. The PR adds no library declarations and no notation. The only new Lean name is the script helper `shape` in `scripts/DeclGraph.lean`. It is a top-level script function, which matches the existing helpers beside it (`resultOf`, `kindOf`, `isAuto`), and it is not part of the `EpsilonEridani` API. Everything else in the diff is Python, JavaScript and workflow configuration, which my naming rubric does not cover.\n\nEPSILONERIDANI-VERDICT-86e8e2cf373c480da9c9edfd\n\n{\"verdict\": \"approve\", \"summary\": \"The PR changes only tooling (scripts, JS, workflows) and adds no library declarations or notation; the one new Lean helper, `shape`, sits in `scripts/DeclGraph.lean` and is named like the script functions next to it (`resultOf`, `kindOf`). Nothing to report on naming or notation.\", \"findings\": []}",
+  "cost_usd": 0.18744,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 35142,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 553,
+    "output_tokens_details": {
+      "thinking_tokens": 236
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 35142
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 553,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 35142,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 35142,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261227T234551Z-735-naming-2aab70",
+  "started_at": "2026-12-27T23:45:51Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.18744,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 35142,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 553,
+        "output_tokens_details": {
+          "thinking_tokens": 236
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 35142
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 553,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 35142,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 35142,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 7.7
+    }
+  ],
+  "prompt_sha256": "1fb8a01f2b3d31c247f02bd3b50e43e3f1fece04d4bf09a17758b0a5891d87ab",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR changes only tooling (scripts, JS, workflows) and adds no library declarations or notation; the one new Lean helper, `shape`, sits in `scripts/DeclGraph.lean` and is named like the script functions next to it (`resultOf`, `kindOf`). Nothing to report on naming or notation.",
+    "findings": []
+  }
+}
