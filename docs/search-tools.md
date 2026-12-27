@@ -70,7 +70,8 @@ epsiloneridani-review 139 --shadow --label reuse-search --rubrics reuse --review
 A shadow arm posts nothing on the PR and archives its records publicly. For a private try,
 use `--fresh --no-archive --no-coordinate` without `--post` instead of `--shadow`.
 
-Either way the run uses a scratch store: `--store` is refused with `--search-tools`. The engine
+Either way the run uses a scratch store: `--shadow` ignores `--store`, and `--fresh` with
+`--search-tools` refuses it. The engine
 marks the store it used and writes no post plan, so the verdicts can neither be posted nor
 picked up by a later ordinary round.
 
