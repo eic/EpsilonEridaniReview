@@ -89,13 +89,13 @@ _ORIG = {}
 
 
 def _wire(g):
-    for name in ("issue_comments", "post_marker", "delete_marker", "_install_marker_cleanup",
+    for name in ("issue_comments", "post_marker", "delete_marker", "_install_exit_cleanup",
                  "COORD_SETTLE_S"):
         _ORIG.setdefault(name, getattr(cli, name))
     cli.issue_comments = g.issue_comments
     cli.post_marker = g.post_marker
     cli.delete_marker = g.delete_marker
-    cli._install_marker_cleanup = lambda: None   # never touch real signal/atexit state in a test
+    cli._install_exit_cleanup = lambda: None   # never touch real signal/atexit state in a test
     cli.COORD_SETTLE_S = 0.0                     # ordinary unit cases need only one reconciliation read
     cli._ACTIVE_MARKERS = []
     cli._CLEANUP_INSTALLED = False
