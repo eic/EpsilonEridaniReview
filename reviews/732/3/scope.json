@@ -1,0 +1,137 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/Photoproduction/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/Diffractive/GoodWalker/IndependentScatterers.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false
+  },
+  "text": "The PR fits the roadmap and covers one topic. My verdict is approve.\n\n- **Roadmap path:** Photoproduction \u00a74.3 (`roadmap/EpsilonEridaniRoadmaps/Photoproduction/README.md:764-774`) asks for \"nucleon positions distributed according to the density of 1.2\" and a computation of both moments with Good\u2013Walker. The Good\u2013Walker results on `main` (`GoodWalker/IndependentScatterers.lean`) are written as expectations over a single-nucleon law. This PR turns such expectations into integrals against `T_A / A` over the transverse plane, so the dependency is direct, not speculative.\n- **Prerequisite stages:** both are on `main` already: the \u00a71.2 thickness function (`Thickness.lean`) and the Good\u2013Walker import.\n- **No satellite build-up:** nothing else on `main` builds a nucleon-position or `T_A / A` layer around \u00a74.3. Only the two files in this PR mention `productionPointMeasure` or `thickness_div`.\n- **Single topic:** the three helper lemmas and the instance added to `Thickness.lean` are used only by the new marginal theorems.\n\nEPSILONERIDANI-VERDICT-160b817906ae886fea134869\n\n{\"verdict\": \"approve\", \"summary\": \"The transverse marginal T_A/A of the single-nucleon position law is a direct prerequisite for Photoproduction \u00a74.3: it turns the Good\u2013Walker single-nucleon expectations already on main (IndependentScatterers) into integrals over the transverse plane. The prerequisite stages (the \u00a71.2 thickness function and Good\u2013Walker) are on main, and the Thickness.lean helpers serve only this one topic.\", \"findings\": []}",
+  "cost_usd": 0.146198,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 17068,
+    "cache_read_input_tokens": 105971,
+    "output_tokens": 1980,
+    "output_tokens_details": {
+      "thinking_tokens": 466
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 17068
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 616,
+        "cache_read_input_tokens": 20075,
+        "cache_creation_input_tokens": 303,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 303,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 27.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T223239Z-732-scope-95257c",
+  "started_at": "2026-12-27T22:32:39Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1461982,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 17068,
+        "cache_read_input_tokens": 105971,
+        "output_tokens": 1980,
+        "output_tokens_details": {
+          "thinking_tokens": 466
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 17068
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 616,
+            "cache_read_input_tokens": 20075,
+            "cache_creation_input_tokens": 303,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 303,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 27.4
+    }
+  ],
+  "prompt_sha256": "a3aeff8621de0433dd189ec6d839aebb8e8c46ad766c81d8b1d0fc12c86b1d9b",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The transverse marginal T_A/A of the single-nucleon position law is a direct prerequisite for Photoproduction \u00a74.3: it turns the Good\u2013Walker single-nucleon expectations already on main (IndependentScatterers) into integrals over the transverse plane. The prerequisite stages (the \u00a71.2 thickness function and Good\u2013Walker) are on main, and the Thickness.lean helpers serve only this one topic.",
+    "findings": []
+  }
+}
