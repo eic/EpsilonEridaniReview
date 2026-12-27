@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/docs/cache-infrastructure.md",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/LICENSE",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I approve this PR on attribution. It is CI and indexing infrastructure and draws on no mathematics, paper or upstream PR.\n\n- **LeanExplore:** the one external tool it uses. It is already credited with links in `docs/cache-infrastructure.md:343`, and the builder fork is named at line 351.\n- **Licence fields:** the new `epsiloneridani` registry entry declares `Apache-2.0`, which matches `code/LICENSE`. The Physlib entry also says `Apache-2.0`; that is carried over from the old inline registry, and I did not check it against Physlib's own licence file.\n- **Roadmap line:** the description carries the required `Roadmap: none`.\n\nEPSILONERIDANI-VERDICT-41f03c1da3139dbd75c474ef\n\n{\"verdict\": \"approve\", \"summary\": \"CI/indexing infrastructure that draws on no identifiable mathematical or informal source; the one external tool it relies on, LeanExplore, is already credited with links in docs/cache-infrastructure.md. The new project registry entry's Apache-2.0 licence matches the repository's LICENSE, and the description has the required `Roadmap: none` line.\", \"findings\": []}",
+  "cost_usd": 0.198089,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 32883,
+    "cache_read_input_tokens": 68710,
+    "output_tokens": 995,
+    "output_tokens_details": {
+      "thinking_tokens": 299
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 32883
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 518,
+        "cache_read_input_tokens": 33222,
+        "cache_creation_input_tokens": 2971,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2971,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 10.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261227T185919Z-720-attribution-a24613",
+  "started_at": "2026-12-27T18:59:19Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.19808900000000002,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 32883,
+        "cache_read_input_tokens": 68710,
+        "output_tokens": 995,
+        "output_tokens_details": {
+          "thinking_tokens": 299
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 32883
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 518,
+            "cache_read_input_tokens": 33222,
+            "cache_creation_input_tokens": 2971,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2971,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 10.7
+    }
+  ],
+  "prompt_sha256": "2d00d207566a9b14429b397f8dc9017486e711562f7eb93fed0419a465570ffe",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "CI/indexing infrastructure that draws on no identifiable mathematical or informal source; the one external tool it relies on, LeanExplore, is already credited with links in docs/cache-infrastructure.md. The new project registry entry's Apache-2.0 licence matches the repository's LICENSE, and the description has the required `Roadmap: none` line.",
+    "findings": []
+  }
+}
