@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 1.792476
+    "2026-12-27": 3.477963
   },
   "prs": {
     "280": {
@@ -29157,21 +29157,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This PR adds only CI workflow, shell, Python and Lean-script infrastructure, with no new or changed definitions or theorems, so there is nothing for this angle to check. No findings.",
+          "summary": "The diff touches only `.github/`, `scripts/` and `docs/`, and adds or changes no EpsilonEridani definitions or theorems, so there is nothing for the correctness angle to check. No findings.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040631Z-700-correctness-2830c2",
-          "started_at": "2026-12-27T04:06:31Z",
-          "duration_s": 8.8,
+          "run_id": "r-20261227T041819Z-700-correctness-2e591c",
+          "started_at": "2026-12-27T04:18:19Z",
+          "duration_s": 4.5,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 26677,
+            "cache_creation_input_tokens": 26960,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 780,
+            "output_tokens": 351,
             "output_tokens_details": {
-              "thinking_tokens": 400
+              "thinking_tokens": 147
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29180,17 +29180,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 26677
+              "ephemeral_5m_input_tokens": 26960
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 780,
+                "output_tokens": 351,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 26677,
+                "cache_creation_input_tokens": 26960,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 26677,
+                  "ephemeral_5m_input_tokens": 26960,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29199,10 +29199,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.149655,
+          "cost_usd": 0.14249,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29213,21 +29213,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Infrastructure-only PR whose sole outside dependency, Loogle, is linked in the docs and PR description, and whose pinned commit is traced to lean-lsp-mcp 0.33.0 in the workflow. The remaining material follows the repository's own cache workflows, so no further credit is required.",
+          "summary": "This infrastructure-only PR credits its only outside source: Loogle is linked in the docs and the PR description, and the workflow says the pinned commit is the one lean-lsp-mcp 0.33.0 builds. The rest follows the repository's own cache workflows, so no further credit is needed.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040640Z-700-attribution-85e4cb",
-          "started_at": "2026-12-27T04:06:40Z",
-          "duration_s": 6.1,
+          "run_id": "r-20261227T041824Z-700-attribution-900054",
+          "started_at": "2026-12-27T04:18:24Z",
+          "duration_s": 7.1,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 26262,
+            "cache_creation_input_tokens": 26587,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 514,
+            "output_tokens": 533,
             "output_tokens_details": {
-              "thinking_tokens": 159
+              "thinking_tokens": 197
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29236,17 +29236,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 26262
+              "ephemeral_5m_input_tokens": 26587
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 514,
+                "output_tokens": 533,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 26262,
+                "cache_creation_input_tokens": 26587,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 26262,
+                  "ephemeral_5m_input_tokens": 26587,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29255,10 +29255,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.14226,
+          "cost_usd": 0.144265,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29269,21 +29269,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR is infrastructure only: one workflow, fetch and naming-contract scripts, a standalone `scripts/LakeFileHash.lean` and a docs section, with no change under `EpsilonEridani/`. There is no library API to judge, and it introduces no compatibility alias, shim or duplicate surface.",
+          "summary": "Infrastructure-only PR (workflow, fetch/naming scripts, a standalone `lean --run` script, docs) with no change under `EpsilonEridani/`, so there is no library API to judge. `scripts/LakeFileHash.lean` is not a library root (lakefile globs are `EpsilonEridani.*` plus `scripts.Axioms`/`scripts.ModuleSystem`), and no compatibility surface is introduced.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040640Z-700-api-design-2ccb41",
-          "started_at": "2026-12-27T04:06:40Z",
-          "duration_s": 7.0,
+          "run_id": "r-20261227T041824Z-700-api-design-fb932e",
+          "started_at": "2026-12-27T04:18:24Z",
+          "duration_s": 12.2,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 26939,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 515,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 27728,
+            "cache_read_input_tokens": 64676,
+            "output_tokens": 790,
             "output_tokens_details": {
-              "thinking_tokens": 246
+              "thinking_tokens": 125
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29292,17 +29292,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 26939
+              "ephemeral_5m_input_tokens": 27728
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 515,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 26939,
+                "output_tokens": 516,
+                "cache_read_input_tokens": 30790,
+                "cache_creation_input_tokens": 248,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 26939,
+                  "ephemeral_5m_input_tokens": 248,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29311,10 +29311,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.145665,
+          "cost_usd": 0.167399,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29325,21 +29325,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Infrastructure-only PR with no Lean statements; the root-module parameter is lightweight and backed by the PR's stated Physlib/TauCeti follow-up, so nothing is at the wrong level of generality.",
+          "summary": "Infrastructure-only PR with no Lean statements, so nothing sits at the wrong level of generality. The new naming helper in scripts/loogle_index.py duplicates no existing helper, and the cheap root-module parameter keeps future indexes of other roots in their own scope.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040640Z-700-generality-bf86d5",
-          "started_at": "2026-12-27T04:06:40Z",
-          "duration_s": 8.7,
+          "run_id": "r-20261227T041824Z-700-generality-7af34a",
+          "started_at": "2026-12-27T04:18:24Z",
+          "duration_s": 10.5,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 27198,
-            "cache_read_input_tokens": 32722,
-            "output_tokens": 750,
+            "cache_creation_input_tokens": 27815,
+            "cache_read_input_tokens": 33017,
+            "output_tokens": 890,
             "output_tokens_details": {
-              "thinking_tokens": 295
+              "thinking_tokens": 290
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29348,17 +29348,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 27198
+              "ephemeral_5m_input_tokens": 27815
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 396,
-                "cache_read_input_tokens": 29412,
-                "cache_creation_input_tokens": 1096,
+                "output_tokens": 470,
+                "cache_read_input_tokens": 29707,
+                "cache_creation_input_tokens": 1418,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1096,
+                  "ephemeral_5m_input_tokens": 1418,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29367,10 +29367,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.15755,
+          "cost_usd": 0.163494,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29381,21 +29381,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This PR adds infrastructure only (a workflow, scripts, tests and docs for a Loogle index of the pinned Mathlib) and no mathematics, so the roadmap-fit requirement does not apply. Every changed file serves that one purpose, so the PR is a single topic.",
+          "summary": "Infrastructure-only PR (a Loogle index workflow, its fetch and naming-contract scripts, tests and a docs section) with no `EpsilonEridani/` or mathematical content, so the roadmap-fit requirement does not apply. All changed files serve that one purpose, so the PR is a single topic.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040640Z-700-scope-1be332",
-          "started_at": "2026-12-27T04:06:40Z",
-          "duration_s": 9.7,
+          "run_id": "r-20261227T041824Z-700-scope-907653",
+          "started_at": "2026-12-27T04:18:24Z",
+          "duration_s": 6.8,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 27353,
-            "cache_read_input_tokens": 33549,
-            "output_tokens": 749,
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 27245,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 467,
             "output_tokens_details": {
-              "thinking_tokens": 169
+              "thinking_tokens": 200
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29404,17 +29404,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 27353
+              "ephemeral_5m_input_tokens": 27245
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 464,
-                "cache_read_input_tokens": 30239,
-                "cache_creation_input_tokens": 424,
+                "output_tokens": 467,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 27245,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 424,
+                  "ephemeral_5m_input_tokens": 27245,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29423,10 +29423,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.158471,
+          "cost_usd": 0.146235,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29437,21 +29437,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Infrastructure-only PR: it adds no theorem, definition, namespace or notation in the library, and the new script names match existing ones such as lake-cache-get.sh and test_lake_cache_get.py. Nothing to report from the naming and notation angle.",
+          "summary": "Infrastructure-only PR: it adds no library theorem, definition, namespace or notation, and the new scripts (loogle-index-get.sh, loogle_index.py, test_loogle_index.py, LakeFileHash.lean) are named like the scripts already in scripts/. Nothing to report from the naming and notation angle.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040646Z-700-naming-a9a4ae",
-          "started_at": "2026-12-27T04:06:46Z",
-          "duration_s": 6.4,
+          "run_id": "r-20261227T041831Z-700-naming-6d5dfb",
+          "started_at": "2026-12-27T04:18:31Z",
+          "duration_s": 8.9,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 36107,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 535,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 36893,
+            "cache_read_input_tokens": 43035,
+            "output_tokens": 581,
             "output_tokens_details": {
-              "thinking_tokens": 182
+              "thinking_tokens": 104
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29460,17 +29460,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 36107
+              "ephemeral_5m_input_tokens": 36893
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 535,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 36107,
+                "output_tokens": 385,
+                "cache_read_input_tokens": 39725,
+                "cache_creation_input_tokens": 478,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 36107,
+                  "ephemeral_5m_input_tokens": 478,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29479,10 +29479,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.191905,
+          "cost_usd": 0.204708,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29493,21 +29493,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR contains no proofs: its only Lean file, scripts/LakeFileHash.lean, is an IO script with no theorems or tactic blocks, and no EpsilonEridani/ module changes. Nothing falls within the proof-quality angle.",
+          "summary": "The PR contains no proofs: its only Lean file, scripts/LakeFileHash.lean, is an IO script with no theorems or tactic blocks, and it changes no EpsilonEridani/ module. Nothing here falls under the proof-quality angle.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040649Z-700-proof-quality-319947",
-          "started_at": "2026-12-27T04:06:49Z",
-          "duration_s": 4.4,
+          "run_id": "r-20261227T041834Z-700-proof-quality-c933ce",
+          "started_at": "2026-12-27T04:18:34Z",
+          "duration_s": 3.8,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 26362,
+            "cache_creation_input_tokens": 26665,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 308,
+            "output_tokens": 279,
             "output_tokens_details": {
-              "thinking_tokens": 56
+              "thinking_tokens": 42
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29516,17 +29516,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 26362
+              "ephemeral_5m_input_tokens": 26665
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 308,
+                "output_tokens": 279,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 26362,
+                "cache_creation_input_tokens": 26665,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 26362,
+                  "ephemeral_5m_input_tokens": 26665,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29535,10 +29535,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.13864,
+          "cost_usd": 0.139575,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29549,21 +29549,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This is an infrastructure-only PR with no `EpsilonEridani/` changes. The new scripts, the Lean helper and the docs section each follow the existing `scripts/` and `docs/cache-infrastructure.md` conventions, and the one import (`import Lake`) is specific and needed.",
+          "summary": "Infrastructure-only PR with no `EpsilonEridani/` change; the new Lean helper, Python contract, tests and fetch script sit in `scripts/` alongside existing peers (e.g. `scripts/Axioms.lean`, `scripts/ModuleSystem.lean`), and the docs section fits `docs/cache-infrastructure.md`. The only import, `import Lake`, is specific and required for `Lake.computeBinFileHash`.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040646Z-700-placement-a4ff4f",
-          "started_at": "2026-12-27T04:06:46Z",
-          "duration_s": 13.9,
+          "run_id": "r-20261227T041830Z-700-placement-373b66",
+          "started_at": "2026-12-27T04:18:30Z",
+          "duration_s": 11.2,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 27625,
-            "cache_read_input_tokens": 63816,
-            "output_tokens": 1074,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 27840,
+            "cache_read_input_tokens": 33631,
+            "output_tokens": 976,
             "output_tokens_details": {
-              "thinking_tokens": 335
+              "thinking_tokens": 132
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29572,17 +29572,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 27625
+              "ephemeral_5m_input_tokens": 27840
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 519,
-                "cache_read_input_tokens": 30512,
-                "cache_creation_input_tokens": 423,
+                "output_tokens": 641,
+                "cache_read_input_tokens": 30321,
+                "cache_creation_input_tokens": 829,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 423,
+                  "ephemeral_5m_input_tokens": 829,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29591,10 +29591,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.172392,
+          "cost_usd": 0.165462,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29605,21 +29605,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Infrastructure-only PR with no new Lean declarations; it reuses the repo's elan, `lake exe cache get` and upload patterns, and calls Lake's own `computeBinFileHash`. The copied PUT loop and the scope-specific URL helper can't reasonably be shared: `lake_cache_probe.exact_map_url` only builds the main cache's URLs, and the key-bearing step must run no repository code.",
+          "summary": "Infrastructure-only PR with no new Lean declarations; the content hash comes from Lake's own `computeBinFileHash`, and `lake_cache_probe.exact_map_url`/`valid_map` cannot replace the scope-specific `map_url`/`check`, whose exact one-entry `.loogle-index` shape differs. The copied PUT loop has to stay inline because the step that holds the key must run no repository code, so no reuse is missed.",
           "findings": [],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040640Z-700-reuse-b6fca2",
-          "started_at": "2026-12-27T04:06:40Z",
-          "duration_s": 26.4,
+          "run_id": "r-20261227T041824Z-700-reuse-208c5d",
+          "started_at": "2026-12-27T04:18:24Z",
+          "duration_s": 14.2,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 46490,
-            "cache_read_input_tokens": 159440,
-            "output_tokens": 2462,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 35669,
+            "cache_read_input_tokens": 67438,
+            "output_tokens": 1121,
             "output_tokens_details": {
-              "thinking_tokens": 931
+              "thinking_tokens": 227
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29628,17 +29628,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 46490
+              "ephemeral_5m_input_tokens": 35669
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 967,
-                "cache_read_input_tokens": 47419,
-                "cache_creation_input_tokens": 2381,
+                "input_tokens": 4,
+                "output_tokens": 768,
+                "cache_read_input_tokens": 33483,
+                "cache_creation_input_tokens": 5496,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2381,
+                  "ephemeral_5m_input_tokens": 5496,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29647,10 +29647,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.313626,
+          "cost_usd": 0.214285,
           "cost_estimated": null,
-          "approved_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "approved_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -29660,37 +29660,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The docs and script header claim Loogle's `read` mode rejects any damaged index, so a bad index can never give a wrong answer, while the same documents say Loogle loads an index without validating its contents. The other new files are documented accurately.",
-          "findings": [
-            {
-              "file": "docs/cache-infrastructure.md",
-              "line": 297,
-              "issue": "\"`read` refuses a stale or damaged index, so the failure mode is an error at start, not wrong results\" contradicts the Trust bullet in the same section, which says \"Loogle loads an index without validating its contents\". Per that bullet, only the depHash (staleness) is compared; damage in transit is caught by Lake's non-cryptographic content hash at download, not by Loogle at start.",
-              "fix": "Say that `read` refuses an index whose depHash does not match these oleans, that Lake's content-hash check catches transfer damage, and that a corrupted or tampered file that passes those checks is not detected. Drop \"not wrong results\".",
-              "evidence": "Same section, Trust bullet (line 283): \"Loogle loads an index without validating its contents, and Lake's content hash is not cryptographic.\""
-            },
-            {
-              "file": "scripts/loogle-index-get.sh",
-              "line": 15,
-              "issue": "The header makes the same overclaim: \"`read` refuses a stale or damaged file, so a wrong index is an error, never a wrong answer\". Four lines later the header says \"The index is loaded by Loogle without validation of its contents\".",
-              "fix": "Reword to match the docs fix: Loogle checks the depHash for staleness, Lake checks the content hash during download, and nothing checks the contents.",
-              "evidence": "Lines 18\u201319 of the same header: \"The index is loaded by Loogle without validation of its contents, so use only an endpoint whose writer you trust\"."
-            }
-          ],
-          "reviewed_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
-          "reviewed_digest": "v1:f1bde53e364c96787e6db7c52fa6a53c760b6a8ed5b4365bac90750c8577e8f0",
+          "verdict": "approve",
+          "summary": "The earlier overclaims about Loogle's `read` mode are fixed: the docs and the fetch-script header now say it rejects only a mismatched depHash, Lake's content hash catches damage in transit, and nothing validates the contents. Each new file has an accurate header or module docstring.",
+          "findings": [],
+          "reviewed_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "reviewed_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T040648Z-700-documentation-4692c1",
-          "started_at": "2026-12-27T04:06:48Z",
-          "duration_s": 27.7,
+          "run_id": "r-20261227T041759Z-700-documentation-07d923",
+          "started_at": "2026-12-27T04:17:59Z",
+          "duration_s": 19.9,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 31870,
-            "cache_read_input_tokens": 32889,
-            "output_tokens": 2818,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 29686,
+            "cache_read_input_tokens": 33539,
+            "output_tokens": 2121,
             "output_tokens_details": {
-              "thinking_tokens": 1760
+              "thinking_tokens": 1355
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -29699,17 +29684,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 31870
+              "ephemeral_5m_input_tokens": 29686
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 1206,
-                "cache_read_input_tokens": 29579,
-                "cache_creation_input_tokens": 5601,
+                "input_tokens": 2,
+                "output_tokens": 863,
+                "cache_read_input_tokens": 30229,
+                "cache_creation_input_tokens": 2767,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5601,
+                  "ephemeral_5m_input_tokens": 2767,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -29718,7 +29703,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.222312,
+          "cost_usd": 0.197574,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5064397493,
@@ -29726,11 +29711,14 @@
             "path": "docs/cache-infrastructure.md",
             "published_run_id": "r-20261227T040648Z-700-documentation-4692c1"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "approved_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8111451879,
-      "published_head_sha": "fe7b34db05b0644958fcda6cf203582ebdbbd3b0",
+      "published_head_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
       "rounds": [
         {
           "round": 1,
@@ -29789,6 +29777,65 @@
             "r-20261227T040646Z-700-placement-a4ff4f",
             "r-20261227T040640Z-700-reuse-b6fca2",
             "r-20261227T040648Z-700-documentation-4692c1"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-27T04:18:42.005655+00:00",
+          "mode": "commit",
+          "ran": [
+            "documentation",
+            "correctness",
+            "scope",
+            "attribution",
+            "generality",
+            "api-design",
+            "reuse",
+            "proof-quality",
+            "naming",
+            "placement"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.685487,
+          "tokens": {
+            "input_tokens": 38,
+            "cached_input_tokens": 0,
+            "output_tokens": 8109,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "cc4a93447b7de8ce88b907a709931020d93fb771",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "8fbe8279630d4b3b1a24ae254d962d02ded46a8c",
+          "merge_base_sha": "ece1b58ef2eccdeca0b2706e345e496a647a9e66",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "e8c08e17cf6e67b099592534544ce80d6026c8ffb8f606f2287a5d46c8f64ffd",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:9d458d68648206282aaec05ca9a29cee89629ad37d8ab56d22dc8a9efe2a8134",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T041759Z-700-documentation-07d923",
+            "r-20261227T041819Z-700-correctness-2e591c",
+            "r-20261227T041824Z-700-scope-907653",
+            "r-20261227T041824Z-700-attribution-900054",
+            "r-20261227T041824Z-700-generality-7af34a",
+            "r-20261227T041824Z-700-api-design-fb932e",
+            "r-20261227T041824Z-700-reuse-208c5d",
+            "r-20261227T041834Z-700-proof-quality-c933ce",
+            "r-20261227T041831Z-700-naming-6d5dfb",
+            "r-20261227T041830Z-700-placement-373b66"
           ]
         }
       ]
