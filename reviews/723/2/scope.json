@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR touches only CI and tooling (workflow, setup script, docs, tests) and adds no mathematics, so it needs no roadmap target. Every part serves one topic: the LeanExplore pin bump, the workflow summary step, the setup-script note, the docs paragraph and the tests all exist to produce and surface `name_clashes.json`. Being stacked on #722 doesn't make it two topics, because the diff contains only this change.\n\nEPSILONERIDANI-VERDICT-b45008700b14581d9724033a\n\n{\"verdict\": \"approve\", \"summary\": \"This PR changes CI and tooling only and adds no new mathematics, so it needs no roadmap target. It is a single topic: the LeanExplore pin, the workflow step, the setup-script note, the docs paragraph and the tests all serve the name-clash list.\", \"findings\": []}",
+  "cost_usd": 0.05735,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 9988,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 337,
+    "output_tokens_details": {
+      "thinking_tokens": 56
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 9988
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 337,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 9988,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 9988,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 4.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T204938Z-723-scope-eee6cb",
+  "started_at": "2026-12-27T20:49:38Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.05735,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 9988,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 337,
+        "output_tokens_details": {
+          "thinking_tokens": 56
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 9988
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 337,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 9988,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 9988,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 4.6
+    }
+  ],
+  "prompt_sha256": "1f535cd6c654f2fed52832de5faa444e6bb185ffadee37f3ba313155fcbcdf7a",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This PR changes CI and tooling only and adds no new mathematics, so it needs no roadmap target. It is a single topic: the LeanExplore pin, the workflow step, the setup-script note, the docs paragraph and the tests all serve the name-clash list.",
+    "findings": []
+  }
+}
