@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "I approve this PR from the scope angle.\n\n- **Roadmap fit:** the PR adds no Lean mathematics, so the roadmap-target test does not apply. Every change is in `scripts/` and `.github/`: a declaration-graph extractor, a stdlib ranker, its unit tests, and the wiring into the CI and Pages workflows. `DeclGraph.lean` only reads the compiled environment and is not part of the library.\n- **Single topic:** all four parts serve one feature, publishing `decl-leads.json` with the API docs. The edits to `ci.yml` and `lint-full.yml` only register the new test file. No unrelated refactor is bundled in.\n\nI re-checked the earlier approval against the current diff and keep it.\n\nEPSILONERIDANI-VERDICT-2c97df42f87a7698d1b4dcd1\n\n{\"verdict\": \"approve\", \"summary\": \"Pure CI/scripts infrastructure (declaration-graph extractor, stdlib ranker, its tests, Pages wiring) that adds no library mathematics, so the roadmap-target requirement does not apply. Every change serves one feature, publishing decl-leads.json with the API docs, so the PR is a single topic.\", \"findings\": []}",
+  "cost_usd": 0.10624,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 18978,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 534,
+    "output_tokens_details": {
+      "thinking_tokens": 125
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 18978
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 534,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 18978,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 18978,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261227T211231Z-726-scope-c243fd",
+  "started_at": "2026-12-27T21:12:31Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.10623999999999999,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 18978,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 534,
+        "output_tokens_details": {
+          "thinking_tokens": 125
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 18978
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 534,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 18978,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 18978,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 7.3
+    }
+  ],
+  "prompt_sha256": "28e02383f3be1277bfb145755db3c59b553687fe859e073c0daaa8cddb328b72",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Pure CI/scripts infrastructure (declaration-graph extractor, stdlib ranker, its tests, Pages wiring) that adds no library mathematics, so the roadmap-target requirement does not apply. Every change serves one feature, publishing decl-leads.json with the API docs, so the PR is a single topic.",
+    "findings": []
+  }
+}

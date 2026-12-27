@@ -20,7 +20,7 @@
     "2026-12-24": 0.449521,
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
-    "2026-12-27": 26.325448
+    "2026-12-27": 27.660441
   },
   "prs": {
     "280": {
@@ -35381,21 +35381,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This PR adds only CI and script infrastructure, with no new Lean declarations under EpsilonEridani/, so there is no mathematical statement to mis-formalize; the ranking, `linked`/`twin_bridges` annotations and rename-following roadmap attribution compute what their docstrings claim, and the build-site checkout has the full history the log walk needs (fetch-depth: 0, pages.yml:480).",
+          "summary": "Infrastructure-only PR with no new Lean declarations under EpsilonEridani/, so there is no mathematical statement to mis-formalize. The ranking, `linked`/`twin_bridges` annotations and rename-following roadmap attribution compute what their docstrings claim, and the docs job has the full history and PR snapshot they need (pages.yml:480, :754).",
           "findings": [],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T204959Z-726-correctness-799276",
-          "started_at": "2026-12-27T20:49:59Z",
-          "duration_s": 49.1,
+          "run_id": "r-20261227T211219Z-726-correctness-32c6f4",
+          "started_at": "2026-12-27T21:12:19Z",
+          "duration_s": 12.1,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 29359,
-            "cache_read_input_tokens": 54188,
-            "output_tokens": 5023,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 20271,
+            "cache_read_input_tokens": 25383,
+            "output_tokens": 1146,
             "output_tokens_details": {
-              "thinking_tokens": 3987
+              "thinking_tokens": 378
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35404,17 +35404,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 29359
+              "ephemeral_5m_input_tokens": 20271
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 1701,
-                "cache_read_input_tokens": 28140,
-                "cache_creation_input_tokens": 4529,
+                "input_tokens": 2,
+                "output_tokens": 760,
+                "cache_read_input_tokens": 22073,
+                "cache_creation_input_tokens": 1508,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4529,
+                  "ephemeral_5m_input_tokens": 1508,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35423,10 +35423,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.258125,
+          "cost_usd": 0.129368,
           "cost_estimated": null,
-          "approved_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "approved_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -35437,21 +35437,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR changes only CI workflows and standalone scripts (DeclGraph.lean run via `lean --run`, decl_leads.py and its tests); it adds no Lean library declarations, so there is no public API to judge.",
+          "summary": "The PR adds only CI workflow steps and standalone scripts (DeclGraph.lean runs via `lean --run` and is not a library target in lakefile.toml; the rest is Python), with no EpsilonEridani library declarations, so it has no public API to fault.",
           "findings": [],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205048Z-726-api-design-0f8bdc",
-          "started_at": "2026-12-27T20:50:48Z",
-          "duration_s": 7.8,
+          "run_id": "r-20261227T211231Z-726-api-design-b98dad",
+          "started_at": "2026-12-27T21:12:31Z",
+          "duration_s": 7.7,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 20261,
-            "cache_read_input_tokens": 26308,
-            "output_tokens": 654,
+            "cache_creation_input_tokens": 19362,
+            "cache_read_input_tokens": 25575,
+            "output_tokens": 594,
             "output_tokens_details": {
-              "thinking_tokens": 135
+              "thinking_tokens": 102
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35460,17 +35460,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 20261
+              "ephemeral_5m_input_tokens": 19362
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 422,
-                "cache_read_input_tokens": 22998,
-                "cache_creation_input_tokens": 573,
+                "output_tokens": 396,
+                "cache_read_input_tokens": 22265,
+                "cache_creation_input_tokens": 407,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 573,
+                  "ephemeral_5m_input_tokens": 407,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35479,10 +35479,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.119663,
+          "cost_usd": 0.113821,
           "cost_estimated": null,
-          "approved_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "approved_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -35493,21 +35493,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Pure CI/scripts infrastructure (declaration-graph extractor, stdlib ranker, tests, pages.yml wiring) adding no mathematics, so the roadmap-target requirement does not apply. All parts serve one feature, publishing decl-leads.json with the docs, so this is a single topic.",
+          "summary": "Pure CI/scripts infrastructure (declaration-graph extractor, stdlib ranker, its tests, Pages wiring) that adds no library mathematics, so the roadmap-target requirement does not apply. Every change serves one feature, publishing decl-leads.json with the API docs, so the PR is a single topic.",
           "findings": [],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205048Z-726-scope-f3089c",
-          "started_at": "2026-12-27T20:50:48Z",
-          "duration_s": 11.3,
+          "run_id": "r-20261227T211231Z-726-scope-c243fd",
+          "started_at": "2026-12-27T21:12:31Z",
+          "duration_s": 7.3,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 20227,
-            "cache_read_input_tokens": 26297,
-            "output_tokens": 929,
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 18978,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 534,
             "output_tokens_details": {
-              "thinking_tokens": 145
+              "thinking_tokens": 125
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35516,17 +35516,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 20227
+              "ephemeral_5m_input_tokens": 18978
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 574,
-                "cache_read_input_tokens": 22987,
-                "cache_creation_input_tokens": 550,
+                "output_tokens": 534,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 18978,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 550,
+                  "ephemeral_5m_input_tokens": 18978,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35535,10 +35535,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.12499,
+          "cost_usd": 0.10624,
           "cost_estimated": null,
-          "approved_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "approved_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -35549,21 +35549,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR credits what it draws on: it names the Adamic-Adar index, points to #719 for the ranking and the isospin case, and says its library-loading code follows scripts/Axioms.lean, which credits the importGraph original. Nothing closely follows an outside source without credit.",
+          "summary": "The PR credits its central sources: the Adamic-Adar index is named in decl_leads.py, #719 is cited for the ranking and the isospin case, and DeclGraph.lean's loader points to scripts/Axioms.lean, which credits importGraph's original. Nothing closely follows an outside source without credit.",
           "findings": [],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205048Z-726-attribution-163a66",
-          "started_at": "2026-12-27T20:50:48Z",
-          "duration_s": 13.1,
+          "run_id": "r-20261227T211231Z-726-attribution-422cc2",
+          "started_at": "2026-12-27T21:12:31Z",
+          "duration_s": 7.8,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 23895,
-            "cache_read_input_tokens": 48665,
-            "output_tokens": 1281,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 18542,
+            "cache_read_input_tokens": 24914,
+            "output_tokens": 641,
             "output_tokens_details": {
-              "thinking_tokens": 598
+              "thinking_tokens": 94
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35572,17 +35572,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 23895
+              "ephemeral_5m_input_tokens": 18542
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 855,
-                "cache_read_input_tokens": 23036,
-                "cache_creation_input_tokens": 4169,
+                "input_tokens": 2,
+                "output_tokens": 486,
+                "cache_read_input_tokens": 21604,
+                "cache_creation_input_tokens": 248,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4169,
+                  "ephemeral_5m_input_tokens": 248,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35591,10 +35591,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.15486,
+          "cost_usd": 0.110529,
           "cost_estimated": null,
-          "approved_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "approved_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -35604,30 +35604,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "`DeclGraph.lean` writes `inst` records (for every instance in the full Mathlib/Physlib environment) and `ext` frontier records, but nothing reads either. That is extra generality with no consumer and no roadmap need. Everything else is infrastructure with no API-level concern.",
-          "findings": [
-            {
-              "file": "scripts/DeclGraph.lean",
-              "line": 118,
-              "issue": "The extractor scans every instance in the imported environment, upstream included, and writes `{\"k\":\"inst\",...}` records (with `instShape`/`headOf`). After the main loop it also writes `{\"k\":\"ext\",...}` frontier records. Its only consumer, `decl_leads.load`, keeps only `k == \"decl\"`, so all this work and output is thrown away in every Pages deploy.",
-              "fix": "Remove the `inst` branch, `instShape`, `headOf`, the `frontier` set and the `ext` loop, and update the module docstring to match. Add them back when a consumer that needs them lands.",
-              "evidence": "`decl_leads.py` `load`: `if r[\"k\"] == \"decl\":`. A grep for `\"inst\"`/`\"ext\"`/`decl-graph` finds no other reader; the only hit outside DeclGraph.lean and pages.yml is `test_decl_leads.py:95`, which checks that `ext` records are skipped."
-            }
-          ],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "verdict": "approve",
+          "summary": "The earlier finding is fixed: DeclGraph.lean no longer writes the unused inst/ext records, and every field it now writes is read by decl_leads.py. The PR adds only CI scripts, with no Lean statements whose generality could be judged.",
+          "findings": [],
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205048Z-726-generality-461275",
-          "started_at": "2026-12-27T20:50:48Z",
-          "duration_s": 15.7,
+          "run_id": "r-20261227T211158Z-726-generality-db23fa",
+          "started_at": "2026-12-27T21:11:58Z",
+          "duration_s": 7.4,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 20768,
-            "cache_read_input_tokens": 48526,
-            "output_tokens": 1471,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 18944,
+            "cache_read_input_tokens": 25030,
+            "output_tokens": 619,
             "output_tokens_details": {
-              "thinking_tokens": 579
+              "thinking_tokens": 203
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35636,17 +35628,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 20768
+              "ephemeral_5m_input_tokens": 18944
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 743,
-                "cache_read_input_tokens": 23057,
-                "cache_creation_input_tokens": 1021,
+                "output_tokens": 324,
+                "cache_read_input_tokens": 21720,
+                "cache_creation_input_tokens": 534,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1021,
+                  "ephemeral_5m_input_tokens": 534,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35655,7 +35647,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.142989,
+          "cost_usd": 0.112122,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5068413844,
@@ -35663,7 +35655,10 @@
             "path": "scripts/DeclGraph.lean",
             "published_run_id": "r-20261227T205048Z-726-generality-461275"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "placement": {
           "rubric": "placement",
@@ -35671,21 +35666,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "New scripts sit in `scripts/` beside their peers (`Axioms.lean`, `module_graph.py`), and the Python imports are standard library plus helpers that exist in `roadmap_progress.py` (`load_prs`:505, `area_of`:548, `git_head`:616). Nothing needs to move, and no import is unused or too broad.",
+          "summary": "The new scripts are in `scripts/` with their peers (`Axioms.lean`, `module_graph.py`), and the helpers they import exist in `roadmap_progress.py` (lines 505, 548, 616). No standard-library import is unused or too broad, and nothing needs to move.",
           "findings": [],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205056Z-726-placement-f6dc5b",
-          "started_at": "2026-12-27T20:50:56Z",
-          "duration_s": 8.1,
+          "run_id": "r-20261227T211231Z-726-placement-6dd60f",
+          "started_at": "2026-12-27T21:12:31Z",
+          "duration_s": 7.4,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 21235,
-            "cache_read_input_tokens": 26056,
-            "output_tokens": 774,
+            "cache_creation_input_tokens": 19256,
+            "cache_read_input_tokens": 25370,
+            "output_tokens": 747,
             "output_tokens_details": {
-              "thinking_tokens": 250
+              "thinking_tokens": 181
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35694,17 +35689,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 21235
+              "ephemeral_5m_input_tokens": 19256
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 401,
-                "cache_read_input_tokens": 22746,
-                "cache_creation_input_tokens": 1799,
+                "output_tokens": 497,
+                "cache_read_input_tokens": 22060,
+                "cache_creation_input_tokens": 506,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1799,
+                  "ephemeral_5m_input_tokens": 506,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35713,10 +35708,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.126882,
+          "cost_usd": 0.11631,
           "cost_estimated": null,
-          "approved_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "approved_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -35727,21 +35722,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR changes only CI scripts and workflows, and adds no `EpsilonEridani` declarations, theorem names or notation. The top-level helpers in `scripts/DeclGraph.lean` follow the same pattern as `scripts/Axioms.lean` (`withImportedEnv`, `pathToModule`, `collectLeanModules`).",
+          "summary": "The PR only changes CI scripts and workflows; it adds no EpsilonEridani declarations, theorem names or notation. The helpers in scripts/DeclGraph.lean are standalone script definitions that copy the existing scripts/Axioms.lean pattern (withImportedEnv).",
           "findings": [],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205100Z-726-naming-d47fbe",
-          "started_at": "2026-12-27T20:51:00Z",
-          "duration_s": 6.0,
+          "run_id": "r-20261227T211231Z-726-naming-60215e",
+          "started_at": "2026-12-27T21:12:31Z",
+          "duration_s": 9.0,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 30683,
-            "cache_read_input_tokens": 35477,
-            "output_tokens": 557,
+            "cache_creation_input_tokens": 28504,
+            "cache_read_input_tokens": 34789,
+            "output_tokens": 614,
             "output_tokens_details": {
-              "thinking_tokens": 142
+              "thinking_tokens": 119
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35750,17 +35745,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 30683
+              "ephemeral_5m_input_tokens": 28504
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 301,
-                "cache_read_input_tokens": 32167,
-                "cache_creation_input_tokens": 1826,
+                "output_tokens": 389,
+                "cache_read_input_tokens": 31479,
+                "cache_creation_input_tokens": 335,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1826,
+                  "ephemeral_5m_input_tokens": 335,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35769,10 +35764,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.171666,
+          "cost_usd": 0.161774,
           "cost_estimated": null,
-          "approved_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "approved_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -35783,21 +35778,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR changes only CI workflows, Python scripts and a Lean metaprogram (`scripts/DeclGraph.lean`) that contains no theorems or tactic proofs, so there is nothing to review from the proof-quality angle.",
+          "summary": "The diff changes only CI workflows, Python scripts with their tests, and a Lean metaprogram (`scripts/DeclGraph.lean`) that has no theorems or tactic proofs. There is nothing in the proof-quality angle to review.",
           "findings": [],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205104Z-726-proof-quality-263cf4",
-          "started_at": "2026-12-27T20:51:04Z",
-          "duration_s": 4.5,
+          "run_id": "r-20261227T211238Z-726-proof-quality-f22c41",
+          "started_at": "2026-12-27T21:12:38Z",
+          "duration_s": 4.3,
           "usage": {
             "input_tokens": 2,
-            "cache_creation_input_tokens": 19111,
+            "cache_creation_input_tokens": 18383,
             "cache_read_input_tokens": 3310,
-            "output_tokens": 284,
+            "output_tokens": 277,
             "output_tokens_details": {
-              "thinking_tokens": 54
+              "thinking_tokens": 41
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35806,17 +35801,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 19111
+              "ephemeral_5m_input_tokens": 18383
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 284,
+                "output_tokens": 277,
                 "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 19111,
+                "cache_creation_input_tokens": 18383,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 19111,
+                  "ephemeral_5m_input_tokens": 18383,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35825,10 +35820,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.101905,
+          "cost_usd": 0.098125,
           "cost_estimated": null,
-          "approved_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "approved_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -35838,37 +35833,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The ranking and extraction are new and reuse `roadmap_progress` helpers, but module discovery is duplicated: inline in `pages.yml` instead of `scripts/source-modules.sh`, and in `DeclGraph.lean` as a copy of `Axioms.lean`'s helpers.",
-          "findings": [
-            {
-              "file": ".github/workflows/pages.yml",
-              "line": 766,
-              "issue": "Inline module discovery (`git ls-files EpsilonEridani | sed -n 's/\\.lean$//p' | tr / .`) duplicates the shared, fail-closed `epsiloneridani_source_modules` and drops its symlink, path-shape and empty-list checks.",
-              "fix": "`. ../scripts/source-modules.sh` (from the repo root), call `epsiloneridani_source_modules \"$RUNNER_TEMP/src-files\" \"$RUNNER_TEMP/src-modules\"`, then `mapfile -t modules < \"$RUNNER_TEMP/src-modules\"`.",
-              "evidence": "scripts/source-modules.sh:8 `epsiloneridani_source_modules() {`; already used at scripts/lint-env.sh:282-283 and scripts/lint-style.sh:20-21."
-            },
-            {
-              "file": "scripts/DeclGraph.lean",
-              "line": 42,
-              "issue": "`pathToModule` and `collectLeanModules` are verbatim copies of `scripts/Axioms.lean:45-56` (a third copy after `DuplicateDeclarations.sourceModules`). They serve only the no-modules fallback, which the workflow never uses because it always passes module names.",
-              "fix": "Delete `pathToModule`, `collectLeanModules` and the `rest.isEmpty` fallback in `main`; require module arguments (supplied by source-modules.sh) and update the usage docstring.",
-              "evidence": "Axioms.lean:45 `def pathToModule ...`, :49 `partial def collectLeanModules ...` match DeclGraph.lean:42-52 line for line; lakefile.toml has no shared scripts lean_lib, only `lean_exe` roots `scripts.Axioms` and `scripts.ModuleSystem`."
-            }
-          ],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "verdict": "approve",
+          "summary": "Both earlier duplications are fixed: pages.yml now uses the shared `epsiloneridani_source_modules`, and DeclGraph.lean no longer copies Axioms.lean's module-collection helpers. The declaration graph, the ranking and `roadmaps_by_module` have no existing counterpart, and the script reuses `area_of`, `load_prs` and `git_head` from `roadmap_progress.py`.",
+          "findings": [],
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205048Z-726-reuse-da2fc6",
-          "started_at": "2026-12-27T20:50:48Z",
-          "duration_s": 34.7,
+          "run_id": "r-20261227T211137Z-726-reuse-6c6c3c",
+          "started_at": "2026-12-27T21:11:37Z",
+          "duration_s": 20.8,
           "usage": {
             "input_tokens": 16,
-            "cache_creation_input_tokens": 38765,
-            "cache_read_input_tokens": 206068,
-            "output_tokens": 3853,
+            "cache_creation_input_tokens": 28810,
+            "cache_read_input_tokens": 172308,
+            "output_tokens": 2256,
             "output_tokens_details": {
-              "thinking_tokens": 1564
+              "thinking_tokens": 531
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35877,17 +35857,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 38765
+              "ephemeral_5m_input_tokens": 28810
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1328,
-                "cache_read_input_tokens": 40990,
-                "cache_creation_input_tokens": 1085,
+                "output_tokens": 797,
+                "cache_read_input_tokens": 31586,
+                "cache_creation_input_tokens": 534,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1085,
+                  "ephemeral_5m_input_tokens": 534,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35896,7 +35876,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.312163,
+          "cost_usd": 0.223696,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5068413803,
@@ -35904,44 +35884,32 @@
             "path": ".github/workflows/pages.yml",
             "published_run_id": "r-20261227T205048Z-726-reuse-da2fc6"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "documentation": {
           "rubric": "documentation",
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The new scripts' docstrings misdescribe the interfaces they document: the DeclGraph output format leaves out fields the ranking depends on, and decl_leads.py describes its leads as wider than the code produces and omits `--root` from its usage line.",
-          "findings": [
-            {
-              "file": "scripts/DeclGraph.lean",
-              "line": 8,
-              "issue": "The documented `decl` record format `{\"k\":\"decl\", name, mod, kind, auto, type, value}` omits `res` and `proj`, which the script writes and decl_leads.py relies on. It also omits that `type` includes the constructor types of inductives, and that `ext` covers upstream constants referenced by `inst` records too, not just by `decl` records.",
-              "fix": "Add `res` (\"type\"/\"prop\"/\"term\", what the declaration returns) and `proj` (is a structure projection) to the record description. Say that `type` includes constructor types for inductives, and that `ext` is the frontier of both `decl` and `inst` records.",
-              "evidence": "`extract` emits `(\"res\", resultOf ci.type), (\"proj\", (env.getProjectionFnInfo? n).isSome)`, and the `inst` branch inserts `cls` and argument heads into `frontier`. decl_leads.py `Library.__init__` filters on `decls[n][\"res\"] != \"type\" and not decls[n][\"proj\"]`."
-            },
-            {
-              "file": "scripts/decl_leads.py",
-              "line": 4,
-              "issue": "The docstring says leads are pairs that 'appear together in no theorem statement', but `ranked` only returns pairs with at least one shared partner, drops pairs where one definition is built from the other, and never puts types or structure fields in `a`/`b`. The usage line also omits `--root`, which sets where `git log` and `library_commit` are read.",
-              "fix": "State the actual scope: unconnected pairs with a shared partner, excluding types, structure fields, and pairs where one definition is built from the other. Add `[--root REPO]` to the usage line and say what it does.",
-              "evidence": "`ranked`: `if b not in self.partners[a] and b not in above[a] and a not in above[b]`, with candidates only through `self.partners[c]`. `self.units` excludes `res == \"type\"` and `proj`. `main` uses `read_log(args.root)` and `git_head(args.root)`, and pages.yml passes `--root ..` from `docbuild/`."
-            }
-          ],
-          "reviewed_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
-          "reviewed_digest": "v1:110d158d9e86ef4fea030d5df42baee99f74fa80b7daf6626a5a6d29f7433eef",
+          "verdict": "approve",
+          "summary": "The script docstrings now match the code: DeclGraph.lean lists every field it writes, including res, proj and the constructor types in type, and decl_leads.py describes which pairs are left out and documents --root. No remaining documentation inaccuracies or overclaims.",
+          "findings": [],
+          "reviewed_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "reviewed_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261227T205101Z-726-documentation-82e38d",
-          "started_at": "2026-12-27T20:51:01Z",
-          "duration_s": 40.7,
+          "run_id": "r-20261227T211158Z-726-documentation-650579",
+          "started_at": "2026-12-27T21:11:58Z",
+          "duration_s": 20.9,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 24084,
-            "cache_read_input_tokens": 25641,
-            "output_tokens": 4226,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 21293,
+            "cache_read_input_tokens": 49497,
+            "output_tokens": 2331,
             "output_tokens_details": {
-              "thinking_tokens": 2725
+              "thinking_tokens": 1396
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -35950,17 +35918,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 24084
+              "ephemeral_5m_input_tokens": 21293
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1974,
-                "cache_read_input_tokens": 22331,
-                "cache_creation_input_tokens": 5063,
+                "output_tokens": 619,
+                "cache_read_input_tokens": 24058,
+                "cache_creation_input_tokens": 545,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5063,
+                  "ephemeral_5m_input_tokens": 545,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -35969,7 +35937,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.210084,
+          "cost_usd": 0.163008,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5068413915,
@@ -35977,11 +35945,14 @@
             "path": "scripts/DeclGraph.lean",
             "published_run_id": "r-20261227T205101Z-726-documentation-82e38d"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "approved_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8130128332,
-      "published_head_sha": "802d156a03f8bd3c33d2938d494697a7833d73c6",
+      "published_head_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
       "rounds": [
         {
           "round": 1,
@@ -36040,6 +36011,65 @@
             "r-20261227T205104Z-726-proof-quality-263cf4",
             "r-20261227T205048Z-726-reuse-da2fc6",
             "r-20261227T205101Z-726-documentation-82e38d"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-27T21:12:43.148861+00:00",
+          "mode": "commit",
+          "ran": [
+            "reuse",
+            "generality",
+            "documentation",
+            "correctness",
+            "scope",
+            "placement",
+            "api-design",
+            "attribution",
+            "naming",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.334993,
+          "tokens": {
+            "input_tokens": 50,
+            "cached_input_tokens": 0,
+            "output_tokens": 9759,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "06af62a56e810d971aac45f84ccf1560ea5c3057",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "c81dd64bffcbbb3e76deb71f5341d8164a6b1c5f",
+          "merge_base_sha": "c81dd64bffcbbb3e76deb71f5341d8164a6b1c5f",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "75bed05968264440e99bdbd245471f927f7067b2f1fc2029989b3182e16ad9d8",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:b19ec18c325ae3b213acec24f74ee4d09e08e50470b0b854d86623ce974d166f",
+          "carried": [],
+          "run_ids": [
+            "r-20261227T211137Z-726-reuse-6c6c3c",
+            "r-20261227T211158Z-726-generality-db23fa",
+            "r-20261227T211158Z-726-documentation-650579",
+            "r-20261227T211219Z-726-correctness-32c6f4",
+            "r-20261227T211231Z-726-scope-c243fd",
+            "r-20261227T211231Z-726-placement-6dd60f",
+            "r-20261227T211231Z-726-api-design-b98dad",
+            "r-20261227T211231Z-726-attribution-422cc2",
+            "r-20261227T211231Z-726-naming-60215e",
+            "r-20261227T211238Z-726-proof-quality-f22c41"
           ]
         }
       ]
