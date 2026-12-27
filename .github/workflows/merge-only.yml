@@ -117,7 +117,7 @@ jobs:
       # ---- The App must be a ruleset bypass actor and hold EpsilonEridani contents:write for it to land.
       - name: Mint merge token (EpsilonEridani contents + pull-requests write)
         id: merge_token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v2.2.1; v1 ignores permission-* inputs
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v2.2.1; v1 ignores permission-* inputs
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
