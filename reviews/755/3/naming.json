@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics/Radiative.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "The four new names describe their conclusions and follow the naming pattern of the surrounding declarations. No notation is added and the namespace placement is correct, so I'm approving with no findings.\n\n- **Consistency with neighbours:** the names follow the same pattern as the existing declarations at `Radiative.lean:653` and `Radiative.lean:683` (`shiftXY_electronMethod_ne_zero_of_collinear_initialState` and `shiftXY_sigmaMethod_eq_zero_of_collinear_initialState`).\n- **No overstatement:** each name matches what its theorem proves.\n  - `_ne_zero_or_` is a real disjunction.\n  - The `_eq_mul_` names really are equalities with `z * x` on the right.\n  - None of the names carries `iff`.\n- **Namespace:** the declarations sit under `RadiativeEvent`, and the event `e` is the subject of each statement.\n\nEPSILONERIDANI-VERDICT-11018bb374794d612ddbcf1f\n\n{\"verdict\":\"approve\",\"summary\":\"The four new theorem names describe their conclusions, match the pattern of adjacent declarations such as shiftXY_sigmaMethod_eq_zero_of_collinear_initialState, and none overstates its statement. They are placed correctly under RadiativeEvent and no notation is introduced.\",\"findings\":[]}",
+  "cost_usd": 0.142271,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 22988,
+    "cache_read_input_tokens": 27476,
+    "output_tokens": 1091,
+    "output_tokens_details": {
+      "thinking_tokens": 478
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 22988
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 588,
+        "cache_read_input_tokens": 24166,
+        "cache_creation_input_tokens": 2132,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2132,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 12.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261228T153502Z-755-naming-676f8d",
+  "started_at": "2026-12-28T15:35:02Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1422712,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 22988,
+        "cache_read_input_tokens": 27476,
+        "output_tokens": 1091,
+        "output_tokens_details": {
+          "thinking_tokens": 478
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 22988
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 588,
+            "cache_read_input_tokens": 24166,
+            "cache_creation_input_tokens": 2132,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2132,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 12.3
+    }
+  ],
+  "prompt_sha256": "354ba2354c2d76c9d1178cf6bfd791c1f400376c8c04d5b43dae64924fc756c3",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The four new theorem names describe their conclusions, match the pattern of adjacent declarations such as shiftXY_sigmaMethod_eq_zero_of_collinear_initialState, and none overstates its statement. They are placed correctly under RadiativeEvent and no notation is introduced.",
+    "findings": []
+  }
+}

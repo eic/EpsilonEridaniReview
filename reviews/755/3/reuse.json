@@ -1,0 +1,143 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics/Radiative.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics/FirstOrderShift.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics/Radiative.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 8,
+    "trace_truncated": false
+  },
+  "text": "I found no duplication from the reuse angle, so my verdict is approve.\n\n- **New statements:** none of the four new statements matches anything already in EpsilonEridani or the upstream libraries. The closest existing lemmas each say something different: `trueInvariants_x_eq_Q2_div_two_mul_apply_pX_sub_p` (`Radiative.lean:251`), `trueInvariants_x_eq_Q2_div_two_mul_apply_k_sub_kPrime_sub` (`:523`), `electronMethod_x_of_collinear_initialState` (`:610`) and `sigmaMethod_x_eq_trueInvariants_x_of_collinear_initialState` (`:673`). No other declaration uses the `p\u00b7\u2113 = (1 - z) p\u00b7k` hypothesis.\n- **Proofs:** they build on existing lemmas rather than re-deriving them. These include `trueInvariants_y_eq_div_leptonIn`, `leptonIn_initialState`, the `shiftXQ2_eq_zero_iff` / `shiftXY_eq_zero_iff` pair, `sigmaMethod_x_eq_Q2_div` and `sigmaMethod_y_eq_trueInvariants_y_initialState`.\n- **`x_eq_mul_trueInvariants_x_initialState`:** this is a one-line rewrite on top of the first lemma, so it is thin. It is not a duplicate, though: it states the claim about an arbitrary reconstruction (the one the PR applies to Bassler and Bernardi's virtuality), and the main theorem and the updated docstring both use it.\n\nEPSILONERIDANI-VERDICT-bb999bfddba304ea6ed5478f\n\n{\"verdict\": \"approve\", \"summary\": \"The four new statements do not exist in EpsilonEridani or upstream; the nearest lemmas (`trueInvariants_x_eq_Q2_div_two_mul_apply_pX_sub_p`, `sigmaMethod_x_eq_trueInvariants_x_of_collinear_initialState`, `electronMethod_x_of_collinear_initialState`) state different facts. The proofs reuse the existing true-invariant, shift-iff and Sigma-method lemmas rather than re-deriving them.\", \"findings\": []}",
+  "cost_usd": 0.284776,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 38491,
+    "cache_read_input_tokens": 180283,
+    "output_tokens": 2810,
+    "output_tokens_details": {
+      "thinking_tokens": 794
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 38491
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 899,
+        "cache_read_input_tokens": 40219,
+        "cache_creation_input_tokens": 1582,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1582,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 26.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261228T153452Z-755-reuse-1e31a8",
+  "started_at": "2026-12-28T15:34:52Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2847756,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 38491,
+        "cache_read_input_tokens": 180283,
+        "output_tokens": 2810,
+        "output_tokens_details": {
+          "thinking_tokens": 794
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 38491
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 899,
+            "cache_read_input_tokens": 40219,
+            "cache_creation_input_tokens": 1582,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1582,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 26.8
+    }
+  ],
+  "prompt_sha256": "499448bfa96fef6958cb411b5ed1757c16ef54a3e44b8ca07241035f056b66ed",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The four new statements do not exist in EpsilonEridani or upstream; the nearest lemmas (`trueInvariants_x_eq_Q2_div_two_mul_apply_pX_sub_p`, `sigmaMethod_x_eq_trueInvariants_x_of_collinear_initialState`, `electronMethod_x_of_collinear_initialState`) state different facts. The proofs reuse the existing true-invariant, shift-iff and Sigma-method lemmas rather than re-deriving them.",
+    "findings": []
+  }
+}
