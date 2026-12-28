@@ -21,7 +21,7 @@
     "2026-12-25": 3.63901,
     "2026-12-26": 2.951778,
     "2026-12-27": 48.277652,
-    "2026-12-28": 0.555018
+    "2026-12-28": 1.881903
   },
   "prs": {
     "280": {
@@ -40957,6 +40957,633 @@
             "r-20261228T035911Z-740-placement-f5a055",
             "r-20261228T035908Z-740-reuse-bd1230",
             "r-20261228T035912Z-740-documentation-949efa"
+          ]
+        }
+      ]
+    },
+    "754": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new theorems correctly specialise the roadmap's definition x_\u03a3 = Q\u00b2_e/(2 (P\u00b7k) y_\u03a3) to the collider frame; E_e cancels exactly given a massless k' and E_e \u2260 0, and the hypotheses are necessary rather than excess.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150448Z-754-correctness-588bc1",
+          "started_at": "2026-12-28T15:04:48Z",
+          "duration_s": 23.0,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 28588,
+            "cache_read_input_tokens": 44053,
+            "output_tokens": 2501,
+            "output_tokens_details": {
+              "thinking_tokens": 1150
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 28588
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1201,
+                "cache_read_input_tokens": 28762,
+                "cache_creation_input_tokens": 3136,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3136,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.201803,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new collider-frame Sigma-method x_\u03a3 theorems follow Bassler and Bernardi, who are already credited in the file's References section for the Sigma method (LabFormulas.lean:65-67); they reduce existing in-repo lemmas and need no other source credited.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150511Z-754-attribution-fb2e9a",
+          "started_at": "2026-12-28T15:05:11Z",
+          "duration_s": 8.1,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 13488,
+            "cache_read_input_tokens": 14871,
+            "output_tokens": 697,
+            "output_tokens_details": {
+              "thinking_tokens": 285
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 13488
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 541,
+                "cache_read_input_tokens": 11561,
+                "cache_creation_input_tokens": 5237,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5237,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.084378,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds the missing collider-frame form of x_\u03a3, part of the `sigmaMethod_lab_formula` target in RadiativeCorrections README \u00a71.2 (line 514). It is one topic in one file and builds on existing Layer 1 material on main.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150511Z-754-scope-ea0735",
+          "started_at": "2026-12-28T15:05:11Z",
+          "duration_s": 8.2,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12353,
+            "cache_read_input_tokens": 15538,
+            "output_tokens": 740,
+            "output_tokens_details": {
+              "thinking_tokens": 99
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12353
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 441,
+                "cache_read_input_tokens": 12228,
+                "cache_creation_input_tokens": 3435,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3435,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.079689,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds two collider-frame theorems for x_\u03a3 whose names and hypotheses match the existing `sigmaMethod_y_hadronBeam` / `_of_massless` pair, with no new definitions, exposed bodies, compatibility artifacts, or missing automation annotations. The public surface is minimal and consistent.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150511Z-754-api-design-7baadd",
+          "started_at": "2026-12-28T15:05:11Z",
+          "duration_s": 13.2,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 11154,
+            "cache_read_input_tokens": 15554,
+            "output_tokens": 1004,
+            "output_tokens_details": {
+              "thinking_tokens": 197
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11154
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 796,
+                "cache_read_input_tokens": 12244,
+                "cache_creation_input_tokens": 2220,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2220,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.078977,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new theorems sit in LabFormulas.lean directly after the Sigma-method collider-frame lemmas they use (`sigmaMethod_y_hadronBeam`, `sigmaMethod_y_hadronBeam_of_massless`), next to the other reconstruction methods' collider-frame forms. The PR changes no imports.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150519Z-754-placement-9aaf2d",
+          "started_at": "2026-12-28T15:05:19Z",
+          "duration_s": 7.0,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 9516,
+            "cache_read_input_tokens": 15301,
+            "output_tokens": 630,
+            "output_tokens_details": {
+              "thinking_tokens": 133
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9516
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 397,
+                "cache_read_input_tokens": 11991,
+                "cache_creation_input_tokens": 835,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 835,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.063256,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Neither EpsilonEridani nor the upstream trees has a collider-frame form of x_\u03a3: the only Sigma-method x lemmas (`sigmaMethod_x_eq_Q2_div` in AccessMethods.lean, plus results in Radiative.lean, TailSupport.lean and FirstOrderShift.lean) are frame-free or radiative, and the new proofs reuse `sigmaMethod_x_eq_Q2_div`, `electronMethod_Q2_leptonBeam`, `sigmaMethod_y_hadronBeam` and the `energy_lightConeFrame_mul_one_{sub,add}_cos_lightConeAngle` lemmas. The `_of_massless` corollary follows the pattern of the existing `sigmaMethod_y_hadronBeam_of_massless` and does not duplicate it.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150511Z-754-reuse-3d0374",
+          "started_at": "2026-12-28T15:05:11Z",
+          "duration_s": 16.6,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 24048,
+            "cache_read_input_tokens": 109622,
+            "output_tokens": 1632,
+            "output_tokens_details": {
+              "thinking_tokens": 388
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 24048
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 656,
+                "cache_read_input_tokens": 26565,
+                "cache_creation_input_tokens": 793,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 793,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.17486,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both statements sit at the natural level: the light-cone form is the general result and the energy-and-angle form follows from it by rewriting. Each hypothesis (masslessness, nonzero beam energies, symmetric metric, nonnegative light-cone components) is needed, and masslessness matches the roadmap's 'massless kinematics' target.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150511Z-754-generality-26e79b",
+          "started_at": "2026-12-28T15:05:11Z",
+          "duration_s": 20.3,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 19868,
+            "cache_read_input_tokens": 36114,
+            "output_tokens": 1945,
+            "output_tokens_details": {
+              "thinking_tokens": 982
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19868
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 730,
+                "cache_read_input_tokens": 21399,
+                "cache_creation_input_tokens": 1779,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1779,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.145495,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both proofs are short and robust: the first rewrites with existing collider-frame lemmas and closes with `ring`, cancelling `2 * E_e` via `\u2190 mul_div_mul_left` as the file already does elsewhere; the second reuses the first and the existing `(1 \u00b1 cos \u03b8)` lemmas. There is no `change`/`show`, no undocumented defeq and no repeated reasoning.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150526Z-754-proof-quality-711a97",
+          "started_at": "2026-12-28T15:05:26Z",
+          "duration_s": 11.4,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 17694,
+            "cache_read_input_tokens": 14971,
+            "output_tokens": 1112,
+            "output_tokens_details": {
+              "thinking_tokens": 484
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17694
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 945,
+                "cache_read_input_tokens": 11661,
+                "cache_creation_input_tokens": 9343,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9343,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.113728,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new names describe their conclusions and match the file's naming pattern: `leptonBeam_hadronBeam` when both beams are fixed, and `_of_massless` for the energy-and-angle form, as in `sigmaMethod_y_hadronBeam_of_massless` and `electronMethod_leptonBeam_hadronBeam_of_massless`. The PR adds no notation, and the namespace (`BeamConfiguration`, the project's own) is correct.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150519Z-754-naming-58f934",
+          "started_at": "2026-12-28T15:05:19Z",
+          "duration_s": 19.6,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 26927,
+            "cache_read_input_tokens": 46897,
+            "output_tokens": 1776,
+            "output_tokens_details": {
+              "thinking_tokens": 885
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 26927
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 1231,
+                "cache_read_input_tokens": 22178,
+                "cache_creation_input_tokens": 8059,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8059,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.179566,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new docstrings for `sigmaMethod_x_leptonBeam_hadronBeam` and its `_of_massless` form, and the new module-docstring entry, match the theorem statements and the repo's `x_\u03a3 := Q\u00b2_e / (2 p\u00b7k y_\u03a3)` convention. The claim that the lepton beam energy cancels checks out against `apply_hadronBeam_leptonBeam` and `electronMethod_Q2_leptonBeam`.",
+          "findings": [],
+          "reviewed_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "reviewed_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261228T150524Z-754-documentation-cfb9b1",
+          "started_at": "2026-12-28T15:05:24Z",
+          "duration_s": 29.8,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 25107,
+            "cache_read_input_tokens": 64990,
+            "output_tokens": 3328,
+            "output_tokens_details": {
+              "thinking_tokens": 2223
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25107
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1007,
+                "cache_read_input_tokens": 26438,
+                "cache_creation_input_tokens": 1979,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1979,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.205133,
+          "cost_estimated": null,
+          "approved_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "approved_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8154459526,
+      "published_head_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-28T15:05:54.325872+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "placement",
+            "reuse",
+            "generality",
+            "proof-quality",
+            "naming",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.326885,
+          "tokens": {
+            "input_tokens": 72,
+            "cached_input_tokens": 0,
+            "output_tokens": 15365,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "a479ce0686a671e205ff725be29e0efd48217f66",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "6ef11607ca4265c81d5a97296d65be9366ff2278",
+          "merge_base_sha": "1a9822a868ea23ae63f405c326ae019b7fc62292",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "7d367c5ce8e56642c67be39920e2949c0ab53fa56ae7f714424db893d25178e4",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:0c6a19a7c1fcb5df98ee1375cc18f36043692219aed13748153b690cba49d168",
+          "carried": [],
+          "run_ids": [
+            "r-20261228T150448Z-754-correctness-588bc1",
+            "r-20261228T150511Z-754-attribution-fb2e9a",
+            "r-20261228T150511Z-754-scope-ea0735",
+            "r-20261228T150511Z-754-api-design-7baadd",
+            "r-20261228T150519Z-754-placement-9aaf2d",
+            "r-20261228T150511Z-754-reuse-3d0374",
+            "r-20261228T150511Z-754-generality-26e79b",
+            "r-20261228T150526Z-754-proof-quality-711a97",
+            "r-20261228T150519Z-754-naming-58f934",
+            "r-20261228T150524Z-754-documentation-cfb9b1"
           ]
         }
       ]
