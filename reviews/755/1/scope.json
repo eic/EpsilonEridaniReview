@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/RadiativeCorrections/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The PR fits the roadmap and covers one topic. Roadmap \u00a71.3 target `shift_sigma_collinearISR` (README.md:530) says the Sigma method's invariants equal the true ones \"exactly\". On `main` that holds only in `(x, y)` (Radiative.lean:682). This PR proves the `(x, Q\u00b2)` reading cannot hold, which settles the sense in which the target is met. `main` already has a negative result of the same kind for the sibling double-angle target: `shiftXQ2_doubleAngleMethod_ne_zero_of_collinear_initialState` (DoubleAngle.lean:397).\n\nThe theorem was previously only a remark in a docstring, so this is not side material piling up around an unmet target. The four declarations form one chain, and the docstring edits only cite them.\n\nEPSILONERIDANI-VERDICT-93288962043f9d77d5cbf16a\n\n{\"verdict\":\"approve\",\"summary\":\"The PR makes one point under roadmap \u00a71.3 `shift_sigma_collinearISR`: it proves that any reconstruction closed with the nominal `2 p\u00b7k` cannot be exact in `x`, `Q\u00b2` and `y` together, which turns an existing docstring remark into a theorem and fixes the sense (`(x, y)`, already on main) in which the target is met. It is one coherent unit, and main already holds the analogous non-vanishing shift for the double-angle target.\",\"findings\":[]}",
+  "cost_usd": 0.144341,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21870,
+    "cache_read_input_tokens": 35133,
+    "output_tokens": 1397,
+    "output_tokens_details": {
+      "thinking_tokens": 619
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 21870
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 918,
+        "cache_read_input_tokens": 17546,
+        "cache_creation_input_tokens": 7634,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 7634,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 18.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261228T150638Z-755-scope-adede5",
+  "started_at": "2026-12-28T15:06:38Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1443406,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 21870,
+        "cache_read_input_tokens": 35133,
+        "output_tokens": 1397,
+        "output_tokens_details": {
+          "thinking_tokens": 619
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 21870
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 918,
+            "cache_read_input_tokens": 17546,
+            "cache_creation_input_tokens": 7634,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 7634,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 18.1
+    }
+  ],
+  "prompt_sha256": "c4be3c5ffc9231f9925fbecf96481c46ef392ea1f31b1f6d87999a92228f2889",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR makes one point under roadmap \u00a71.3 `shift_sigma_collinearISR`: it proves that any reconstruction closed with the nominal `2 p\u00b7k` cannot be exact in `x`, `Q\u00b2` and `y` together, which turns an existing docstring remark into a theorem and fixes the sense (`(x, y)`, already on main) in which the target is met. It is one coherent unit, and main already holds the analogous non-vanishing shift for the double-angle target.",
+    "findings": []
+  }
+}
