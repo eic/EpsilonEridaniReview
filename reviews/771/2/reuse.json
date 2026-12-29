@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics/LabFormulas.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I found no duplication: the two new lemmas are new material, and their proofs reuse what the library already has.\n\n- **Nothing existing covers them.** The only `mixedMethod` results in the repo are the definition and its covariant lemmas in `AccessMethods.lean`, plus results in `Radiative.lean`, `FirstOrderShift.lean` and `TailSupport.lean`. None of them gives a collider-frame form.\n- **Nothing upstream either.** Searching the upstream trees for \"Jacquet\" only hits TauCeti's representation theory (Jacquet modules), which is unrelated. There are no DIS reconstruction-method results there.\n- **The proofs reuse the existing lemmas.** They are built from `electronMethod_Q2_leptonBeam`, `apply_hadronBeam`, `minus_hadronBeam_eq_zero` and `energy_lightConeFrame_mul_one_add_cos_lightConeAngle`.\n- **Not going through `mixedMethod_x_eq_Q2_div` is justified.** That lemma needs `g p k \u2260 0`, i.e. nonzero beam energies, which the new statements deliberately avoid assuming.\n\nEPSILONERIDANI-VERDICT-fcf13dd85a7472fd9e27c220\n\n{\"verdict\":\"approve\",\"summary\":\"The two new collider-frame lemmas for the mixed-method Bjorken variable have no equivalent in EpsilonEridani or upstream (the only `mixedMethod` results are the covariant ones in `AccessMethods.lean`, `Radiative.lean`, `FirstOrderShift.lean` and `TailSupport.lean`), and their proofs reuse `electronMethod_Q2_leptonBeam`, `apply_hadronBeam`, `minus_hadronBeam_eq_zero` and `energy_lightConeFrame_mul_one_add_cos_lightConeAngle`. Going through `mixedMethod_x` rather than `mixedMethod_x_eq_Q2_div` (which needs `g p k \u2260 0`) is justified, so nothing is re-derived needlessly.\",\"findings\":[]}",
+  "cost_usd": 0.162601,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24507,
+    "cache_read_input_tokens": 69468,
+    "output_tokens": 1307,
+    "output_tokens_details": {
+      "thinking_tokens": 193
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24507
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 744,
+        "cache_read_input_tokens": 26780,
+        "cache_creation_input_tokens": 1037,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1037,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261229T150741Z-771-reuse-123a38",
+  "started_at": "2026-12-29T15:07:41Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1626006,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 24507,
+        "cache_read_input_tokens": 69468,
+        "output_tokens": 1307,
+        "output_tokens_details": {
+          "thinking_tokens": 193
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24507
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 744,
+            "cache_read_input_tokens": 26780,
+            "cache_creation_input_tokens": 1037,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1037,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.8
+    }
+  ],
+  "prompt_sha256": "cd317b2f2ec4a175e2d3935a05c741c4cdae6a64206152fec42b51629638eab1",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The two new collider-frame lemmas for the mixed-method Bjorken variable have no equivalent in EpsilonEridani or upstream (the only `mixedMethod` results are the covariant ones in `AccessMethods.lean`, `Radiative.lean`, `FirstOrderShift.lean` and `TailSupport.lean`), and their proofs reuse `electronMethod_Q2_leptonBeam`, `apply_hadronBeam`, `minus_hadronBeam_eq_zero` and `energy_lightConeFrame_mul_one_add_cos_lightConeAngle`. Going through `mixedMethod_x` rather than `mixedMethod_x_eq_Q2_div` (which needs `g p k \u2260 0`) is justified, so nothing is re-derived needlessly.",
+    "findings": []
+  }
+}
