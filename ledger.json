@@ -22,7 +22,7 @@
     "2026-12-26": 2.951778,
     "2026-12-27": 48.277652,
     "2026-12-28": 5.258773,
-    "2026-12-29": 0.446426
+    "2026-12-29": 1.87605
   },
   "prs": {
     "280": {
@@ -42951,6 +42951,643 @@
             "r-20261229T010716Z-766-naming-393f4f",
             "r-20261229T010717Z-766-proof-quality-9b0a29",
             "r-20261229T010716Z-766-documentation-c513f6"
+          ]
+        }
+      ]
+    },
+    "771": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both mixed-method collider-frame statements are correct: with `p\u00b7v = \u221a2 E_p v\u207b` and a massless `k'`, `Q\u00b2_e/(2p\u00b7(p_X\u2212p))` reduces exactly to `E_e \u221a2k'\u207a/(E_p \u221a2p_X\u207b)`, which matches the standard `E_e E'(1+cos \u03b8)/(E_p \u03a3)`. Leaving out the beam-energy and `\u03a3 \u2260 0` hypotheses is sound because both sides reduce to `0` in those cases, so the statements are no weaker.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141215Z-771-correctness-4dfe2d",
+          "started_at": "2026-12-29T14:12:15Z",
+          "duration_s": 18.1,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 28678,
+            "cache_read_input_tokens": 46122,
+            "output_tokens": 1911,
+            "output_tokens_details": {
+              "thinking_tokens": 721
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 28678
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 813,
+                "cache_read_input_tokens": 30157,
+                "cache_creation_input_tokens": 1831,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1831,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.190866,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The two new collider-frame theorems for the mixed-method `x` follow the names, argument order and implicitness of the existing `sigmaMethod_x_leptonBeam_hadronBeam` pair, and add no definitions, exposed bodies or compatibility surface. Nothing is missing or over-exposed from the public-API angle.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141233Z-771-api-design-43825a",
+          "started_at": "2026-12-29T14:12:33Z",
+          "duration_s": 10.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 19316,
+            "cache_read_input_tokens": 16231,
+            "output_tokens": 723,
+            "output_tokens_details": {
+              "thinking_tokens": 139
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19316
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 412,
+                "cache_read_input_tokens": 12921,
+                "cache_creation_input_tokens": 9705,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9705,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.114302,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new collider-frame mixed-method lemmas credit Bentvelsen\u2013Engelen\u2013Kooijman for the mixed method in the module references, matching the existing credit in AccessMethods; the proofs are routine rewrites with in-repo lemmas and follow no outside formalization. The roadmap is credited only in the PR description, as required.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141233Z-771-attribution-4ef9b0",
+          "started_at": "2026-12-29T14:12:33Z",
+          "duration_s": 10.4,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 15287,
+            "cache_read_input_tokens": 15550,
+            "output_tokens": 971,
+            "output_tokens_details": {
+              "thinking_tokens": 199
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15287
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 529,
+                "cache_read_input_tokens": 12240,
+                "cache_creation_input_tokens": 6357,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 6357,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.098989,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The two new collider-frame lemmas for the mixed-method Bjorken variable have no existing equivalent in EpsilonEridani or upstream, and their proofs build on the existing `electronMethod_Q2_leptonBeam`, `apply_hadronBeam`, `minus_hadronBeam_eq_zero` and `energy_lightConeFrame_mul_one_add_cos_lightConeAngle`. Working from `mixedMethod_x` rather than `mixedMethod_x_eq_Q2_div` correctly avoids assuming nonzero beam energies.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141233Z-771-reuse-15b067",
+          "started_at": "2026-12-29T14:12:33Z",
+          "duration_s": 17.1,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 27505,
+            "cache_read_input_tokens": 36353,
+            "output_tokens": 1200,
+            "output_tokens_details": {
+              "thinking_tokens": 287
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 27505
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 869,
+                "cache_read_input_tokens": 20095,
+                "cache_creation_input_tokens": 10720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10720,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.168828,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The two mixed-method collider-frame theorems sit in `LabFormulas.lean` next to the electron, hadronic and Sigma collider-frame forms, the first module that imports both `AccessMethods` and `BeamConfiguration`. No imports change and no duplicate placement exists.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141243Z-771-placement-db618b",
+          "started_at": "2026-12-29T14:12:43Z",
+          "duration_s": 10.2,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 14710,
+            "cache_read_input_tokens": 33130,
+            "output_tokens": 840,
+            "output_tokens_details": {
+              "thinking_tokens": 129
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 14710
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 438,
+                "cache_read_input_tokens": 17148,
+                "cache_creation_input_tokens": 872,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 872,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.097,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both mixed-method x theorems are at the natural level: every hypothesis is used, nonzero-energy assumptions are rightly omitted, and the angle form is derived from the light-cone form rather than reproved. The massless-lepton assumption matches the sibling Sigma-method pair, and the general Q\u00b2 form is already available via electronMethod_Q2_leptonBeam.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141233Z-771-generality-f096f2",
+          "started_at": "2026-12-29T14:12:33Z",
+          "duration_s": 23.0,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 18976,
+            "cache_read_input_tokens": 57246,
+            "output_tokens": 1666,
+            "output_tokens_details": {
+              "thinking_tokens": 449
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 18976
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 622,
+                "cache_read_input_tokens": 21168,
+                "cache_creation_input_tokens": 1118,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1118,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.139681,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The two new names match the existing Sigma-method pair exactly (`sigmaMethod_x_leptonBeam_hadronBeam` and `_of_massless`) and are in the existing `BeamConfiguration` namespace. The PR adds no notation.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141244Z-771-naming-341e26",
+          "started_at": "2026-12-29T14:12:44Z",
+          "duration_s": 13.7,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 28112,
+            "cache_read_input_tokens": 48356,
+            "output_tokens": 1033,
+            "output_tokens_details": {
+              "thinking_tokens": 272
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 28112
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 663,
+                "cache_read_input_tokens": 22959,
+                "cache_creation_input_tokens": 8463,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8463,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.170923,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "block",
+          "summary": "Adds a mixed-method collider-frame x formula, but \u00a71.2 lists collider-frame targets only for the hadronic, electron and Sigma methods, which are already on main, and no target or downstream proof needs this result. It is off-roadmap but plausibly worthwhile, so a human must add it to the roadmap first.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/LabFormulas.lean",
+              "line": 277,
+              "issue": "`mixedMethod_x_leptonBeam_hadronBeam` and `mixedMethod_x_leptonBeam_hadronBeam_of_massless` (line 290) are new results with no roadmap target. \u00a71.2 names only `hadronicMethod_lab_formula`, `electronMethod_lab_formula` and `sigmaMethod_lab_formula`, and the target id `README.md#1.2/mixedMethod/lab-formula-x` does not appear in the roadmap.",
+              "fix": "A human must add a mixed-method collider-frame target to RadiativeCorrections \u00a71.2 before this merges. Otherwise, drop the PR.",
+              "evidence": "roadmap README.md:510-515 lists collider-frame formulas for the hadronic, electron and Sigma methods only; README.md:498 defines `mixedMethod` but gives it no collider-frame target. All three listed formulas are already on main (LabFormulas.lean:115-258). The new theorems have no uses outside the file, and the PR description admits the statement 'is not one of the listed targets of \u00a71.2'."
+            }
+          ],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141233Z-771-scope-f8bb7e",
+          "started_at": "2026-12-29T14:12:33Z",
+          "duration_s": 24.7,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 16740,
+            "cache_read_input_tokens": 49187,
+            "output_tokens": 2623,
+            "output_tokens_details": {
+              "thinking_tokens": 1150
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 16740
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 941,
+                "cache_read_input_tokens": 18201,
+                "cache_creation_input_tokens": 1849,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1849,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.146029,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5086806060,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABLzKALA",
+            "path": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/LabFormulas.lean",
+            "published_run_id": "r-20261229T141233Z-771-scope-f8bb7e"
+          },
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new proofs are short and readable: a brief `rw` chain finished by `ring`, then a two-step `rw` that reuses the first theorem and an existing angle lemma, in the same style as the neighbouring Sigma-method proofs. No `change`/`show`, defeq reliance, redundant hypotheses or hidden reusable facts.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141254Z-771-proof-quality-0e629e",
+          "started_at": "2026-12-29T14:12:54Z",
+          "duration_s": 10.6,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 17447,
+            "cache_read_input_tokens": 15653,
+            "output_tokens": 641,
+            "output_tokens_details": {
+              "thinking_tokens": 110
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17447
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 468,
+                "cache_read_input_tokens": 12343,
+                "cache_creation_input_tokens": 8414,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8414,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.10321,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The two new mixed-method theorems have accurate docstrings that describe exactly what they state, and the module docstring's new entry and its cross-references (`mixedMethod_Q2`, `mixedMethod_y`, the earlier collider-frame forms) are correct.",
+          "findings": [],
+          "reviewed_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "reviewed_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261229T141250Z-771-documentation-cce252",
+          "started_at": "2026-12-29T14:12:50Z",
+          "duration_s": 22.5,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 27840,
+            "cache_read_input_tokens": 75080,
+            "output_tokens": 2277,
+            "output_tokens_details": {
+              "thinking_tokens": 1058
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 27840
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 764,
+                "cache_read_input_tokens": 30312,
+                "cache_creation_input_tokens": 838,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 838,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.199796,
+          "cost_estimated": null,
+          "approved_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "approved_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8188254173,
+      "published_head_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-29T14:13:13.406523+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "api-design",
+            "attribution",
+            "reuse",
+            "placement",
+            "generality",
+            "naming",
+            "scope",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "blocking_block",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.429624,
+          "tokens": {
+            "input_tokens": 72,
+            "cached_input_tokens": 0,
+            "output_tokens": 13885,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": "scope",
+          "head_sha": "7877c7175806b9d90ec59e77fe40c648a6127ce7",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "77453a27094999af741aeffc1f61b65e3130ea9e",
+          "merge_base_sha": "4be80a88564e00650fbabd69cbcff9e551293a7c",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "38e2b92622bf4d7ff33b239a1d5b16c37bdc154a7ea4b4d948b035e35ef7b403",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:f0b61fe6764f296c016d325b3eceeedf1e886e12d3aaeb2cb419fd349e239dd1",
+          "carried": [],
+          "run_ids": [
+            "r-20261229T141215Z-771-correctness-4dfe2d",
+            "r-20261229T141233Z-771-api-design-43825a",
+            "r-20261229T141233Z-771-attribution-4ef9b0",
+            "r-20261229T141233Z-771-reuse-15b067",
+            "r-20261229T141243Z-771-placement-db618b",
+            "r-20261229T141233Z-771-generality-f096f2",
+            "r-20261229T141244Z-771-naming-341e26",
+            "r-20261229T141233Z-771-scope-f8bb7e",
+            "r-20261229T141254Z-771-proof-quality-0e629e",
+            "r-20261229T141250Z-771-documentation-cce252"
           ]
         }
       ]

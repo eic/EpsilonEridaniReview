@@ -1,0 +1,131 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/RadiativeCorrections/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics/LabFormulas.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "I'm blocking this PR because the new theorem isn't a roadmap target. Roadmap \u00a71.2 asks for collider-frame formulas for only three methods: hadronic, electron and Sigma (`roadmap/EpsilonEridaniRoadmaps/RadiativeCorrections/README.md:510-515`). Those three are already on `main` (`LabFormulas.lean:115-258`). The mixed method is defined at `README.md:498`, but no collider-frame formula for it is asked for, and the PR description says so itself. Nothing in this PR or on `main` uses the two new theorems, and they don't feed any later \u00a71.2 target: the \"all methods agree at Born level\" results are proved without the collider frame. The PR is a single topic and the result is plausibly worthwhile, so a human only needs to add it to the roadmap before it can merge.\n\nEPSILONERIDANI-VERDICT-17fac7f3aee8ef72ce1d943d\n\n{\"verdict\":\"block\",\"summary\":\"Adds a mixed-method collider-frame x formula, but \u00a71.2 lists collider-frame targets only for the hadronic, electron and Sigma methods, which are already on main, and no target or downstream proof needs this result. It is off-roadmap but plausibly worthwhile, so a human must add it to the roadmap first.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Scattering/DIS/Kinematics/LabFormulas.lean\",\"line\":277,\"issue\":\"`mixedMethod_x_leptonBeam_hadronBeam` and `mixedMethod_x_leptonBeam_hadronBeam_of_massless` (line 290) are new results with no roadmap target. \u00a71.2 names only `hadronicMethod_lab_formula`, `electronMethod_lab_formula` and `sigmaMethod_lab_formula`, and the target id `README.md#1.2/mixedMethod/lab-formula-x` does not appear in the roadmap.\",\"fix\":\"A human must add a mixed-method collider-frame target to RadiativeCorrections \u00a71.2 before this merges. Otherwise, drop the PR.\",\"evidence\":\"roadmap README.md:510-515 lists collider-frame formulas for the hadronic, electron and Sigma methods only; README.md:498 defines `mixedMethod` but gives it no collider-frame target. All three listed formulas are already on main (LabFormulas.lean:115-258). The new theorems have no uses outside the file, and the PR description admits the statement 'is not one of the listed targets of \u00a71.2'.\"}]}",
+  "cost_usd": 0.146029,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16740,
+    "cache_read_input_tokens": 49187,
+    "output_tokens": 2623,
+    "output_tokens_details": {
+      "thinking_tokens": 1150
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 16740
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 941,
+        "cache_read_input_tokens": 18201,
+        "cache_creation_input_tokens": 1849,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1849,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 24.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261229T141233Z-771-scope-f8bb7e",
+  "started_at": "2026-12-29T14:12:33Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.14602939999999998,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 16740,
+        "cache_read_input_tokens": 49187,
+        "output_tokens": 2623,
+        "output_tokens_details": {
+          "thinking_tokens": 1150
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 16740
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 941,
+            "cache_read_input_tokens": 18201,
+            "cache_creation_input_tokens": 1849,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1849,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 24.7
+    }
+  ],
+  "prompt_sha256": "3e776a11fc83d557360f30ecfb04a829500d1786cb9008adfb424573e07b910d",
+  "verdict_obj": {
+    "verdict": "block",
+    "summary": "Adds a mixed-method collider-frame x formula, but \u00a71.2 lists collider-frame targets only for the hadronic, electron and Sigma methods, which are already on main, and no target or downstream proof needs this result. It is off-roadmap but plausibly worthwhile, so a human must add it to the roadmap first.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/LabFormulas.lean",
+        "line": 277,
+        "issue": "`mixedMethod_x_leptonBeam_hadronBeam` and `mixedMethod_x_leptonBeam_hadronBeam_of_massless` (line 290) are new results with no roadmap target. \u00a71.2 names only `hadronicMethod_lab_formula`, `electronMethod_lab_formula` and `sigmaMethod_lab_formula`, and the target id `README.md#1.2/mixedMethod/lab-formula-x` does not appear in the roadmap.",
+        "fix": "A human must add a mixed-method collider-frame target to RadiativeCorrections \u00a71.2 before this merges. Otherwise, drop the PR.",
+        "evidence": "roadmap README.md:510-515 lists collider-frame formulas for the hadronic, electron and Sigma methods only; README.md:498 defines `mixedMethod` but gives it no collider-frame target. All three listed formulas are already on main (LabFormulas.lean:115-258). The new theorems have no uses outside the file, and the PR description admits the statement 'is not one of the listed targets of \u00a71.2'."
+      }
+    ]
+  }
+}
