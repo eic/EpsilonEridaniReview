@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The new module credits the sources it draws on, and I found no copied formal work, so this is an approve.\n\n- **Informal sources:** `WeightedDeviation.lean` cites Frankfurt\u2013Strikman, Phys. Rept. 160 (1988), and Geesaman\u2013Saito\u2013Thomas, Ann. Rev. Nucl. Part. Sci. 45 (1995). That matches the sibling convolution-model files (`PointMassLimit.lean`, `FermiRise.lean`) and the references the roadmap gives for this section.\n- **Roadmap credit:** the roadmap is credited only in the PR description, through the `Roadmap: NuclearPartonDistributions` line, as required.\n- **Formal sources:** the proofs build only on declarations already in this repository. Nothing is vendored or adapted from Physlib, TauCeti or Mathlib that would need its own credit.\n\nEPSILONERIDANI-VERDICT-0361ba2f9e6778f7de4f714b\n\n{\"verdict\": \"approve\", \"summary\": \"The new module cites Frankfurt\u2013Strikman (1988) and Geesaman\u2013Saito\u2013Thomas (1995), matching its sibling convolution-model files and the roadmap's references for this section; the proofs build only on in-repository declarations. The roadmap is credited only in the PR description, as required.\", \"findings\": []}",
+  "cost_usd": 0.140288,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 23003,
+    "cache_read_input_tokens": 26783,
+    "output_tokens": 995,
+    "output_tokens_details": {
+      "thinking_tokens": 234
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 23003
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 598,
+        "cache_read_input_tokens": 23473,
+        "cache_creation_input_tokens": 2840,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2840,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 11.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261229T145919Z-769-attribution-2ac5d2",
+  "started_at": "2026-12-29T14:59:19Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.14028759999999998,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 23003,
+        "cache_read_input_tokens": 26783,
+        "output_tokens": 995,
+        "output_tokens_details": {
+          "thinking_tokens": 234
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 23003
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 598,
+            "cache_read_input_tokens": 23473,
+            "cache_creation_input_tokens": 2840,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2840,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 11.4
+    }
+  ],
+  "prompt_sha256": "81f2989e46bcf11413abbbd8dd5bdb66dfbd21373d73813fed686854ba6ed319",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new module cites Frankfurt\u2013Strikman (1988) and Geesaman\u2013Saito\u2013Thomas (1995), matching its sibling convolution-model files and the roadmap's references for this section; the proofs build only on in-repository declarations. The roadmap is credited only in the PR description, as required.",
+    "findings": []
+  }
+}

@@ -22,7 +22,7 @@
     "2026-12-26": 2.951778,
     "2026-12-27": 48.277652,
     "2026-12-28": 5.258773,
-    "2026-12-29": 6.296759
+    "2026-12-29": 8.228796
   },
   "prs": {
     "280": {
@@ -43600,21 +43600,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new theorems match the roadmap's 'what the representation cannot do' momentum clause: an exact identity under an almost-everywhere zero-set condition, and the \u2264 / \u2264 0 bounds for non-negative f^N without it. The Ratio.lean change from a pointwise to an almost-everywhere hypothesis is a strict generalisation.",
+          "summary": "The new results correctly state the momentum-weighted average clause of the roadmap's \u00a73.3 'what the representation cannot do' theorem: an exact identity when f^A vanishes almost everywhere where f^N does, plus \u2264 and \u2264 0 bounds for non-negative f^N that need no zero-set condition; the definitions behind each step (NucleonsCarryAllMomentum, modificationRatio, the moment factorisation) were checked. The Ratio.lean change from a pointwise to an almost-everywhere hypothesis is a strict generalisation.",
           "findings": [],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142122Z-769-correctness-7fde8b",
-          "started_at": "2026-12-29T14:21:22Z",
-          "duration_s": 20.3,
+          "run_id": "r-20261229T145901Z-769-correctness-1e081b",
+          "started_at": "2026-12-29T14:59:01Z",
+          "duration_s": 18.1,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 36225,
-            "cache_read_input_tokens": 56509,
-            "output_tokens": 2037,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 25674,
+            "cache_read_input_tokens": 27224,
+            "output_tokens": 2035,
             "output_tokens_details": {
-              "thinking_tokens": 939
+              "thinking_tokens": 799
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -43623,17 +43623,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 36225
+              "ephemeral_5m_input_tokens": 25674
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 753,
-                "cache_read_input_tokens": 30862,
-                "cache_creation_input_tokens": 8673,
+                "input_tokens": 2,
+                "output_tokens": 1008,
+                "cache_read_input_tokens": 23914,
+                "cache_creation_input_tokens": 5070,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 8673,
+                  "ephemeral_5m_input_tokens": 5070,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -43642,10 +43642,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.233199,
+          "cost_usd": 0.174531,
           "cost_estimated": null,
-          "approved_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "approved_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -43656,21 +43656,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new module cites Frankfurt\u2013Strikman and Geesaman\u2013Saito\u2013Thomas, which matches its sibling files and the roadmap's references, and the proofs rely only on declarations already in the repository. The roadmap is credited only in the PR description, as required.",
+          "summary": "The new module cites Frankfurt\u2013Strikman (1988) and Geesaman\u2013Saito\u2013Thomas (1995), matching its sibling convolution-model files and the roadmap's references for this section; the proofs build only on in-repository declarations. The roadmap is credited only in the PR description, as required.",
           "findings": [],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142142Z-769-attribution-30e759",
-          "started_at": "2026-12-29T14:21:42Z",
+          "run_id": "r-20261229T145919Z-769-attribution-2ac5d2",
+          "started_at": "2026-12-29T14:59:19Z",
           "duration_s": 11.4,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 27404,
-            "cache_read_input_tokens": 52420,
-            "output_tokens": 1211,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 23003,
+            "cache_read_input_tokens": 26783,
+            "output_tokens": 995,
             "output_tokens_details": {
-              "thinking_tokens": 290
+              "thinking_tokens": 234
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -43679,17 +43679,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 27404
+              "ephemeral_5m_input_tokens": 23003
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 705,
-                "cache_read_input_tokens": 27188,
-                "cache_creation_input_tokens": 3526,
+                "input_tokens": 2,
+                "output_tokens": 598,
+                "cache_read_input_tokens": 23473,
+                "cache_creation_input_tokens": 2840,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3526,
+                  "ephemeral_5m_input_tokens": 2840,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -43698,10 +43698,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.171756,
+          "cost_usd": 0.140288,
           "cost_estimated": null,
-          "approved_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "approved_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -43712,21 +43712,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR proves the missing momentum-weighted clause of the NuclearPartonDistributions \u00a73.3 theorem 'what the representation cannot do'; its prerequisite stage (ConvolutionRepresentation, point-mass clause) is already on main. The Convolution.lean lemmas and the Ratio.lean change from a pointwise to an almost-everywhere hypothesis are prerequisites the new theorems use, so the PR is one topic.",
+          "summary": "The PR proves the missing momentum-weighted clause of the NuclearPartonDistributions \u00a73.3 theorem 'what the representation cannot do'; the stage it builds on (ConvolutionRepresentation, NucleonsCarryAllMomentum, point-mass clause) is already on main. The Convolution/Strip lemmas and the switch in Ratio.lean from an every-point to an almost-everywhere hypothesis are prerequisites the new theorems use directly, so the PR is one topic.",
           "findings": [],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142142Z-769-scope-51b350",
-          "started_at": "2026-12-29T14:21:42Z",
-          "duration_s": 12.0,
+          "run_id": "r-20261229T145919Z-769-scope-6dd493",
+          "started_at": "2026-12-29T14:59:19Z",
+          "duration_s": 12.3,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 25163,
-            "cache_read_input_tokens": 25898,
-            "output_tokens": 1117,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 32308,
+            "cache_read_input_tokens": 55853,
+            "output_tokens": 1301,
             "output_tokens_details": {
-              "thinking_tokens": 197
+              "thinking_tokens": 174
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -43735,17 +43735,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 25163
+              "ephemeral_5m_input_tokens": 32308
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 806,
-                "cache_read_input_tokens": 22588,
-                "cache_creation_input_tokens": 5885,
+                "output_tokens": 784,
+                "cache_read_input_tokens": 28345,
+                "cache_creation_input_tokens": 7273,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5885,
+                  "ephemeral_5m_input_tokens": 7273,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -43754,10 +43754,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.153351,
+          "cost_usd": 0.198755,
           "cost_estimated": null,
-          "approved_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "approved_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -43767,30 +43767,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The surface is mostly fine, but a general Mellin-convergence fact is hidden as a private helper in WeightedDeviation.lean while the same step is written out inline in Convolution.lean. Move it to Strip.lean as public API.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/WeightedDeviation.lean",
-              "line": 92,
-              "issue": "`private lemma intervalIntegrable_pow_mul_of_mellinDisConvergent` is general infrastructure: MellinDisConvergent g (n+1) \u2192 IntervalIntegrable (x^n * g x) 0 1, which does not depend on this file's subject. The same proof is repeated inline at Convolution.lean:213-215.",
-              "fix": "Add a public lemma for general `f : \u211d \u2192 \u211d` in QFT/Factorization/Convolution/Strip.lean, e.g. `mellinDisConvergent_natCast_add_one_iff_intervalIntegrable : MellinDisConvergent f ((n:\u2102)+1) \u2194 IntervalIntegrable (fun x => x ^ n * f x) volume 0 1`, next to the existing n = 0 case. Use it in both places and delete the private helper.",
-              "evidence": "Strip.lean:149 has `mellinDisConvergent_one_iff_intervalIntegrable` (the n = 0 case) and Strip.lean:156 has `mellinDisConvergent_natCast_add_one_iff` (IntegrableOn Ioc form). WeightedDeviation.lean:95-96 and Convolution.lean:213-214 both write `(intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).2 (mellinDisConvergent_natCast_add_one_iff.1 _)`."
-            }
-          ],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "verdict": "approve",
+          "summary": "The general Mellin-convergence step that was hidden as a private helper in the last round is now public in Strip.lean, and both Convolution.lean and WeightedDeviation.lean use it. The only private helper left is specific to the convolution representation and used only in its own file, and the new public results are roadmap targets or reusable prerequisites with no compatibility layer.",
+          "findings": [],
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142142Z-769-api-design-b1b42f",
-          "started_at": "2026-12-29T14:21:42Z",
-          "duration_s": 26.0,
+          "run_id": "r-20261229T145836Z-769-api-design-af4cfb",
+          "started_at": "2026-12-29T14:58:36Z",
+          "duration_s": 10.8,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 31449,
-            "cache_read_input_tokens": 85466,
-            "output_tokens": 3002,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 24291,
+            "cache_read_input_tokens": 27805,
+            "output_tokens": 883,
             "output_tokens_details": {
-              "thinking_tokens": 1176
+              "thinking_tokens": 415
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -43799,17 +43791,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 31449
+              "ephemeral_5m_input_tokens": 24291
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1634,
-                "cache_read_input_tokens": 33452,
-                "cache_creation_input_tokens": 1307,
+                "output_tokens": 446,
+                "cache_read_input_tokens": 24495,
+                "cache_creation_input_tokens": 3106,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1307,
+                  "ephemeral_5m_input_tokens": 3106,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -43818,7 +43810,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.234418,
+          "cost_usd": 0.144692,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5086907776,
@@ -43826,37 +43818,32 @@
             "path": "EpsilonEridani/Particles/Parton/PDF/Nuclear/WeightedDeviation.lean",
             "published_run_id": "r-20261229T142142Z-769-api-design-b1b42f"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "generality": {
           "rubric": "generality",
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The statements are at the right level: the `n = 1` results are derived from the general `x\u207f` theorems, and the zero-set hypothesis of `NuclearPdf.integral_mul_modificationRatio_sub_one` is correctly weakened to almost everywhere. One special-case duplication remains: the PR adds a general integrability lemma but keeps a separate proof of its `n = 0` case.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/Convolution.lean",
-              "line": 199,
-              "issue": "The new `intervalIntegrable_pow_mul_convolve_perNucleon` (line 208) covers `n = 0`, but the `n = 0` case `intervalIntegrable_convolve_perNucleon` keeps its own proof through `intervalIntegrable_perNucleus_iff`. The file's moment lemmas avoid this: `integral_convolve_perNucleon` is derived from `integral_pow_mul_convolve_perNucleon`.",
-              "fix": "Re-prove it from the general lemma: `simpa using \u03c6.intervalIntegrable_pow_mul_convolve_perNucleon fN i Q2 0 (by simpa using hf)`. This matches line 293. Its use in `Helicity.lean:244,246` stays as it is.",
-              "evidence": "Convolution.lean:293 `simpa using \u03c6.integral_pow_mul_convolve_perNucleon fN i Q2 0 (by simpa using hf)`; Convolution.lean:202-204 proves the `n = 0` integrability separately with `intervalIntegrable_perNucleus_iff ... intervalIntegrable_convolve_perNucleus`."
-            }
-          ],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "verdict": "approve",
+          "summary": "The prior special-case duplication is fixed: `intervalIntegrable_convolve_perNucleon` is now the `n = 0` case of `intervalIntegrable_pow_mul_convolve_perNucleon`, the `n = 1` results are derived from the general `x\u207f` theorems, and the weakened almost-everywhere zero-set hypothesis is at the natural level.",
+          "findings": [],
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142142Z-769-generality-64fa66",
-          "started_at": "2026-12-29T14:21:42Z",
-          "duration_s": 26.8,
+          "run_id": "r-20261229T145846Z-769-generality-337844",
+          "started_at": "2026-12-29T14:58:46Z",
+          "duration_s": 13.7,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 32414,
-            "cache_read_input_tokens": 87193,
-            "output_tokens": 2566,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 27514,
+            "cache_read_input_tokens": 56521,
+            "output_tokens": 1496,
             "output_tokens_details": {
-              "thinking_tokens": 1059
+              "thinking_tokens": 564
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -43865,17 +43852,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 32414
+              "ephemeral_5m_input_tokens": 27514
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1045,
-                "cache_read_input_tokens": 34316,
-                "cache_creation_input_tokens": 1408,
+                "output_tokens": 799,
+                "cache_read_input_tokens": 29525,
+                "cache_creation_input_tokens": 1299,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1408,
+                  "ephemeral_5m_input_tokens": 1299,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -43884,7 +43871,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.230869,
+          "cost_usd": 0.178826,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5086907951,
@@ -43892,7 +43879,10 @@
             "path": "EpsilonEridani/Particles/Parton/PDF/Nuclear/Convolution.lean",
             "published_run_id": "r-20261229T142142Z-769-generality-64fa66"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "placement": {
           "rubric": "placement",
@@ -43900,21 +43890,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new WeightedDeviation.lean sits in the existing Nuclear/ directory next to the related PointMassLimit.lean, and the prerequisite lemmas added to Convolution.lean sit beside the lemmas they extend; no import is unused or overly broad.",
+          "summary": "WeightedDeviation.lean belongs in the existing Nuclear/ directory with the other convolution-model consequences, and each supporting lemma sits beside the declarations it generalizes in Convolution.lean and Strip.lean. No import is unused or unnecessarily broad.",
           "findings": [],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142154Z-769-placement-94fe54",
-          "started_at": "2026-12-29T14:21:54Z",
-          "duration_s": 23.8,
+          "run_id": "r-20261229T145919Z-769-placement-354912",
+          "started_at": "2026-12-29T14:59:19Z",
+          "duration_s": 16.0,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 31812,
-            "cache_read_input_tokens": 120487,
-            "output_tokens": 2144,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 29717,
+            "cache_read_input_tokens": 88738,
+            "output_tokens": 1722,
             "output_tokens_details": {
-              "thinking_tokens": 820
+              "thinking_tokens": 562
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -43923,17 +43913,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 31812
+              "ephemeral_5m_input_tokens": 29717
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 638,
-                "cache_read_input_tokens": 34435,
-                "cache_creation_input_tokens": 687,
+                "output_tokens": 524,
+                "cache_read_input_tokens": 31205,
+                "cache_creation_input_tokens": 1822,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 687,
+                  "ephemeral_5m_input_tokens": 1822,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -43942,10 +43932,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.226085,
+          "cost_usd": 0.200805,
           "cost_estimated": null,
-          "approved_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "approved_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -43956,21 +43946,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "New names describe their conclusions and follow the adjacent `ConvolutionRepresentation.*`, `*_zero_one` and `integral_mul_modificationRatio_sub_one{,_le,_nonpos}` patterns in `MomentumSumRule` and `ValenceCrossing`; no name claims more than its statement proves, and the PR adds no notation.",
+          "summary": "New names describe their conclusions and follow the existing `ConvolutionRepresentation.*`, `*_zero_one`, `mellinDisConvergent_*_iff_intervalIntegrable` and `integral_mul_modificationRatio_sub_one{,_le,_nonpos}` patterns; the `_le`/`_nonpos` suffixes match their statements and the PR adds no notation.",
           "findings": [],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142154Z-769-naming-d6d97e",
-          "started_at": "2026-12-29T14:21:54Z",
-          "duration_s": 23.7,
+          "run_id": "r-20261229T145919Z-769-naming-dc44b7",
+          "started_at": "2026-12-29T14:59:19Z",
+          "duration_s": 14.2,
           "usage": {
             "input_tokens": 6,
-            "cache_creation_input_tokens": 35228,
-            "cache_read_input_tokens": 70048,
-            "output_tokens": 2079,
+            "cache_creation_input_tokens": 32565,
+            "cache_read_input_tokens": 71145,
+            "output_tokens": 1605,
             "output_tokens_details": {
-              "thinking_tokens": 1126
+              "thinking_tokens": 551
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -43979,17 +43969,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 35228
+              "ephemeral_5m_input_tokens": 32565
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 825,
-                "cache_read_input_tokens": 34971,
-                "cache_creation_input_tokens": 3567,
+                "output_tokens": 699,
+                "cache_read_input_tokens": 34484,
+                "cache_creation_input_tokens": 1391,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3567,
+                  "ephemeral_5m_input_tokens": 1391,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -43998,10 +43988,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.231754,
+          "cost_usd": 0.209178,
           "cost_estimated": null,
-          "approved_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "approved_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -44012,21 +44002,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The per-flavour weighted-deviation theorems under `ConvolutionRepresentation` are new: the nearest existing results (`MomentumSumRule.sum_integral_mul_modificationRatio_sub_one*`) sum over flavours and assume sum rules instead. The proofs reuse `NuclearPdf.integral_mul_modificationRatio_sub_one(_le)`, `ConvolutionRepresentation.integral_pow_mul_perNucleon`, `convolve_perNucleon_nonneg` and `mellinDisConvergent_natCast_add_one_iff`, and no existing declaration directly replaces any new one.",
+          "summary": "The per-flavour weighted-deviation theorems under `ConvolutionRepresentation` are new; the nearest existing results (`MomentumSumRule.sum_integral_mul_modificationRatio_sub_one*`) sum over flavours and assume sum rules instead. The new prerequisites (`ConvolutionRepresentation.perNucleon_nonneg`, `intervalIntegrable_pow_mul_convolve_perNucleon`, `mellinDisConvergent_natCast_add_one_iff_intervalIntegrable`) reuse `convolve_perNucleon_nonneg`, `mellinDisConvergent_natCast_add_one_iff` and `integral_pow_mul_perNucleon`, no located declaration replaces them, and the old `intervalIntegrable_convolve_perNucleon` proof now reuses the general lemma.",
           "findings": [],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142142Z-769-reuse-6a2e7b",
-          "started_at": "2026-12-29T14:21:42Z",
-          "duration_s": 35.8,
+          "run_id": "r-20261229T145919Z-769-reuse-0b1c8c",
+          "started_at": "2026-12-29T14:59:19Z",
+          "duration_s": 27.8,
           "usage": {
-            "input_tokens": 20,
-            "cache_creation_input_tokens": 55008,
-            "cache_read_input_tokens": 360226,
-            "output_tokens": 3577,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 57763,
+            "cache_read_input_tokens": 176755,
+            "output_tokens": 2710,
             "output_tokens_details": {
-              "thinking_tokens": 1062
+              "thinking_tokens": 1080
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -44035,17 +44025,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 55008
+              "ephemeral_5m_input_tokens": 57763
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1286,
-                "cache_read_input_tokens": 56662,
-                "cache_creation_input_tokens": 1656,
+                "output_tokens": 866,
+                "cache_read_input_tokens": 57962,
+                "cache_creation_input_tokens": 3111,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1656,
+                  "ephemeral_5m_input_tokens": 3111,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -44054,10 +44044,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.418705,
+          "cost_usd": 0.378414,
           "cost_estimated": null,
-          "approved_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "approved_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -44067,30 +44057,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "Proofs are short and readable with no undocumented defeq, but a general Mellin-integrability fact is hidden as a private lemma and duplicated inline elsewhere in the same PR.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/WeightedDeviation.lean",
-              "line": 91,
-              "issue": "Private `intervalIntegrable_pow_mul_of_mellinDisConvergent` is a general fact (convergence at index n+1 gives IntervalIntegrable of `x ^ n * f x` on [0,1]) with nothing nuclear in it, and the same chain is repeated inline at Convolution.lean:213-215 in `intervalIntegrable_pow_mul_convolve_perNucleon`.",
-              "fix": "Add it as a public lemma in QFT/Factorization/Convolution/Strip.lean (e.g. `MellinDisConvergent.intervalIntegrable_pow_mul`), next to `mellinDisConvergent_one_iff_intervalIntegrable`, use it in both places, and drop the private copy.",
-              "evidence": "WeightedDeviation.lean:95-96 `(intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).2 (mellinDisConvergent_natCast_add_one_iff.1 hf)`; Convolution.lean:213-214 `(intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).2 (mellinDisConvergent_natCast_add_one_iff.1 ...)`; Strip.lean:149 has the index-1 analogue `mellinDisConvergent_one_iff_intervalIntegrable`."
-            }
-          ],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "verdict": "approve",
+          "summary": "The earlier duplication is fixed: the general Mellin-to-interval-integrability fact is now the public `mellinDisConvergent_natCast_add_one_iff_intervalIntegrable` and is used at every call site. The proofs are short and readable, with no undocumented definitional equality or brittle rewrite chains.",
+          "findings": [],
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142209Z-769-proof-quality-bed824",
-          "started_at": "2026-12-29T14:22:09Z",
-          "duration_s": 30.1,
+          "run_id": "r-20261229T145846Z-769-proof-quality-71ccfd",
+          "started_at": "2026-12-29T14:58:46Z",
+          "duration_s": 10.4,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 38722,
-            "cache_read_input_tokens": 101600,
-            "output_tokens": 3526,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 26304,
+            "cache_read_input_tokens": 27246,
+            "output_tokens": 1115,
             "output_tokens_details": {
-              "thinking_tokens": 1758
+              "thinking_tokens": 442
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -44099,17 +44081,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 38722
+              "ephemeral_5m_input_tokens": 26304
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 1976,
-                "cache_read_input_tokens": 39276,
-                "cache_creation_input_tokens": 2756,
+                "input_tokens": 4,
+                "output_tokens": 519,
+                "cache_read_input_tokens": 23936,
+                "cache_creation_input_tokens": 5678,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2756,
+                  "ephemeral_5m_input_tokens": 5678,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -44118,7 +44100,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.28449,
+          "cost_usd": 0.159293,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5086908299,
@@ -44126,37 +44108,32 @@
             "path": "EpsilonEridani/Particles/Parton/PDF/Nuclear/WeightedDeviation.lean",
             "published_run_id": "r-20261229T142209Z-769-proof-quality-bed824"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "documentation": {
           "rubric": "documentation",
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "Documentation is accurate and complete, except that the docstring heading of the momentum-weighted equality reuses the roadmap's 'cannot do' phrase for a sign-free equality that by itself rules nothing out.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/WeightedDeviation.lean",
-              "line": 162,
-              "issue": "The docstring of `ConvolutionRepresentation.integral_mul_modificationRatio_sub_one` is headed '**What the convolution representation cannot do.**', a roadmap heading that promises an impossibility result. The theorem is a sign-free equality and rules out no positive deviation when f^A can be negative on (1, A]. The limit itself is proved only in `_le` and `_nonpos`, which assume f^N \u2265 0.",
-              "fix": "Retitle it as a description of the identity, e.g. '**The momentum-weighted deviation in the convolution model.**'. If the 'cannot do' phrasing is kept, move it to `integral_mul_modificationRatio_sub_one_nonpos`.",
-              "evidence": "The statement is `\u222b x in 0..1, x * fN i x Q2 * (R - 1) = -\u222b x in 1..A, x * f.perNucleon i x Q2`, with hypotheses only `h\u03c6`, `hf`, `hsupp` and no nonnegativity. Only `_le` and `_nonpos` take `hfN : \u2200 z \u2208 Ioc 0 1, 0 \u2264 fN i z Q2`."
-            }
-          ],
-          "reviewed_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
-          "reviewed_digest": "v1:3adead8bc01db0d40ab8f487a9b41c1aade4c5d35351f2aba2d869c831c4763b",
+          "verdict": "approve",
+          "summary": "The prior overclaiming heading is replaced by an accurate one, and the module and declaration docstrings now match their statements. The changed `Ratio.lean` docs correctly describe the new almost-everywhere hypothesis.",
+          "findings": [],
+          "reviewed_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "reviewed_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261229T142208Z-769-documentation-491f6d",
-          "started_at": "2026-12-29T14:22:08Z",
-          "duration_s": 36.3,
+          "run_id": "r-20261229T145846Z-769-documentation-312d58",
+          "started_at": "2026-12-29T14:58:46Z",
+          "duration_s": 14.5,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 25545,
-            "cache_read_input_tokens": 79722,
-            "output_tokens": 4139,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 22987,
+            "cache_read_input_tokens": 27120,
+            "output_tokens": 1344,
             "output_tokens_details": {
-              "thinking_tokens": 2257
+              "thinking_tokens": 620
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -44165,17 +44142,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 25545
+              "ephemeral_5m_input_tokens": 22987
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1707,
-                "cache_read_input_tokens": 27569,
-                "cache_creation_input_tokens": 1286,
+                "output_tokens": 490,
+                "cache_read_input_tokens": 23810,
+                "cache_creation_input_tokens": 2487,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1286,
+                  "ephemeral_5m_input_tokens": 2487,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -44184,7 +44161,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.226481,
+          "cost_usd": 0.147255,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5086908107,
@@ -44192,11 +44169,14 @@
             "path": "EpsilonEridani/Particles/Parton/PDF/Nuclear/WeightedDeviation.lean",
             "published_run_id": "r-20261229T142208Z-769-documentation-491f6d"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "approved_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8188518932,
-      "published_head_sha": "cb4bc4a95253949136e0ecff4f9215b70a329530",
+      "published_head_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
       "rounds": [
         {
           "round": 1,
@@ -44255,6 +44235,65 @@
             "r-20261229T142142Z-769-reuse-6a2e7b",
             "r-20261229T142209Z-769-proof-quality-bed824",
             "r-20261229T142208Z-769-documentation-491f6d"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-29T14:59:47.340757+00:00",
+          "mode": "commit",
+          "ran": [
+            "api-design",
+            "proof-quality",
+            "generality",
+            "documentation",
+            "correctness",
+            "attribution",
+            "scope",
+            "naming",
+            "placement",
+            "reuse"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.932037,
+          "tokens": {
+            "input_tokens": 62,
+            "cached_input_tokens": 0,
+            "output_tokens": 15206,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "4230c43f0eb2a372c3c3913508c55ba4404918b1",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "77453a27094999af741aeffc1f61b65e3130ea9e",
+          "merge_base_sha": "4be80a88564e00650fbabd69cbcff9e551293a7c",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "b300003635ea0e40b94c76585db219d52b345374ae8aaa1b69ca9eb709d88045",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:9f963fe03d3ea911856fd9be33f97761aa37878722148feb3a5a0140fdc5405a",
+          "carried": [],
+          "run_ids": [
+            "r-20261229T145836Z-769-api-design-af4cfb",
+            "r-20261229T145846Z-769-proof-quality-71ccfd",
+            "r-20261229T145846Z-769-generality-337844",
+            "r-20261229T145846Z-769-documentation-312d58",
+            "r-20261229T145901Z-769-correctness-1e081b",
+            "r-20261229T145919Z-769-attribution-2ac5d2",
+            "r-20261229T145919Z-769-scope-6dd493",
+            "r-20261229T145919Z-769-naming-dc44b7",
+            "r-20261229T145919Z-769-placement-354912",
+            "r-20261229T145919Z-769-reuse-0b1c8c"
           ]
         }
       ]

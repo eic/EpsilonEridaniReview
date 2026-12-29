@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "This PR sits within scope. It advances one roadmap target: the momentum-weighted clause of \"what the representation cannot do\" in the `NuclearPartonDistributions/README.md` roadmap (\u00a73.3, lines 755\u2013759 of the roadmap checkout).\n\n- **Target:** that clause asks for the momentum-weighted average of `R - 1` over `(0, 1]` to be at most zero, with the deficit carried by the support above `x = 1`. The new `WeightedDeviation.lean` proves this flavour by flavour.\n- **Earlier stage exists:** `ConvolutionRepresentation`, `NucleonsCarryAllMomentum` and the point-mass clause (in `PointMassLimit.lean`) are already on `main`.\n- **Not a duplicate:** grep finds no existing per-flavour convolution form. The closest existing result, `MomentumSumRule.sum_integral_mul_modificationRatio_sub_one`, sums over flavours and assumes the sum rules rather than the convolution representation.\n- **One topic:** the additions to `Convolution.lean` and `Strip.lean` are used directly by the new theorems. Changing the `Ratio.lean` hypothesis from \"at every point\" to \"almost everywhere\" is needed because `integral_pow_mul_modificationRatio_sub_one` passes its almost-everywhere `hsupp` through it. That change only affects the two callers, which are adapted.\n\nEPSILONERIDANI-VERDICT-e107ac68d04f808a53b1f550\n\n{\"verdict\":\"approve\",\"summary\":\"The PR proves the missing momentum-weighted clause of the NuclearPartonDistributions \u00a73.3 theorem 'what the representation cannot do'; the stage it builds on (ConvolutionRepresentation, NucleonsCarryAllMomentum, point-mass clause) is already on main. The Convolution/Strip lemmas and the switch in Ratio.lean from an every-point to an almost-everywhere hypothesis are prerequisites the new theorems use directly, so the PR is one topic.\",\"findings\":[]}",
+  "cost_usd": 0.198755,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 32308,
+    "cache_read_input_tokens": 55853,
+    "output_tokens": 1301,
+    "output_tokens_details": {
+      "thinking_tokens": 174
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 32308
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 784,
+        "cache_read_input_tokens": 28345,
+        "cache_creation_input_tokens": 7273,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 7273,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 12.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261229T145919Z-769-scope-6dd493",
+  "started_at": "2026-12-29T14:59:19Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1987546,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 32308,
+        "cache_read_input_tokens": 55853,
+        "output_tokens": 1301,
+        "output_tokens_details": {
+          "thinking_tokens": 174
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 32308
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 784,
+            "cache_read_input_tokens": 28345,
+            "cache_creation_input_tokens": 7273,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 7273,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 12.3
+    }
+  ],
+  "prompt_sha256": "7ccc731941bae07a14b124e1359b418bda9f592bb612dc65e1b8c32f4aa97c29",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR proves the missing momentum-weighted clause of the NuclearPartonDistributions \u00a73.3 theorem 'what the representation cannot do'; the stage it builds on (ConvolutionRepresentation, NucleonsCarryAllMomentum, point-mass clause) is already on main. The Convolution/Strip lemmas and the switch in Ratio.lean from an every-point to an almost-everywhere hypothesis are prerequisites the new theorems use directly, so the PR is one topic.",
+    "findings": []
+  }
+}
