@@ -1,0 +1,131 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Ratio.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Convolution.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "I found one documentation problem in PR #769: the docstring of `ConvolutionRepresentation.integral_mul_modificationRatio_sub_one` (`WeightedDeviation.lean:162`) promises more than the theorem proves. The rest of the documentation is accurate.\n\n- **The heading:** it reuses the roadmap's phrase \"What the convolution representation cannot do\", which reads as an impossibility result.\n- **What the theorem gives:** an equality, `\u222b_0^1 x f^N (R-1) = -\u222b_1^A x f^A`, with no sign assumption on `f^N` or `f^A`.\n- **Why the equality alone is not a limit:** if `f^A` is negative on `(1, A]`, the deviation can be positive.\n- **Where the limit is actually proved:** in `_le` and `_nonpos`, which do assume `f^N \u2265 0`.\n- **Fix:** retitle it, for example \"The momentum-weighted deviation in the convolution model\". If that phrase is kept at all, it belongs on `integral_mul_modificationRatio_sub_one_nonpos`.\n\nOther checks came back clean:\n- The new file's module docstring says what it holds and why, and how it differs from the existing `MomentumSumRule` result.\n- Every new declaration has an accurate docstring. I checked the claims against the definitions they rely on: `mellinMoment` integrates over `[0, 1]`, the convergence condition matches the `n`-th moment, `NucleonsCarryAllMomentum` is the first moment of `\u03c6` equal to 1, and the ratio is zero where `f^N` is zero.\n- The updated summary in `Ratio.lean` matches the new almost-everywhere condition.\n- The docs that still say \"vanishes wherever the reference does\" (in `MomentumSumRule.lean` and `ValenceCrossing.lean`) are still correct, because those theorems keep their pointwise conditions.\n\nEPSILONERIDANI-VERDICT-3fe08e052c987c88e918d76f\n\n{\"verdict\":\"request_changes\",\"summary\":\"Documentation is accurate and complete, except that the docstring heading of the momentum-weighted equality reuses the roadmap's 'cannot do' phrase for a sign-free equality that by itself rules nothing out.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/PDF/Nuclear/WeightedDeviation.lean\",\"line\":162,\"issue\":\"The docstring of `ConvolutionRepresentation.integral_mul_modificationRatio_sub_one` is headed '**What the convolution representation cannot do.**', a roadmap heading that promises an impossibility result. The theorem is a sign-free equality and rules out no positive deviation when f^A can be negative on (1, A]. The limit itself is proved only in `_le` and `_nonpos`, which assume f^N \u2265 0.\",\"fix\":\"Retitle it as a description of the identity, e.g. '**The momentum-weighted deviation in the convolution model.**'. If the 'cannot do' phrasing is kept, move it to `integral_mul_modificationRatio_sub_one_nonpos`.\",\"evidence\":\"The statement is `\u222b x in 0..1, x * fN i x Q2 * (R - 1) = -\u222b x in 1..A, x * f.perNucleon i x Q2`, with hypotheses only `h\u03c6`, `hf`, `hsupp` and no nonnegativity. Only `_le` and `_nonpos` take `hfN : \u2200 z \u2208 Ioc 0 1, 0 \u2264 fN i z Q2`.\"}]}",
+  "cost_usd": 0.226481,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25545,
+    "cache_read_input_tokens": 79722,
+    "output_tokens": 4139,
+    "output_tokens_details": {
+      "thinking_tokens": 2257
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 25545
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1707,
+        "cache_read_input_tokens": 27569,
+        "cache_creation_input_tokens": 1286,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1286,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 36.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20261229T142208Z-769-documentation-491f6d",
+  "started_at": "2026-12-29T14:22:08Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2264814,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 25545,
+        "cache_read_input_tokens": 79722,
+        "output_tokens": 4139,
+        "output_tokens_details": {
+          "thinking_tokens": 2257
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 25545
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1707,
+            "cache_read_input_tokens": 27569,
+            "cache_creation_input_tokens": 1286,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1286,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 36.3
+    }
+  ],
+  "prompt_sha256": "26b42d0904589c944896151e318cdf521a12f7c8aeeb372db632b55b8b564166",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "Documentation is accurate and complete, except that the docstring heading of the momentum-weighted equality reuses the roadmap's 'cannot do' phrase for a sign-free equality that by itself rules nothing out.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/WeightedDeviation.lean",
+        "line": 162,
+        "issue": "The docstring of `ConvolutionRepresentation.integral_mul_modificationRatio_sub_one` is headed '**What the convolution representation cannot do.**', a roadmap heading that promises an impossibility result. The theorem is a sign-free equality and rules out no positive deviation when f^A can be negative on (1, A]. The limit itself is proved only in `_le` and `_nonpos`, which assume f^N \u2265 0.",
+        "fix": "Retitle it as a description of the identity, e.g. '**The momentum-weighted deviation in the convolution model.**'. If the 'cannot do' phrasing is kept, move it to `integral_mul_modificationRatio_sub_one_nonpos`.",
+        "evidence": "The statement is `\u222b x in 0..1, x * fN i x Q2 * (R - 1) = -\u222b x in 1..A, x * f.perNucleon i x Q2`, with hypotheses only `h\u03c6`, `hf`, `hsupp` and no nonnegativity. Only `_le` and `_nonpos` take `hfN : \u2200 z \u2208 Ioc 0 1, 0 \u2264 fN i z Q2`."
+      }
+    ]
+  }
+}
