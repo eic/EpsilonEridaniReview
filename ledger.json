@@ -23,7 +23,7 @@
     "2026-12-27": 48.277652,
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
-    "2026-12-30": 2.043262
+    "2026-12-30": 4.917108
   },
   "prs": {
     "280": {
@@ -46373,6 +46373,670 @@
             "r-20261230T145135Z-795-generality-f1e1d5",
             "r-20261230T145156Z-795-proof-quality-f75ef7",
             "r-20261230T145150Z-795-documentation-a58397"
+          ]
+        }
+      ]
+    },
+    "796": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new statements are faithful: non-singlet combinations evolve with P_qq alone because nonSingletSector requires zero gluon weight, the zeroth moment is fixed by gammaQQ_one, and momentum conservation follows from the vanishing N=2 column sums through the existing of_isMomentSolution. The hypotheses are standard integrability and domination conditions, with no placeholders, no new predicates and no hidden assumption of the result.",
+          "findings": [],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161545Z-796-correctness-15f410",
+          "started_at": "2026-12-30T16:15:45Z",
+          "duration_s": 38.8,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 40521,
+            "cache_read_input_tokens": 124703,
+            "output_tokens": 3619,
+            "output_tokens_details": {
+              "thinking_tokens": 1786
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 40521
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 992,
+                "cache_read_input_tokens": 41682,
+                "cache_creation_input_tokens": 2149,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2149,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.299974,
+          "cost_estimated": null,
+          "approved_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "approved_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new ValenceNumber.lean credits Altarelli\u2013Parisi and Ellis\u2013Stirling\u2013Webber \u00a74.3 for leading-order valence-number conservation, and SumRuleEvolution.lean keeps its nuclear references (Frankfurt\u2013Guzey\u2013Strikman, EPPS21). The proofs build only on in-repo declarations, nothing is copied from upstream, and the roadmap is credited only in the PR description.",
+          "findings": [],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161624Z-796-attribution-d6bbfd",
+          "started_at": "2026-12-30T16:16:24Z",
+          "duration_s": 11.3,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 33834,
+            "cache_read_input_tokens": 25654,
+            "output_tokens": 1111,
+            "output_tokens_details": {
+              "thinking_tokens": 257
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 33834
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 737,
+                "cache_read_input_tokens": 22344,
+                "cache_creation_input_tokens": 14800,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 14800,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.196545,
+          "cost_estimated": null,
+          "approved_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "approved_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR directly proves the \u00a74.3 theorem of the NuclearPartonDistributions roadmap: leading-order evolution preserves the number and momentum sum rules, derived from the equation in x rather than assumed through the moment system. `ValenceNumber.lean` is its proximate prerequisite, and the Layer 1 sum rules it builds on are on main, so the PR is one topic on the roadmap path.",
+          "findings": [],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161624Z-796-scope-90a520",
+          "started_at": "2026-12-30T16:16:24Z",
+          "duration_s": 21.6,
+          "usage": {
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 31204,
+            "cache_read_input_tokens": 140289,
+            "output_tokens": 2398,
+            "output_tokens_details": {
+              "thinking_tokens": 719
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 31204
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 664,
+                "cache_read_input_tokens": 33755,
+                "cache_creation_input_tokens": 759,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 759,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.232102,
+          "cost_estimated": null,
+          "approved_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "approved_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds only public theorems with no new definitions, bodies or compatibility surface, and each one is either a roadmap product or used downstream. Their hypothesis forms match the existing sibling theorems (`dotProduct_of_loTimelikeKernelMatrix`, `sumRules_iff_forall_pos_of_isMomentSolution`), so no API changes are needed.",
+          "findings": [],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161624Z-796-api-design-ad3184",
+          "started_at": "2026-12-30T16:16:24Z",
+          "duration_s": 34.3,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 34661,
+            "cache_read_input_tokens": 151507,
+            "output_tokens": 2841,
+            "output_tokens_details": {
+              "thinking_tokens": 1399
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 34661
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 854,
+                "cache_read_input_tokens": 35412,
+                "cache_creation_input_tokens": 2559,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2559,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.260482,
+          "cost_estimated": null,
+          "approved_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "approved_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "New names follow the adjacent IsDGLAPGeneratorLogScaleEquation.dotProduct_of_loTimelikeKernelMatrix and *.of_isMomentSolution / sumRules_iff_forall_pos_of_isMomentSolution patterns, describe their conclusions, and the _iff/_eq suffixes match the statements. No notation is introduced and namespaces are appropriate.",
+          "findings": [],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161646Z-796-naming-2ed802",
+          "started_at": "2026-12-30T16:16:46Z",
+          "duration_s": 15.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 31514,
+            "cache_read_input_tokens": 35497,
+            "output_tokens": 1368,
+            "output_tokens_details": {
+              "thinking_tokens": 462
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 31514
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 725,
+                "cache_read_input_tokens": 32187,
+                "cache_creation_input_tokens": 2637,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2637,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.192045,
+          "cost_estimated": null,
+          "approved_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "approved_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The generic leading-order valence-conservation results sit in a new QFT/Factorization/Evolution/ValenceNumber.lean, matching where the timelike non-singlet results live (Timelike.lean), and the nuclear consequences sit next to the existing moment-system versions in SumRuleEvolution.lean. Both new imports are used and specific.",
+          "findings": [],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161635Z-796-placement-2db97d",
+          "started_at": "2026-12-30T16:16:35Z",
+          "duration_s": 33.3,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 31651,
+            "cache_read_input_tokens": 142777,
+            "output_tokens": 2873,
+            "output_tokens_details": {
+              "thinking_tokens": 1112
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 31651
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 630,
+                "cache_read_input_tokens": 32677,
+                "cache_creation_input_tokens": 2284,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2284,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.244326,
+          "cost_estimated": null,
+          "approved_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "approved_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new `dotProduct_of_loKernelMatrix` copies the existing timelike lemma `dotProduct_of_loTimelikeKernelMatrix` almost line for line; the shared step should be one lemma that both use. The rest of the PR builds on existing API (`isMomentSolution_momentVector_loKernelMatrix`, `one_vecMul_flavorBlindMatrix_two_eq_zero`, `hasDerivAt_ofReal_mellinMoment_of_pairing`, `gammaQQ_one`, `MomentumSumRule.of_isMomentSolution`).",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/ValenceNumber.lean",
+              "line": 60,
+              "issue": "`IsDGLAPGeneratorLogScaleEquation.dotProduct_of_loKernelMatrix` is a near-verbatim copy of `IsDGLAPGeneratorLogScaleEquation.dotProduct_of_loTimelikeKernelMatrix` (Timelike.lean:303-318). The hypotheses, conclusion and proof are the same; only the first rewrite differs (`loKernelMatrix_def` vs `loTimelikeKernelMatrix_eq_flavorBlindMatrix`).",
+              "fix": "Add one lemma to Generator.lean for `hf : IsDGLAPGeneratorLogScaleEquation (flavorBlindMatrix (pqq c).pairing qg gq gg) \u03b1s f` (any qg gq gg), with the `hplus` hypothesis and the existing proof body. Prove both spacelike and timelike versions with `rw [loKernelMatrix_def] at hf; exact hf.<shared> hw hplus` (and the timelike analogue), or drop the wrappers and call the shared lemma directly.",
+              "evidence": "Timelike.lean:313-318: `rw [loTimelikeKernelMatrix_eq_flavorBlindMatrix] at hf; exact hf.dotProduct_of_mem_nonSingletSector_of_pairing hw (fun s hs x hx \u03c4 => intervalIntegrable_pqq_regular_mul c <| intervalIntegrable_of_plusOneMinus_integrand <| by simpa only [Convolution.mellinTestFunction_one _ hx.2.le] using hplus s hs x hx \u03c4) fun s hs x hx \u03c4 => Or.inr (hplus s hs x hx \u03c4)`. ValenceNumber.lean:69-75 is the same text after `rw [loKernelMatrix_def] at hf`. Generator.lean:256 `loKernelMatrix_def : loKernelMatrix c = flavorBlindMatrix (pqq c).pairing (pqg c).pairing (pgq c).pairing (pgg c).pairing`."
+            }
+          ],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161624Z-796-reuse-1ca7e7",
+          "started_at": "2026-12-30T16:16:24Z",
+          "duration_s": 50.0,
+          "usage": {
+            "input_tokens": 18,
+            "cache_creation_input_tokens": 60228,
+            "cache_read_input_tokens": 338663,
+            "output_tokens": 4686,
+            "output_tokens_details": {
+              "thinking_tokens": 1549
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 60228
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2185,
+                "cache_read_input_tokens": 62322,
+                "cache_creation_input_tokens": 1216,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1216,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.462665,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5100341552,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMAEJMA",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/ValenceNumber.lean",
+            "published_run_id": "r-20261230T161624Z-796-reuse-1ca7e7"
+          },
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new spacelike non-singlet reduction repeats the proof of the existing timelike one instead of sharing a lemma over the common flavour-blind shape. Valence conservation is also proved only at n = 0 when the moment derivative could be stated for every n, matching the timelike side.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/ValenceNumber.lean",
+              "line": 63,
+              "issue": "`dotProduct_of_loKernelMatrix` repeats the proof of the existing `dotProduct_of_loTimelikeKernelMatrix` (Timelike.lean:303) line for line, apart from the first rewrite; both are the same special case of the flavour-blind shape with `pqq` on the diagonal.",
+              "fix": "Prove `IsDGLAPGeneratorLogScaleEquation.dotProduct_of_flavorBlindMatrix_pqq` for `flavorBlindMatrix (pqq c).pairing qg gq gg` with any `qg gq gg`, and derive the spacelike and timelike versions from it with a one-line rewrite each (`loKernelMatrix_def`, `loTimelikeKernelMatrix_eq_flavorBlindMatrix`).",
+              "evidence": "Generator.lean:258 `loKernelMatrix = flavorBlindMatrix (pqq c).pairing (pqg c).pairing (pgq c).pairing (pgg c).pairing`; Timelike.lean:141 `= flavorBlindMatrix (pqq c).pairing (pgq c).pairing (pqg c).pairing (pgg c).pairing`; Timelike.lean:314-318 and ValenceNumber.lean:70-74 are the same `dotProduct_of_mem_nonSingletSector_of_pairing ... intervalIntegrable_pqq_regular_mul ... Or.inr` term."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/ValenceNumber.lean",
+              "line": 91,
+              "issue": "`integral_dotProduct_eq_of_loKernelMatrix` works out the moment derivative only at n = 0, inside its local `hderiv`. The same proof gives a rate of `\u03b3_qq(n+1)` at every n, and the timelike side already states that version (`hasDerivAt_dotProduct_mellinMoment_of_loTimelikeKernelMatrix`).",
+              "fix": "Add `hasDerivAt_mellinMoment_dotProduct_of_loKernelMatrix` for every `n`, assuming integrability of the combination `w \u2b1d\u1d65 f` only, and derive conservation from it at n = 0 using `gammaQQ_one`.",
+              "evidence": "ValenceNumber.lean:100-108 apply `hasDerivAt_ofReal_mellinMoment_of_pairing (n := 0)` and only afterwards set \u03b3_qq(1) to zero; Timelike.lean:329-354 states the analogous lemma for every n."
+            }
+          ],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161624Z-796-generality-8ea41a",
+          "started_at": "2026-12-30T16:16:24Z",
+          "duration_s": 65.0,
+          "usage": {
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 51546,
+            "cache_read_input_tokens": 228099,
+            "output_tokens": 6279,
+            "output_tokens_details": {
+              "thinking_tokens": 3246
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 51546
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2462,
+                "cache_read_input_tokens": 52967,
+                "cache_creation_input_tokens": 1889,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1889,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.428994,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5100341680,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMAEJsA",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/ValenceNumber.lean",
+            "published_run_id": "r-20261230T161624Z-796-generality-8ea41a"
+          },
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new module docstring of SumRuleEvolution.lean says only the signed valence combinations need to be integrable, but the new leading-order momentum theorems require `x * f_j` to be integrable for every species. The other new docstrings match their statements.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean",
+              "line": 32,
+              "issue": "Overclaim: 'Integrability at positive scales is needed for the signed valence combinations only ... and not for the quark and antiquark densities separately' is false for the leading-order route described just above it. `MomentumSumRule.of_isDGLAPGeneratorLogScaleEquation` (`hint`) and `sumRules_iff_forall_pos_of_isDGLAPGeneratorLogScaleEquation` (`hmint`) require `x * f_j` to be integrable on (0, 1] for every species j, quarks and antiquarks included.",
+              "fix": "Limit the sentence to the number sum rules, e.g. 'For the number sum rules, integrability is needed for the signed valence combinations only ...; the leading-order momentum sum rule needs `x f_j` integrable on `(0, 1]` for every species.'",
+              "evidence": "Diff: `(hint : \u2200 j \u03c4, IntegrableOn (fun x => x * f.perNucleus j x (Real.exp \u03c4)) (Ioc 0 1))` in the momentum theorem and `hmint` with the same body in `sumRules_iff_forall_pos_of_isDGLAPGeneratorLogScaleEquation`; j ranges over all of `Species Flavor`."
+            }
+          ],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161658Z-796-documentation-1db20d",
+          "started_at": "2026-12-30T16:16:58Z",
+          "duration_s": 42.1,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 33544,
+            "cache_read_input_tokens": 57883,
+            "output_tokens": 4491,
+            "output_tokens_details": {
+              "thinking_tokens": 2861
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 33544
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1699,
+                "cache_read_input_tokens": 32221,
+                "cache_creation_input_tokens": 4633,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4633,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.269149,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5100341843,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMAEKUw",
+            "path": "EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean",
+            "published_run_id": "r-20261230T161658Z-796-documentation-1db20d"
+          },
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new proofs are short and reuse existing lemmas: the momentum case goes through the moment-system results already in the repo, and valence conservation through a zero derivative. No change/show, no hidden definitional equality, and the non-obvious steps have comments.",
+          "findings": [],
+          "reviewed_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "reviewed_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T161701Z-796-proof-quality-4624b5",
+          "started_at": "2026-12-30T16:17:01Z",
+          "duration_s": 44.7,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 35212,
+            "cache_read_input_tokens": 152341,
+            "output_tokens": 4049,
+            "output_tokens_details": {
+              "thinking_tokens": 2292
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 35212
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1519,
+                "cache_read_input_tokens": 36740,
+                "cache_creation_input_tokens": 1782,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1782,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.287564,
+          "cost_estimated": null,
+          "approved_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "approved_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8226978444,
+      "published_head_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-30T16:17:45.930864+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "naming",
+            "placement",
+            "reuse",
+            "generality",
+            "documentation",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "blocking_request",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "blocking_request",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 2.873846,
+          "tokens": {
+            "input_tokens": 122,
+            "cached_input_tokens": 0,
+            "output_tokens": 33715,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "2700f2f9b376dae5aaaae692569722c3edaaf7ed",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "625dceb0a22a022c51805952ab66d6671f7f523a",
+          "merge_base_sha": "625dceb0a22a022c51805952ab66d6671f7f523a",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "3486b328c87e478bf1c08183057ab0e4c0eb36ae5658123536a1dca50f33aab8",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:0d24c801d6f1500c196489d4519ece995a1802f08facb0807db6a7668a0640fc",
+          "carried": [],
+          "run_ids": [
+            "r-20261230T161545Z-796-correctness-15f410",
+            "r-20261230T161624Z-796-attribution-d6bbfd",
+            "r-20261230T161624Z-796-scope-90a520",
+            "r-20261230T161624Z-796-api-design-ad3184",
+            "r-20261230T161646Z-796-naming-2ed802",
+            "r-20261230T161635Z-796-placement-2db97d",
+            "r-20261230T161624Z-796-reuse-1ca7e7",
+            "r-20261230T161624Z-796-generality-8ea41a",
+            "r-20261230T161658Z-796-documentation-1db20d",
+            "r-20261230T161701Z-796-proof-quality-4624b5"
           ]
         }
       ]

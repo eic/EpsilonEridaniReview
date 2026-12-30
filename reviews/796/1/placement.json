@@ -1,0 +1,152 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/FragmentationSumRule.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 10,
+    "trace_truncated": false
+  },
+  "text": "I checked where the new material lives and what it imports. Nothing is misplaced, so I'm approving.\n\n- **`ValenceNumber.lean`:** the new file sits in `QFT/Factorization/Evolution/`, the directory for evolution results. It is the spacelike counterpart of the non-singlet results in `Timelike.lean` and matches the CollinearEvolution roadmap item \"The valence numbers are preserved\" (\u00a73.6). No other `Valence*` file in that directory would call for a subdirectory.\n- **Imports:** `ChargeConjugation` is needed for `valenceDensity`, and the new import in `SumRuleEvolution.lean` is used.\n- **Nuclear theorems:** the three new theorems sit next to the existing moment-system versions in `SumRuleEvolution.lean`, which is where they belong.\n\nEPSILONERIDANI-VERDICT-7c3c2128297260aa6c413ea1\n\n{\"verdict\":\"approve\",\"summary\":\"The generic leading-order valence-conservation results sit in a new QFT/Factorization/Evolution/ValenceNumber.lean, matching where the timelike non-singlet results live (Timelike.lean), and the nuclear consequences sit next to the existing moment-system versions in SumRuleEvolution.lean. Both new imports are used and specific.\",\"findings\":[]}",
+  "cost_usd": 0.244326,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 31651,
+    "cache_read_input_tokens": 142777,
+    "output_tokens": 2873,
+    "output_tokens_details": {
+      "thinking_tokens": 1112
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 31651
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 630,
+        "cache_read_input_tokens": 32677,
+        "cache_creation_input_tokens": 2284,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2284,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 33.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261230T161635Z-796-placement-2db97d",
+  "started_at": "2026-12-30T16:16:35Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2443264,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 31651,
+        "cache_read_input_tokens": 142777,
+        "output_tokens": 2873,
+        "output_tokens_details": {
+          "thinking_tokens": 1112
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 31651
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 630,
+            "cache_read_input_tokens": 32677,
+            "cache_creation_input_tokens": 2284,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2284,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 33.3
+    }
+  ],
+  "prompt_sha256": "bcb44d10b9d65428a5e0edc12ae3dd4622f6f117ab34ff0c964282494ce2823e",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The generic leading-order valence-conservation results sit in a new QFT/Factorization/Evolution/ValenceNumber.lean, matching where the timelike non-singlet results live (Timelike.lean), and the nuclear consequences sit next to the existing moment-system versions in SumRuleEvolution.lean. Both new imports are used and specific.",
+    "findings": []
+  }
+}

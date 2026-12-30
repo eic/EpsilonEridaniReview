@@ -1,0 +1,133 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/NumberSumRule.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/SingletDecomposition.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/MomentumSumRule.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false
+  },
+  "text": "I found no faithfulness defects; verdict: approve.\n\n- **Number sum rules:** a valence density `q_i - q\u0304_i` has zero gluon weight, because `mem_nonSingletSector` requires a vanishing gluon component and a vanishing singlet. So it evolves with `P_qq` alone, and its zeroth moment is fixed by `gammaQQ_one` (`\u03b3_qq(1) = 0`).\n- **Momentum sum rule:** the column sums at `N = 2` vanish when `n_f` is the number of flavours (`one_vecMul_flavorBlindMatrix_two_eq_zero`). The theorem then hands off to the existing `MomentumSumRule.of_isMomentSolution`.\n- **Conventions:** the evolution equation is stated on per-nucleus densities with `x_A \u2208 (0, 1]`, and the sum rules on per-nucleon densities over `(0, A]`. The two are linked by existing lemmas (`numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus`, `mellinMoment_one_perNucleus`).\n- **Hypotheses:** they are the usual technical ones (integrability, convergence of the plus-distribution integrals, and a domination bound for differentiating under the integral). The scale-independence result itself is proved, not assumed. The number theorem does assume valence integrability at every scale, which covers the integrability half of its conclusion at `Q2`. That is a stated, standard requirement, not a hidden result. No new predicate or placeholder is introduced.\n\nEPSILONERIDANI-VERDICT-84f772fe730d6a028816cd02\n\n{\"verdict\":\"approve\",\"summary\":\"The new statements are faithful: non-singlet combinations evolve with P_qq alone because nonSingletSector requires zero gluon weight, the zeroth moment is fixed by gammaQQ_one, and momentum conservation follows from the vanishing N=2 column sums through the existing of_isMomentSolution. The hypotheses are standard integrability and domination conditions, with no placeholders, no new predicates and no hidden assumption of the result.\",\"findings\":[]}",
+  "cost_usd": 0.299974,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 40521,
+    "cache_read_input_tokens": 124703,
+    "output_tokens": 3619,
+    "output_tokens_details": {
+      "thinking_tokens": 1786
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 40521
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 992,
+        "cache_read_input_tokens": 41682,
+        "cache_creation_input_tokens": 2149,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2149,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 38.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261230T161545Z-796-correctness-15f410",
+  "started_at": "2026-12-30T16:15:45Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2999736,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 40521,
+        "cache_read_input_tokens": 124703,
+        "output_tokens": 3619,
+        "output_tokens_details": {
+          "thinking_tokens": 1786
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 40521
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 992,
+            "cache_read_input_tokens": 41682,
+            "cache_creation_input_tokens": 2149,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2149,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 38.8
+    }
+  ],
+  "prompt_sha256": "0c405b540a5baeb393717a370e8f82a829f03f03ddc77783c5c9b9526721803b",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new statements are faithful: non-singlet combinations evolve with P_qq alone because nonSingletSector requires zero gluon weight, the zeroth moment is fixed by gammaQQ_one, and momentum conservation follows from the vanishing N=2 column sums through the existing of_isMomentSolution. The hypotheses are standard integrability and domination conditions, with no placeholders, no new predicates and no hidden assumption of the result.",
+    "findings": []
+  }
+}

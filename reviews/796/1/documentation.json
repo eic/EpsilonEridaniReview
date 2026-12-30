@@ -1,0 +1,126 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I found one documentation problem: the rewritten module docstring of `SumRuleEvolution.lean` says more about integrability than the new leading-order momentum theorem delivers. The other new docstrings match their statements.\n\n- **The overclaim:** lines 32\u201333 say integrability is needed only for the signed valence combinations, not for each quark and antiquark density. That holds for the number sum rules only.\n- **What contradicts it:** `MomentumSumRule.of_isDGLAPGeneratorLogScaleEquation` (hypothesis `hint`) and `sumRules_iff_forall_pos_of_isDGLAPGeneratorLogScaleEquation` (hypothesis `hmint`) both require `x * f_j` to be integrable on `(0, 1]` for every species `j`, quarks and antiquarks included.\n- **Checked and accurate:** the domination clause \"(\u03b1_s / 2\u03c0) P_qq \u2297 \u2026\" matches `dglapGeneratorRhsLogScale` (`Generator.lean:710-712`). Pairing \"first-moment\" with `N = 2` matches the documented convention of `momentumMomentIndex` (`MomentSpace.lean:469-473`). \"\u03b3_qq(1) = 0\" is `gammaQQ_one`, and \"non-singlet\" (gluon weight zero) matches `nonSingletSector`.\n\nEPSILONERIDANI-VERDICT-504e03c353ff8075fb70aaaf\n\n{\"verdict\":\"request_changes\",\"summary\":\"The new module docstring of SumRuleEvolution.lean says only the signed valence combinations need to be integrable, but the new leading-order momentum theorems require `x * f_j` to be integrable for every species. The other new docstrings match their statements.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean\",\"line\":32,\"issue\":\"Overclaim: 'Integrability at positive scales is needed for the signed valence combinations only ... and not for the quark and antiquark densities separately' is false for the leading-order route described just above it. `MomentumSumRule.of_isDGLAPGeneratorLogScaleEquation` (`hint`) and `sumRules_iff_forall_pos_of_isDGLAPGeneratorLogScaleEquation` (`hmint`) require `x * f_j` to be integrable on (0, 1] for every species j, quarks and antiquarks included.\",\"fix\":\"Limit the sentence to the number sum rules, e.g. 'For the number sum rules, integrability is needed for the signed valence combinations only ...; the leading-order momentum sum rule needs `x f_j` integrable on `(0, 1]` for every species.'\",\"evidence\":\"Diff: `(hint : \u2200 j \u03c4, IntegrableOn (fun x => x * f.perNucleus j x (Real.exp \u03c4)) (Ioc 0 1))` in the momentum theorem and `hmint` with the same body in `sumRules_iff_forall_pos_of_isDGLAPGeneratorLogScaleEquation`; j ranges over all of `Species Flavor`.\"}]}",
+  "cost_usd": 0.269149,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 33544,
+    "cache_read_input_tokens": 57883,
+    "output_tokens": 4491,
+    "output_tokens_details": {
+      "thinking_tokens": 2861
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 33544
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1699,
+        "cache_read_input_tokens": 32221,
+        "cache_creation_input_tokens": 4633,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4633,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 42.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20261230T161658Z-796-documentation-1db20d",
+  "started_at": "2026-12-30T16:16:58Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.26914859999999996,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 33544,
+        "cache_read_input_tokens": 57883,
+        "output_tokens": 4491,
+        "output_tokens_details": {
+          "thinking_tokens": 2861
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 33544
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1699,
+            "cache_read_input_tokens": 32221,
+            "cache_creation_input_tokens": 4633,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4633,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 42.1
+    }
+  ],
+  "prompt_sha256": "3664b70cd96e6422a49b4494b075b396a93c45a66e37550567644191468796e9",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The new module docstring of SumRuleEvolution.lean says only the signed valence combinations need to be integrable, but the new leading-order momentum theorems require `x * f_j` to be integrable for every species. The other new docstrings match their statements.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean",
+        "line": 32,
+        "issue": "Overclaim: 'Integrability at positive scales is needed for the signed valence combinations only ... and not for the quark and antiquark densities separately' is false for the leading-order route described just above it. `MomentumSumRule.of_isDGLAPGeneratorLogScaleEquation` (`hint`) and `sumRules_iff_forall_pos_of_isDGLAPGeneratorLogScaleEquation` (`hmint`) require `x * f_j` to be integrable on (0, 1] for every species j, quarks and antiquarks included.",
+        "fix": "Limit the sentence to the number sum rules, e.g. 'For the number sum rules, integrability is needed for the signed valence combinations only ...; the leading-order momentum sum rule needs `x f_j` integrable on `(0, 1]` for every species.'",
+        "evidence": "Diff: `(hint : \u2200 j \u03c4, IntegrableOn (fun x => x * f.perNucleus j x (Real.exp \u03c4)) (Ioc 0 1))` in the momentum theorem and `hmint` with the same body in `sumRules_iff_forall_pos_of_isDGLAPGeneratorLogScaleEquation`; j ranges over all of `Species Flavor`."
+      }
+    ]
+  }
+}
