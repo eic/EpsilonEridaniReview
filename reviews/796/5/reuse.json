@@ -1,0 +1,146 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/NumberSumRule.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/NumberSumRule.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false
+  },
+  "text": "Searches are done. I'm writing up one wrapper finding; the rest of the PR reuses existing API properly.\n\nEPSILONERIDANI-VERDICT-265727a22efee1c51129f4a0\n\n{\"verdict\":\"request_changes\",\"summary\":\"The conservation theorems for non-singlet combinations and valence numbers, the nuclear sum-rule preservation, and the shared `dotProduct_of_mem_nonSingletSector_of_pqq` are new material and reuse existing API. One exception: `dotProduct_of_loKernelMatrix` is an unused thin wrapper around `dotProduct_of_mem_nonSingletSector_of_pqq`, which this same PR adds.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/ValenceNumber.lean\",\"line\":76,\"issue\":\"`IsDGLAPGeneratorLogScaleEquation.dotProduct_of_loKernelMatrix` is `rw [loKernelMatrix_def] at hf; exact hf.dotProduct_of_mem_nonSingletSector_of_pqq hw hplus`, with identical hypotheses and conclusion. `loKernelMatrix_def` holds by `rfl`, so this only specialises the generic theorem. Nothing uses it: `integral_valenceDensity_eq_of_loKernelMatrix` (line 209) repeats the same `rw [loKernelMatrix_def] at hf` and does not call it.\",\"fix\":\"Delete `dotProduct_of_loKernelMatrix` and its entry in the module docstring. Callers write `(by rw [loKernelMatrix_def] at hf; exact hf.dotProduct_of_mem_nonSingletSector_of_pqq hw hplus)` or apply `dotProduct_of_mem_nonSingletSector_of_pqq` after the rewrite, as line 209 already does. Alternatively, keep it only if `integral_valenceDensity_eq_of_loKernelMatrix` or another declaration actually uses it.\",\"evidence\":\"Generator.lean:261 `theorem loKernelMatrix_def : loKernelMatrix c = flavorBlindMatrix (pqq c).pairing (pqg c).pairing (pgq c).pairing (pgg c).pairing := (rfl)`. Generator.lean:894 `dotProduct_of_mem_nonSingletSector_of_pqq` has the same `hplus` and conclusion for any `flavorBlindMatrix (pqq c).pairing qg gq gg`. grep `dotProduct_of_loKernelMatrix` in EpsilonEridani/ matches only ValenceNumber.lean:36 (docstring) and :76 (definition). The timelike analogue `dotProduct_of_loTimelikeKernelMatrix` has consumers (Timelike.lean:360, :385); this one has none.\"}]}",
+  "cost_usd": 0.365794,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 45596,
+    "cache_read_input_tokens": 234748,
+    "output_tokens": 4540,
+    "output_tokens_details": {
+      "thinking_tokens": 2476
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 45596
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1267,
+        "cache_read_input_tokens": 46148,
+        "cache_creation_input_tokens": 2758,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2758,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 47.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261230T225120Z-796-reuse-681083",
+  "started_at": "2026-12-30T22:51:20Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3657936,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 45596,
+        "cache_read_input_tokens": 234748,
+        "output_tokens": 4540,
+        "output_tokens_details": {
+          "thinking_tokens": 2476
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 45596
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1267,
+            "cache_read_input_tokens": 46148,
+            "cache_creation_input_tokens": 2758,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2758,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 47.0
+    }
+  ],
+  "prompt_sha256": "5470abe5c1cded6de581b5b95a7d0bdae874353a29ac07aff3b3f0bf2372729e",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The conservation theorems for non-singlet combinations and valence numbers, the nuclear sum-rule preservation, and the shared `dotProduct_of_mem_nonSingletSector_of_pqq` are new material and reuse existing API. One exception: `dotProduct_of_loKernelMatrix` is an unused thin wrapper around `dotProduct_of_mem_nonSingletSector_of_pqq`, which this same PR adds.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/ValenceNumber.lean",
+        "line": 76,
+        "issue": "`IsDGLAPGeneratorLogScaleEquation.dotProduct_of_loKernelMatrix` is `rw [loKernelMatrix_def] at hf; exact hf.dotProduct_of_mem_nonSingletSector_of_pqq hw hplus`, with identical hypotheses and conclusion. `loKernelMatrix_def` holds by `rfl`, so this only specialises the generic theorem. Nothing uses it: `integral_valenceDensity_eq_of_loKernelMatrix` (line 209) repeats the same `rw [loKernelMatrix_def] at hf` and does not call it.",
+        "fix": "Delete `dotProduct_of_loKernelMatrix` and its entry in the module docstring. Callers write `(by rw [loKernelMatrix_def] at hf; exact hf.dotProduct_of_mem_nonSingletSector_of_pqq hw hplus)` or apply `dotProduct_of_mem_nonSingletSector_of_pqq` after the rewrite, as line 209 already does. Alternatively, keep it only if `integral_valenceDensity_eq_of_loKernelMatrix` or another declaration actually uses it.",
+        "evidence": "Generator.lean:261 `theorem loKernelMatrix_def : loKernelMatrix c = flavorBlindMatrix (pqq c).pairing (pqg c).pairing (pgq c).pairing (pgg c).pairing := (rfl)`. Generator.lean:894 `dotProduct_of_mem_nonSingletSector_of_pqq` has the same `hplus` and conclusion for any `flavorBlindMatrix (pqq c).pairing qg gq gg`. grep `dotProduct_of_loKernelMatrix` in EpsilonEridani/ matches only ValenceNumber.lean:36 (docstring) and :76 (definition). The timelike analogue `dotProduct_of_loTimelikeKernelMatrix` has consumers (Timelike.lean:360, :385); this one has none."
+      }
+    ]
+  }
+}

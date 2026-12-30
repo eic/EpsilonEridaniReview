@@ -1,0 +1,128 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR from the scope angle. Its main result is the second theorem of NuclearPartonDistributions \u00a74.3 (`README.md:901-902`): the Layer 1 sum rules are preserved by evolution. The PR derives this from the leading-order equation in x, where `main` currently assumes a moment-space system. The rest of the PR is groundwork for that result, so it is one topic.\n\n- **Roadmap target:** confirmed in the roadmap checkout. \u00a74.3 at `README.md:901-905` states the theorem the PR proves.\n- **`ValenceNumber.lean`:** a direct prerequisite for the number sum rule. Its valence-conservation statement also matches CollinearEvolution \u00a73.6 (\"The valence numbers are preserved\", `CollinearEvolution/README.md:824`).\n- **`dotProduct_of_mem_nonSingletSector_of_pqq`:** the shared lemma that the new spacelike theorem needs. Moving the timelike proof onto it is part of the same change, not a separate refactor bundled in.\n- **Out of scope here:** the PR does not claim the \"crossing theorems at every scale\" corollary from that paragraph. That is a remaining gap, not a scope defect. CollinearEvolution `README.md:829-830` also names `Consistency` as the home for these statements, while the PR adds a new file; that is a placement question for another reviewer.\n\nEPSILONERIDANI-VERDICT-8a1471342cd5bccc50b018ae\n\n{\"verdict\":\"approve\",\"summary\":\"The PR proves NuclearPartonDistributions \u00a74.3's second theorem (README.md:901-902), that the Layer 1 sum rules are preserved by evolution, from the leading-order equation in x. ValenceNumber.lean and the shared `dotProduct_of_mem_nonSingletSector_of_pqq` lemma are direct prerequisites, so the PR is one topic.\",\"findings\":[]}",
+  "cost_usd": 0.197429,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 28916,
+    "cache_read_input_tokens": 93445,
+    "output_tokens": 1706,
+    "output_tokens_details": {
+      "thinking_tokens": 328
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 28916
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 740,
+        "cache_read_input_tokens": 31375,
+        "cache_creation_input_tokens": 851,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 851,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 16.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261230T225120Z-796-scope-95ca06",
+  "started_at": "2026-12-30T22:51:20Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.19742900000000002,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 28916,
+        "cache_read_input_tokens": 93445,
+        "output_tokens": 1706,
+        "output_tokens_details": {
+          "thinking_tokens": 328
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 28916
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 740,
+            "cache_read_input_tokens": 31375,
+            "cache_creation_input_tokens": 851,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 851,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 16.7
+    }
+  ],
+  "prompt_sha256": "1e7009a811b76231fa3ecb7393008495ca44683885ec6254f3990044b10066e7",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR proves NuclearPartonDistributions \u00a74.3's second theorem (README.md:901-902), that the Layer 1 sum rules are preserved by evolution, from the leading-order equation in x. ValenceNumber.lean and the shared `dotProduct_of_mem_nonSingletSector_of_pqq` lemma are direct prerequisites, so the PR is one topic.",
+    "findings": []
+  }
+}

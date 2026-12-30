@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I found no faithfulness defect, so I approve.\n\n- **Number sum rule.** The conserved quantity is the actual valence integral, not a restatement of the conclusion. `IsDGLAPGeneratorLogScaleEquation` (`Generator.lean:744`) asserts the derivative in the log scale for every `x \u2208 (0, 1]` and `\u03c4 \u2208 T`. The theorems take this equation on an open preconnected `T`, and conservation of `\u222b\u2080\u00b9 w \u2b1d\u1d65 f` comes from `\u03b3_qq(1) = 0`.\n- **Momentum sum rule.** The proof goes through the existing `momentumSumRule_iff_sum_mellinMoment_perNucleus` and `numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus`. It then uses #797's `sum_mellinMoment_one_eq_of_loKernelMatrix`, whose hypotheses this PR supplies exactly.\n- **Integrability.** The number sum rule's own integrability conjunct at `Q2` is derived from `hint`. It is not assumed separately.\n- **Hypotheses.** Every hypothesis is a regularity condition (integrability, convergence of the plus-distribution integrals, or a domination bound). None of them assumes the conclusion.\n\nEPSILONERIDANI-VERDICT-3abed4469ae5bf39c00981b7\n\n{\"verdict\": \"approve\", \"summary\": \"The theorem statements say what they claim: a non-singlet combination evolves with P_qq alone because the gluon has weight zero, valence integrals are conserved via gammaQQ_one on an open preconnected T, and nuclear momentum conservation follows from #797's sum_mellinMoment_one_eq_of_loKernelMatrix through the existing per-nucleus iff lemmas. All hypotheses are regularity conditions; none restates the conclusion, and the NumberSumRule integrability conjunct at Q2 is derived from hint rather than assumed.\", \"findings\": []}",
+  "cost_usd": 0.22774,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 33601,
+    "cache_read_input_tokens": 66856,
+    "output_tokens": 2317,
+    "output_tokens_details": {
+      "thinking_tokens": 1012
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 33601
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 950,
+        "cache_read_input_tokens": 34763,
+        "cache_creation_input_tokens": 2148,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2148,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 24.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261230T225056Z-796-correctness-0cab29",
+  "started_at": "2026-12-30T22:50:56Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2277402,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 33601,
+        "cache_read_input_tokens": 66856,
+        "output_tokens": 2317,
+        "output_tokens_details": {
+          "thinking_tokens": 1012
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 33601
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 950,
+            "cache_read_input_tokens": 34763,
+            "cache_creation_input_tokens": 2148,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2148,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 24.0
+    }
+  ],
+  "prompt_sha256": "e832a03a0a864329096f9b4b645ab6fabd91ba40522518c21beda31473d572b0",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The theorem statements say what they claim: a non-singlet combination evolves with P_qq alone because the gluon has weight zero, valence integrals are conserved via gammaQQ_one on an open preconnected T, and nuclear momentum conservation follows from #797's sum_mellinMoment_one_eq_of_loKernelMatrix through the existing per-nucleus iff lemmas. All hypotheses are regularity conditions; none restates the conclusion, and the NumberSumRule integrability conjunct at Q2 is derived from hint rather than assumed.",
+    "findings": []
+  }
+}
