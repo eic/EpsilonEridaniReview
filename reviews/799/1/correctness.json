@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/OneLoopCoupling.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "I tried to break each changed statement and found no correctness fault, so the verdict is approve with no findings.\n\n- **New definition:** it requires the derivative within `T` at every point of `T`, the same convention as `IsOneLoopRGSolution` (`OneLoopCoupling.lean:229`). The old meaning is the case `T = Set.univ`.\n- **Empty or isolated-point `T`:** on such a set the equation says nothing. Every theorem that draws a contradiction or a concrete value from the equation guards against this. The negative results take `\u03c4 \u2208 T` and `UniqueDiffWithinAt \u211d T \u03c4`, and the two-sided lemmas take `T \u2208 \ud835\udcdd \u03c4`.\n- **Moment differentiation:** the proof uses `ball \u03c4 \u03b5 \u2229 interior T`. The measurability and domination hypotheses are still stated on the ball, independently of `T`, so they are not quietly weakened.\n- **Weak derivatives on an open `\u03a9`:** they now need the equation on `\u03a9` only. Each pointwise result in `T` is turned back into an ordinary derivative through `\u03a9.isOpen.mem_nhds`, which is a valid weakening of the hypotheses.\n- **Whole-line theorems:** the moment-system and sum-rule theorems still take `univ`, because `DglapMomentSystem` and `IsMomentSolution` concern every log scale. This matches their content.\n- **Landau-pole pointer:** the docstring points to `isOneLoopRGSolution_oneLoopA4LogScale_Ioi` without claiming an exact set of log scales. That theorem exists at `OneLoopCoupling.lean:265`, so the pointer is accurate. The PR description goes further and calls `Ioi (landauLogScale \u03b2\u2080 a\u2080)` the physical case. That is exact only when the reference scale is `\u03bc\u00b2 = 1`, because the coupling's variable is `t = log(Q\u00b2/\u03bc\u00b2)` and the equation's is `\u03c4 = log Q\u00b2`. This affects the description only, not the code.\n\nEPSILONERIDANI-VERDICT-7ecea8bcbef604393f333fdd\n\n{\"verdict\":\"approve\",\"summary\":\"The new predicate (derivative within T at every \u03c4 \u2208 T) is a faithful generalisation of the old whole-line equation, and every theorem that could otherwise hold vacuously carries a guard: `UniqueDiffWithinAt` for the negative results, `T \u2208 \ud835\udcdd \u03c4` for the two-sided lemmas, and `T = univ` where `IsMomentSolution` concerns every log scale. No statement is weakened, vacuous, or mis-quantified.\",\"findings\":[]}",
+  "cost_usd": 0.480802,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 73159,
+    "cache_read_input_tokens": 148113,
+    "output_tokens": 4268,
+    "output_tokens_details": {
+      "thinking_tokens": 2672
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 73159
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2527,
+        "cache_read_input_tokens": 74561,
+        "cache_creation_input_tokens": 1908,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1908,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 42.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261230T191305Z-799-correctness-f0f0a1",
+  "started_at": "2026-12-30T19:13:05Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.48080160000000005,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 73159,
+        "cache_read_input_tokens": 148113,
+        "output_tokens": 4268,
+        "output_tokens_details": {
+          "thinking_tokens": 2672
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 73159
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2527,
+            "cache_read_input_tokens": 74561,
+            "cache_creation_input_tokens": 1908,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1908,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 42.4
+    }
+  ],
+  "prompt_sha256": "0a2ba39bfc520c6383b8198f66510537aa64b7679fbbbeb88b3eae5276194b8c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new predicate (derivative within T at every \u03c4 \u2208 T) is a faithful generalisation of the old whole-line equation, and every theorem that could otherwise hold vacuously carries a guard: `UniqueDiffWithinAt` for the negative results, `T \u2208 \ud835\udcdd \u03c4` for the two-sided lemmas, and `T = univ` where `IsMomentSolution` concerns every log scale. No statement is weakened, vacuous, or mis-quantified.",
+    "findings": []
+  }
+}
