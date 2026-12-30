@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR from the scope angle. It directly implements CollinearEvolution \u00a73.6, \"Conservation laws under the flow\", in the module the roadmap names for it.\n\n**Roadmap fit**\n- I read `roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md:818-830`. Section \u00a73.6 asks for:\n  - the momentum sum rule `\u03a3_a M[f_a](2, t)` being preserved under the flow;\n  - the general statement that a left null vector of `\u03b3(N)` gives a conserved linear functional of the moments;\n  - placement in `Evolution.Consistency`, extending what is there.\n- The PR delivers all three:\n  - `sum_mellinMoment_one_eq_of_loKernelMatrix` is the momentum sum rule.\n  - `dotProduct_mellinDis_eq_of_vecMul_eq_zero` is the general null-vector statement.\n  - `hasDerivAt_dotProduct_mellinDis_of_vecMul_eq_smul` is the eigenvector form, from which the null-vector case follows at `\u03bc = 0`.\n  - All three are in `Consistency.lean`.\n- This is not duplicated on `main`. `sumRule_conserved` and `momentum_sumRule_conserved` (`MomentSpace.lean:456,500`) cover only solutions of the moment-space system. A grep for `isMomentSolution_momentVector_loKernelMatrix` finds only its own definition in `Generator.lean`, so nothing on `main` yet derives the spacelike conservation law for `x`-space solutions.\n- The earlier stages this depends on exist on `main`: the moment-space system and its conservation law, and the step from `x`-space solutions to moments added in #795.\n\n**Single topic**\n- The change in `Generator.lean` is not a separate refactor. It generalises `hasDerivAt_mellinMoment` to a complex Mellin index (`hasDerivAt_mellinDis`), and the new theorems need exactly that.\n- It removes the old lemma, reproves `hasDerivAt_ofReal_mellinMoment` as the case `N = n + 1`, and updates the two docstrings that cited the old name.\n- The valence clause of \u00a73.6 is left to the open PR #796, which changes different files, so the two PRs don't overlap.\n\nI found no scope issues, which matches my previous approval.\n\nEPSILONERIDANI-VERDICT-d254fa9c299a904e9e55d67b\n\n{\"verdict\": \"approve\", \"summary\": \"Directly realizes CollinearEvolution \u00a73.6 (README.md:818-830): the general left-null-vector conservation law and the preserved momentum sum rule for x-space solutions, in the roadmap-designated Consistency module; main only has the moment-space versions (`sumRule_conserved`, `momentum_sumRule_conserved`). The Generator.lean generalisation to complex N is the proximate prerequisite of the new theorems, so the PR is one topic, separate from the valence and nuclear work in #796.\", \"findings\": []}",
+  "cost_usd": 0.192439,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 28569,
+    "cache_read_input_tokens": 58548,
+    "output_tokens": 1893,
+    "output_tokens_details": {
+      "thinking_tokens": 443
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 28569
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1054,
+        "cache_read_input_tokens": 31182,
+        "cache_creation_input_tokens": 697,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 697,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 17.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261230T200929Z-797-scope-84961e",
+  "started_at": "2026-12-30T20:09:29Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.19243860000000002,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 28569,
+        "cache_read_input_tokens": 58548,
+        "output_tokens": 1893,
+        "output_tokens_details": {
+          "thinking_tokens": 443
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 28569
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1054,
+            "cache_read_input_tokens": 31182,
+            "cache_creation_input_tokens": 697,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 697,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 17.6
+    }
+  ],
+  "prompt_sha256": "2eb27ff2f94dc090647076383c8e0386abdf80e457ed6a1e5e1b954946fa0dcf",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Directly realizes CollinearEvolution \u00a73.6 (README.md:818-830): the general left-null-vector conservation law and the preserved momentum sum rule for x-space solutions, in the roadmap-designated Consistency module; main only has the moment-space versions (`sumRule_conserved`, `momentum_sumRule_conserved`). The Generator.lean generalisation to complex N is the proximate prerequisite of the new theorems, so the PR is one topic, separate from the valence and nuclear work in #796.",
+    "findings": []
+  }
+}

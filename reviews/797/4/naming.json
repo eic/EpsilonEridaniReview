@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "On naming, I'm approving PR #797. All four new or changed names describe their conclusions in terms the code already uses. Each one follows the `IsDGLAPGeneratorLogScaleEquation.*` dot-notation pattern of the declarations around it. None of them claims more than its statement proves, and the PR adds no notation.\n\n- **`hasDerivAt_mellinDis`**: the derivative-of-Mellin-transform lemma. It matches the existing `hasDerivAt_ofReal_mellinMoment`.\n- **`hasDerivAt_dotProduct_mellinDis_of_vecMul_eq_smul`** and **`dotProduct_mellinDis_eq_of_vecMul_eq_zero`**: both are named after their conclusion first and their hypothesis after `of`, and both use the standard terms `dotProduct`, `vecMul` and `smul`.\n- **`sum_mellinMoment_one_eq_of_loKernelMatrix`**: it proves an equality at two scales, not that the sum is one, so `_eq` rather than `_eq_one` is right. That separates it correctly from `sum_zMoment_one_eq_one_of_isLOTimelikeDGLAPLogScaleEquation` in `Timelike.lean`, which does prove the sum is one.\n- **Removed `hasDerivAt_mellinMoment`**: searching the code for it returns nothing, so no stale references are left.\n\nEPSILONERIDANI-VERDICT-92e80e982cbbaf7d76b70a0b\n\n{\"verdict\":\"approve\",\"summary\":\"The new names (`hasDerivAt_mellinDis`, `hasDerivAt_dotProduct_mellinDis_of_vecMul_eq_smul`, `dotProduct_mellinDis_eq_of_vecMul_eq_zero`, `sum_mellinMoment_one_eq_of_loKernelMatrix`) describe their conclusions in the codebase's existing terms and match neighbouring `IsDGLAPGeneratorLogScaleEquation.*` and `sum_zMoment_one_eq_one_of_*` names without overstating; no notation is added and no stale references to the removed `hasDerivAt_mellinMoment` remain.\",\"findings\":[]}",
+  "cost_usd": 0.217291,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 33790,
+    "cache_read_input_tokens": 73583,
+    "output_tokens": 1680,
+    "output_tokens_details": {
+      "thinking_tokens": 513
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 33790
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 775,
+        "cache_read_input_tokens": 36944,
+        "cache_creation_input_tokens": 156,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 156,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 16.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261230T200943Z-797-naming-214f71",
+  "started_at": "2026-12-30T20:09:43Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2172906,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 33790,
+        "cache_read_input_tokens": 73583,
+        "output_tokens": 1680,
+        "output_tokens_details": {
+          "thinking_tokens": 513
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 33790
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 775,
+            "cache_read_input_tokens": 36944,
+            "cache_creation_input_tokens": 156,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 156,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 16.0
+    }
+  ],
+  "prompt_sha256": "e4fdc58a5445a56c046b93d99426f17d72457520fc997b4285fb4a490109c6e6",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new names (`hasDerivAt_mellinDis`, `hasDerivAt_dotProduct_mellinDis_of_vecMul_eq_smul`, `dotProduct_mellinDis_eq_of_vecMul_eq_zero`, `sum_mellinMoment_one_eq_of_loKernelMatrix`) describe their conclusions in the codebase's existing terms and match neighbouring `IsDGLAPGeneratorLogScaleEquation.*` and `sum_zMoment_one_eq_one_of_*` names without overstating; no notation is added and no stale references to the removed `hasDerivAt_mellinMoment` remain.",
+    "findings": []
+  }
+}
