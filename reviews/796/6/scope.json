@@ -1,0 +1,136 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "The PR's main result is on the roadmap and stays on one topic. One new theorem is not on that path, so I'm requesting changes.\n\n**Roadmap fit.**\n- The PR proves the last theorem of NuclearPartonDistributions \u00a74.3 (`README.md:901-902`): the sum rules are preserved by evolution. It also covers the equivalence in \u00a71.5 (`README.md:526`). It does this from the leading-order equation in `x`, where `main` only had it from the moment-space system.\n- `ValenceNumber.lean` matches CollinearEvolution `README.md:824`. It is a direct prerequisite of the number sum rule.\n- `dotProduct_of_mem_nonSingletSector_of_pqq` and `integral_dotProduct_eq_of_pqq` are both used in the chain that proves the target.\n\n**The finding.** `hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq` (`Generator.lean:1031`) is new, but nothing in the PR uses it.\n- A grep finds only its own definition and its docstring entry.\n- The conservation proof goes through `dotProduct_mellinDis_eq_of_vecMul_eq_zero` instead.\n- It is a sibling of `hasDerivAt_dotProduct_mellinMoment_of_loTimelikeKernelMatrix` (`Timelike.lean:338`), with different hypotheses.\n- The description gives it no path of its own to a roadmap target.\n\nEPSILONERIDANI-VERDICT-d91e4d12c9ece916402ad974\n\n{\"verdict\":\"request_changes\",\"summary\":\"The PR proves NuclearPartonDistributions \u00a74.3's sum-rules-preserved theorem from the leading-order equation in x, with ValenceNumber.lean and the shared P_qq non-singlet lemmas as direct prerequisites. One new theorem, `hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq`, is not used anywhere and has no stated path to a target.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Generator.lean\",\"line\":1031,\"issue\":\"New theorem `IsDGLAPGeneratorLogScaleEquation.hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq` is not used by the sum-rule chain or anything else; the conservation proof goes through `dotProduct_mellinDis_eq_of_vecMul_eq_zero` instead. It adds new material around the target without moving the target forward.\",\"fix\":\"Drop it from this PR, or state in the description which roadmap target it advances (e.g. a specific CollinearEvolution node) and why this PR needs it.\",\"evidence\":\"grep for `hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq` in code/EpsilonEridani finds only Generator.lean:113 (docstring) and :1031 (definition); `integral_dotProduct_eq_of_pqq` (Consistency.lean:246) uses `dotProduct_of_mem_nonSingletSector_of_pqq` and `dotProduct_mellinDis_eq_of_vecMul_eq_zero`, not this lemma.\"}]}",
+  "cost_usd": 0.254419,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 34964,
+    "cache_read_input_tokens": 130557,
+    "output_tokens": 2672,
+    "output_tokens_details": {
+      "thinking_tokens": 797
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 34964
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 1616,
+        "cache_read_input_tokens": 33497,
+        "cache_creation_input_tokens": 4777,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4777,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 29.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261230T231336Z-796-scope-56a785",
+  "started_at": "2026-12-30T23:13:36Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.25441939999999996,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 34964,
+        "cache_read_input_tokens": 130557,
+        "output_tokens": 2672,
+        "output_tokens_details": {
+          "thinking_tokens": 797
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 34964
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 1616,
+            "cache_read_input_tokens": 33497,
+            "cache_creation_input_tokens": 4777,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4777,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 29.0
+    }
+  ],
+  "prompt_sha256": "51de284d416da607d77b052f7c65ea3c1921961dd76ec1cea0fc08a8a48d20d7",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The PR proves NuclearPartonDistributions \u00a74.3's sum-rules-preserved theorem from the leading-order equation in x, with ValenceNumber.lean and the shared P_qq non-singlet lemmas as direct prerequisites. One new theorem, `hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq`, is not used anywhere and has no stated path to a target.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+        "line": 1031,
+        "issue": "New theorem `IsDGLAPGeneratorLogScaleEquation.hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq` is not used by the sum-rule chain or anything else; the conservation proof goes through `dotProduct_mellinDis_eq_of_vecMul_eq_zero` instead. It adds new material around the target without moving the target forward.",
+        "fix": "Drop it from this PR, or state in the description which roadmap target it advances (e.g. a specific CollinearEvolution node) and why this PR needs it.",
+        "evidence": "grep for `hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq` in code/EpsilonEridani finds only Generator.lean:113 (docstring) and :1031 (definition); `integral_dotProduct_eq_of_pqq` (Consistency.lean:246) uses `dotProduct_of_mem_nonSingletSector_of_pqq` and `dotProduct_mellinDis_eq_of_vecMul_eq_zero`, not this lemma."
+      }
+    ]
+  }
+}

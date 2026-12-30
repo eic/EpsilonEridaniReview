@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I'm approving: the new names describe their conclusions and match the neighbouring declarations, and the PR introduces no notation.\n\n- **Generator.lean:** `dotProduct_of_mem_nonSingletSector_of_pqq` follows the existing `dotProduct_of_mem_nonSingletSector_of_pairing` at `Generator.lean:873`.\n- **Moment derivative:** `hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq` puts `mellinMoment` before `dotProduct` because it takes the moment of the combination `w \u2b1d\u1d65 f`. The existing `hasDerivAt_ofReal_dotProduct_mellinMoment_of_pairing` takes a combination of moments, so the reversed word order is correct, not inconsistent.\n- **Conservation results:** `integral_dotProduct_eq_of_pqq` and `integral_valenceDensity_eq_of_loKernelMatrix` state equalities, as `_eq` promises. They follow the pattern of `sum_mellinMoment_one_eq_of_loKernelMatrix`.\n- **Nuclear sum rules:** the three new theorems are named like the existing `\u2026_of_isMomentSolution` ones. The `_iff` name is a genuine two-way equivalence.\n\nEverything sits in project-owned namespaces.\n\nEPSILONERIDANI-VERDICT-32ba90bdd60d4d859eb9e728\n\n{\"verdict\":\"approve\",\"summary\":\"New names describe their conclusions and follow adjacent declarations (`dotProduct_of_mem_nonSingletSector_of_pairing`, `sum_mellinMoment_one_eq_of_loKernelMatrix`, `\u2026_of_isMomentSolution`, `sumRules_iff_forall_pos_of_isMomentSolution`). `mellinMoment_dotProduct` correctly orders the moment of a combination against the existing `dotProduct_mellinMoment`, and no notation or upstream-namespace misplacement is introduced.\",\"findings\":[]}",
+  "cost_usd": 0.239324,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 38195,
+    "cache_read_input_tokens": 83124,
+    "output_tokens": 1585,
+    "output_tokens_details": {
+      "thinking_tokens": 548
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 38195
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 739,
+        "cache_read_input_tokens": 40860,
+        "cache_creation_input_tokens": 645,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 645,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 15.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261230T231336Z-796-naming-eb6b0a",
+  "started_at": "2026-12-30T23:13:36Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.23932380000000003,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 38195,
+        "cache_read_input_tokens": 83124,
+        "output_tokens": 1585,
+        "output_tokens_details": {
+          "thinking_tokens": 548
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 38195
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 739,
+            "cache_read_input_tokens": 40860,
+            "cache_creation_input_tokens": 645,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 645,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 15.4
+    }
+  ],
+  "prompt_sha256": "30de495b70d01ae580c2aead1d4fb30cc8db1c155b7b794533dd2e1d4f11cd95",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New names describe their conclusions and follow adjacent declarations (`dotProduct_of_mem_nonSingletSector_of_pairing`, `sum_mellinMoment_one_eq_of_loKernelMatrix`, `\u2026_of_isMomentSolution`, `sumRules_iff_forall_pos_of_isMomentSolution`). `mellinMoment_dotProduct` correctly orders the moment of a combination against the existing `dotProduct_mellinMoment`, and no notation or upstream-namespace misplacement is introduced.",
+    "findings": []
+  }
+}
