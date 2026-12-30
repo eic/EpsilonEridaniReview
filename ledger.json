@@ -23,7 +23,7 @@
     "2026-12-27": 48.277652,
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
-    "2026-12-30": 0.446368
+    "2026-12-30": 2.043262
   },
   "prs": {
     "280": {
@@ -45746,6 +45746,633 @@
             "r-20261230T000346Z-784-documentation-711aea",
             "r-20261230T000346Z-784-proof-quality-f1febc",
             "r-20261230T000346Z-784-naming-592e5a"
+          ]
+        }
+      ]
+    },
+    "795": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new theorems are faithful corollaries combining `isMomentSolution_momentVector` with the existing flavour-blind and leading-order spacelike intertwinings; the index convention, the entry order and the `n \u2265 1` restriction match `main` and the mathematics. No vacuous hypotheses, placeholders or misstatements found.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145107Z-795-correctness-4f78d1",
+          "started_at": "2026-12-30T14:51:07Z",
+          "duration_s": 28.4,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 31804,
+            "cache_read_input_tokens": 98205,
+            "output_tokens": 2718,
+            "output_tokens_details": {
+              "thinking_tokens": 1138
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 31804
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1423,
+                "cache_read_input_tokens": 32716,
+                "cache_creation_input_tokens": 2398,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2398,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.233061,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new theorems combine lemmas already in the repo, and the DGLAP moment-space sources they rest on are already cited in the module References (Altarelli\u2013Parisi, Altarelli, Yndurain). Nothing in the PR needs credit it doesn't give, and the roadmap is credited only in the PR description, as required.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145135Z-795-attribution-98925f",
+          "started_at": "2026-12-30T14:51:35Z",
+          "duration_s": 10.6,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 11360,
+            "cache_read_input_tokens": 17540,
+            "output_tokens": 700,
+            "output_tokens_details": {
+              "thinking_tokens": 129
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 11360
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 480,
+                "cache_read_input_tokens": 14230,
+                "cache_creation_input_tokens": 440,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 440,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.074324,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds the spacelike case of roadmap CollinearEvolution \u00a73.5: moments of solutions of the flavour-blind and leading-order generator equations solve the moment-space system, completing a case `main` had only for timelike kernels and feeding \u00a73.6 directly. It is a single coherent topic and its earlier-stage prerequisites (Layer 1.5 moments, the generator intertwining, the moment-space reduction) are on main.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145135Z-795-scope-d486da",
+          "started_at": "2026-12-30T14:51:35Z",
+          "duration_s": 11.2,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 17020,
+            "cache_read_input_tokens": 18210,
+            "output_tokens": 1093,
+            "output_tokens_details": {
+              "thinking_tokens": 223
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 17020
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 758,
+                "cache_read_input_tokens": 14900,
+                "cache_creation_input_tokens": 5430,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5430,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.110618,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds two public theorems that are named and shaped like the existing timelike theorem and the intertwining lemmas on main, and exposing them serves roadmap \u00a73.5\u20133.6. It adds no definitions, compatibility artifacts, private general results or missing annotations.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145135Z-795-api-design-7b6505",
+          "started_at": "2026-12-30T14:51:35Z",
+          "duration_s": 14.8,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 25677,
+            "cache_read_input_tokens": 59304,
+            "output_tokens": 1309,
+            "output_tokens_details": {
+              "thinking_tokens": 400
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 25677
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 627,
+                "cache_read_input_tokens": 23887,
+                "cache_creation_input_tokens": 5100,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5100,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.166466,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both theorems are new combinations of the existing reduction `IsDGLAPGeneratorLogScaleEquation.isMomentSolution_momentVector` with the existing intertwinings `mellinDis_dglapGenerator_flavorBlindMatrix` and `mellinDis_dglapGenerator_loKernelMatrix`. No existing declaration in EpsilonEridani or upstream covers the spacelike case, and the proofs reuse the existing API directly.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145135Z-795-reuse-c63bf9",
+          "started_at": "2026-12-30T14:51:35Z",
+          "duration_s": 20.5,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 38608,
+            "cache_read_input_tokens": 103787,
+            "output_tokens": 1823,
+            "output_tokens_details": {
+              "thinking_tokens": 614
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 38608
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 755,
+                "cache_read_input_tokens": 31017,
+                "cache_creation_input_tokens": 10901,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10901,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.250305,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The two new theorem names follow the sibling `isMomentSolution_momentVector_loTimelikeKernelMatrix` and the `mellinDis_dglapGenerator_*` lemmas, and live in the project's own `IsDGLAPGeneratorLogScaleEquation` namespace. No notation is introduced.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145146Z-795-naming-5f4093",
+          "started_at": "2026-12-30T14:51:46Z",
+          "duration_s": 9.4,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 23096,
+            "cache_read_input_tokens": 27387,
+            "output_tokens": 917,
+            "output_tokens_details": {
+              "thinking_tokens": 205
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 23096
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 680,
+                "cache_read_input_tokens": 24077,
+                "cache_creation_input_tokens": 2329,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2329,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.139313,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new theorems are in `Generator.lean`, right after the general reduction `isMomentSolution_momentVector` and in the same file as the intertwining lemmas they combine; the timelike counterpart sits in `Timelike.lean` by the same pattern. No imports change and nothing is misplaced.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145146Z-795-placement-4eb591",
+          "started_at": "2026-12-30T14:51:46Z",
+          "duration_s": 11.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 12509,
+            "cache_read_input_tokens": 17971,
+            "output_tokens": 923,
+            "output_tokens_details": {
+              "thinking_tokens": 201
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 12509
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 489,
+                "cache_read_input_tokens": 14661,
+                "cache_creation_input_tokens": 1158,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1158,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.084615,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The general flavour-blind theorem sits at the level of the existing intertwining lemma and uses all its hypotheses; the leading-order spacelike theorem needs `1 \u2264 n` and repeats only three lines of glue around shared intertwining lemmas.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145135Z-795-generality-f1e1d5",
+          "started_at": "2026-12-30T14:51:35Z",
+          "duration_s": 24.7,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 29954,
+            "cache_read_input_tokens": 33143,
+            "output_tokens": 2181,
+            "output_tokens_details": {
+              "thinking_tokens": 1179
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 29954
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1557,
+                "cache_read_input_tokens": 15760,
+                "cache_creation_input_tokens": 17504,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 17504,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.200043,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Both new proofs are short: each applies `isMomentSolution_momentVector` and supplies its intertwining hypothesis from the matching `mellinDis_dglapGenerator_*` lemma, with no `change`/`show`, brittle rewrite chains, or undocumented defeq. The leading-order proof mirrors the timelike one in `Timelike.lean`; a two-line repeated step does not warrant its own lemma.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145156Z-795-proof-quality-f75ef7",
+          "started_at": "2026-12-30T14:51:56Z",
+          "duration_s": 14.6,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 15990,
+            "cache_read_input_tokens": 51693,
+            "output_tokens": 1449,
+            "output_tokens_details": {
+              "thinking_tokens": 400
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 15990
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 693,
+                "cache_read_input_tokens": 18403,
+                "cache_creation_input_tokens": 897,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 897,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.119301,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The docstrings of both new theorems and the updated module and `MomentReductionAssumptions` docstrings state the hypotheses and conclusions accurately, with no overclaiming or process narrative. The stated reason for excluding `n = 0` matches the definitions of `pgq` and `pgg`.",
+          "findings": [],
+          "reviewed_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "reviewed_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261230T145150Z-795-documentation-a58397",
+          "started_at": "2026-12-30T14:51:50Z",
+          "duration_s": 26.9,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 30102,
+            "cache_read_input_tokens": 69091,
+            "output_tokens": 2724,
+            "output_tokens_details": {
+              "thinking_tokens": 1421
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 30102
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 530,
+                "cache_read_input_tokens": 30540,
+                "cache_creation_input_tokens": 2872,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2872,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.218848,
+          "cost_estimated": null,
+          "approved_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "approved_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8224625655,
+      "published_head_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-30T14:52:17.246658+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "reuse",
+            "naming",
+            "placement",
+            "generality",
+            "proof-quality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.596894,
+          "tokens": {
+            "input_tokens": 72,
+            "cached_input_tokens": 0,
+            "output_tokens": 15837,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "1515322c0762cd87fc1f71135167438c3373df90",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "f24621c94b7e439db2a8259c9c2cb8db37d62f93",
+          "merge_base_sha": "f24621c94b7e439db2a8259c9c2cb8db37d62f93",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "21335249135b8c0723ca4ad0cd2cdd924a6afc12b67bc96decd9ad238d759d57",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:543446f73c63e7a260cf803301d2d7f298b9b92838b6e6f0c9bd7430efc895d7",
+          "carried": [],
+          "run_ids": [
+            "r-20261230T145107Z-795-correctness-4f78d1",
+            "r-20261230T145135Z-795-attribution-98925f",
+            "r-20261230T145135Z-795-scope-d486da",
+            "r-20261230T145135Z-795-api-design-7b6505",
+            "r-20261230T145135Z-795-reuse-c63bf9",
+            "r-20261230T145146Z-795-naming-5f4093",
+            "r-20261230T145146Z-795-placement-4eb591",
+            "r-20261230T145135Z-795-generality-f1e1d5",
+            "r-20261230T145156Z-795-proof-quality-f75ef7",
+            "r-20261230T145150Z-795-documentation-a58397"
           ]
         }
       ]
