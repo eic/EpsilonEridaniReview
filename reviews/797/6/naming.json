@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "I found no naming or notation problems in this PR, so the verdict is approve.\n\n- **New names match their conclusions.** Each of the four new theorem names describes what the theorem concludes, using terms the codebase already uses (`mellinDis`, `dotProduct`, `vecMul`, `mellinMoment`).\n- **Consistent with neighbouring names.** The `_of_loKernelMatrix` suffix follows the existing `IsDGLAPGeneratorLogScaleEquation.sub_of_loKernelMatrix`.\n- **No name overstates its statement.** Names ending in `_eq` prove equalities, and no name claims a converse.\n- **No stale references.** A search of the code for `hasDerivAt_mellinMoment` finds nothing, so every use of the removed theorem has moved to `hasDerivAt_ofReal_mellinMoment`.\n- **No new notation.**\n\nEPSILONERIDANI-VERDICT-0b1df7124a703b22ba5bd703\n\n{\"verdict\": \"approve\", \"summary\": \"The names `hasDerivAt_mellinDis`, `hasDerivAt_dotProduct_mellinDis_of_vecMul_eq_smul`, `dotProduct_mellinDis_eq_of_vecMul_eq_zero` and `sum_mellinMoment_one_eq_of_loKernelMatrix` describe their conclusions in existing terms and do not overstate them, and they match neighbouring `IsDGLAPGeneratorLogScaleEquation.*_of_loKernelMatrix` names. No notation is added, and a grep finds no remaining reference to the removed `hasDerivAt_mellinMoment`.\", \"findings\": []}",
+  "cost_usd": 0.195506,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 33056,
+    "cache_read_input_tokens": 37548,
+    "output_tokens": 1135,
+    "output_tokens_details": {
+      "thinking_tokens": 420
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 33056
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 970,
+        "cache_read_input_tokens": 34238,
+        "cache_creation_input_tokens": 2128,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2128,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 10.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261230T211503Z-797-naming-c78f18",
+  "started_at": "2026-12-30T21:15:03Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1955056,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 33056,
+        "cache_read_input_tokens": 37548,
+        "output_tokens": 1135,
+        "output_tokens_details": {
+          "thinking_tokens": 420
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 33056
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 970,
+            "cache_read_input_tokens": 34238,
+            "cache_creation_input_tokens": 2128,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2128,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 10.9
+    }
+  ],
+  "prompt_sha256": "72f68e80ab0c1570609a7222544fede7fbdaa8ab92586cf8a4f90be7d46b401d",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The names `hasDerivAt_mellinDis`, `hasDerivAt_dotProduct_mellinDis_of_vecMul_eq_smul`, `dotProduct_mellinDis_eq_of_vecMul_eq_zero` and `sum_mellinMoment_one_eq_of_loKernelMatrix` describe their conclusions in existing terms and do not overstate them, and they match neighbouring `IsDGLAPGeneratorLogScaleEquation.*_of_loKernelMatrix` names. No notation is added, and a grep finds no remaining reference to the removed `hasDerivAt_mellinMoment`.",
+    "findings": []
+  }
+}
