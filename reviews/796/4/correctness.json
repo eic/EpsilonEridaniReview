@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "The new statements are faithful to the leading-order mathematics. The momentum and number sum rule results follow from the generator equation in `x` via `gammaQQ_one` and the zero column sums of the kernel matrix at N=2. Every hypothesis is an integrability, plus-distribution convergence or domination condition, and none assumes the result.\n\nWhat I checked:\n- **Non-singlet reduction:** `nonSingletSector` is `LinearMap.ker singletGluon`, so for a non-singlet combination the gluon has weight zero and only the quark-quark channel survives. `loKernelMatrix_def` unfolds to `flavorBlindMatrix (pqq c).pairing \u2026`, so `dotProduct_of_mem_nonSingletSector_of_pqq` is a faithful special case of the existing `_of_pairing` lemma.\n- **Valence number:** `integral_dotProduct_eq_of_loKernelMatrix` takes `n = 0`, where `gammaQQ c 1 = 0` (`AnomalousDimension.lean:306`) makes the derivative zero. It then uses `eq_of_hasDerivWithinAt_zero` on the open preconnected `T`. The direction of the conclusion and the quantifiers on `Q1`, `Q2` are correct.\n- **Nuclear translations:** `momentumSumRule_iff_sum_mellinMoment_perNucleus` and `numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus` keep the meaning, including the integrability conjunct and the factor `A\u00b7count`.\n- **Integrability conjunct:** the integrability at `Q2` comes from `hint` through `intervalIntegrable_valenceDensity_perNucleus_iff`. That is a regularity hypothesis, not the conclusion assumed.\n- **Momentum wrapper:** it supplies `Or.inr` for every channel of `sum_mellinMoment_one_eq_of_loKernelMatrix`. That hypothesis is stronger than strictly needed, which is sound.\n- **New definitions:** the PR adds no new predicates or placeholders.\n\nEPSILONERIDANI-VERDICT-0f705e390a00f99f40691d7f\n\n{\"verdict\":\"approve\",\"summary\":\"The statements are faithful: the gluon drops out of a non-singlet combination because nonSingletSector is ker singletGluon, the valence integrals are scale-independent by gammaQQ_one on an open preconnected T, and momentum conservation follows from #797's sum_mellinMoment_one_eq_of_loKernelMatrix. The nuclear translations go through existing iff lemmas, and every hypothesis is a regularity condition rather than the conclusion.\",\"findings\":[]}",
+  "cost_usd": 0.292682,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 45402,
+    "cache_read_input_tokens": 75540,
+    "output_tokens": 2527,
+    "output_tokens_details": {
+      "thinking_tokens": 924
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 45402
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1111,
+        "cache_read_input_tokens": 44024,
+        "cache_creation_input_tokens": 4688,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4688,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 22.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261230T223639Z-796-correctness-b1618c",
+  "started_at": "2026-12-30T22:36:39Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.292682,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 45402,
+        "cache_read_input_tokens": 75540,
+        "output_tokens": 2527,
+        "output_tokens_details": {
+          "thinking_tokens": 924
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 45402
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1111,
+            "cache_read_input_tokens": 44024,
+            "cache_creation_input_tokens": 4688,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4688,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 22.8
+    }
+  ],
+  "prompt_sha256": "82c695d946493c907a19b875638bbb15408897c18b6484179310a58856a7e47c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The statements are faithful: the gluon drops out of a non-singlet combination because nonSingletSector is ker singletGluon, the valence integrals are scale-independent by gammaQQ_one on an open preconnected T, and momentum conservation follows from #797's sum_mellinMoment_one_eq_of_loKernelMatrix. The nuclear translations go through existing iff lemmas, and every hypothesis is a regularity condition rather than the conclusion.",
+    "findings": []
+  }
+}

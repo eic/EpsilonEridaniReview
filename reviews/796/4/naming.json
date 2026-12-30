@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "The `ofReal` problem from the last round is fixed: the lemma is now `hasDerivAt_ofReal_mellinMoment_dotProduct_of_loKernelMatrix` (`ValenceNumber.lean:91`). That matches `hasDerivAt_ofReal_mellinMoment` (`Generator.lean:961`) and `hasDerivAt_ofReal_mellinMoment_of_pairing` (`Generator.lean:990`).\n\nIt is also distinct from the existing `hasDerivAt_ofReal_dotProduct_mellinMoment_of_pairing` (`Generator.lean:1023`), and the order of the words is right in both. The new lemma's conclusion is the moment of the combination `w \u2b1d\u1d65 f`. The existing one's conclusion is `w \u2b1d\u1d65` applied to the moments, as `Generator.lean:1037` shows.\n\nThe other new names follow the declarations next to them:\n- **`dotProduct_of_loKernelMatrix`** matches the timelike `dotProduct_of_loTimelikeKernelMatrix`.\n- **`dotProduct_of_mem_nonSingletSector_of_pqq`** matches `dotProduct_of_mem_nonSingletSector_of_pairing`.\n- **`integral_dotProduct_eq_\u2026` and `integral_valenceDensity_eq_\u2026`** are equalities, so `_eq` is accurate. They match `sum_mellinMoment_one_eq_of_loKernelMatrix` in `Consistency.lean`.\n- **The three nuclear theorems** (`MomentumSumRule.of_\u2026`, `NumberSumRule.of_\u2026`, `sumRules_iff_forall_log_mem_of_\u2026`) pair with the `of_isMomentSolution` versions. The `_iff` one really is an `Iff`.\n\nNo notation is introduced, and nothing is in the wrong namespace.\n\nEPSILONERIDANI-VERDICT-1d4fceca3101dc8db0ba8b26\n\n{\"verdict\": \"approve\", \"summary\": \"The earlier `ofReal` naming finding is fixed: the moment-derivative lemma is now `hasDerivAt_ofReal_mellinMoment_dotProduct_of_loKernelMatrix`, matching `Generator.lean:961/990`, and its word order correctly sets it apart from `hasDerivAt_ofReal_dotProduct_mellinMoment_of_pairing`. All other new names describe their conclusions, match the declarations next to them (`dotProduct_of_loTimelikeKernelMatrix`, `\u2026_of_pairing`, `sum_mellinMoment_one_eq_of_loKernelMatrix`, `\u2026_of_isMomentSolution`), and add no notation.\", \"findings\": []}",
+  "cost_usd": 0.26707,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 41268,
+    "cache_read_input_tokens": 81092,
+    "output_tokens": 2224,
+    "output_tokens_details": {
+      "thinking_tokens": 814
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 41268
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 1054,
+        "cache_read_input_tokens": 39921,
+        "cache_creation_input_tokens": 4657,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4657,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 20.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261230T223618Z-796-naming-d58bc1",
+  "started_at": "2026-12-30T22:36:18Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2670704,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 41268,
+        "cache_read_input_tokens": 81092,
+        "output_tokens": 2224,
+        "output_tokens_details": {
+          "thinking_tokens": 814
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 41268
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 1054,
+            "cache_read_input_tokens": 39921,
+            "cache_creation_input_tokens": 4657,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4657,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 20.6
+    }
+  ],
+  "prompt_sha256": "015127efbc875fa565e6a750e36faa7de7ce09b1967bb4b0318d6e75519f6593",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The earlier `ofReal` naming finding is fixed: the moment-derivative lemma is now `hasDerivAt_ofReal_mellinMoment_dotProduct_of_loKernelMatrix`, matching `Generator.lean:961/990`, and its word order correctly sets it apart from `hasDerivAt_ofReal_dotProduct_mellinMoment_of_pairing`. All other new names describe their conclusions, match the declarations next to them (`dotProduct_of_loTimelikeKernelMatrix`, `\u2026_of_pairing`, `sum_mellinMoment_one_eq_of_loKernelMatrix`, `\u2026_of_isMomentSolution`), and add no notation.",
+    "findings": []
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false
+  },
+  "text": "I found no placement or import problems, so I'm approving.\n\n- **New file:** `Evolution/ValenceNumber.lean` holds the spacelike leading-order non-singlet and valence-conservation results. These mirror the timelike versions in `Timelike.lean`. The new file needs `ChargeConjugation` for `valenceDensity`, which `Consistency.lean` does not import, and `Generator.lean` is already over 1,100 lines.\n- **`Generator.lean`:** `dotProduct_of_mem_nonSingletSector_of_pqq` sits next to the `_of_pairing` theorem it specialises, and both the spacelike and timelike callers use it.\n- **`SumRuleEvolution.lean`:** the nuclear results sit beside their moment-system counterparts.\n- **Imports:** each new import is specific and used:\n  - `Consistency` supplies `sum_mellinMoment_one_eq_of_loKernelMatrix`.\n  - `ValenceNumber` supplies `integral_valenceDensity_eq_of_loKernelMatrix`.\n  - `ChargeConjugation` supplies `valenceDensity`.\n  - `TauCeti.Analysis.Calculus.MeanValue` supplies `IsPreconnected.eq_of_hasDerivWithinAt_zero`.\n\nEPSILONERIDANI-VERDICT-165ff3b7afcdaf504143e374\n\n{\"verdict\":\"approve\",\"summary\":\"The new spacelike non-singlet and valence-conservation results are in their own file next to their timelike counterparts in Timelike.lean, the P_qq specialisation sits beside the _of_pairing theorem in Generator.lean, and the nuclear results sit beside their moment-system versions. Each new import is specific and used: Consistency, ValenceNumber, ChargeConjugation and TauCeti MeanValue.\",\"findings\":[]}",
+  "cost_usd": 0.280617,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 42564,
+    "cache_read_input_tokens": 107487,
+    "output_tokens": 2313,
+    "output_tokens_details": {
+      "thinking_tokens": 800
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 42564
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 711,
+        "cache_read_input_tokens": 42858,
+        "cache_creation_input_tokens": 3016,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3016,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 20.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261230T223701Z-796-placement-cbf6af",
+  "started_at": "2026-12-30T22:37:01Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.28061739999999996,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 42564,
+        "cache_read_input_tokens": 107487,
+        "output_tokens": 2313,
+        "output_tokens_details": {
+          "thinking_tokens": 800
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 42564
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 711,
+            "cache_read_input_tokens": 42858,
+            "cache_creation_input_tokens": 3016,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3016,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 20.5
+    }
+  ],
+  "prompt_sha256": "26a64ae5fd8d190f441a43ab8824f15bb1947a3b79b539de0141af0767f8bfd9",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new spacelike non-singlet and valence-conservation results are in their own file next to their timelike counterparts in Timelike.lean, the P_qq specialisation sits beside the _of_pairing theorem in Generator.lean, and the nuclear results sit beside their moment-system versions. Each new import is specific and used: Consistency, ValenceNumber, ChargeConjugation and TauCeti MeanValue.",
+    "findings": []
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false
+  },
+  "text": "The PR passes the API angle, so I'm approving. It adds only public theorems and no new definitions, no exposed bodies and no compatibility layer.\n\n- **Shared lemma:** the new `dotProduct_of_mem_nonSingletSector_of_pqq` in `Generator.lean` replaces the proof the timelike theorem used to copy (`Timelike.lean:326`), so it isn't a duplicate.\n- **No duplicates:** searching for each new theorem name finds no existing declaration with the same content. The closest existing theorem, `sub_of_loKernelMatrix` at `Generator.lean:822`, proves something different.\n- **Moment theorem shape:** the new spacelike moment theorem takes the moment of the combination `w \u2b1d\u1d65 f`. Its timelike sibling (`Timelike.lean:338`) takes the combination of the separate moments. The difference is justified because the quark and antiquark zeroth moments may diverge on their own.\n- **Nuclear hypotheses:** the number-sum-rule theorem states its integrability hypothesis over `[0, A]` in per-nucleon coordinates. That matches the existing `NumberSumRule.of_isMomentSolution` at `NumberSumRule.lean:291`.\n\nEPSILONERIDANI-VERDICT-05e7c270d69abc0555450ac4\n\n{\"verdict\":\"approve\",\"summary\":\"The PR adds only public theorems: the \u00a74.3/\u00a71.5 roadmap products and one shared lemma, `dotProduct_of_mem_nonSingletSector_of_pqq`, which replaces the proof the timelike theorem used to copy. There are no new definitions, no exposed bodies, no compatibility surface, and searching for the new names finds no duplicate declarations.\",\"findings\":[]}",
+  "cost_usd": 0.307299,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 45670,
+    "cache_read_input_tokens": 160806,
+    "output_tokens": 2337,
+    "output_tokens_details": {
+      "thinking_tokens": 804
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 45670
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 768,
+        "cache_read_input_tokens": 47054,
+        "cache_creation_input_tokens": 1926,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1926,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 27.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261230T223701Z-796-api-design-503bf3",
+  "started_at": "2026-12-30T22:37:01Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3072992,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 45670,
+        "cache_read_input_tokens": 160806,
+        "output_tokens": 2337,
+        "output_tokens_details": {
+          "thinking_tokens": 804
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 45670
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 768,
+            "cache_read_input_tokens": 47054,
+            "cache_creation_input_tokens": 1926,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1926,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 27.3
+    }
+  ],
+  "prompt_sha256": "77bc4e942eb53dc39bdd22fd5688a34a1033cb32ac9e517320de6c893977026e",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR adds only public theorems: the \u00a74.3/\u00a71.5 roadmap products and one shared lemma, `dotProduct_of_mem_nonSingletSector_of_pqq`, which replaces the proof the timelike theorem used to copy. There are no new definitions, no exposed bodies, no compatibility surface, and searching for the new names finds no duplicate declarations.",
+    "findings": []
+  }
+}
