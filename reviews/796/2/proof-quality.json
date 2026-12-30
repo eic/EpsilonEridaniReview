@@ -1,0 +1,128 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/FragmentationSumRule.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "No proof-quality findings: I'm approving. The new proofs are short, and each one hands off to an existing lemma.\n\n- **No `change`/`show` and no hidden definitional equality.** The one step that relies on unfolding is the `rw [h2]` that discharges `hS`. It leans only on the projection of the local `let S := \u27e8\u2026\u27e9`, which is visible right there in the proof.\n- **The comments explain the non-obvious steps.** These are the zero rate from `\u03b3_qq(1) = 0`, the zero column sums at `N = 2`, and that the zeroth moment is the integral over `(0, 1]`.\n- **The new shared lemma removes duplication.** `dotProduct_of_mem_nonSingletSector_of_pqq` now holds the reasoning that was in the timelike proof. Both the spacelike theorem and the timelike theorem call it.\n- **One minor repeat, not a blocker.** The column-sum step (`simpa [S, Matrix.vecMul, dotProduct] using congrFun (one_vecMul_flavorBlindMatrix_two_eq_zero c hnf) j`) is the same short unfolding already used in `MomentSpace.lean:462` and `FragmentationSumRule.lean:147`. It's a one-line `simpa` following an established pattern, so it doesn't clear the bar for a finding.\n\nEPSILONERIDANI-VERDICT-99f7fa996c5405eb1ef8da34\n\n{\"verdict\": \"approve\", \"summary\": \"The new proofs are short and hand off to existing lemmas: the momentum route goes through `isMomentSolution_momentVector_loKernelMatrix` and `MomentumSumRule.of_isMomentSolution`, and valence conservation through a zero derivative from `gammaQQ_one`, with the shared non-singlet reduction factored into `dotProduct_of_mem_nonSingletSector_of_pqq` and reused by the timelike proof. There is no `change`/`show` and no undocumented definitional equality, and comments mark the non-obvious steps.\", \"findings\": []}",
+  "cost_usd": 0.300721,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 41192,
+    "cache_read_input_tokens": 141267,
+    "output_tokens": 3323,
+    "output_tokens_details": {
+      "thinking_tokens": 1765
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 41192
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 942,
+        "cache_read_input_tokens": 41030,
+        "cache_creation_input_tokens": 3472,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3472,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 32.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261230T170258Z-796-proof-quality-952e88",
+  "started_at": "2026-12-30T17:02:58Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3007214,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 41192,
+        "cache_read_input_tokens": 141267,
+        "output_tokens": 3323,
+        "output_tokens_details": {
+          "thinking_tokens": 1765
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 41192
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 942,
+            "cache_read_input_tokens": 41030,
+            "cache_creation_input_tokens": 3472,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3472,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 32.4
+    }
+  ],
+  "prompt_sha256": "8b50062583cdf00187f0c63144f9d99b6ac482a7a222389a412eaa474d8a6746",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new proofs are short and hand off to existing lemmas: the momentum route goes through `isMomentSolution_momentVector_loKernelMatrix` and `MomentumSumRule.of_isMomentSolution`, and valence conservation through a zero derivative from `gammaQQ_one`, with the shared non-singlet reduction factored into `dotProduct_of_mem_nonSingletSector_of_pqq` and reused by the timelike proof. There is no `change`/`show` and no undocumented definitional equality, and comments mark the non-obvious steps.",
+    "findings": []
+  }
+}

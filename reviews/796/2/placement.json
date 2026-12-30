@@ -1,0 +1,122 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "Approving. Each new declaration sits in a fitting home, and both new imports are specific and used.\n\n- **`ValenceNumber.lean` (new):** it is a reasonable sibling in `QFT/Factorization/Evolution/`. It plays the same role for the spacelike leading-order kernel that `Timelike.lean` plays for the timelike one. Its new import of `Particles.Parton.PDF.ChargeConjugation` is needed for `valenceDensity` (defined at `ChargeConjugation.lean:220`). That direction of dependency is already used in this directory: `Evolution/Basic.lean` imports `Particles.Parton.PDF.Basic` and `FragmentationSumRule.lean` imports `Particles.Fragmentation.Symmetries`.\n- **`Generator.lean`:** the new `dotProduct_of_mem_nonSingletSector_of_pqq` is placed right after `dotProduct_of_mem_nonSingletSector_of_pairing`, the theorem it specialises.\n- **`SumRuleEvolution.lean`:** the nuclear leading-order results sit beside the existing moment-system versions. The added import of `ValenceNumber` is used there.\n\nEPSILONERIDANI-VERDICT-3c0df076d52865fb0f1dba94\n\n{\"verdict\": \"approve\", \"summary\": \"The generic leading-order non-singlet and valence-conservation results sit in a new Evolution/ValenceNumber.lean, the spacelike counterpart of Timelike.lean, and the new P_qq theorem sits next to the _of_pairing theorem it specialises in Generator.lean. The nuclear consequences sit beside their moment-system versions in SumRuleEvolution.lean, and both new imports are specific and used.\", \"findings\": []}",
+  "cost_usd": 0.196407,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29212,
+    "cache_read_input_tokens": 94074,
+    "output_tokens": 1575,
+    "output_tokens_details": {
+      "thinking_tokens": 372
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 29212
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 635,
+        "cache_read_input_tokens": 32021,
+        "cache_creation_input_tokens": 501,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 501,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 20.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20261230T170246Z-796-placement-b42628",
+  "started_at": "2026-12-30T17:02:46Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1964068,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 29212,
+        "cache_read_input_tokens": 94074,
+        "output_tokens": 1575,
+        "output_tokens_details": {
+          "thinking_tokens": 372
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 29212
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 635,
+            "cache_read_input_tokens": 32021,
+            "cache_creation_input_tokens": 501,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 501,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 20.3
+    }
+  ],
+  "prompt_sha256": "b7043984437acb5c5777eaebb92d5c89d55324971885ee2120e04e700f6e0d10",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The generic leading-order non-singlet and valence-conservation results sit in a new Evolution/ValenceNumber.lean, the spacelike counterpart of Timelike.lean, and the new P_qq theorem sits next to the _of_pairing theorem it specialises in Generator.lean. The nuclear consequences sit beside their moment-system versions in SumRuleEvolution.lean, and both new imports are specific and used.",
+    "findings": []
+  }
+}

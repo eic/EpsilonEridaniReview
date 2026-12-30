@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I tried to break each new statement and found nothing wrong, so I approve.\n\n- **Non-singlet reduction:** `nonSingletSector` forces the gluon weight to zero. That justifies passing the convolution hypothesis only for species with non-zero weight.\n- **Valence number:** at `n = 0` the rate is `\u03b3_qq(1)`, which is zero by `gammaQQ_one`.\n- **Momentum sum rule:** it goes through the existing `MomentumSumRule.of_isMomentSolution`. The vanishing column sums come from `one_vecMul_flavorBlindMatrix_two_eq_zero`, which needs `n_f` to equal the number of flavours. The theorem assumes exactly that.\n- **Nuclear number sum rule:**\n  - The theorem takes integrability of the per-nucleon valence density on `[0, A]` at every log scale. `intervalIntegrable_valenceDensity_perNucleus_iff` turns that into the per-nucleus condition on `[0, 1]`.\n  - `numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus` restates the rule as a condition on the zeroth moment.\n  - The integrability part of the conclusion is not assumed separately. It comes from the same hypothesis taken at `\u03c4 = log Q2`.\n- **Hypotheses:** none of them restates the result. They are the standard conditions for differentiating under the integral sign plus convergence of the `[1/(1-z)]\u208a` integrals. No new predicates, placeholders or narrowing typeclass assumptions are introduced.\n\nEPSILONERIDANI-VERDICT-b97767a3dce428431d972ace\n\n{\"verdict\":\"approve\",\"summary\":\"The new statements are faithful: non-singlet combinations evolve with P_qq alone because nonSingletSector forces zero gluon weight, the zeroth moment is fixed by gammaQQ_one, and momentum conservation follows from the vanishing N=2 column sums (given hnf) through the existing of_isMomentSolution. The hypotheses are standard integrability, plus-distribution convergence and domination conditions; none assumes the result, and no placeholders or new predicates are introduced.\",\"findings\":[]}",
+  "cost_usd": 0.305857,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 43830,
+    "cache_read_input_tokens": 111475,
+    "output_tokens": 3219,
+    "output_tokens_details": {
+      "thinking_tokens": 1835
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 43830
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1513,
+        "cache_read_input_tokens": 41935,
+        "cache_creation_input_tokens": 5205,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5205,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 29.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261230T170217Z-796-correctness-3d029a",
+  "started_at": "2026-12-30T17:02:17Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.305857,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 43830,
+        "cache_read_input_tokens": 111475,
+        "output_tokens": 3219,
+        "output_tokens_details": {
+          "thinking_tokens": 1835
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 43830
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1513,
+            "cache_read_input_tokens": 41935,
+            "cache_creation_input_tokens": 5205,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5205,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 29.7
+    }
+  ],
+  "prompt_sha256": "899c95ccfcbc070334783b8bdfea4792db286c558d43d45e1d2fd78cf112941a",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new statements are faithful: non-singlet combinations evolve with P_qq alone because nonSingletSector forces zero gluon weight, the zeroth moment is fixed by gammaQQ_one, and momentum conservation follows from the vanishing N=2 column sums (given hnf) through the existing of_isMomentSolution. The hypotheses are standard integrability, plus-distribution convergence and domination conditions; none assumes the result, and no placeholders or new predicates are introduced.",
+    "findings": []
+  }
+}

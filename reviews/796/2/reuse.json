@@ -1,0 +1,148 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 9,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR from the reuse angle; there are no findings.\n\n- **Prior finding fixed:** the copied proof is now a single shared lemma, `dotProduct_of_mem_nonSingletSector_of_pqq` in `Generator.lean`. Both the new spacelike `dotProduct_of_loKernelMatrix` and the existing timelike `dotProduct_of_loTimelikeKernelMatrix` (`Timelike.lean:314`) are now one-line rewrites onto it.\n- **Existing API is reused:** I confirmed that each lemma the new proofs rely on already exists in EpsilonEridani: `isMomentSolution_momentVector_loKernelMatrix` (`Generator.lean:1101`), `hasDerivAt_ofReal_mellinMoment_of_pairing` (`Generator.lean:946`), `eq_of_hasDerivAt_zero` (`Basic.lean:384`), `gammaQQ_one` (`AnomalousDimension.lean:306`), `one_vecMul_flavorBlindMatrix_two_eq_zero`, `single_quark_sub_single_antiquark_mem_nonSingletSector`, `numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus` and `MomentumSumRule.of_isMomentSolution`.\n- **No duplicates found:** nothing in EpsilonEridani, Mathlib, Physlib or TauCeti already proves that a non-singlet integral or valence number stays the same across scales.\n- **Near-clone checked and left alone:** the new spacelike moment-derivative lemma looks like the timelike `hasDerivAt_dotProduct_mellinMoment_of_loTimelikeKernelMatrix`. They state different things, though: the new one differentiates the moment of the combination and needs integrability of the combination only, while the timelike one differentiates the combination of moments and needs each density to be integrable. Both are three-line proofs on top of existing shared lemmas, so I don't count this as duplication.\n\nEPSILONERIDANI-VERDICT-ec6d5e7bab7817ee843afbf1\n\n{\"verdict\": \"approve\", \"summary\": \"The prior near-verbatim copy is fixed: the shared step is now `dotProduct_of_mem_nonSingletSector_of_pqq`, which both the spacelike and timelike lemmas use, and every other step reuses located API (`isMomentSolution_momentVector_loKernelMatrix`, `hasDerivAt_ofReal_mellinMoment_of_pairing`, `eq_of_hasDerivAt_zero`, `gammaQQ_one`, `one_vecMul_flavorBlindMatrix_two_eq_zero`, `MomentumSumRule.of_isMomentSolution`). No existing declaration states the conservation of a non-singlet integral or valence number under evolution in x, so the new results are not duplicates.\", \"findings\": []}",
+  "cost_usd": 0.345085,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 43553,
+    "cache_read_input_tokens": 241882,
+    "output_tokens": 3944,
+    "output_tokens_details": {
+      "thinking_tokens": 1357
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 43553
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1154,
+        "cache_read_input_tokens": 46111,
+        "cache_creation_input_tokens": 752,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 752,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 36.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261230T170109Z-796-reuse-15b0b8",
+  "started_at": "2026-12-30T17:01:09Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3450854,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 43553,
+        "cache_read_input_tokens": 241882,
+        "output_tokens": 3944,
+        "output_tokens_details": {
+          "thinking_tokens": 1357
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 43553
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1154,
+            "cache_read_input_tokens": 46111,
+            "cache_creation_input_tokens": 752,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 752,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 36.1
+    }
+  ],
+  "prompt_sha256": "85da58a7cdea5280b6f251dd67dec01fc3a97bef4f17ad51445d9c5f06670b54",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The prior near-verbatim copy is fixed: the shared step is now `dotProduct_of_mem_nonSingletSector_of_pqq`, which both the spacelike and timelike lemmas use, and every other step reuses located API (`isMomentSolution_momentVector_loKernelMatrix`, `hasDerivAt_ofReal_mellinMoment_of_pairing`, `eq_of_hasDerivAt_zero`, `gammaQQ_one`, `one_vecMul_flavorBlindMatrix_two_eq_zero`, `MomentumSumRule.of_isMomentSolution`). No existing declaration states the conservation of a non-singlet integral or valence number under evolution in x, so the new results are not duplicates.",
+    "findings": []
+  }
+}
