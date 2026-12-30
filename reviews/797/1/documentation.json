@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I found no documentation problems in this PR.\n\n- **Module docstring:** it lists the three new results, and what it says about the moment combinations and the matrix `\u03b3` is accurate.\n- **First theorem docstring:** it matches the statement. Its hypotheses are `hint`, `hbound`, `hC` and `hw`.\n- **Momentum docstrings:** they match the hypotheses `hnf`, `hint`, `hplus` and `hbound`. The claim that every column sums to zero agrees with the docstring of `one_vecMul_flavorBlindMatrix_two_eq_zero` (`AnomalousDimension.lean:678-685`).\n\nEPSILONERIDANI-VERDICT-8995025f0b57e3b215e03e25\n\n{\"verdict\":\"approve\",\"summary\":\"The module docstring lists the new results accurately, and each new theorem's docstring matches its hypotheses and conclusion without overclaiming.\",\"findings\":[]}",
+  "cost_usd": 0.176518,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25033,
+    "cache_read_input_tokens": 43107,
+    "output_tokens": 2135,
+    "output_tokens_details": {
+      "thinking_tokens": 1319
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 25033
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 673,
+        "cache_read_input_tokens": 24606,
+        "cache_creation_input_tokens": 3737,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3737,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 20.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20261230T162604Z-797-documentation-8c634e",
+  "started_at": "2026-12-30T16:26:04Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.17651840000000002,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 25033,
+        "cache_read_input_tokens": 43107,
+        "output_tokens": 2135,
+        "output_tokens_details": {
+          "thinking_tokens": 1319
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 25033
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 673,
+            "cache_read_input_tokens": 24606,
+            "cache_creation_input_tokens": 3737,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3737,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 20.5
+    }
+  ],
+  "prompt_sha256": "f5b7c49eeebd78065b68fd488b7825b242ef71824e82a868cfeb7e5e0de7852a",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The module docstring lists the new results accurately, and each new theorem's docstring matches its hypotheses and conclusion without overclaiming.",
+    "findings": []
+  }
+}

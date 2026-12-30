@@ -1,0 +1,136 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "**Attribution review: PR #797, `request_changes`**\n\nOne attribution gap: the new results have no literature credit in the file.\n\n- **What is missing.** The PR adds a physics result to `Consistency.lean`: leading-order spacelike DGLAP evolution conserves the total parton momentum (the N = 2 column sums of the anomalous-dimension matrix vanish). This is a known result, first stated by Altarelli and Parisi in 1977. The module docstring (`Consistency.lean:11-40`) now describes these conservation laws but has no `## References` section.\n- **Why it matters.** Every sibling evolution module that formalises the same physics credits it. `Generator.lean:120-125` cites Altarelli\u2013Parisi 1977, Altarelli's 1982 Phys. Rep. \u00a74 and Yndurain. `Timelike.lean:93-100` gives literature references for its timelike momentum sum rule, including Altarelli's Phys. Rep. \u00a74 and \u00a76. The new spacelike counterpart has none.\n- **No other gaps.** The formal proof only combines the project's own lemmas (`hasDerivAt_ofReal_mellinMoment`, `mellinDis_dglapGenerator_loKernelMatrix`, `one_vecMul_flavorBlindMatrix_two_eq_zero`). I found no vendored upstream material that would need formal credit. The roadmap is credited only in the PR description, as the rules require.\n\nEPSILONERIDANI-VERDICT-dcbc85a5e44b346913e93e43\n\n{\"verdict\":\"request_changes\",\"summary\":\"The PR formalises the textbook result that leading-order spacelike DGLAP evolution conserves total parton momentum, but `Consistency.lean` gives it no literature credit, unlike every sibling evolution module (including the timelike counterpart). No formal source is vendored, and the roadmap is credited only in the PR description, as required.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean\",\"line\":39,\"issue\":\"The module docstring now presents momentum conservation under leading-order spacelike DGLAP evolution (vanishing N = 2 column sums of the anomalous-dimension matrix), a known result from Altarelli\u2013Parisi 1977, but it has no `## References` section crediting it.\",\"fix\":\"Add a `## References` section to the module docstring citing at least G. Altarelli and G. Parisi, Nucl. Phys. B 126 (1977) 298, and G. Altarelli, Phys. Rep. 81 (1982) 1, \u00a74 (or ESW \u00a74.3/\u00a79.2), as `Generator.lean` and `Timelike.lean` do.\",\"evidence\":\"`Generator.lean:120-125` cites Altarelli\u2013Parisi 1977, Altarelli Phys. Rep. \u00a74 and Yndurain. `Timelike.lean:93-100` gives references for its timelike momentum sum rule. A grep for `## References` lists no hit in `Consistency.lean`.\"}]}",
+  "cost_usd": 0.175391,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 22801,
+    "cache_read_input_tokens": 60531,
+    "output_tokens": 2462,
+    "output_tokens_details": {
+      "thinking_tokens": 811
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 22801
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1539,
+        "cache_read_input_tokens": 24302,
+        "cache_creation_input_tokens": 1809,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1809,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 26.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261230T162537Z-797-attribution-883d6e",
+  "started_at": "2026-12-30T16:25:37Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.17539120000000002,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 22801,
+        "cache_read_input_tokens": 60531,
+        "output_tokens": 2462,
+        "output_tokens_details": {
+          "thinking_tokens": 811
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 22801
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1539,
+            "cache_read_input_tokens": 24302,
+            "cache_creation_input_tokens": 1809,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1809,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 26.3
+    }
+  ],
+  "prompt_sha256": "457affd21f6e86542f9a8735ef684daa516bf9ba8fd11e37ca392746aaa25e14",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The PR formalises the textbook result that leading-order spacelike DGLAP evolution conserves total parton momentum, but `Consistency.lean` gives it no literature credit, unlike every sibling evolution module (including the timelike counterpart). No formal source is vendored, and the roadmap is credited only in the PR description, as required.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+        "line": 39,
+        "issue": "The module docstring now presents momentum conservation under leading-order spacelike DGLAP evolution (vanishing N = 2 column sums of the anomalous-dimension matrix), a known result from Altarelli\u2013Parisi 1977, but it has no `## References` section crediting it.",
+        "fix": "Add a `## References` section to the module docstring citing at least G. Altarelli and G. Parisi, Nucl. Phys. B 126 (1977) 298, and G. Altarelli, Phys. Rep. 81 (1982) 1, \u00a74 (or ESW \u00a74.3/\u00a79.2), as `Generator.lean` and `Timelike.lean` do.",
+        "evidence": "`Generator.lean:120-125` cites Altarelli\u2013Parisi 1977, Altarelli Phys. Rep. \u00a74 and Yndurain. `Timelike.lean:93-100` gives references for its timelike momentum sum rule. A grep for `## References` lists no hit in `Consistency.lean`."
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I found no naming problems in this PR.\n\n- **Names match their conclusions.** `dotProduct_momentVector_eq_of_vecMul_eq_zero` reads as \"w \u2b1d\u1d65 momentVector \u2026 = \u2026 given w \u1d65* \u03b3 = 0\", which is what the theorem states. `sum_mellinMoment_one_eq_of_loKernelMatrix` and `sum_mellinMoment_one_eq_one_of_loKernelMatrix` read as \"\u2211 s, mellinMoment f 1 s Q2 = \u2026\", and the second one does conclude `= 1`.\n- **The `_of_loKernelMatrix` suffix follows existing practice.** It matches `IsDGLAPGeneratorLogScaleEquation.sub_of_loKernelMatrix` (`Generator.lean:784`).\n- **The terms are the repo's own definitions.** `mellinMoment` is defined at `PDF/Basic.lean:36` and `momentVector` at `MomentSpace.lean:603`.\n- **Namespace and notation are fine.** `IsDGLAPGeneratorLogScaleEquation` is defined in this project, not upstream, and the PR adds no notation.\n\nEPSILONERIDANI-VERDICT-87262e643fdaa385d12daf7a\n\n{\"verdict\":\"approve\",\"summary\":\"The three new theorem names describe their conclusions in the repo's existing terms (`dotProduct`, `momentVector`, `vecMul_eq_zero`, `mellinMoment`) and follow the `_of_loKernelMatrix` precedent of `IsDGLAPGeneratorLogScaleEquation.sub_of_loKernelMatrix`. They sit in the project's own `IsDGLAPGeneratorLogScaleEquation` namespace and add no notation.\",\"findings\":[]}",
+  "cost_usd": 0.194455,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 28767,
+    "cache_read_input_tokens": 87400,
+    "output_tokens": 1655,
+    "output_tokens_details": {
+      "thinking_tokens": 598
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 28767
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 780,
+        "cache_read_input_tokens": 31728,
+        "cache_creation_input_tokens": 349,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 349,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 18.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261230T162559Z-797-naming-c971e8",
+  "started_at": "2026-12-30T16:25:59Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.19445500000000002,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 28767,
+        "cache_read_input_tokens": 87400,
+        "output_tokens": 1655,
+        "output_tokens_details": {
+          "thinking_tokens": 598
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 28767
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 780,
+            "cache_read_input_tokens": 31728,
+            "cache_creation_input_tokens": 349,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 349,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 18.8
+    }
+  ],
+  "prompt_sha256": "d929e8da831a71a812177006fb16cfc8a697e4c52d89163e35dff8148a7dc184",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The three new theorem names describe their conclusions in the repo's existing terms (`dotProduct`, `momentVector`, `vecMul_eq_zero`, `mellinMoment`) and follow the `_of_loKernelMatrix` precedent of `IsDGLAPGeneratorLogScaleEquation.sub_of_loKernelMatrix`. They sit in the project's own `IsDGLAPGeneratorLogScaleEquation` namespace and add no notation.",
+    "findings": []
+  }
+}
