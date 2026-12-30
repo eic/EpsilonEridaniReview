@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "The prior finding is resolved: `hasDerivAt_ofReal_mellinMoment_dotProduct_of_pqq` is no longer in the code. Every new declaration is now used in the chain that ends in the \u00a74.3 target theorem:\n\n`dotProduct_of_mem_nonSingletSector_of_pqq` (Generator.lean:899) \u2192 `integral_dotProduct_eq_of_pqq` (Consistency.lean:274) \u2192 `integral_valenceDensity_eq_of_loKernelMatrix` (ValenceNumber.lean:89) \u2192 `NumberSumRule.of_isDGLAPGeneratorLogScaleEquation` (SumRuleEvolution.lean:157).\n\nThe Layer 1 sum rules this builds on are already on `main` (`MomentumSumRule`, `NumberSumRule`). The edit to `Timelike.lean` only re-proves an existing theorem using the new lemma, so the PR is still one topic.\n\nEPSILONERIDANI-VERDICT-4af1b3e5029e28dfe5ee7f15\n\n{\"verdict\":\"approve\",\"summary\":\"The PR proves the second theorem of NuclearPartonDistributions \u00a74.3: the leading-order evolution in x preserves the nuclear momentum and number sum rules. Each new lemma is a direct step towards that theorem, and the change to Timelike.lean only re-proves an existing theorem with the new lemma.\",\"findings\":[]}",
+  "cost_usd": 0.178701,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 28236,
+    "cache_read_input_tokens": 61043,
+    "output_tokens": 1264,
+    "output_tokens_details": {
+      "thinking_tokens": 313
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 28236
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 693,
+        "cache_read_input_tokens": 30090,
+        "cache_creation_input_tokens": 1456,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1456,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 13.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261230T234202Z-796-scope-a3fab8",
+  "started_at": "2026-12-30T23:42:02Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1787006,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 28236,
+        "cache_read_input_tokens": 61043,
+        "output_tokens": 1264,
+        "output_tokens_details": {
+          "thinking_tokens": 313
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 28236
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 693,
+            "cache_read_input_tokens": 30090,
+            "cache_creation_input_tokens": 1456,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1456,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 13.5
+    }
+  ],
+  "prompt_sha256": "c1a3fbec799156b0c1e88cd9aabb34bfb1599e10ed2e11112d28c4a1afd2c8fb",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR proves the second theorem of NuclearPartonDistributions \u00a74.3: the leading-order evolution in x preserves the nuclear momentum and number sum rules. Each new lemma is a direct step towards that theorem, and the change to Timelike.lean only re-proves an existing theorem with the new lemma.",
+    "findings": []
+  }
+}

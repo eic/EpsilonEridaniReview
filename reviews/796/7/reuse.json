@@ -1,0 +1,143 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 8,
+    "trace_truncated": false
+  },
+  "text": "I found no duplication, so my verdict is approve. None of the new declarations repeats anything that already exists in EpsilonEridani or upstream.\n\n- **No replacement for the four new theorems:**\n  - `integral_dotProduct_eq_of_pqq` is built on the existing `dotProduct_mellinDis_eq_of_vecMul_eq_zero` and `gammaQQ_one`.\n  - `integral_valenceDensity_eq_of_loKernelMatrix` reuses `single_quark_sub_single_antiquark_mem_nonSingletSector`.\n  - The nuclear sum-rule theorems are built on `sum_mellinMoment_one_eq_of_loKernelMatrix` and `numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus`.\n  - The closest existing results (`valence_sumRule_conserved` and the `of_isMomentSolution` theorems) assume the moment-space system that this PR derives.\n- **The new shared lemma removes a duplicate:** `dotProduct_of_mem_nonSingletSector_of_pqq` takes out the copy of this proof that was in `Timelike.lean`, and the timelike theorem now calls it.\n- **Two small overlaps that don't matter:** the `hmom` step in `SumRuleEvolution.lean:161-163` is the same two-line `simp` as `Convolution.lean:581`. The `hval` step is a one-line `simp` that no existing lemma covers.\n\nEPSILONERIDANI-VERDICT-3836f1471c7345800a85752a\n\n{\"verdict\":\"approve\",\"summary\":\"The new conservation results (`integral_dotProduct_eq_of_pqq`, `integral_valenceDensity_eq_of_loKernelMatrix`) and the nuclear sum-rule theorems are new material built on existing API (`dotProduct_mellinDis_eq_of_vecMul_eq_zero`, `gammaQQ_one`, `sum_mellinMoment_one_eq_of_loKernelMatrix`, `numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus`), and the new `dotProduct_of_mem_nonSingletSector_of_pqq` replaces the duplicated proof in `Timelike.lean`. No existing declaration replaces any new one: the moment-system results (`valence_sumRule_conserved`, `*.of_isMomentSolution`) assume the moment-space system that this PR derives.\",\"findings\":[]}",
+  "cost_usd": 0.350693,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 47940,
+    "cache_read_input_tokens": 243547,
+    "output_tokens": 3111,
+    "output_tokens_details": {
+      "thinking_tokens": 977
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 47940
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 887,
+        "cache_read_input_tokens": 50658,
+        "cache_creation_input_tokens": 592,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 592,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 27.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261230T234256Z-796-reuse-5528c7",
+  "started_at": "2026-12-30T23:42:56Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.35069340000000004,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 47940,
+        "cache_read_input_tokens": 243547,
+        "output_tokens": 3111,
+        "output_tokens_details": {
+          "thinking_tokens": 977
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 47940
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 887,
+            "cache_read_input_tokens": 50658,
+            "cache_creation_input_tokens": 592,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 592,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 27.7
+    }
+  ],
+  "prompt_sha256": "7d1072ab1bd4d31c7bb66b204deb15b59d6c470300496e11b8fbcae9f4eea98b",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new conservation results (`integral_dotProduct_eq_of_pqq`, `integral_valenceDensity_eq_of_loKernelMatrix`) and the nuclear sum-rule theorems are new material built on existing API (`dotProduct_mellinDis_eq_of_vecMul_eq_zero`, `gammaQQ_one`, `sum_mellinMoment_one_eq_of_loKernelMatrix`, `numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus`), and the new `dotProduct_of_mem_nonSingletSector_of_pqq` replaces the duplicated proof in `Timelike.lean`. No existing declaration replaces any new one: the moment-system results (`valence_sumRule_conserved`, `*.of_isMomentSolution`) assume the moment-space system that this PR derives.",
+    "findings": []
+  }
+}

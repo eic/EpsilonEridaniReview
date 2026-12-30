@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I found no generality issues, so I'm approving. Every new statement sits at the natural level, and the special cases are derived from the general results rather than proved again.\n\n- **General results first.** Two results cover any flavour-blind kernel matrix with `P_qq` in the quark-quark channel: `dotProduct_of_mem_nonSingletSector_of_pqq` and `integral_dotProduct_eq_of_pqq`. The timelike theorem (`dotProduct_of_loTimelikeKernelMatrix`, `Timelike.lean:315`) now takes its proof from the first one. The valence theorem in `ValenceNumber.lean` is a short corollary of the second, and the nuclear theorems are thin wrappers around it.\n- **Momentum hypothesis.** The nuclear momentum theorem asks for the plus-distribution condition on every species, while the lemma it calls (`Consistency.lean:199-203`) asks for it only on columns with a non-zero entry. Every column of that matrix has a non-zero diagonal entry, so the two conditions are the same and nothing is lost.\n- **Number hypotheses.** These concern only the quark-minus-antiquark difference and the convolution integral for the quark and antiquark of the flavour in question; nothing is required of the gluon.\n- **No speculative parameters.** I found none that never specialise to the roadmap target.\n\nEPSILONERIDANI-VERDICT-6483b1cfcebd209013d66933\n\n{\"verdict\": \"approve\", \"summary\": \"The P_qq non-singlet reduction and the conservation law are stated for any flavour-blind matrix with P_qq in the quark-quark channel; the timelike, valence and nuclear results follow from them without repeating any proof. No hypothesis is unused or stronger than needed: the all-species plus hypothesis in the nuclear momentum theorem is the same as the lemma's per-column condition for loKernelMatrix, since every column has a non-zero diagonal plus coefficient.\", \"findings\": []}",
+  "cost_usd": 0.234145,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 33246,
+    "cache_read_input_tokens": 88273,
+    "output_tokens": 2511,
+    "output_tokens_details": {
+      "thinking_tokens": 1353
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 33246
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 1029,
+        "cache_read_input_tokens": 30054,
+        "cache_creation_input_tokens": 6502,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6502,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 29.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20261230T234256Z-796-generality-421a05",
+  "started_at": "2026-12-30T23:42:56Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2341446,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 33246,
+        "cache_read_input_tokens": 88273,
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "thinking_tokens": 1353
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 33246
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 1029,
+            "cache_read_input_tokens": 30054,
+            "cache_creation_input_tokens": 6502,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6502,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 29.5
+    }
+  ],
+  "prompt_sha256": "b8ab3aa9bb10214ad4d6fa3ba840af34ed366fcf63d2383688db0232e7d683be",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The P_qq non-singlet reduction and the conservation law are stated for any flavour-blind matrix with P_qq in the quark-quark channel; the timelike, valence and nuclear results follow from them without repeating any proof. No hypothesis is unused or stronger than needed: the all-species plus hypothesis in the nuclear momentum theorem is the same as the lemma's per-column condition for loKernelMatrix, since every column has a non-zero diagonal plus coefficient.",
+    "findings": []
+  }
+}

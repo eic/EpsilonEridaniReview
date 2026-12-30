@@ -1,0 +1,133 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/NumberSumRule.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/Convolution.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false
+  },
+  "text": "No material proof-quality issues. The non-singlet reduction is factored into `dotProduct_of_mem_nonSingletSector_of_pqq` and reused, and `integral_dotProduct_eq_of_pqq` follows the existing momentum proof's layout.\n\n- **Factoring:** The reduction is reused by `integral_dotProduct_eq_of_pqq` and the timelike theorem. The timelike theorem drops its duplicated proof body and now just calls the new lemma.\n- **Main conservation proof:** `integral_dotProduct_eq_of_pqq` uses the same `h1`/`rw [\u2190 h1]` index trick as `sum_mellinMoment_one_eq_of_loKernelMatrix` (`Consistency.lean:210-229`). It is about 30 lines and has a comment explaining the key step.\n- **Nuclear and valence theorems:** They reach the lemmas they rest on through short `rw`, `simp only` and `simpa only` steps. There is no `change` or `show`, no undocumented definitional equality, and no redundant hypotheses.\n- **Small repeat, not filed:** The local `hmom` step in `SumRuleEvolution.lean` repeats a one-line `simp only` that also appears at `Convolution.lean:581`. That is too small to require a separate lemma.\n\nEPSILONERIDANI-VERDICT-1cc5904ff83ce7b1ec98e59e\n\n{\"verdict\":\"approve\",\"summary\":\"The non-singlet reduction is proved once in `dotProduct_of_mem_nonSingletSector_of_pqq` and reused by the timelike theorem and `integral_dotProduct_eq_of_pqq`, which follows the same layout and index trick as the existing `sum_mellinMoment_one_eq_of_loKernelMatrix`. The nuclear and valence theorems use only short `rw`/`simp only`/`simpa only` steps, with no `change`/`show`, no undocumented defeq and no redundant hypotheses.\",\"findings\":[]}",
+  "cost_usd": 0.257065,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 35476,
+    "cache_read_input_tokens": 132585,
+    "output_tokens": 2656,
+    "output_tokens_details": {
+      "thinking_tokens": 1125
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 35476
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 978,
+        "cache_read_input_tokens": 37034,
+        "cache_creation_input_tokens": 1752,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1752,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 30.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261230T234318Z-796-proof-quality-480a64",
+  "started_at": "2026-12-30T23:43:18Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.257065,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 35476,
+        "cache_read_input_tokens": 132585,
+        "output_tokens": 2656,
+        "output_tokens_details": {
+          "thinking_tokens": 1125
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 35476
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 978,
+            "cache_read_input_tokens": 37034,
+            "cache_creation_input_tokens": 1752,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1752,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 30.2
+    }
+  ],
+  "prompt_sha256": "3dfefc0e114f2517a07abac61842cb58afc40e88cadd48053b320c9cb73298cf",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The non-singlet reduction is proved once in `dotProduct_of_mem_nonSingletSector_of_pqq` and reused by the timelike theorem and `integral_dotProduct_eq_of_pqq`, which follows the same layout and index trick as the existing `sum_mellinMoment_one_eq_of_loKernelMatrix`. The nuclear and valence theorems use only short `rw`/`simp only`/`simpa only` steps, with no `change`/`show`, no undocumented defeq and no redundant hypotheses.",
+    "findings": []
+  }
+}
