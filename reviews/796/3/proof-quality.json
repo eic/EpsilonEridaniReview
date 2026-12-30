@@ -1,0 +1,143 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/FragmentationSumRule.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "I'm requesting changes for two proof-quality issues in the momentum part of `SumRuleEvolution.lean`. The valence route is factored well: `dotProduct_of_mem_nonSingletSector_of_pqq` is now shared with the timelike proof. The momentum route was rewritten since my earlier approval, which said it went through `isMomentSolution_momentVector_loKernelMatrix`. It now proves the derivative of the total momentum inline in the nuclear file.\n\n1. **Hidden general theorem.** `SumRuleEvolution.lean:128-152` proves that leading-order evolution keeps `\u2211_j \u222b\u2080\u00b9 x f_j dx` constant. That fact is about any species-indexed density, not about nuclei, and here it is buried in a `have` with nuclear wrapping. The valence counterpart was given its own general theorem, `integral_valenceDensity_eq_of_loKernelMatrix` in `ValenceNumber.lean`. The PR description itself says #797 proves the momentum law for free densities.\n2. **Brittle rewrite chain.** The momentum proof closes its derivative goal (`:147-148`) with eight rewrites in a row, including a backwards `\u2190 one_dotProduct`. That breaks easily when upstream lemmas are renamed.\n\nThe repeated step \"zero derivative on an open preconnected `T` gives equal values at two scales\" appears at `:149` and at `ValenceNumber.lean:154`. I left it out as a separate finding because it is below the bar on its own; the first fix below can absorb it.\n\nEPSILONERIDANI-VERDICT-2b5462cfcac8100e459d01a1\n\n{\"verdict\":\"request_changes\",\"summary\":\"The valence route is well factored, but the momentum proof inlines a general fact about free densities in the nuclear file: leading-order evolution conserves the total momentum `\u2211_j \u222b x f_j`. It also closes the derivative goal with a brittle eight-step `rw` chain.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean\",\"line\":128,\"issue\":\"`hderiv` and the `is_const_of_deriv_eq_zero` step (lines 128-152) prove momentum conservation for any `f : Species Flavor \u2192 \u211d \u2192 \u211d \u2192 \u211d` that solves the `loKernelMatrix` equation on `T`. Nothing in them is nuclear, yet they are hidden inside `MomentumSumRule.of_isDGLAPGeneratorLogScaleEquation`. The valence counterpart was factored into `integral_valenceDensity_eq_of_loKernelMatrix` in `Evolution/ValenceNumber.lean`.\",\"fix\":\"Extract a general `IsDGLAPGeneratorLogScaleEquation.sum_integral_mul_eq_of_loKernelMatrix` (under some name) into `QFT/Factorization/Evolution`, stating `\u2211_j \u222b\u2080\u00b9 x f_j(x,Q1) = \u2211_j \u222b\u2080\u00b9 x f_j(x,Q2)`. Derive the nuclear theorem from it in a few lines, as the number sum rule is derived from the valence lemma.\",\"evidence\":\"Lines 128-152 refer only to `f.perNucleus` as a generic `Species Flavor \u2192 \u211d \u2192 \u211d \u2192 \u211d`. The PR description says '#797 proves this conservation law for free densities'. `ValenceNumber.lean:191` shows the factored pattern used for the valence route.\"},{\"file\":\"EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean\",\"line\":147,\"issue\":\"The derivative goal is closed by `rw [\u2190 Finset.mul_sum, h2, \u2190 one_dotProduct, hgen, dotProduct_mulVec, one_vecMul_flavorBlindMatrix_two_eq_zero c hnf, zero_dotProduct, mul_zero]`. This eight-lemma chain includes a backwards `one_dotProduct` rewrite that depends on the exact syntactic shape of the sum, so it breaks easily when upstream lemmas are renamed.\",\"fix\":\"Isolate the key fact as a small lemma, `\u2211 s, mellinDis (dglapGenerator (loKernelMatrix c) g s) 2 = 0` when `n_f` is the number of flavours, built from `hgen` and `one_vecMul_flavorBlindMatrix_two_eq_zero`. Then close the goal with `simp [\u2190 Finset.mul_sum, that_lemma]` or similar.\",\"evidence\":\"SumRuleEvolution.lean:147-148. The sibling proof `FragmentationSumRule.lean:145-147` closes the analogous column-sum goal with `congrFun (one_vecMul_flavorBlindMatrix_two_eq_zero c hnf) k` and a single `simpa [vecMul, dotProduct]`.\"}]}",
+  "cost_usd": 0.313099,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 40378,
+    "cache_read_input_tokens": 105245,
+    "output_tokens": 4506,
+    "output_tokens_details": {
+      "thinking_tokens": 2093
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 40378
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1685,
+        "cache_read_input_tokens": 41632,
+        "cache_creation_input_tokens": 2056,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2056,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 40.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261230T212625Z-796-proof-quality-f61005",
+  "started_at": "2026-12-30T21:26:25Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.313099,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 40378,
+        "cache_read_input_tokens": 105245,
+        "output_tokens": 4506,
+        "output_tokens_details": {
+          "thinking_tokens": 2093
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 40378
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1685,
+            "cache_read_input_tokens": 41632,
+            "cache_creation_input_tokens": 2056,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2056,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 40.5
+    }
+  ],
+  "prompt_sha256": "7444532bf6f6cff41bf4f8e0a7348cc828367079d05df856ff412d0f4e940c62",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The valence route is well factored, but the momentum proof inlines a general fact about free densities in the nuclear file: leading-order evolution conserves the total momentum `\u2211_j \u222b x f_j`. It also closes the derivative goal with a brittle eight-step `rw` chain.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean",
+        "line": 128,
+        "issue": "`hderiv` and the `is_const_of_deriv_eq_zero` step (lines 128-152) prove momentum conservation for any `f : Species Flavor \u2192 \u211d \u2192 \u211d \u2192 \u211d` that solves the `loKernelMatrix` equation on `T`. Nothing in them is nuclear, yet they are hidden inside `MomentumSumRule.of_isDGLAPGeneratorLogScaleEquation`. The valence counterpart was factored into `integral_valenceDensity_eq_of_loKernelMatrix` in `Evolution/ValenceNumber.lean`.",
+        "fix": "Extract a general `IsDGLAPGeneratorLogScaleEquation.sum_integral_mul_eq_of_loKernelMatrix` (under some name) into `QFT/Factorization/Evolution`, stating `\u2211_j \u222b\u2080\u00b9 x f_j(x,Q1) = \u2211_j \u222b\u2080\u00b9 x f_j(x,Q2)`. Derive the nuclear theorem from it in a few lines, as the number sum rule is derived from the valence lemma.",
+        "evidence": "Lines 128-152 refer only to `f.perNucleus` as a generic `Species Flavor \u2192 \u211d \u2192 \u211d \u2192 \u211d`. The PR description says '#797 proves this conservation law for free densities'. `ValenceNumber.lean:191` shows the factored pattern used for the valence route."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean",
+        "line": 147,
+        "issue": "The derivative goal is closed by `rw [\u2190 Finset.mul_sum, h2, \u2190 one_dotProduct, hgen, dotProduct_mulVec, one_vecMul_flavorBlindMatrix_two_eq_zero c hnf, zero_dotProduct, mul_zero]`. This eight-lemma chain includes a backwards `one_dotProduct` rewrite that depends on the exact syntactic shape of the sum, so it breaks easily when upstream lemmas are renamed.",
+        "fix": "Isolate the key fact as a small lemma, `\u2211 s, mellinDis (dglapGenerator (loKernelMatrix c) g s) 2 = 0` when `n_f` is the number of flavours, built from `hgen` and `one_vecMul_flavorBlindMatrix_two_eq_zero`. Then close the goal with `simp [\u2190 Finset.mul_sum, that_lemma]` or similar.",
+        "evidence": "SumRuleEvolution.lean:147-148. The sibling proof `FragmentationSumRule.lean:145-147` closes the analogous column-sum goal with `congrFun (one_vecMul_flavorBlindMatrix_two_eq_zero c hnf) k` and a single `simpa [vecMul, dotProduct]`."
+      }
+    ]
+  }
+}

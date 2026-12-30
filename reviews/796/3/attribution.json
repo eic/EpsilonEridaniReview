@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/ValenceNumber.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I'm approving. The PR credits its central sources, I found nothing copied or closely followed without credit, and the roadmap is credited only in the PR description.\n\n- **`ValenceNumber.lean` (new):** cites Altarelli\u2013Parisi and Ellis\u2013Stirling\u2013Webber \u00a74.3. These are the standard sources for valence-number conservation under leading-order evolution.\n- **`SumRuleEvolution.lean`:** keeps its nuclear references (Frankfurt\u2013Guzey\u2013Strikman and EPPS21). It adds no new citation of its own, but it imports `ValenceNumber.lean`, where the evolution-side source is cited. For textbook material that is enough.\n- **New generator lemma (`dotProduct_of_mem_nonSingletSector_of_pqq`):** its proof is the repository's own timelike proof moved into a shared lemma. Nothing comes from upstream or from another formalization.\n- **Roadmap credit:** a search of `ValenceNumber.lean` for \"roadmap\" found nothing, and the reference list of `SumRuleEvolution.lean` cites no roadmap. The roadmap appears only in the PR description's `Roadmap:` line, as required.\n\nEPSILONERIDANI-VERDICT-b11de19c0706b324b54739e8\n\n{\"verdict\":\"approve\",\"summary\":\"ValenceNumber.lean credits Altarelli\u2013Parisi and Ellis\u2013Stirling\u2013Webber \u00a74.3 for leading-order valence conservation, and SumRuleEvolution.lean keeps its nuclear references (Frankfurt\u2013Guzey\u2013Strikman, EPPS21). The new generator lemma moves an in-repository proof into a shared lemma, nothing is copied from upstream, and the roadmap is credited only in the PR description.\",\"findings\":[]}",
+  "cost_usd": 0.160019,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 26286,
+    "cache_read_input_tokens": 32264,
+    "output_tokens": 1106,
+    "output_tokens_details": {
+      "thinking_tokens": 200
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 26286
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 766,
+        "cache_read_input_tokens": 28954,
+        "cache_creation_input_tokens": 642,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 642,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 10.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261230T212554Z-796-attribution-dca5bf",
+  "started_at": "2026-12-30T21:25:54Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.16001880000000002,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 26286,
+        "cache_read_input_tokens": 32264,
+        "output_tokens": 1106,
+        "output_tokens_details": {
+          "thinking_tokens": 200
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 26286
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 766,
+            "cache_read_input_tokens": 28954,
+            "cache_creation_input_tokens": 642,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 642,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 10.9
+    }
+  ],
+  "prompt_sha256": "98d1b10ed79a7dbaf11d790e39ad1847406e840b70fc16aba811d1f8f9c90df4",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "ValenceNumber.lean credits Altarelli\u2013Parisi and Ellis\u2013Stirling\u2013Webber \u00a74.3 for leading-order valence conservation, and SumRuleEvolution.lean keeps its nuclear references (Frankfurt\u2013Guzey\u2013Strikman, EPPS21). The new generator lemma moves an in-repository proof into a shared lemma, nothing is copied from upstream, and the roadmap is credited only in the PR description.",
+    "findings": []
+  }
+}

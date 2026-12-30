@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The new statements hold up: I tried to break each one and could not.\n\n- **Non-singlet evolution with `P_qq` alone:** `nonSingletSector` is the kernel of `singletGluon`. Membership therefore removes both the gluon weight and the `P_qg \u2297 g` term from the evolution of `w \u2b1d\u1d65 f`.\n- **Valence numbers:** conservation follows from `gammaQQ_one`, which is `\u03b3_qq(1) = 0`.\n- **Momentum sum rule:** conservation follows from `one_vecMul_flavorBlindMatrix_two_eq_zero`, the zero column sums at `N = 2`. It needs `n_f` to equal the number of flavours, which `hnf` supplies.\n- **Nuclear translations are faithful:**\n  - `momentumSumRule_iff_sum_mellinMoment_perNucleus` restates the momentum rule as a moment condition.\n  - `numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus` and `intervalIntegrable_valenceDensity_perNucleus_iff` do the same for the number rule, including its integrability part.\n- **Hypotheses:** they are standard integrability, plus-distribution convergence and domination conditions. None of them assumes the conclusion.\n- **No new predicates:** the PR adds no placeholder or new `Prop`-valued definition.\n- **Docstrings:** the endpoint caveat at `x = 1` in the docstring of `dotProduct_of_loKernelMatrix` is accurate, and so is the claim that continuity of the coupling is not assumed.\n\nEPSILONERIDANI-VERDICT-13a26d7245128eb5242fd0f6\n\n{\"verdict\":\"approve\",\"summary\":\"The statements are faithful: a non-singlet combination evolves with P_qq alone because nonSingletSector is the kernel of singletGluon, the valence numbers are fixed by gammaQQ_one, and momentum is conserved through the zero column sums at N=2 given hnf; the translations to the nuclear sum rules (momentumSumRule_iff_sum_mellinMoment_perNucleus, numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus) preserve their meaning. The hypotheses are standard integrability, plus-distribution convergence and domination conditions; none assumes the result, and the PR adds no placeholders or new predicates.\",\"findings\":[]}",
+  "cost_usd": 0.259354,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 38437,
+    "cache_read_input_tokens": 72126,
+    "output_tokens": 2636,
+    "output_tokens_details": {
+      "thinking_tokens": 1369
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 38437
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1407,
+        "cache_read_input_tokens": 39467,
+        "cache_creation_input_tokens": 2280,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2280,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 27.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261230T212527Z-796-correctness-16f765",
+  "started_at": "2026-12-30T21:25:27Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.25935420000000003,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 38437,
+        "cache_read_input_tokens": 72126,
+        "output_tokens": 2636,
+        "output_tokens_details": {
+          "thinking_tokens": 1369
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 38437
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1407,
+            "cache_read_input_tokens": 39467,
+            "cache_creation_input_tokens": 2280,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2280,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 27.0
+    }
+  ],
+  "prompt_sha256": "e072663d2be0aa512b3042f20921ef331b6b670bbcb5da8f88cf42be2f0bc6df",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The statements are faithful: a non-singlet combination evolves with P_qq alone because nonSingletSector is the kernel of singletGluon, the valence numbers are fixed by gammaQQ_one, and momentum is conserved through the zero column sums at N=2 given hnf; the translations to the nuclear sum rules (momentumSumRule_iff_sum_mellinMoment_perNucleus, numberSumRule_iff_mellinMoment_zero_valencePdf_perNucleus) preserve their meaning. The hypotheses are standard integrability, plus-distribution convergence and domination conditions; none assumes the result, and the PR adds no placeholders or new predicates.",
+    "findings": []
+  }
+}
