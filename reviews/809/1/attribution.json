@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The proof's one main formal source is TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply`, a uniqueness lemma for linear ODE systems on an open preconnected set. The file imports it and calls it by name (`TauCeti/Analysis/ODE/Gronwall/Uniqueness.lean:115`), and the PR description names it too, so it is used as an ordinary dependency, not copied or adapted. The rest of the proof is routine: the rows sum to zero, so the constant vector one is a solution, and uniqueness finishes it. That needs no further informal credit. The physics sources are already listed in the existing `## References` section of `Timelike.lean` (Altarelli, Ellis\u2013Stirling\u2013Webber, Collins). The roadmap is credited only in the PR description, as required.\n\nEPSILONERIDANI-VERDICT-d2ed753fc073a289ee7fdf61\n\n{\"verdict\": \"approve\", \"summary\": \"The only main formal source, TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply`, is imported and called by name, and the existing References section already credits the physics sources. Nothing is copied or closely adapted without credit.\", \"findings\": []}",
+  "cost_usd": 0.102341,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 15447,
+    "cache_read_input_tokens": 20150,
+    "output_tokens": 1053,
+    "output_tokens_details": {
+      "thinking_tokens": 360
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 15447
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 552,
+        "cache_read_input_tokens": 16840,
+        "cache_creation_input_tokens": 1917,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1917,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 12.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261231T005027Z-809-attribution-d2d836",
+  "started_at": "2026-12-31T00:50:27Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.102341,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 15447,
+        "cache_read_input_tokens": 20150,
+        "output_tokens": 1053,
+        "output_tokens_details": {
+          "thinking_tokens": 360
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 15447
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 552,
+            "cache_read_input_tokens": 16840,
+            "cache_creation_input_tokens": 1917,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1917,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 12.1
+    }
+  ],
+  "prompt_sha256": "267bd9f0e1a8905fd6dc052583acdd8aad88724a9961842702aaca8fbfdbb337",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The only main formal source, TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply`, is imported and called by name, and the existing References section already credits the physics sources. Nothing is copied or closely adapted without credit.",
+    "findings": []
+  }
+}
