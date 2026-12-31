@@ -1,0 +1,128 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "I found no scope problems, so the verdict is approve.\n\n- **Roadmap fit:** The new material advances CollinearEvolution \u00a73.5, \"The singlet solution\". The matrix closed form (`exp_smul_gammaS`) and the one-scale intertwining are already on `main`. This PR adds the missing step: the singlet and gluon moments of an actual density solution evolve by `\u03b3^S`. I grepped the code and found no other declaration that states this.\n- **The asymptotic-partition corollary** is the \"Examples\" item at README lines 841\u2013843. It reuses `tendsto_exp_smul_gammaS_two_mulVec` from `Singlet/Solution.lean` rather than adding anything new.\n- **The interval lemma** `eq_exp_mulVec_of_hasDerivAt_smul_mulVec` is needed directly by the exponential-form theorem, so it belongs to the same topic.\n- **The file move** of `SingletSolution.lean` to `Singlet/Solution.lean` puts it next to the new file. No references to the old path remain.\n\nEPSILONERIDANI-VERDICT-784e84d903597b761f84f1d3\n\n{\"verdict\":\"approve\",\"summary\":\"New material advances CollinearEvolution \u00a73.5 \\\"The singlet solution\\\" by showing that the moments of an x-space solution evolve by the existing closed form for exp(\u03c4\u03b3^S); the asymptotic-partition corollary is the \u00a73.5 example at README lines 841\u2013843. The interval-ODE lemma is a direct prerequisite and the move to Singlet/Solution.lean places it next to the new file, so the PR is a single topic.\",\"findings\":[]}",
+  "cost_usd": 0.169329,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24412,
+    "cache_read_input_tokens": 76344,
+    "output_tokens": 1598,
+    "output_tokens_details": {
+      "thinking_tokens": 325
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24412
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 615,
+        "cache_read_input_tokens": 27129,
+        "cache_creation_input_tokens": 593,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 593,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 15.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261231T145026Z-819-scope-3a708c",
+  "started_at": "2026-12-31T14:50:26Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.16932879999999997,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 24412,
+        "cache_read_input_tokens": 76344,
+        "output_tokens": 1598,
+        "output_tokens_details": {
+          "thinking_tokens": 325
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24412
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 615,
+            "cache_read_input_tokens": 27129,
+            "cache_creation_input_tokens": 593,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 593,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 15.0
+    }
+  ],
+  "prompt_sha256": "a31063c688dcb8e7be75babe36f37c2dbf5cf924e102a8d6796059a1bb6c7262",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New material advances CollinearEvolution \u00a73.5 \"The singlet solution\" by showing that the moments of an x-space solution evolve by the existing closed form for exp(\u03c4\u03b3^S); the asymptotic-partition corollary is the \u00a73.5 example at README lines 841\u2013843. The interval-ODE lemma is a direct prerequisite and the move to Singlet/Solution.lean places it next to the new file, so the PR is a single topic.",
+    "findings": []
+  }
+}

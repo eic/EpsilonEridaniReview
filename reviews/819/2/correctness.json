@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "The new statements faithfully restrict the existing flavour-space moment evolution to the pair (\u03a3_n, g_n). I tried to break each one and found no faithfulness defects.\n\n- **Objects:** `singletGluon v = ![singlet v, v gluon]` (`SingletDecomposition.lean:228`). `gammaS c N` is `!![\u03b3_qq, 2\u00b7n_f\u00b7\u03b3_qg; \u03b3_gq, \u03b3_gg]`, the standard singlet matrix. `momentVector f n \u03c4` is `\u222b_{[0,1]} x\u207f f(x, e^\u03c4)`. So the theorem uses Mellin index N = n + 1, which is the right convention.\n- **Derivative theorem:** it composes the existing `hasDerivAt_momentVector` with the projection identity `singletGluon_flavorBlindMatrix_mulVec_eq_gammaS_mulVec`. The hypotheses are the same as in the existing loKernelMatrix theorems, and no content has been moved into them.\n- **New closed-form lemma `eq_exp_mulVec_of_hasDerivAt_smul_mulVec`:** it assumes `HasDerivAt` at each point of an open, preconnected `T`, and a coupling continuous on `T`. These are the right local hypotheses. With `t = \u222b_{\u03c4\u2080}^{\u03c4} a/2\u03c0`, the conclusion `F \u03c4 = exp(t \u03b3) F \u03c4\u2080` is correct.\n- **Asymptotic theorem:** `asymptoticGluonFraction = 4C_F / (4C_F + 2 n_f T_F)` matches the textbook value. It requires `2C_F + n_f T_F > 0` and that the integrated coupling tends to infinity. A one-loop coupling above the Landau pole meets both, so the hypotheses can be satisfied.\n- **Move of `SingletSolution.lean`:** the file is renamed with identical content (similarity 100%) and the references to it are updated.\n\nEPSILONERIDANI-VERDICT-3fdde308201389437059a303\n\n{\"verdict\": \"approve\", \"summary\": \"The four new density-level theorems and the interval closed-form lemma correctly project the flavour-space moment evolution onto (\u03a3_n, g_n), with \u03b3^S at Mellin index n+1, the correct integrated-coupling exponential, and the textbook asymptotic gluon fraction 4C_F/(4C_F+2n_fT_F). The hypotheses are the existing moment-theorem hypotheses restricted locally, and none of the claimed content has been moved into them.\", \"findings\": []}",
+  "cost_usd": 0.227397,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 35295,
+    "cache_read_input_tokens": 56192,
+    "output_tokens": 1983,
+    "output_tokens_details": {
+      "thinking_tokens": 563
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 35295
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1275,
+        "cache_read_input_tokens": 30795,
+        "cache_creation_input_tokens": 7810,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 7810,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 17.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261231T145008Z-819-correctness-cebac0",
+  "started_at": "2026-12-31T14:50:08Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2273974,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 35295,
+        "cache_read_input_tokens": 56192,
+        "output_tokens": 1983,
+        "output_tokens_details": {
+          "thinking_tokens": 563
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 35295
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1275,
+            "cache_read_input_tokens": 30795,
+            "cache_creation_input_tokens": 7810,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 7810,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 17.8
+    }
+  ],
+  "prompt_sha256": "e5e89cf970c5787010fead1e0a4f654403907d4030845bf80d3ddd42b592ca47",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The four new density-level theorems and the interval closed-form lemma correctly project the flavour-space moment evolution onto (\u03a3_n, g_n), with \u03b3^S at Mellin index n+1, the correct integrated-coupling exponential, and the textbook asymptotic gluon fraction 4C_F/(4C_F+2n_fT_F). The hypotheses are the existing moment-theorem hypotheses restricted locally, and none of the claimed content has been moved into them.",
+    "findings": []
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Semigroup/Singlet.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 14,
+    "trace_truncated": false
+  },
+  "text": "I found no duplication: all four theorems and the new `MomentSpace.lean` lemma add new material, and their proofs reuse existing API rather than re-deriving it.\n\n- **Local closed form (`eq_exp_mulVec_of_hasDerivAt_smul_mulVec`).** This strictly generalises `IsMomentSolution.eq_momentEvolution_mulVec` from a coupling continuous everywhere to one continuous on an open interval. It is built on Mathlib's `IsOpen.eqOn_of_hasDerivAt_clm_apply` (the same tool `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero` uses at `MomentSpace.lean:626`) and on `HasDerivAt.matrix_exp_smul_const'`.\n- **The derivative of the integrated coupling (`ht`).** The existing `hasDerivAt_integratedCouplingLogScale` (`Basic.lean:308`) needs `Continuous a` on the whole line, so it can't be used here. Re-deriving the derivative under `ContinuousOn a T` is justified.\n- **The singlet\u2013gluon theorems.** No existing statement projects a solution onto the `(\u03a3, g)` pair: every use of `singletGluon` with `momentVector` is in the new file. `isMomentSolution_momentVector_loKernelMatrix` (`Generator.lean:1185`) only covers the full flavour vector, and there is no general lemma that maps an `IsMomentSolution` through a linear projection. There is also no spacelike counterpart of `hasDerivAt_momentVector_loTimelikeKernelMatrix`. The new proofs therefore build on `hasDerivAt_momentVector`, `mellinDis_dglapGenerator_loKernelMatrix`, `singletGluon_flavorBlindMatrix_mulVec_eq_gammaS_mulVec` and `tendsto_exp_smul_gammaS_two_mulVec`.\n\nEPSILONERIDANI-VERDICT-47737724e3e52b99c75feb58\n\n{\"verdict\": \"approve\", \"summary\": \"The new singlet\u2013gluon moment theorems and the open-interval closed form eq_exp_mulVec_of_hasDerivAt_smul_mulVec have no existing counterpart in EpsilonEridani or upstream; the global IsMomentSolution.eq_momentEvolution_mulVec and hasDerivAt_integratedCouplingLogScale require a coupling continuous on the whole line, so they cannot replace the local versions. Proofs reuse IsOpen.eqOn_of_hasDerivAt_clm_apply, HasDerivAt.matrix_exp_smul_const', hasDerivAt_momentVector, mellinDis_dglapGenerator_loKernelMatrix, singletGluon_flavorBlindMatrix_mulVec_eq_gammaS_mulVec and tendsto_exp_smul_gammaS_two_mulVec rather than re-deriving them.\", \"findings\": []}",
+  "cost_usd": 0.392462,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 49048,
+    "cache_read_input_tokens": 285612,
+    "output_tokens": 4501,
+    "output_tokens_details": {
+      "thinking_tokens": 1385
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 49048
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1522,
+        "cache_read_input_tokens": 45856,
+        "cache_creation_input_tokens": 6502,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6502,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 39.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261231T145026Z-819-reuse-b359bd",
+  "started_at": "2026-12-31T14:50:26Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3924624,
+      "usage": {
+        "input_tokens": 20,
+        "cache_creation_input_tokens": 49048,
+        "cache_read_input_tokens": 285612,
+        "output_tokens": 4501,
+        "output_tokens_details": {
+          "thinking_tokens": 1385
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 49048
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1522,
+            "cache_read_input_tokens": 45856,
+            "cache_creation_input_tokens": 6502,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6502,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 39.6
+    }
+  ],
+  "prompt_sha256": "682ea89c16027e373818288da3e546ac726d8044ddf8112791beaedba2487206",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new singlet\u2013gluon moment theorems and the open-interval closed form eq_exp_mulVec_of_hasDerivAt_smul_mulVec have no existing counterpart in EpsilonEridani or upstream; the global IsMomentSolution.eq_momentEvolution_mulVec and hasDerivAt_integratedCouplingLogScale require a coupling continuous on the whole line, so they cannot replace the local versions. Proofs reuse IsOpen.eqOn_of_hasDerivAt_clm_apply, HasDerivAt.matrix_exp_smul_const', hasDerivAt_momentVector, mellinDis_dglapGenerator_loKernelMatrix, singletGluon_flavorBlindMatrix_mulVec_eq_gammaS_mulVec and tendsto_exp_smul_gammaS_two_mulVec rather than re-deriving them.",
+    "findings": []
+  }
+}

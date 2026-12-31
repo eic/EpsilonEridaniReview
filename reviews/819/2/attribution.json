@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I approve this PR on attribution grounds: the work credits its central sources and I found no uncredited outside material.\n\n- **Informal sources:** The new `Singlet/Moments.lean` cites Furmanski\u2013Petronzio and Ellis\u2013Stirling\u2013Webber \u00a74.3. These are the same references its sibling `Singlet/Solution.lean` cites.\n- **In-repo declarations:** The docstrings name what the proofs build on: `exp_smul_gammaS`, `exp_smul_gammaS_of_discr_eq_zero`, `IsMomentSolution.eq_momentEvolution_mulVec` and `isMomentSolution_momentVector_loKernelMatrix`.\n- **New lemma in `MomentSpace.lean`:** `eq_exp_mulVec_of_hasDerivAt_smul_mulVec` reuses the Mathlib uniqueness lemma `eqOn_of_hasDerivAt_clm_apply`, which this file already uses at line 626. That is routine reuse and needs no extra credit.\n- **Roadmap:** It is credited only in the PR description, through the `Roadmap: CollinearEvolution` line, as the rubric requires.\n\nEPSILONERIDANI-VERDICT-370e388ad19c43bfb0965867\n\n{\"verdict\": \"approve\", \"summary\": \"The new singlet-moments file cites its informal sources (Furmanski\u2013Petronzio; Ellis\u2013Stirling\u2013Webber \u00a74.3) as its sibling files do, and its docstrings name the in-repo declarations it builds on. No vendored or uncredited outside material was found, and the roadmap is credited only in the PR description.\", \"findings\": []}",
+  "cost_usd": 0.12977,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 21181,
+    "cache_read_input_tokens": 24943,
+    "output_tokens": 943,
+    "output_tokens_details": {
+      "thinking_tokens": 133
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 21181
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 609,
+        "cache_read_input_tokens": 21633,
+        "cache_creation_input_tokens": 2858,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2858,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 9.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261231T145026Z-819-attribution-e26e60",
+  "started_at": "2026-12-31T14:50:26Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.12976959999999998,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 21181,
+        "cache_read_input_tokens": 24943,
+        "output_tokens": 943,
+        "output_tokens_details": {
+          "thinking_tokens": 133
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 21181
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 609,
+            "cache_read_input_tokens": 21633,
+            "cache_creation_input_tokens": 2858,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2858,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 9.9
+    }
+  ],
+  "prompt_sha256": "8b08ebd66483a8017f1df5927d0e62d47f947319a410359c73baecbb81c65c3a",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new singlet-moments file cites its informal sources (Furmanski\u2013Petronzio; Ellis\u2013Stirling\u2013Webber \u00a74.3) as its sibling files do, and its docstrings name the in-repo declarations it builds on. No vendored or uncredited outside material was found, and the roadmap is credited only in the PR description.",
+    "findings": []
+  }
+}
