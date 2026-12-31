@@ -24,7 +24,7 @@
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
-    "2026-12-31": 38.506199
+    "2026-12-31": 40.034102
   },
   "prs": {
     "280": {
@@ -52693,43 +52693,43 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The chiral-odd material is new and reuses `tensorGpdSandwichPair_injective` and the reflection API, but `ne_zero_of_minkowskiProduct_self_ne_zero` is Mathlib's `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self` applied to `minkowskiProduct.toBilinForm`. Two reflection proofs still copy inline what `diracBilinearForm_diracReflectionSolution` states, and that lemma has no callers.",
+          "summary": "The chiral-odd material is new and reuses `tensorGpdSandwichPair_injective`, the reflection API and Mathlib's `ne_zero_of_not_isOrtho_self` (the prior duplicate lemma is gone). Two reflection proofs still repeat what `diracBilinearForm_diracReflectionSolution` states, and that lemma has no callers; one proof also re-derives the PR's own new `minkowskiProduct_delta_eq_zero_of_orthogonal`.",
           "findings": [
-            {
-              "file": "EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MinkowskiProductExtensions.lean",
-              "line": 148,
-              "issue": "`ne_zero_of_minkowskiProduct_self_ne_zero` repeats Mathlib's `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self` for the bilinear form `minkowskiProduct.toBilinForm`; the two match by `rfl`.",
-              "fix": "Delete the lemma and its doc bullet (line 34). At the 4 call sites (Tensor/InvariantFunctions.lean:122,177,218; Tensor/Transversity.lean:250) use `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self (B := minkowskiProduct.toBilinForm) e h`.",
-              "evidence": "Mathlib/LinearAlgebra/BilinearForm/Orthogonal.lean:55 `theorem ne_zero_of_not_isOrtho_self {B : BilinForm K V} (x : V) (hx\u2081 : B x x \u2260 0) : x \u2260 0`; Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean:370 `toBilinForm_apply ... L.toBilinForm v w = L v w := rfl`; MinkowskiProductExtensions.lean already uses `minkowskiProduct.toBilinForm` with Mathlib `BilinForm` lemmas (lines 164-197)."
-            },
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/Tensor/Transversity.lean",
               "line": 233,
-              "issue": "`diracBilinearForm_tensorGpdVertex_diracReflectionSolution` re-derives the reflected-form step with `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`, which is exactly `diracBilinearForm_diracReflectionSolution`.",
-              "fix": "Begin the proof with `rw [diracBilinearForm_diracReflectionSolution hp hp', (semiconjBy_diracReflection_tensorGpdVertex K hee hp hp' hn a c).eq, mul_assoc, diracReflection_mul_self]`, then close the scalar step.",
-              "evidence": "SolutionSpace.lean:146 `diracBilinearForm_diracReflectionSolution` is proved by `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec]`, the same prefix as Tensor/Transversity.lean:233-235. Grep finds no caller of it anywhere in EpsilonEridani/."
+              "issue": "`diracBilinearForm_tensorGpdVertex_diracReflectionSolution` repeats the reflected-form step with `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`, which is the content of `diracBilinearForm_diracReflectionSolution`.",
+              "fix": "Start the proof with `rw [diracBilinearForm_diracReflectionSolution hp hp', (semiconjBy_diracReflection_tensorGpdVertex K hee hp hp' hn a c).eq, mul_assoc, diracReflection_mul_self]` and finish with the smul lemmas. Otherwise delete the unused lemma.",
+              "evidence": "SolutionSpace.lean:146 `diracBilinearForm_diracReflectionSolution` is proved by exactly `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec]`. Grep finds this name only at its definition and in the module docstring (SolutionSpace.lean:28), with no callers."
             },
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
               "line": 272,
               "issue": "Second instance: `onShellGpdDecomposition_diracReflectionSolution` also expands `coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec` inline instead of using `diracBilinearForm_diracReflectionSolution`.",
-              "fix": "Rewrite `onShellGpdDecomposition_apply` back to `diracBilinearForm` of the summed vertex and apply `diracBilinearForm_diracReflectionSolution hp hp'`, then use the commute/semiconj lemmas on the conjugated matrix; otherwise delete the unused lemma.",
-              "evidence": "ChiralEven.lean:272-273 `simp only [onShellGpdDecomposition_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`. In GPD/ the only hits for `diracBilinear_diracReflection_mulVec` are ChiralEven.lean:273 and Tensor/Transversity.lean:235."
+              "fix": "Use `onShellGpdDecomposition_apply` and `diracBilinearForm_diracReflectionSolution hp hp'` (after `diracBilinear_add`/`diracBilinearForm_apply`), or drop the unused lemma from SolutionSpace.lean.",
+              "evidence": "ChiralEven.lean:272-273 `simp only [onShellGpdDecomposition_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`. Under GPD/, `diracBilinear_diracReflection_mulVec` appears only at ChiralEven.lean:273 and Tensor/Transversity.lean:236."
+            },
+            {
+              "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
+              "line": 54,
+              "issue": "`commute_diracReflection_vectorGpdVertex` re-derives `have h\u0394 : \u27eae, K.delta\u27eb\u2098 = 0 := by simp [K.delta_def, hp, hp']`, which is the PR's new `OffForwardKinematics.minkowskiProduct_delta_eq_zero_of_orthogonal`. The PR switched the other sites (Tensor/Decomposition.lean, Tensor/Transversity.lean) to the new lemma.",
+              "fix": "Replace with `have h\u0394 := K.minkowskiProduct_delta_eq_zero_of_orthogonal hp hp'`.",
+              "evidence": "Kinematics/Basic.lean:437-439 `minkowskiProduct_delta_eq_zero_of_orthogonal ... : \u27eae, K.delta\u27eb\u2098 = 0 := by simp [K.delta_def, hp, hp']`. Grep for `simp [K.delta_def, hp, hp']` finds only ChiralEven.lean:54 and the lemma itself."
             }
           ],
-          "reviewed_sha": "544feff0bb735caeadea27f3161661fdc9e082e2",
-          "reviewed_digest": "v1:ded28b77e6215557f5e9ebb496849c9b1d68fec0314497d9886ae8ba1899a589",
+          "reviewed_sha": "16d2f35a488d137702084bc05c80461a52df8c21",
+          "reviewed_digest": "v1:aa731db1554fd06fd9ac1ea4c214bdc5922b954843bc01e5a90b12e269a86be6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T153533Z-820-reuse-1a5487",
-          "started_at": "2026-12-31T15:35:33Z",
-          "duration_s": 69.0,
+          "run_id": "r-20261231T155106Z-820-reuse-6e3ec0",
+          "started_at": "2026-12-31T15:51:06Z",
+          "duration_s": 54.0,
           "usage": {
-            "input_tokens": 30,
-            "cache_creation_input_tokens": 94158,
-            "cache_read_input_tokens": 1073422,
-            "output_tokens": 8341,
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 87609,
+            "cache_read_input_tokens": 383334,
+            "output_tokens": 5008,
             "output_tokens_details": {
-              "thinking_tokens": 3482
+              "thinking_tokens": 1816
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52738,17 +52738,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 94158
+              "ephemeral_5m_input_tokens": 87609
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 2220,
-                "cache_read_input_tokens": 96474,
-                "cache_creation_input_tokens": 994,
+                "output_tokens": 2044,
+                "cache_read_input_tokens": 85876,
+                "cache_creation_input_tokens": 5043,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 994,
+                  "ephemeral_5m_input_tokens": 5043,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52757,13 +52757,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.852414,
+          "cost_usd": 0.614928,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110060308,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJVVFA",
             "path": "EpsilonEridani/Particles/Parton/GPD/Tensor/Transversity.lean",
-            "published_run_id": "r-20261231T153533Z-820-reuse-1a5487"
+            "published_run_id": "r-20261231T155106Z-820-reuse-6e3ec0"
           },
           "author_replies": []
         },
@@ -52773,29 +52773,29 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "`Transversity.lean` now lives in `GPD/Tensor/`, and the nonzero-vector lemma is in `MinkowskiProductExtensions.lean`, so those two prior findings are resolved. The new kinematics lemma `exists_minkowskiProduct_self_eq_neg_one_orthogonal` is still in the parity file `ChiralEven.lean` instead of `Kinematics/Basic.lean`.",
+          "summary": "The kinematics lemma `exists_minkowskiProduct_self_eq_neg_one_orthogonal` still sits in the parity file `ChiralEven.lean`. Its sibling orthogonality lemmas from this PR are in `Kinematics/Basic.lean`, and `Tensor/Decomposition.lean` repeats its construction inline because it cannot import it.",
           "findings": [
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
               "line": 105,
-              "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a fact about `OffForwardKinematics` alone: it gives a unit normal to p, p' and n\u0302, with no gamma matrices or parity. It still sits in the chiral-even parity file. Its sibling kinematics lemmas from this PR (`exists_eq_smul_of_orthogonal`, `minkowskiProduct_*_eq_zero_of_orthogonal`) are in `Kinematics/Basic.lean`. Because of the current placement, `Tensor/Decomposition.lean:118-120` cannot use the lemma and builds the same normal inline.",
-              "fix": "Move the lemma to `Kinematics/Basic.lean`, next to `exists_eq_smul_of_orthogonal`, and use it in `Tensor/Decomposition.lean:118-122` in place of the inline construction.",
-              "evidence": "`Kinematics/Basic.lean:13` imports `EpsilonEridani.Relativity.Causality.TimeLikeExtensions`, which provides `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero`. `Kinematics/Basic.lean` also already uses `minkowskiProduct_self_neg_of_orthogonal_p`. `Tensor/Decomposition.lean:118-120` repeats the body of `ChiralEven.lean:108-110`."
+              "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` uses only `OffForwardKinematics`: it gives a unit normal to p, p' and n\u0302, with no gamma matrices or parity. It sits in the chiral-even parity file, while its siblings `exists_eq_smul_of_orthogonal` and `minkowskiProduct_*_eq_zero_of_orthogonal` are in `Kinematics/Basic.lean`. As a result `Tensor/Decomposition.lean:118-120` cannot use it and rebuilds the same normal.",
+              "fix": "Move it to `Kinematics/Basic.lean` beside `exists_eq_smul_of_orthogonal`, then use it in `Tensor/Decomposition.lean` in place of the inline construction.",
+              "evidence": "`Kinematics/Basic.lean:13` already imports `EpsilonEridani.Relativity.Causality.TimeLikeExtensions`, which provides `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero`. `Tensor/Decomposition.lean:119` calls that lemma with the same `(by decide)` and `![n\u0302, K.pPrime]` arguments as `ChiralEven.lean:109`. `Tensor/Decomposition.lean` does not import `ChiralEven`."
             }
           ],
-          "reviewed_sha": "544feff0bb735caeadea27f3161661fdc9e082e2",
-          "reviewed_digest": "v1:ded28b77e6215557f5e9ebb496849c9b1d68fec0314497d9886ae8ba1899a589",
+          "reviewed_sha": "16d2f35a488d137702084bc05c80461a52df8c21",
+          "reviewed_digest": "v1:aa731db1554fd06fd9ac1ea4c214bdc5922b954843bc01e5a90b12e269a86be6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T153643Z-820-placement-028e5d",
-          "started_at": "2026-12-31T15:36:43Z",
-          "duration_s": 21.9,
+          "run_id": "r-20261231T155200Z-820-placement-5b2a15",
+          "started_at": "2026-12-31T15:52:00Z",
+          "duration_s": 20.2,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 69805,
-            "cache_read_input_tokens": 137863,
-            "output_tokens": 2646,
+            "cache_creation_input_tokens": 69708,
+            "cache_read_input_tokens": 138086,
+            "output_tokens": 1952,
             "output_tokens_details": {
-              "thinking_tokens": 1282
+              "thinking_tokens": 631
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52804,17 +52804,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 69805
+              "ephemeral_5m_input_tokens": 69708
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 4,
-                "output_tokens": 1586,
-                "cache_read_input_tokens": 68370,
-                "cache_creation_input_tokens": 4745,
+                "output_tokens": 1346,
+                "cache_read_input_tokens": 68643,
+                "cache_creation_input_tokens": 4375,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4745,
+                  "ephemeral_5m_input_tokens": 4375,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52823,13 +52823,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.42955,
+          "cost_usd": 0.415229,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110060627,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJVWUw",
             "path": "EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
-            "published_run_id": "r-20261231T153643Z-820-placement-028e5d"
+            "published_run_id": "r-20261231T155200Z-820-placement-5b2a15"
           },
           "author_replies": []
         },
@@ -52900,36 +52900,29 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The existence of a unit normal to `p`, `p'` and `n\u0302` is a pure kinematics fact but still lives in the Dirac-structure file `ChiralEven.lean`. The new orthogonality lemmas for `P` and `w` leave out the `\u0394` case, which is still inlined three times.",
+          "summary": "The new interface has hidden bodies, `(rfl)` apply lemmas and complete characterizing lemmas for the new definitions, but one general kinematics lemma is still exported from a file about Dirac structures. The earlier finding about the missing `\u0394` lemma is resolved by `minkowskiProduct_delta_eq_zero_of_orthogonal`.",
           "findings": [
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
               "line": 105,
-              "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a statement about `OffForwardKinematics` alone (a unit normal to `p`, `p'` and `n\u0302`). It sits in a Dirac-structure file, away from `exists_eq_smul_of_orthogonal`, which this PR adds to `Kinematics/Basic.lean`.",
-              "fix": "Move it to `Kinematics/Basic.lean` as `OffForwardKinematics.exists_minkowskiProduct_self_eq_neg_one_orthogonal`, next to `exists_eq_smul_of_orthogonal`, and update its uses in ChiralEven.lean:119, Tensor/Transversity.lean:246 and Tensor/InvariantFunctions.lean:120,175-176,217.",
-              "evidence": "The statement mentions only `K` and `hm`. The proof uses `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero` (TimeLikeExtensions.lean:202), which `Kinematics/Basic.lean:13` already imports, plus `K.minkowskiProduct_p_self` and `minkowskiProduct_symm`."
-            },
-            {
-              "file": "EpsilonEridani/Particles/Parton/GPD/Kinematics/Basic.lean",
-              "line": 431,
-              "issue": "The PR adds `minkowskiProduct_avgMomentum_eq_zero_of_orthogonal` and `minkowskiProduct_deltaOrthN_eq_zero_of_orthogonal` but not the matching lemma for `K.delta`. That fact is still proved inline at ChiralEven.lean:54, Tensor/Transversity.lean:63 and Tensor/Decomposition.lean:124. Decomposition.lean:123 also inlines the `avgMomentum` case.",
-              "fix": "Add `minkowskiProduct_delta_eq_zero_of_orthogonal` next to the other two lemmas and use it, and the `avgMomentum` lemma, at those four sites.",
-              "evidence": "Grep for `delta_def, hp` finds `have h\u0394 : \u27eae, K.delta\u27eb\u2098 = 0 := by simp [K.delta_def, hp, hp']` at ChiralEven.lean:54 and Transversity.lean:63, and `\u27eaK.delta, e\u27eb\u2098 = 0 := by simp [K.delta_def, hp, hp']` at Decomposition.lean:124."
+              "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a statement about `OffForwardKinematics` alone (a unit normal to `p`, `p'`, `n\u0302`) but lives in a file about Dirac structures. The tensor files now depend on it too, so kinematics consumers must import the Dirac decomposition to get a normal.",
+              "fix": "Move it to `Kinematics/Basic.lean` as `OffForwardKinematics.exists_minkowskiProduct_self_eq_neg_one_orthogonal`, next to `exists_eq_smul_of_orthogonal`, and update the uses in ChiralEven, Tensor/Transversity and Tensor/InvariantFunctions.",
+              "evidence": "The statement mentions only `K` and `hm`. Its proof uses `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero` from TimeLikeExtensions, which Kinematics/Basic.lean:13 already imports. It is used at Tensor/InvariantFunctions.lean:121,177,220 and Tensor/Transversity.lean:247."
             }
           ],
-          "reviewed_sha": "544feff0bb735caeadea27f3161661fdc9e082e2",
-          "reviewed_digest": "v1:ded28b77e6215557f5e9ebb496849c9b1d68fec0314497d9886ae8ba1899a589",
+          "reviewed_sha": "16d2f35a488d137702084bc05c80461a52df8c21",
+          "reviewed_digest": "v1:aa731db1554fd06fd9ac1ea4c214bdc5922b954843bc01e5a90b12e269a86be6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T153643Z-820-api-design-d9d936",
-          "started_at": "2026-12-31T15:36:43Z",
-          "duration_s": 38.6,
+          "run_id": "r-20261231T155200Z-820-api-design-b04c4d",
+          "started_at": "2026-12-31T15:52:00Z",
+          "duration_s": 47.0,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 72927,
-            "cache_read_input_tokens": 349999,
-            "output_tokens": 4175,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 70338,
+            "cache_read_input_tokens": 279780,
+            "output_tokens": 4503,
             "output_tokens_details": {
-              "thinking_tokens": 1683
+              "thinking_tokens": 2599
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52938,17 +52931,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 72927
+              "ephemeral_5m_input_tokens": 70338
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1487,
-                "cache_read_input_tokens": 72078,
-                "cache_creation_input_tokens": 4159,
+                "output_tokens": 1791,
+                "cache_read_input_tokens": 71137,
+                "cache_creation_input_tokens": 2511,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4159,
+                  "ephemeral_5m_input_tokens": 2511,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52957,13 +52950,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.518183,
+          "cost_usd": 0.497746,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110060406,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJVVdg",
             "path": "EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
-            "published_run_id": "r-20261231T153643Z-820-api-design-d9d936"
+            "published_run_id": "r-20261231T155200Z-820-api-design-b04c4d"
           },
           "author_replies": []
         },
@@ -53152,7 +53145,7 @@
         }
       },
       "scoreboard_comment_id": 8256923115,
-      "published_head_sha": "544feff0bb735caeadea27f3161661fdc9e082e2",
+      "published_head_sha": "16d2f35a488d137702084bc05c80461a52df8c21",
       "rounds": [
         {
           "round": 1,
@@ -53360,6 +53353,51 @@
             "r-20261231T153643Z-820-placement-028e5d",
             "r-20261231T153643Z-820-api-design-d9d936",
             "r-20261231T153643Z-820-proof-quality-327756"
+          ]
+        },
+        {
+          "round": 5,
+          "ts": "2026-12-31T15:52:47.227462+00:00",
+          "mode": "commit",
+          "ran": [
+            "reuse",
+            "placement",
+            "api-design"
+          ],
+          "states": {
+            "correctness": "stale",
+            "reuse": "blocking_request",
+            "scope": "stale",
+            "attribution": "stale",
+            "api-design": "blocking_request",
+            "generality": "stale",
+            "placement": "blocking_request",
+            "naming": "stale",
+            "documentation": "stale",
+            "proof-quality": "stale"
+          },
+          "cost": 1.527903,
+          "tokens": {
+            "input_tokens": 32,
+            "cached_input_tokens": 0,
+            "output_tokens": 11463,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "16d2f35a488d137702084bc05c80461a52df8c21",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "95c3d0b796a3dd009b1d192b2426d320a5377d23",
+          "merge_base_sha": "cfd8bfeea1ab8d80a822c16b5b026b5f680543da",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "4e1faa0631b754e377fce390775630441e94d42bda4048bf70c38e9a05586d1d",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:aa731db1554fd06fd9ac1ea4c214bdc5922b954843bc01e5a90b12e269a86be6",
+          "carried": [],
+          "run_ids": [
+            "r-20261231T155106Z-820-reuse-6e3ec0",
+            "r-20261231T155200Z-820-placement-5b2a15",
+            "r-20261231T155200Z-820-api-design-b04c4d"
           ]
         }
       ]
