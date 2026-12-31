@@ -1,0 +1,169 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Jets/Algorithm/Genericity.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Jets",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false
+  },
+  "text": "I found five proof-quality issues, all fixable, so the verdict is `request_changes`.\n\n1. **Proof by `rfl`** (`OneDimensionalTies.lean:97`): `hp` relies on `Finset.univ.val.map p` for `Fin 3` unfolding to a cons chain. That is accidental definitional equality; Mathlib's `Fin.univ_val_map` (`Mathlib/Data/Fintype/Basic.lean:54`) states it properly.\n2. **Long main proof** (`Genericity.lean:262`): `ae_isPairTieFree_of_isIsotropic` runs about 80 lines. Its last ~35 lines are a measure-free, reusable statement about blocks of a partition, mixed in with the a.e. argument. They also close four cases with a blanket `simp_all` (line 335).\n3. **Order-sensitive rewrites** (`Isotropic.lean:156-161`): six uncommented `rw \u2026 at hab haa` steps, which upstream renames or simp-normal-form changes can break.\n4. **Repeated reasoning**: the same one-liner (a vector with zero energy equals its spatial part) appears six times. A short lemma-existence proof is also duplicated at `Genericity.lean:404` and `Isotropic.lean:277`.\n5. **Repeated setup**: the same `have := IsModuleTopology.\u2026` instance boilerplate opens about 14 proofs across `Genericity.lean`, `OneDimensionalTies.lean` and `Isotropic.lean`.\n\nEPSILONERIDANI-VERDICT-fda324aa2e09264152469bca\n\n{\"verdict\":\"request_changes\",\"summary\":\"The proofs compile, but one relies on accidental definitional equality of `Finset.univ` on `Fin 3`, the main genericity proof is about 80 lines with a reusable measure-free core left inline, one proof is an uncommented order-sensitive rewrite chain, and one fact and one instance setup are each repeated many times.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Jets/Algorithm/OneDimensionalTies.lean\",\"line\":97,\"issue\":\"`have hp : Finset.univ.val.map p = p 0 ::\u2098 p 1 ::\u2098 p 2 ::\u2098 0 := rfl` relies on `Finset.univ` for `Fin 3` unfolding definitionally to an explicit cons chain, which is accidental definitional equality through `Fintype`/`List.finRange`.\",\"fix\":\"Prove it by rewriting: `by simp [Fin.univ_val_map, List.ofFn_succ]` (or `Fin.univ_succ`).\",\"evidence\":\"Mathlib has the stated lemma `@[simp] theorem Fin.univ_val_map` at upstream/mathlib/Mathlib/Data/Fintype/Basic.lean:54.\"},{\"file\":\"EpsilonEridani/QFT/Jets/Algorithm/Genericity.lean\",\"line\":262,\"issue\":\"`ae_isPairTieFree_of_isIsotropic` is about 80 lines. Its tail after `filter_upwards [hne, hpair, hbeam]` (lines ~311-345: `hblocks`, the case split, `Nodup.map_on`) is a deterministic, reusable fact about pseudojets given by a `Finpartition`, and it is uncommented. Line 335 closes four cases with a blanket `simp_all [Sym2.eq_swap]`.\",\"fix\":\"Factor out a measure-free lemma: if the block sums are distinct on disjoint blocks, pair distances differ whenever one block is disjoint from the other pair, and no pair distance equals a beam distance, then `P.parts.val.map (\u2211 \u00b7) ` is `Nodup` and `IsPairTieFree m \u22a4`. Replace the `simp_all` with a targeted `Sym2.eq_swap`/`Sym2.congr` step.\",\"evidence\":\"Declarations at lines 262 and 347 (the next theorem); `simp_all [Sym2.eq_swap]` at line 335.\"},{\"file\":\"EpsilonEridani/QFT/Jets/Frame/Isotropic.lean\",\"line\":156,\"issue\":\"`ae_cosAngle_reflection_add_ne` rewrites `hab`/`haa` through six order-sensitive, uncommented `rw \u2026 at` steps (`hEa`, a `simp only` on map_add, `hyy`, `apply_reflection_halfAngleDirection`, `\u2190 hyu`, `apply_reflection_halfAngleDirection` again). It is brittle to simp-normal-form changes and hides what is being computed.\",\"fix\":\"Factor out a lemma giving `g (F.spatialPart (refl y + u)) (F.spatialPart b)` (and its `a a` analogue) as an explicit trigonometric polynomial in \u03c6, then finish with `linear_combination`.\",\"evidence\":\"Isotropic.lean lines 156-161, read directly.\"},{\"file\":\"EpsilonEridani/QFT/Jets/Frame/Isotropic.lean\",\"line\":192,\"issue\":\"The term `F.spatialPart_eq_self_iff.2 (F.energy_eq_zero_iff.1 _)` (a vector with zero energy equals its spatial part) is repeated six times: Genericity.lean:410, OneDimensionalTies.lean:109, Isotropic.lean:192, 269, 271, 297. A domRestrict-nonzero proof is also duplicated at Genericity.lean:404 and Isotropic.lean:277.\",\"fix\":\"Add `Frame.spatialPart_eq_self_of_energy_eq_zero` (or a `@[simp]` lemma `spatialPart_coe_ker` for `x : ker F.energy`) and `Frame.domRestrict_ker_energy_ne_zero (hv : F.energy v = 0) (hvv : g v v = -1)`, then use them at every site.\",\"evidence\":\"Grep hits for `spatialPart_eq_self_iff.2 (F.energy_eq_zero_iff.1` and `domRestrict (LinearMap.ker F.energy) \u2260 0` at the listed lines.\"},{\"file\":\"EpsilonEridani/QFT/Jets/Algorithm/Genericity.lean\",\"line\":100,\"issue\":\"About 14 proofs open with 1-6 lines of `have := IsModuleTopology.{secondCountableTopology_of_finite_real, isTopologicalAddGroup, toContinuousSMul, t2Space_of_finite_real, sigmaCompactSpace_of_finite_real}` (Genericity.lean:100,161,197,221,272,357,384; OneDimensionalTies.lean:125,146,166; Isotropic.lean:236,248,290).\",\"fix\":\"Declare these once per `section Topology` with `attribute [local instance]` (or local `instance` declarations), and drop the per-proof `have`s.\",\"evidence\":\"Grep for `have := IsModuleTopology` returns 37 hits across the three new files.\"}]}",
+  "cost_usd": 0.494334,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 61620,
+    "cache_read_input_tokens": 282490,
+    "output_tokens": 6484,
+    "output_tokens_details": {
+      "thinking_tokens": 3226
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 61620
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2381,
+        "cache_read_input_tokens": 61507,
+        "cache_creation_input_tokens": 3423,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3423,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 57.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261231T160309Z-822-proof-quality-5774bc",
+  "started_at": "2026-12-31T16:03:09Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.49433400000000005,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 61620,
+        "cache_read_input_tokens": 282490,
+        "output_tokens": 6484,
+        "output_tokens_details": {
+          "thinking_tokens": 3226
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 61620
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2381,
+            "cache_read_input_tokens": 61507,
+            "cache_creation_input_tokens": 3423,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3423,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 57.6
+    }
+  ],
+  "prompt_sha256": "bd7799075fe7f13e2facf1b83026f34ead0eace766df194e849cced3add8051d",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The proofs compile, but one relies on accidental definitional equality of `Finset.univ` on `Fin 3`, the main genericity proof is about 80 lines with a reusable measure-free core left inline, one proof is an uncommented order-sensitive rewrite chain, and one fact and one instance setup are each repeated many times.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Jets/Algorithm/OneDimensionalTies.lean",
+        "line": 97,
+        "issue": "`have hp : Finset.univ.val.map p = p 0 ::\u2098 p 1 ::\u2098 p 2 ::\u2098 0 := rfl` relies on `Finset.univ` for `Fin 3` unfolding definitionally to an explicit cons chain, which is accidental definitional equality through `Fintype`/`List.finRange`.",
+        "fix": "Prove it by rewriting: `by simp [Fin.univ_val_map, List.ofFn_succ]` (or `Fin.univ_succ`).",
+        "evidence": "Mathlib has the stated lemma `@[simp] theorem Fin.univ_val_map` at upstream/mathlib/Mathlib/Data/Fintype/Basic.lean:54."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Jets/Algorithm/Genericity.lean",
+        "line": 262,
+        "issue": "`ae_isPairTieFree_of_isIsotropic` is about 80 lines. Its tail after `filter_upwards [hne, hpair, hbeam]` (lines ~311-345: `hblocks`, the case split, `Nodup.map_on`) is a deterministic, reusable fact about pseudojets given by a `Finpartition`, and it is uncommented. Line 335 closes four cases with a blanket `simp_all [Sym2.eq_swap]`.",
+        "fix": "Factor out a measure-free lemma: if the block sums are distinct on disjoint blocks, pair distances differ whenever one block is disjoint from the other pair, and no pair distance equals a beam distance, then `P.parts.val.map (\u2211 \u00b7) ` is `Nodup` and `IsPairTieFree m \u22a4`. Replace the `simp_all` with a targeted `Sym2.eq_swap`/`Sym2.congr` step.",
+        "evidence": "Declarations at lines 262 and 347 (the next theorem); `simp_all [Sym2.eq_swap]` at line 335."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
+        "line": 156,
+        "issue": "`ae_cosAngle_reflection_add_ne` rewrites `hab`/`haa` through six order-sensitive, uncommented `rw \u2026 at` steps (`hEa`, a `simp only` on map_add, `hyy`, `apply_reflection_halfAngleDirection`, `\u2190 hyu`, `apply_reflection_halfAngleDirection` again). It is brittle to simp-normal-form changes and hides what is being computed.",
+        "fix": "Factor out a lemma giving `g (F.spatialPart (refl y + u)) (F.spatialPart b)` (and its `a a` analogue) as an explicit trigonometric polynomial in \u03c6, then finish with `linear_combination`.",
+        "evidence": "Isotropic.lean lines 156-161, read directly."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
+        "line": 192,
+        "issue": "The term `F.spatialPart_eq_self_iff.2 (F.energy_eq_zero_iff.1 _)` (a vector with zero energy equals its spatial part) is repeated six times: Genericity.lean:410, OneDimensionalTies.lean:109, Isotropic.lean:192, 269, 271, 297. A domRestrict-nonzero proof is also duplicated at Genericity.lean:404 and Isotropic.lean:277.",
+        "fix": "Add `Frame.spatialPart_eq_self_of_energy_eq_zero` (or a `@[simp]` lemma `spatialPart_coe_ker` for `x : ker F.energy`) and `Frame.domRestrict_ker_energy_ne_zero (hv : F.energy v = 0) (hvv : g v v = -1)`, then use them at every site.",
+        "evidence": "Grep hits for `spatialPart_eq_self_iff.2 (F.energy_eq_zero_iff.1` and `domRestrict (LinearMap.ker F.energy) \u2260 0` at the listed lines."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Jets/Algorithm/Genericity.lean",
+        "line": 100,
+        "issue": "About 14 proofs open with 1-6 lines of `have := IsModuleTopology.{secondCountableTopology_of_finite_real, isTopologicalAddGroup, toContinuousSMul, t2Space_of_finite_real, sigmaCompactSpace_of_finite_real}` (Genericity.lean:100,161,197,221,272,357,384; OneDimensionalTies.lean:125,146,166; Isotropic.lean:236,248,290).",
+        "fix": "Declare these once per `section Topology` with `attribute [local instance]` (or local `instance` declarations), and drop the per-proof `have`s.",
+        "evidence": "Grep for `have := IsModuleTopology` returns 37 hits across the three new files."
+      }
+    ]
+  }
+}

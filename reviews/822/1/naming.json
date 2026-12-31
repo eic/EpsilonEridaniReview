@@ -1,0 +1,168 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/Topology/Algebra/Module",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Jets/Frame",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/Topology/Algebra/Module/ModuleTopology.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/Kinematics/PhaseSpace/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MassShell.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 10,
+    "trace_truncated": false
+  },
+  "text": "I found two naming problems. Both can be fixed without changing any proof: the new `Frame.onShell` breaks with the repo's existing `onShellMomentum` name, and `Frame.IsIsotropic` hides an extra nondegeneracy condition inside a standard word.\n\nEPSILONERIDANI-VERDICT-5c45d4e88f7dff2e8547e9c8\n\n{\"verdict\":\"request_changes\",\"summary\":\"Two names are inconsistent or misleading: `Frame.onShell` does not follow the repo's existing name for the same thing (`onShellMomentum`), and `Frame.IsIsotropic` packs a nondegeneracy condition into a standard word that does not imply it.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Jets/Frame/MassShell.lean\",\"line\":31,\"issue\":\"`Frame.onShell m x` returns the momentum with mass `m` and spatial part `x`. The repo already names that construction `onShellMomentum m p`, and naming rule 3 says a function is named after its return value (a momentum), not an adjective. Every lemma built on it inherits the odd name: `energy_onShell`, `spatialPart_onShell`, `apply_onShell_self`, `continuous_onShell`, `isIsotropic_map_onShell`, `sigmaFinite_map_onShell`, `ae_isPairTieFree_onShell`, `ae_jets_eq_onShell`, `not_ae_isPairTieFree_onShell_of_finrank_eq_one`.\",\"fix\":\"Rename to `Frame.onShellMomentum` and rename the lemmas to match (`energy_onShellMomentum`, `apply_onShellMomentum_self`, `isIsotropic_map_onShellMomentum`, \u2026).\",\"evidence\":\"code/EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MassShell.lean:180 `def onShellMomentum (m : \u211d) (p : EuclideanSpace \u211d (Fin d)) : Lorentz.Vector d`, built from `onShellEnergy` (line 76).\"},{\"file\":\"EpsilonEridani/QFT/Jets/Frame/Isotropic.lean\",\"line\":220,\"issue\":\"`IsIsotropic` requires more than its name says. Besides invariance under reflections, its field `ae_apply_ne_zero` (line 225) demands `g v p \u2260 0` for almost every `p`. So a measure that is isotropic in the usual sense, such as a Dirac mass at `0` or at `F.n`, is not `IsIsotropic`. In this bilinear-form setting \\\"isotropic\\\" also already means a vector with `g v v = 0`, as in the repo's own \\\"non-isotropic vectors\\\". The name misleads anyone reading `isIsotropic_of_isAddHaarMeasure` or the hypotheses of `ae_isPairTieFree_of_isIsotropic`.\",\"fix\":\"Use a name that states both conditions, e.g. `IsReflectionInvariantNondegenerate`, or rename to `IsReflectionInvariant` and make the nondegeneracy condition a separate hypothesis of `ae_isPairTieFree_of_isIsotropic`. Rename the related lemmas to match.\",\"evidence\":\"Isotropic.lean:225 `ae_apply_ne_zero : \u2200 v, F.energy v = 0 \u2192 g v v = -1 \u2192 \u2200\u1d50 p \u2202\u03bc, g v p \u2260 0`; LightConeBasis/Basic.lean:105 \\\"an orthogonal family of non-isotropic\\\"; TransverseBoost.lean:90 \\\"isotropic vector `n\u208a`\\\".\"}]}",
+  "cost_usd": 0.623791,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 80779,
+    "cache_read_input_tokens": 369262,
+    "output_tokens": 7299,
+    "output_tokens_details": {
+      "thinking_tokens": 4685
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 80779
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1248,
+        "cache_read_input_tokens": 82968,
+        "cache_creation_input_tokens": 1121,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1121,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 73.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261231T160228Z-822-naming-5caeb1",
+  "started_at": "2026-12-31T16:02:28Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.6237914,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 80779,
+        "cache_read_input_tokens": 369262,
+        "output_tokens": 7299,
+        "output_tokens_details": {
+          "thinking_tokens": 4685
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 80779
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1248,
+            "cache_read_input_tokens": 82968,
+            "cache_creation_input_tokens": 1121,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1121,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 73.5
+    }
+  ],
+  "prompt_sha256": "a4709b6ab7cc42c491c489f74b0b91dedf20dcc99321783548fe2ca2bc20ff6a",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "Two names are inconsistent or misleading: `Frame.onShell` does not follow the repo's existing name for the same thing (`onShellMomentum`), and `Frame.IsIsotropic` packs a nondegeneracy condition into a standard word that does not imply it.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Jets/Frame/MassShell.lean",
+        "line": 31,
+        "issue": "`Frame.onShell m x` returns the momentum with mass `m` and spatial part `x`. The repo already names that construction `onShellMomentum m p`, and naming rule 3 says a function is named after its return value (a momentum), not an adjective. Every lemma built on it inherits the odd name: `energy_onShell`, `spatialPart_onShell`, `apply_onShell_self`, `continuous_onShell`, `isIsotropic_map_onShell`, `sigmaFinite_map_onShell`, `ae_isPairTieFree_onShell`, `ae_jets_eq_onShell`, `not_ae_isPairTieFree_onShell_of_finrank_eq_one`.",
+        "fix": "Rename to `Frame.onShellMomentum` and rename the lemmas to match (`energy_onShellMomentum`, `apply_onShellMomentum_self`, `isIsotropic_map_onShellMomentum`, \u2026).",
+        "evidence": "code/EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MassShell.lean:180 `def onShellMomentum (m : \u211d) (p : EuclideanSpace \u211d (Fin d)) : Lorentz.Vector d`, built from `onShellEnergy` (line 76)."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
+        "line": 220,
+        "issue": "`IsIsotropic` requires more than its name says. Besides invariance under reflections, its field `ae_apply_ne_zero` (line 225) demands `g v p \u2260 0` for almost every `p`. So a measure that is isotropic in the usual sense, such as a Dirac mass at `0` or at `F.n`, is not `IsIsotropic`. In this bilinear-form setting \"isotropic\" also already means a vector with `g v v = 0`, as in the repo's own \"non-isotropic vectors\". The name misleads anyone reading `isIsotropic_of_isAddHaarMeasure` or the hypotheses of `ae_isPairTieFree_of_isIsotropic`.",
+        "fix": "Use a name that states both conditions, e.g. `IsReflectionInvariantNondegenerate`, or rename to `IsReflectionInvariant` and make the nondegeneracy condition a separate hypothesis of `ae_isPairTieFree_of_isIsotropic`. Rename the related lemmas to match.",
+        "evidence": "Isotropic.lean:225 `ae_apply_ne_zero : \u2200 v, F.energy v = 0 \u2192 g v v = -1 \u2192 \u2200\u1d50 p \u2202\u03bc, g v p \u2260 0`; LightConeBasis/Basic.lean:105 \"an orthogonal family of non-isotropic\"; TransverseBoost.lean:90 \"isotropic vector `n\u208a`\"."
+      }
+    ]
+  }
+}
