@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I found no faithfulness defects in the chiral-odd part of this PR, so I'm approving.\n\n- **Tensor structures:** I checked `tensorGpdVertex` on `main` against Diehl's tensor parametrization (Phys. Rept. 388, \u00a73.2). Main normalizes the light-cone direction so that n\u0302\u00b7P = 1, and with that the four structures and the index order match.\n- **Tensor insertion:** `tensorSpinInsertion` is `i \u03b3\u2070 \u03c3^{vw}`, with `\u03c3 = (i/2)[\u03b3^v, \u03b3^w]`.\n- **Reflection signs:** the reflection factor of `-e\u00b2` and the reflected vector are correct. So the correlator along `w` has only vector structures and the one along `e` only axial ones.\n- **Choice of normal:** the definition picks a normal with `choose`, but `onShellTensorGpdDecomposition_tensorGpdCoefficients` proves the result is the same for every normal.\n- **Uniqueness:** it needs no symmetry assumption and rests on `tensorGpdVertex_coeff_eq` from `main`.\n- **Zero skewness:** the claim that it is included is correct, since nothing used assumes \u03be \u2260 0.\n\nEPSILONERIDANI-VERDICT-2cf2d82d383241fe2d49f226\n\n{\"verdict\":\"approve\",\"summary\":\"The four structures and their index order match Diehl's chiral-odd parametrization: `tensorGpdVertex` with n\u0302\u00b7P = 1, H_T\u21940, E_T\u21941, H\u0303_T\u21942, \u1ebc_T\u21943. The insertion `i \u03b3\u2070 \u03c3^{n\u0302a}` and the reflection sign `-e\u00b2` are correct, the coefficients do not depend on the chosen normal, and uniqueness holds without symmetry, including at zero skewness.\",\"findings\":[]}",
+  "cost_usd": 0.491274,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 72037,
+    "cache_read_input_tokens": 136924,
+    "output_tokens": 5184,
+    "output_tokens_details": {
+      "thinking_tokens": 4156
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 72037
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 988,
+        "cache_read_input_tokens": 71851,
+        "cache_creation_input_tokens": 3496,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3496,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 54.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261231T143830Z-820-correctness-ad262b",
+  "started_at": "2026-12-31T14:38:30Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.49127380000000004,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 72037,
+        "cache_read_input_tokens": 136924,
+        "output_tokens": 5184,
+        "output_tokens_details": {
+          "thinking_tokens": 4156
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 72037
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 988,
+            "cache_read_input_tokens": 71851,
+            "cache_creation_input_tokens": 3496,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3496,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 54.2
+    }
+  ],
+  "prompt_sha256": "077f3309a08808fd9bccd47b1b9778bb663b345a47fcaf525d8949e5d9c138f3",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The four structures and their index order match Diehl's chiral-odd parametrization: `tensorGpdVertex` with n\u0302\u00b7P = 1, H_T\u21940, E_T\u21941, H\u0303_T\u21942, \u1ebc_T\u21943. The insertion `i \u03b3\u2070 \u03c3^{n\u0302a}` and the reflection sign `-e\u00b2` are correct, the coefficients do not depend on the chosen normal, and uniqueness holds without symmetry, including at zero skewness.",
+    "findings": []
+  }
+}

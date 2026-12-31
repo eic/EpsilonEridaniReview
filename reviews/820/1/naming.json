@@ -1,0 +1,128 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The two new vanishing lemmas in `Transversity.lean` are misnamed; every other new name follows its neighbours.\n\n- **The names hide that the result is zero.** Both conclusions are `\u2026 = 0`, but the names end in `_snd` / `_fst`. They read like value formulas, and they don't match the sibling `onShellGpdDecomposition_symm_snd_eq_zero`.\n- **`normal` is not a declaration.** It describes the role of the variable `e`, and the `\ud835\udcd1` (`diracBilinearForm`) application is also left out of the name.\n\nThe other new names are consistent with the existing ones: `tensorSpinInsertion*` with `vectorSpinInsertion*`, `regularQuarkCorrelator_tensor_eq` with `_vector_eq`, the `*_add_bra` / `*_add_ket` lemmas with `*_smul_ket`, and `reflectionSpin_congr_*` with `transverseReflectionSpin_congr_*`. All notation is `local`. A grep of the upstream sources found no `diracSolutionSpace`, `SpinorStates`, `tensorSpinInsertion` or `diracBilinearForm`, so none of these new names collide with upstream ones.\n\nEPSILONERIDANI-VERDICT-5c291837b1167c4cade64f3e\n\n{\"verdict\":\"request_changes\",\"summary\":\"Names and notation mostly follow adjacent conventions, but the two new vanishing lemmas in Transversity.lean omit `_eq_zero` from their names and use the non-declaration token `normal`, unlike their sibling `onShellGpdDecomposition_symm_snd_eq_zero`.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/GPD/Transversity.lean\",\"line\":249,\"issue\":\"`onShellGpdDecomposition_symm_tensorGpdVertex_deltaOrthN_snd` concludes `(\u2026).2 = 0`, but the name drops `_eq_zero`, so it reads like a formula for the component. It is also inconsistent with the sibling `onShellGpdDecomposition_symm_snd_eq_zero`.\",\"fix\":\"Rename to `onShellGpdDecomposition_symm_tensorGpdVertex_deltaOrthN_snd_eq_zero` (optionally inserting `diracBilinearForm` before `tensorGpdVertex`).\",\"evidence\":\"Statement at Transversity.lean:249\u2013250: `((onShellGpdDecomposition K hm ht).symm (\ud835\udcd1 (tensorGpdVertex K w c))).2 = 0`; sibling in ChiralEven.lean: `theorem onShellGpdDecomposition_symm_snd_eq_zero \u2026 : (\u2026).2 = 0`.\"},{\"file\":\"EpsilonEridani/Particles/Parton/GPD/Transversity.lean\",\"line\":259,\"issue\":\"Same problem in `onShellGpdDecomposition_symm_tensorGpdVertex_normal_fst`: the conclusion is `(\u2026).1 = 0` but the name lacks `_eq_zero`. It also uses `normal`, which is neither a declaration nor a term from the statement (the vector is the variable `e`).\",\"fix\":\"Rename to `onShellGpdDecomposition_symm_tensorGpdVertex_fst_eq_zero_of_orthogonal`, or `\u2026_normal_fst_eq_zero` at minimum, to match `onShellGpdDecomposition_symm_fst_eq_zero`.\",\"evidence\":\"Statement at Transversity.lean:259\u2013260: `((onShellGpdDecomposition K hm ht).symm (\ud835\udcd1 (tensorGpdVertex K e c))).1 = 0`; grep finds no declaration named `normal` in GPD/.\"}]}",
+  "cost_usd": 0.453291,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 70731,
+    "cache_read_input_tokens": 74502,
+    "output_tokens": 4236,
+    "output_tokens_details": {
+      "thinking_tokens": 2691
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 70731
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2039,
+        "cache_read_input_tokens": 71192,
+        "cache_creation_input_tokens": 2849,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2849,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 40.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261231T143950Z-820-naming-e04fdf",
+  "started_at": "2026-12-31T14:39:50Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.4532914,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 70731,
+        "cache_read_input_tokens": 74502,
+        "output_tokens": 4236,
+        "output_tokens_details": {
+          "thinking_tokens": 2691
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 70731
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2039,
+            "cache_read_input_tokens": 71192,
+            "cache_creation_input_tokens": 2849,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2849,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 40.0
+    }
+  ],
+  "prompt_sha256": "987c8111ec1e448bd280868a6514d26f787bc67214fc31420ce8fe18c2c7d0af",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "Names and notation mostly follow adjacent conventions, but the two new vanishing lemmas in Transversity.lean omit `_eq_zero` from their names and use the non-declaration token `normal`, unlike their sibling `onShellGpdDecomposition_symm_snd_eq_zero`.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
+        "line": 249,
+        "issue": "`onShellGpdDecomposition_symm_tensorGpdVertex_deltaOrthN_snd` concludes `(\u2026).2 = 0`, but the name drops `_eq_zero`, so it reads like a formula for the component. It is also inconsistent with the sibling `onShellGpdDecomposition_symm_snd_eq_zero`.",
+        "fix": "Rename to `onShellGpdDecomposition_symm_tensorGpdVertex_deltaOrthN_snd_eq_zero` (optionally inserting `diracBilinearForm` before `tensorGpdVertex`).",
+        "evidence": "Statement at Transversity.lean:249\u2013250: `((onShellGpdDecomposition K hm ht).symm (\ud835\udcd1 (tensorGpdVertex K w c))).2 = 0`; sibling in ChiralEven.lean: `theorem onShellGpdDecomposition_symm_snd_eq_zero \u2026 : (\u2026).2 = 0`."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
+        "line": 259,
+        "issue": "Same problem in `onShellGpdDecomposition_symm_tensorGpdVertex_normal_fst`: the conclusion is `(\u2026).1 = 0` but the name lacks `_eq_zero`. It also uses `normal`, which is neither a declaration nor a term from the statement (the vector is the variable `e`).",
+        "fix": "Rename to `onShellGpdDecomposition_symm_tensorGpdVertex_fst_eq_zero_of_orthogonal`, or `\u2026_normal_fst_eq_zero` at minimum, to match `onShellGpdDecomposition_symm_fst_eq_zero`.",
+        "evidence": "Statement at Transversity.lean:259\u2013260: `((onShellGpdDecomposition K hm ht).symm (\ud835\udcd1 (tensorGpdVertex K e c))).1 = 0`; grep finds no declaration named `normal` in GPD/."
+      }
+    ]
+  }
+}

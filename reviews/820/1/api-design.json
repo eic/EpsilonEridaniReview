@@ -1,0 +1,155 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false
+  },
+  "text": "I found three API problems, so the verdict is request changes.\n\n1. **No linearity API for `tensorQuarkCorrelatorForm` in `a`** (`TensorInvariantFunctions.lean:90`). The only linearity statement is `tensorQuarkCorrelatorForm_eq_add`, which bundles everything into one equation with a parameter `b` that does nothing but discard the `n\u0302` component. The vertex it pairs with already has `tensorGpdVertex_add`, `tensorGpdVertex_smul` and `tensorGpdVertex_normalizedLightConeDirection`, all `@[simp]`, in `TensorDecomposition.lean:76-92`. Callers must rebuild proofs of `n\u0302 \u00b7 a = 0` for each new vector.\n2. **A kinematics lemma sits in the wrong file.** `exists_minkowskiProduct_self_eq_neg_one_orthogonal` is in `ChiralEven.lean:105`, in the GPD namespace, but it only uses `OffForwardKinematics` and Minkowski products. `TensorInvariantFunctions` also needs it, so it should be public in `Kinematics/Basic.lean`, next to `exists_eq_smul_of_orthogonal`.\n3. **Missing `@[simp]`** (`Transversity.lean:308`). `onShellTensorGpdDecomposition_apply` is a definitional equation without the attribute, while its counterpart `onShellGpdDecomposition_apply` has it. As a result `TensorInvariantFunctions` has to rewrite with it by hand three times.\n\nEPSILONERIDANI-VERDICT-8ac74a36f083f8da6ceb2ed9\n\n{\"verdict\":\"request_changes\",\"summary\":\"The new chiral-odd surface has no linearity API for the tensor correlator form in `a`, puts a general kinematics lemma in a Dirac-structure file, and leaves a definitional `_apply` lemma without the `@[simp]` its counterpart carries.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean\",\"line\":90,\"issue\":\"`tensorQuarkCorrelatorForm` is linear in `a`, but the only API for this is the ad hoc `tensorQuarkCorrelatorForm_eq_add`, whose parameter `b` only drops the `n\u0302` component. Unlike the vertex it is paired with, it has no `_add`, `_smul` or vanishing-along-`n\u0302` lemmas, so callers must build subtype proofs for each new vector.\",\"fix\":\"Index the form by the submodule `{a | \u27ean\u0302, a\u27eb\u2098 = 0}` (e.g. the kernel of `\u27ean\u0302, \u00b7\u27eb\u2098`) as an \u211d-linear map, or add `tensorQuarkCorrelatorForm_add`, `_smul` and `_normalizedLightConeDirection` as `@[simp]` lemmas matching `tensorGpdVertex_add/_smul/_normalizedLightConeDirection`. Then derive `_eq_add` from them or delete it.\",\"evidence\":\"TensorDecomposition.lean:76-92 has `@[simp] tensorGpdVertex_add`, `tensorGpdVertex_smul` and `tensorGpdVertex_normalizedLightConeDirection`. `tensorQuarkCorrelatorForm_eq_add` takes `{b d r : \u211d}` with `h : a = b \u2022 n\u0302 + d \u2022 a\u2081 + r \u2022 a\u2082`.\"},{\"file\":\"EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean\",\"line\":105,\"issue\":\"`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a pure `OffForwardKinematics` fact (a unit normal to `p`, `p'` and `n\u0302`) but sits in a Dirac-structure file in the GPD namespace. The chiral-odd file has to import ChiralEven to use it.\",\"fix\":\"Move it to `Kinematics/Basic.lean` as `OffForwardKinematics.exists_minkowskiProduct_self_eq_neg_one_orthogonal` (dot notation `K.\u2026`), next to `exists_eq_smul_of_orthogonal`, and update both callers.\",\"evidence\":\"Its statement and proof use only `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero`, `K.minkowskiProduct_p_self` and `minkowskiProduct_symm`. It is used in TensorInvariantFunctions (`tensorGpdCoefficients`, `gpdHT_gpdET_gpdHTtilde_gpdETtilde_eq_of_forall`).\"},{\"file\":\"EpsilonEridani/Particles/Parton/GPD/Transversity.lean\",\"line\":308,\"issue\":\"`onShellTensorGpdDecomposition_apply` is a `(rfl)` normal-form equation without `@[simp]`, while its counterpart `onShellGpdDecomposition_apply` has it. Downstream proofs rewrite with it by hand.\",\"fix\":\"Mark `onShellTensorGpdDecomposition_apply` `@[simp]`.\",\"evidence\":\"ChiralEven.lean: `@[simp] theorem onShellGpdDecomposition_apply`. TensorInvariantFunctions rewrites with `onShellTensorGpdDecomposition_apply` three times.\"}]}",
+  "cost_usd": 0.655258,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 88703,
+    "cache_read_input_tokens": 321713,
+    "output_tokens": 7368,
+    "output_tokens_details": {
+      "thinking_tokens": 4274
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 88703
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2541,
+        "cache_read_input_tokens": 90104,
+        "cache_creation_input_tokens": 1909,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1909,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 63.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261231T143925Z-820-api-design-4e058c",
+  "started_at": "2026-12-31T14:39:25Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.6552575999999999,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 88703,
+        "cache_read_input_tokens": 321713,
+        "output_tokens": 7368,
+        "output_tokens_details": {
+          "thinking_tokens": 4274
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 88703
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2541,
+            "cache_read_input_tokens": 90104,
+            "cache_creation_input_tokens": 1909,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1909,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 63.0
+    }
+  ],
+  "prompt_sha256": "b2516d7d1a91d4bdadedaf10f005f6389d705fd10f58aedb6780f59d29e4b730",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The new chiral-odd surface has no linearity API for the tensor correlator form in `a`, puts a general kinematics lemma in a Dirac-structure file, and leaves a definitional `_apply` lemma without the `@[simp]` its counterpart carries.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean",
+        "line": 90,
+        "issue": "`tensorQuarkCorrelatorForm` is linear in `a`, but the only API for this is the ad hoc `tensorQuarkCorrelatorForm_eq_add`, whose parameter `b` only drops the `n\u0302` component. Unlike the vertex it is paired with, it has no `_add`, `_smul` or vanishing-along-`n\u0302` lemmas, so callers must build subtype proofs for each new vector.",
+        "fix": "Index the form by the submodule `{a | \u27ean\u0302, a\u27eb\u2098 = 0}` (e.g. the kernel of `\u27ean\u0302, \u00b7\u27eb\u2098`) as an \u211d-linear map, or add `tensorQuarkCorrelatorForm_add`, `_smul` and `_normalizedLightConeDirection` as `@[simp]` lemmas matching `tensorGpdVertex_add/_smul/_normalizedLightConeDirection`. Then derive `_eq_add` from them or delete it.",
+        "evidence": "TensorDecomposition.lean:76-92 has `@[simp] tensorGpdVertex_add`, `tensorGpdVertex_smul` and `tensorGpdVertex_normalizedLightConeDirection`. `tensorQuarkCorrelatorForm_eq_add` takes `{b d r : \u211d}` with `h : a = b \u2022 n\u0302 + d \u2022 a\u2081 + r \u2022 a\u2082`."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
+        "line": 105,
+        "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a pure `OffForwardKinematics` fact (a unit normal to `p`, `p'` and `n\u0302`) but sits in a Dirac-structure file in the GPD namespace. The chiral-odd file has to import ChiralEven to use it.",
+        "fix": "Move it to `Kinematics/Basic.lean` as `OffForwardKinematics.exists_minkowskiProduct_self_eq_neg_one_orthogonal` (dot notation `K.\u2026`), next to `exists_eq_smul_of_orthogonal`, and update both callers.",
+        "evidence": "Its statement and proof use only `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero`, `K.minkowskiProduct_p_self` and `minkowskiProduct_symm`. It is used in TensorInvariantFunctions (`tensorGpdCoefficients`, `gpdHT_gpdET_gpdHTtilde_gpdETtilde_eq_of_forall`)."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
+        "line": 308,
+        "issue": "`onShellTensorGpdDecomposition_apply` is a `(rfl)` normal-form equation without `@[simp]`, while its counterpart `onShellGpdDecomposition_apply` has it. Downstream proofs rewrite with it by hand.",
+        "fix": "Mark `onShellTensorGpdDecomposition_apply` `@[simp]`.",
+        "evidence": "ChiralEven.lean: `@[simp] theorem onShellGpdDecomposition_apply`. TensorInvariantFunctions rewrites with `onShellTensorGpdDecomposition_apply` three times."
+      }
+    ]
+  }
+}

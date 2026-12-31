@@ -1,0 +1,136 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "<outside-workspace>",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Relativity/Fermions/Dirac/LightFrontParity.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "I checked the tensor half of this PR (the commits after #747) for generality and found one problem: a lemma stated in an awkward special-case form instead of its natural general form. My verdict is **request changes**.\n\n**The finding: `tensorQuarkCorrelatorForm_eq_add` (`TensorInvariantFunctions.lean:92`)**\n- **Problem:** The lemma says the tensor correlator is linear in the vector `a`, but it is stated only for one fixed three-term split `a = b\u2022n\u0302 + d\u2022a\u2081 + r\u2022a\u2082`. A simple consequence, `B(r\u2022e\u2080) = r\u2022B(e\u2080)`, is then obtained at line 177 by plugging in a degenerate case (`b = d = 0`, `a\u2081 = a\u2082 = e\u2080`). Having to do that shows the stated lemma is not the natural one.\n- **Fix:** State the general facts separately:\n  - additivity in `a` (`tensorQuarkCorrelatorForm_add`);\n  - scaling by a real number (`tensorQuarkCorrelatorForm_smul`);\n  - vanishing when `a` is a multiple of `n\u0302`, since `tensorSpinInsertion_self` gives zero there.\n  \n  Alternatively, bundle the correlator as an \u211d-linear map on the vectors orthogonal to `n\u0302`. The three-term identity used at line 287 would then follow from these, and line 177 would just cite the scaling lemma.\n\n**Checked and fine**\n- `exists_eq_smul_of_orthogonal` uses `hm` to get `\u27eae,e\u27eb \u2260 0`.\n- `onShellTensorGpdDecomposition`, the uniqueness theorem and `regularQuarkCorrelator_tensor_eq` carry no unused hypotheses.\n- `reflectionSpin_congr_tensorSpinInsertion` is stated for a general `e` with `\u27eae,e\u27eb \u2260 0`.\n\nEPSILONERIDANI-VERDICT-350ed175cf1bfe423d523f63\n\n{\"verdict\":\"request_changes\",\"summary\":\"The tensor statements are pitched at the right level, except that linearity of the tensor correlator in `a` is stated as one fixed three-term split and then used in a degenerate case to get homogeneity.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean\",\"line\":92,\"issue\":\"`tensorQuarkCorrelatorForm_eq_add` states linearity in `a` only for the decomposition `a = b\u2022n\u0302 + d\u2022a\u2081 + r\u2022a\u2082`; the plain homogeneity `B(r\u2022e\u2080) = r\u2022B(e\u2080)` at line 177 has to be extracted by instantiating it degenerately (`b := 0`, `d := 0`, `a\u2081 = a\u2082 = e\u2080`).\",\"fix\":\"Prove the general facts (`tensorQuarkCorrelatorForm_add`, `tensorQuarkCorrelatorForm_smul` for real scalars, and vanishing for `a = b\u2022n\u0302` via `tensorSpinInsertion_self`), or bundle `a \u21a6 tensorQuarkCorrelatorForm \u2026 a x` as an \u211d-linear map on `{a // \u27ean\u0302,a\u27eb\u2098 = 0}`; derive the line-287 combination from these and use `_smul` at line 177.\",\"evidence\":\"TensorInvariantFunctions.lean:177-179: `tensorQuarkCorrelatorForm_eq_add \u2026 \u27e8r \u2022 e\u2080, _\u27e9 \u27e8e\u2080, hn\u2080\u27e9 \u27e8e\u2080, hn\u2080\u27e9 (b := 0) (d := 0) (r := r)`; the docstring itself says the result is just 'linear in the projection vector'.\"}]}",
+  "cost_usd": 0.594067,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 83216,
+    "cache_read_input_tokens": 367054,
+    "output_tokens": 5226,
+    "output_tokens_details": {
+      "thinking_tokens": 3094
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 83216
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1351,
+        "cache_read_input_tokens": 84221,
+        "cache_creation_input_tokens": 2305,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2305,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 58.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20261231T143925Z-820-generality-cf9dec",
+  "started_at": "2026-12-31T14:39:25Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.5940668,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 83216,
+        "cache_read_input_tokens": 367054,
+        "output_tokens": 5226,
+        "output_tokens_details": {
+          "thinking_tokens": 3094
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 83216
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1351,
+            "cache_read_input_tokens": 84221,
+            "cache_creation_input_tokens": 2305,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2305,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 58.5
+    }
+  ],
+  "prompt_sha256": "0fa4b7c6d88054cca6f656a8937b3de2a4cebde3a795790947b7015de706b263",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The tensor statements are pitched at the right level, except that linearity of the tensor correlator in `a` is stated as one fixed three-term split and then used in a degenerate case to get homogeneity.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean",
+        "line": 92,
+        "issue": "`tensorQuarkCorrelatorForm_eq_add` states linearity in `a` only for the decomposition `a = b\u2022n\u0302 + d\u2022a\u2081 + r\u2022a\u2082`; the plain homogeneity `B(r\u2022e\u2080) = r\u2022B(e\u2080)` at line 177 has to be extracted by instantiating it degenerately (`b := 0`, `d := 0`, `a\u2081 = a\u2082 = e\u2080`).",
+        "fix": "Prove the general facts (`tensorQuarkCorrelatorForm_add`, `tensorQuarkCorrelatorForm_smul` for real scalars, and vanishing for `a = b\u2022n\u0302` via `tensorSpinInsertion_self`), or bundle `a \u21a6 tensorQuarkCorrelatorForm \u2026 a x` as an \u211d-linear map on `{a // \u27ean\u0302,a\u27eb\u2098 = 0}`; derive the line-287 combination from these and use `_smul` at line 177.",
+        "evidence": "TensorInvariantFunctions.lean:177-179: `tensorQuarkCorrelatorForm_eq_add \u2026 \u27e8r \u2022 e\u2080, _\u27e9 \u27e8e\u2080, hn\u2080\u27e9 \u27e8e\u2080, hn\u2080\u27e9 (b := 0) (d := 0) (r := r)`; the docstring itself says the result is just 'linear in the projection vector'."
+      }
+    ]
+  }
+}

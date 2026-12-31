@@ -1,0 +1,128 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I'm requesting changes for two documentation problems in `TensorInvariantFunctions.lean`. The other new files have accurate module docstrings. Their public declarations are documented, and the vertex formulas in the docstrings match `tensorGpdVertex_apply`.\n\n1. **The chiral-odd GPD docstrings overclaim (lines 121\u2013135, also line 18).** The docstrings for `gpdHT`, `gpdET`, `gpdHTtilde` and `gpdETtilde` each call the function \"twice the coefficient of [a structure] in the quark correlator\", and the module docstring at line 18 makes the same claim. Without parity that coefficient doesn't exist. The functions are really components of `tensorGpdCoefficients`, which reads them off two projections: the vector part along `w` and the axial part along a chosen normal `e\u2080`. The file itself says, in its next paragraph, that four coefficients can describe only half of the eight components. The correlator equals `\u00bd v\u0304 tensorGpdVertex(a, \u00b7) u` only under the reflection-covariance hypotheses of `regularQuarkCorrelator_tensor_eq`. This differs from `gpdH`, where `onShellGpdDecomposition` makes the coefficient well-defined for every form.\n   - **Fix:** describe each function as component `i` of `tensorGpdCoefficients`. Say that it is the coefficient of the named structure when the reflection covariance of `regularQuarkCorrelator_tensor_eq` holds, and reword line 18 the same way.\n\n2. **The `tensorQuarkCorrelatorForm_eq_add` docstring doesn't match its statement (line 92).** The docstring says the correlator along `b n\u0302 + d w + r e` is a combination of the correlators along `w` and `e`. The theorem actually holds for any two vectors `a\u2081` and `a\u2082` orthogonal to `n\u0302`; neither `w` nor `e` appears in it.\n   - **Fix:** restate it generally. For example: \"The tensor correlator along `b n\u0302 + d a\u2081 + r a\u2082` is `d` times that along `a\u2081` plus `r` times that along `a\u2082`: it is linear in the projection vector and vanishes along `n\u0302` because `\u03c3^{n\u0302n\u0302} = 0`.\"\n\nEPSILONERIDANI-VERDICT-a5500e00011c9c2766101ad0\n\n{\"verdict\":\"request_changes\",\"summary\":\"Two documentation problems in TensorInvariantFunctions.lean: the docstrings of the four chiral-odd GPDs and the module overview call them the coefficients of the tensor structures in the correlator, which holds only under parity, and the `tensorQuarkCorrelatorForm_eq_add` docstring names `w` and `e` although the theorem is about arbitrary `a\u2081`, `a\u2082`. The other new files and declarations are documented accurately.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean\",\"line\":123,\"issue\":\"The docstrings of `gpdHT`, `gpdET`, `gpdHTtilde` and `gpdETtilde` (lines 121\u2013135), and the module overview at line 18, say each is 'twice the coefficient of <structure> in the quark correlator'. Without parity no such coefficient exists: the definition reads them from the vector part along `w` and the axial part along a chosen normal, and the correlator has that form only under the reflection-covariance hypotheses of `regularQuarkCorrelator_tensor_eq`.\",\"fix\":\"Describe each function as component i of `tensorGpdCoefficients`, and add that it is the coefficient of the named structure when the reflection covariance of `regularQuarkCorrelator_tensor_eq` holds. Reword line 18 the same way.\",\"evidence\":\"`def gpdHT (x : \u211d) : \u2102 := tensorGpdCoefficients ... x 0`; `tensorGpdCoefficients` applies `(onShellTensorGpdDecomposition ...).symm` to (vector part of the form along `w`, axial part of the form along `e\u2080`). The module docstring says: 'four coefficients can describe only half', 'That the four functions give the whole correlator needs parity'.\"},{\"file\":\"EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean\",\"line\":92,\"issue\":\"The docstring says the correlator along `b n\u0302 + d w + r e` is a combination of the correlators along `w` and `e`, but the theorem holds for any `a\u2081 a\u2082 : {a // \u27ean\u0302, a\u27eb\u2098 = 0}`; neither `w` nor `e` appears in the statement.\",\"fix\":\"Restate it generally: 'The tensor correlator along `b n\u0302 + d a\u2081 + r a\u2082` is `d` times that along `a\u2081` plus `r` times that along `a\u2082`: it is linear in the projection vector and vanishes along `n\u0302` because `\u03c3^{n\u0302n\u0302} = 0`.'\",\"evidence\":\"`theorem tensorQuarkCorrelatorForm_eq_add (a a\u2081 a\u2082 : {a : Lorentz.Vector // \u27ean\u0302, a\u27eb\u2098 = 0}) {b d r : \u211d} (h : (a : Lorentz.Vector) = b \u2022 n\u0302 + d \u2022 (a\u2081 : Lorentz.Vector) + r \u2022 a\u2082)`\"}]}",
+  "cost_usd": 0.52784,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 69960,
+    "cache_read_input_tokens": 135482,
+    "output_tokens": 7546,
+    "output_tokens_details": {
+      "thinking_tokens": 5374
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 69960
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1824,
+        "cache_read_input_tokens": 70816,
+        "cache_creation_input_tokens": 2454,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2454,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 63.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20261231T144014Z-820-documentation-ed1e2e",
+  "started_at": "2026-12-31T14:40:14Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.5278404,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 69960,
+        "cache_read_input_tokens": 135482,
+        "output_tokens": 7546,
+        "output_tokens_details": {
+          "thinking_tokens": 5374
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 69960
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1824,
+            "cache_read_input_tokens": 70816,
+            "cache_creation_input_tokens": 2454,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2454,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 63.1
+    }
+  ],
+  "prompt_sha256": "4910d2117a65691a6b8cdd7306ab51f798b3d8adfab7890df7ce032a945abe98",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "Two documentation problems in TensorInvariantFunctions.lean: the docstrings of the four chiral-odd GPDs and the module overview call them the coefficients of the tensor structures in the correlator, which holds only under parity, and the `tensorQuarkCorrelatorForm_eq_add` docstring names `w` and `e` although the theorem is about arbitrary `a\u2081`, `a\u2082`. The other new files and declarations are documented accurately.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean",
+        "line": 123,
+        "issue": "The docstrings of `gpdHT`, `gpdET`, `gpdHTtilde` and `gpdETtilde` (lines 121\u2013135), and the module overview at line 18, say each is 'twice the coefficient of <structure> in the quark correlator'. Without parity no such coefficient exists: the definition reads them from the vector part along `w` and the axial part along a chosen normal, and the correlator has that form only under the reflection-covariance hypotheses of `regularQuarkCorrelator_tensor_eq`.",
+        "fix": "Describe each function as component i of `tensorGpdCoefficients`, and add that it is the coefficient of the named structure when the reflection covariance of `regularQuarkCorrelator_tensor_eq` holds. Reword line 18 the same way.",
+        "evidence": "`def gpdHT (x : \u211d) : \u2102 := tensorGpdCoefficients ... x 0`; `tensorGpdCoefficients` applies `(onShellTensorGpdDecomposition ...).symm` to (vector part of the form along `w`, axial part of the form along `e\u2080`). The module docstring says: 'four coefficients can describe only half', 'That the four functions give the whole correlator needs parity'."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean",
+        "line": 92,
+        "issue": "The docstring says the correlator along `b n\u0302 + d w + r e` is a combination of the correlators along `w` and `e`, but the theorem holds for any `a\u2081 a\u2082 : {a // \u27ean\u0302, a\u27eb\u2098 = 0}`; neither `w` nor `e` appears in the statement.",
+        "fix": "Restate it generally: 'The tensor correlator along `b n\u0302 + d a\u2081 + r a\u2082` is `d` times that along `a\u2081` plus `r` times that along `a\u2082`: it is linear in the projection vector and vanishes along `n\u0302` because `\u03c3^{n\u0302n\u0302} = 0`.'",
+        "evidence": "`theorem tensorQuarkCorrelatorForm_eq_add (a a\u2081 a\u2082 : {a : Lorentz.Vector // \u27ean\u0302, a\u27eb\u2098 = 0}) {b d r : \u211d} (h : (a : Lorentz.Vector) = b \u2022 n\u0302 + d \u2022 (a\u2081 : Lorentz.Vector) + r \u2022 a\u2082)`"
+      }
+    ]
+  }
+}

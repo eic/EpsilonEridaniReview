@@ -1,0 +1,154 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I'm requesting changes on PR #820. The proofs close, but they rely on undocumented definitional equality in two places (finding 2 and 3), and one orthogonality fact is re-derived by the same `simp` four times in the new code.\n\nFindings:\n\n1. **Repeated orthogonality proof.** `\u27eae, w\u27eb\u2098 = 0` (where `w` is `K.deltaOrthN`) is re-proved with the same `simp [K.deltaOrthN_def, K.delta_def, K.avgMomentum_def, hp, hp']` four times in this diff. It also appears twice on `main` (`Transversity.lean:130`, `:181`). It should be one named lemma.\n2. **Undocumented `change`.** At `TensorInvariantFunctions.lean:288`, `change` silently unfolds the local `let B` to restate the goal, with no comment.\n3. **`rfl` through library internals.** `tensorSpinInsertion_apply` closes with `rfl` through the internals of `compr\u2082` and `mulLeft`.\n4. **Long rewrite chains.** Several new proofs are long chains of named rewrites that will break on upstream renames.\n5. **Small repeat.** Getting `e \u2260 0` from `\u27eae, e\u27eb\u2098 = -1` is written out three times.\n\nEPSILONERIDANI-VERDICT-2c85da32b5c954bebc59c5df\n\n{\"verdict\":\"request_changes\",\"summary\":\"The chiral-odd proofs rely on undocumented definitional equality (a `change` that unfolds a `let`, and `rfl` through `compr\u2082`/`mulLeft`), and the same orthogonality `simp` for `w` is repeated four times instead of being one lemma. Several new proofs are long chains of named rewrites that will break on upstream renames.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/GPD/Transversity.lean\",\"line\":252,\"issue\":\"The proof of `\u27eae, deltaOrthN\u27eb\u2098 = 0` from `hp`, `hp'` is repeated by the same `simp` at Transversity.lean:252 and :290, TensorInvariantFunctions.lean:251, and Kinematics/Basic.lean:441 (the `hw` helper). It also appears on main at Transversity.lean:130 and :181.\",\"fix\":\"Add `OffForwardKinematics.minkowskiProduct_deltaOrthN_eq_zero_of_orthogonal` (and the `avgMomentum` version used in `exists_eq_smul_of_orthogonal`) to Kinematics/Basic.lean and use it at every site.\",\"evidence\":\"grep `K.deltaOrthN_def, K.delta_def, K.avgMomentum_def` finds 6 identical `simp [..., hp, hp']` lines across Kinematics/Basic.lean, Transversity.lean and TensorInvariantFunctions.lean.\"},{\"file\":\"EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean\",\"line\":288,\"issue\":\"`change ((d : \u2102) \u2022 B w' + (r : \u2102) \u2022 B \u27e8e, hne\u27e9) v u = _` has no comment and depends on silently unfolding the local `let B`, so the goal is restated by definitional equality.\",\"fix\":\"Remove the `let` (state `hBw`/`hBe` about `tensorQuarkCorrelatorForm` directly), or use `set ... with hB` and `rw [\u2190 hB]`/`simp only [B]`. If `change` really is needed, add a comment saying why.\",\"evidence\":\"Line 288; `B` is introduced with `let B a := tensorQuarkCorrelatorForm ...` at the top of `regularQuarkCorrelator_tensor_eq`.\"},{\"file\":\"EpsilonEridani/Relativity/Fermions/Dirac/GammaMatricesExtensions.lean\",\"line\":241,\"issue\":\"`tensorSpinInsertion_apply` is proved by `rw [\u2190 smul_mul_assoc]; rfl`, i.e. definitional unfolding through `LinearMap.compr\u2082` and `LinearMap.mulLeft`.\",\"fix\":\"Prove it by `simp only [tensorSpinInsertion, LinearMap.compr\u2082_apply, LinearMap.mulLeft_apply, smul_mul_assoc]` (or the matching `rw` lemmas) rather than a bare `rfl`.\",\"evidence\":\"GammaMatricesExtensions.lean:241-244; the definition is `sigmaMatrix.compr\u2082 (LinearMap.mulLeft \u211d (Complex.I \u2022 gamma (Sum.inl 0)))`.\"},{\"file\":\"EpsilonEridani/Relativity/Fermions/Dirac/Reflection.lean\",\"line\":128,\"issue\":\"Long chains of named rewrites: `reflectionSpin_mul_sigmaMatrix_mul_reflectionSpin` (13-step `rw`), `reflectionSpin_congr_tensorSpinInsertion` (Reflection.lean:182, 9-step `rw`), the `rw [map_add, map_add, map_smul, map_smul, map_smul, ..., _root_.smul_zero, _root_.smul_zero, zero_add, add_zero, smul_eq_mul] at h` in `exists_eq_smul_of_orthogonal` (Kinematics/Basic.lean:452), and the backward `rw [..., \u2190 diracBilinear_smul, \u2190 map_smul, \u2190 diracBilinearForm_apply, \u2190 tensorQuarkCorrelatorForm_apply ...]` at the end of `regularQuarkCorrelator_tensor_eq`.\",\"fix\":\"Replace the algebraic normalization steps with `simp only [...]`/`simp`/`module` after the key structural rewrite (e.g. `simp [hw, K.minkowskiProduct_normalizedLightConeDirection_deltaOrthN_eq_zero] at h` at Kinematics:452). In `regularQuarkCorrelator_tensor_eq`, rewrite forward from `tensorQuarkCorrelatorForm_apply` instead of backward.\",\"evidence\":\"Reflection.lean:128-140, :182-190; Kinematics/Basic.lean:452-455; TensorInvariantFunctions.lean:285-287.\"},{\"file\":\"EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean\",\"line\":114,\"issue\":\"Getting `e \u2260 0` from `\u27eae, e\u27eb\u2098 = -1` is written inline three times (lines 114, 161, 201) with slightly different scripts.\",\"fix\":\"Add an `e \u2260 0` conjunct to `exists_minkowskiProduct_self_eq_neg_one_orthogonal`, or a small lemma `ne_zero_of_minkowskiProduct_self_eq_neg_one`, and use it at all three sites.\",\"evidence\":\"grep: `by rintro h; simp [h] at he` (114), `rintro h; simp [h] at he\u2080` (161), `rintro rfl; simp at hee` (201).\"}]}",
+  "cost_usd": 0.475665,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 67104,
+    "cache_read_input_tokens": 129404,
+    "output_tokens": 5712,
+    "output_tokens_details": {
+      "thinking_tokens": 2774
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 67104
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2956,
+        "cache_read_input_tokens": 64648,
+        "cache_creation_input_tokens": 5766,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5766,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 50.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20261231T144021Z-820-proof-quality-6986a7",
+  "started_at": "2026-12-31T14:40:21Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.4756648,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 67104,
+        "cache_read_input_tokens": 129404,
+        "output_tokens": 5712,
+        "output_tokens_details": {
+          "thinking_tokens": 2774
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 67104
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2956,
+            "cache_read_input_tokens": 64648,
+            "cache_creation_input_tokens": 5766,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5766,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 50.9
+    }
+  ],
+  "prompt_sha256": "bbfc87028509604126b556e41978df2ed04f605471cc86fa954c7012fb4df156",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The chiral-odd proofs rely on undocumented definitional equality (a `change` that unfolds a `let`, and `rfl` through `compr\u2082`/`mulLeft`), and the same orthogonality `simp` for `w` is repeated four times instead of being one lemma. Several new proofs are long chains of named rewrites that will break on upstream renames.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
+        "line": 252,
+        "issue": "The proof of `\u27eae, deltaOrthN\u27eb\u2098 = 0` from `hp`, `hp'` is repeated by the same `simp` at Transversity.lean:252 and :290, TensorInvariantFunctions.lean:251, and Kinematics/Basic.lean:441 (the `hw` helper). It also appears on main at Transversity.lean:130 and :181.",
+        "fix": "Add `OffForwardKinematics.minkowskiProduct_deltaOrthN_eq_zero_of_orthogonal` (and the `avgMomentum` version used in `exists_eq_smul_of_orthogonal`) to Kinematics/Basic.lean and use it at every site.",
+        "evidence": "grep `K.deltaOrthN_def, K.delta_def, K.avgMomentum_def` finds 6 identical `simp [..., hp, hp']` lines across Kinematics/Basic.lean, Transversity.lean and TensorInvariantFunctions.lean."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean",
+        "line": 288,
+        "issue": "`change ((d : \u2102) \u2022 B w' + (r : \u2102) \u2022 B \u27e8e, hne\u27e9) v u = _` has no comment and depends on silently unfolding the local `let B`, so the goal is restated by definitional equality.",
+        "fix": "Remove the `let` (state `hBw`/`hBe` about `tensorQuarkCorrelatorForm` directly), or use `set ... with hB` and `rw [\u2190 hB]`/`simp only [B]`. If `change` really is needed, add a comment saying why.",
+        "evidence": "Line 288; `B` is introduced with `let B a := tensorQuarkCorrelatorForm ...` at the top of `regularQuarkCorrelator_tensor_eq`."
+      },
+      {
+        "file": "EpsilonEridani/Relativity/Fermions/Dirac/GammaMatricesExtensions.lean",
+        "line": 241,
+        "issue": "`tensorSpinInsertion_apply` is proved by `rw [\u2190 smul_mul_assoc]; rfl`, i.e. definitional unfolding through `LinearMap.compr\u2082` and `LinearMap.mulLeft`.",
+        "fix": "Prove it by `simp only [tensorSpinInsertion, LinearMap.compr\u2082_apply, LinearMap.mulLeft_apply, smul_mul_assoc]` (or the matching `rw` lemmas) rather than a bare `rfl`.",
+        "evidence": "GammaMatricesExtensions.lean:241-244; the definition is `sigmaMatrix.compr\u2082 (LinearMap.mulLeft \u211d (Complex.I \u2022 gamma (Sum.inl 0)))`."
+      },
+      {
+        "file": "EpsilonEridani/Relativity/Fermions/Dirac/Reflection.lean",
+        "line": 128,
+        "issue": "Long chains of named rewrites: `reflectionSpin_mul_sigmaMatrix_mul_reflectionSpin` (13-step `rw`), `reflectionSpin_congr_tensorSpinInsertion` (Reflection.lean:182, 9-step `rw`), the `rw [map_add, map_add, map_smul, map_smul, map_smul, ..., _root_.smul_zero, _root_.smul_zero, zero_add, add_zero, smul_eq_mul] at h` in `exists_eq_smul_of_orthogonal` (Kinematics/Basic.lean:452), and the backward `rw [..., \u2190 diracBilinear_smul, \u2190 map_smul, \u2190 diracBilinearForm_apply, \u2190 tensorQuarkCorrelatorForm_apply ...]` at the end of `regularQuarkCorrelator_tensor_eq`.",
+        "fix": "Replace the algebraic normalization steps with `simp only [...]`/`simp`/`module` after the key structural rewrite (e.g. `simp [hw, K.minkowskiProduct_normalizedLightConeDirection_deltaOrthN_eq_zero] at h` at Kinematics:452). In `regularQuarkCorrelator_tensor_eq`, rewrite forward from `tensorQuarkCorrelatorForm_apply` instead of backward.",
+        "evidence": "Reflection.lean:128-140, :182-190; Kinematics/Basic.lean:452-455; TensorInvariantFunctions.lean:285-287."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/TensorInvariantFunctions.lean",
+        "line": 114,
+        "issue": "Getting `e \u2260 0` from `\u27eae, e\u27eb\u2098 = -1` is written inline three times (lines 114, 161, 201) with slightly different scripts.",
+        "fix": "Add an `e \u2260 0` conjunct to `exists_minkowskiProduct_self_eq_neg_one_orthogonal`, or a small lemma `ne_zero_of_minkowskiProduct_self_eq_neg_one`, and use it at all three sites.",
+        "evidence": "grep: `by rintro h; simp [h] at he` (114), `rintro h; simp [h] at he\u2080` (161), `rintro rfl; simp at hee` (201)."
+      }
+    ]
+  }
+}

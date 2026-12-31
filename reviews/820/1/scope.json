@@ -1,0 +1,112 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/GeneralizedPartonDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The PR directly delivers the roadmap target in `GeneralizedPartonDistributions/README.md` \u00a70.4: it defines `gpdHT`, `gpdET`, `gpdHTtilde` and `gpdETtilde` from the tensor correlator and proves their existence and uniqueness. The earlier stage it relies on (\u00a70.3, the chiral-even decomposition) is open as #747, which the description declares as a dependency.\n\nTwo things in the diff could look like scope problems, but neither is:\n- **#747's commit is in the diff.** The PR is stacked on #747 and says so. After the rebase, only the chiral-odd work remains, so this is not two topics bundled together.\n- **Small changes to existing files** (`LightFrontParity.lean`, the congruence lemmas in `Reflection.lean`, the tensor insertion in `GammaMatricesExtensions.lean`) are prerequisites used directly by the new decomposition. They are not an unrelated refactor.\n\nEPSILONERIDANI-VERDICT-5a3d48a67f66f28619839bca\n\n{\"verdict\":\"approve\",\"summary\":\"Directly advances GeneralizedPartonDistributions \u00a70.4 by defining gpdHT/gpdET/gpdHTtilde/gpdETtilde with existence and uniqueness; the prerequisite \u00a70.3 stage is the declared open dependency #747. The diff is one topic once #747's stacked commit is rebased away, and the remaining edits to existing files are direct prerequisites.\",\"findings\":[]}",
+  "cost_usd": 0.36216,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 64116,
+    "cache_read_input_tokens": 65322,
+    "output_tokens": 1425,
+    "output_tokens_details": {
+      "thinking_tokens": 676
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 64116
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 814,
+        "cache_read_input_tokens": 62012,
+        "cache_creation_input_tokens": 5414,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5414,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261231T143925Z-820-scope-f03605",
+  "started_at": "2026-12-31T14:39:25Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3621604,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 64116,
+        "cache_read_input_tokens": 65322,
+        "output_tokens": 1425,
+        "output_tokens_details": {
+          "thinking_tokens": 676
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 64116
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 814,
+            "cache_read_input_tokens": 62012,
+            "cache_creation_input_tokens": 5414,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5414,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.4
+    }
+  ],
+  "prompt_sha256": "ffc623df31c99ae971bb340a563ea13dfcd58831bc5b995e1412d11c90a2e59d",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Directly advances GeneralizedPartonDistributions \u00a70.4 by defining gpdHT/gpdET/gpdHTtilde/gpdETtilde with existence and uniqueness; the prerequisite \u00a70.3 stage is the declared open dependency #747. The diff is one topic once #747's stacked commit is rebased away, and the remaining edits to existing files are direct prerequisites.",
+    "findings": []
+  }
+}
