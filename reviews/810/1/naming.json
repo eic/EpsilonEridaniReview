@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR adds no Lean declarations, notation or namespaces, so there is nothing to judge from the naming angle and I approve it. The changes are confined to CI workflows, shell and Python scripts, tests and docs.\n\nOne judgement call: the scripts keep their Physlib-specific names (`physlib_search_index.py`, `physlib-search-setup.sh`, `physlib-search-index.yml`) even though they now also handle Mathlib. I didn't file that as a finding. Script names are outside the Lean naming rules, and the PR deliberately leaves object and script names unchanged.\n\nEPSILONERIDANI-VERDICT-52d2bab727f45c86466734eb\n\n{\"verdict\": \"approve\", \"summary\": \"The PR changes only CI workflows, scripts, tests and docs; it adds no Lean declarations, notation or namespaces for the naming rubric to judge.\", \"findings\": []}",
+  "cost_usd": 0.167925,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 31311,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 535,
+    "output_tokens_details": {
+      "thinking_tokens": 236
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 31311
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 535,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 31311,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 31311,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261231T012334Z-810-naming-5d608b",
+  "started_at": "2026-12-31T01:23:34Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.167925,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 31311,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 535,
+        "output_tokens_details": {
+          "thinking_tokens": 236
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 31311
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 535,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 31311,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 31311,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 7.6
+    }
+  ],
+  "prompt_sha256": "c811f4b4036bb3a69c7927d9680852b63a481a5a6d13a4be825bb9e22efa9f74",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR changes only CI workflows, scripts, tests and docs; it adds no Lean declarations, notation or namespaces for the naming rubric to judge.",
+    "findings": []
+  }
+}

@@ -24,7 +24,7 @@
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
-    "2026-12-31": 2.029707
+    "2026-12-31": 3.819801
   },
   "prs": {
     "280": {
@@ -50265,6 +50265,684 @@
             "r-20261231T005027Z-809-reuse-4b9783",
             "r-20261231T005048Z-809-documentation-c10f0a",
             "r-20261231T005052Z-809-proof-quality-bc5636"
+          ]
+        }
+      ]
+    },
+    "810": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The Mathlib scope is wired through correctly, but the Embed step's self-stop can still let the job hit GitHub's 240-minute limit on a slow runner, and then the embeddings are never saved.",
+          "findings": [
+            {
+              "file": ".github/workflows/physlib-search-index.yml",
+              "line": 342,
+              "issue": "The deadline is checked only before a batch and counts from the start of the Embed step, not the job. A 2,000-docstring batch at the PR's slow rate (1.4/s) takes about 24 min, so the step can run about 204 min. Add the install, the Mathlib parse (about 9 min), the cache restore and the model download before it, and a multi-GB cache save after it, and the job can pass `timeout-minutes: 240`. The save step then never runs and each rerun starts from zero, which the comment ('well inside the job's limit') says cannot happen.",
+              "fix": "Measure the budget from the job's start (for example, record `date +%s` in the first step and export it through GITHUB_ENV), and stop before a batch when elapsed time plus the last batch's duration would pass the deadline. Alternatively, lower EMBED_MINUTES so that it plus one slow batch plus the earlier steps and the save fit under 240 with margin.",
+              "evidence": "Embed loop: `if [ \"$start\" -gt \"$deadline\" ]` before `--embedding-limit 2000`; `deadline=$(( $(date +%s) + EMBED_MINUTES * 60 ))` is set inside the Embed step; job `timeout-minutes: 240`; the PR table gives slow-runner rate 1.4/s and a 9-minute parse for Mathlib."
+            }
+          ],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012235Z-810-correctness-b8a7e9",
+          "started_at": "2026-12-31T01:22:35Z",
+          "duration_s": 48.8,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 39379,
+            "cache_read_input_tokens": 95507,
+            "output_tokens": 5067,
+            "output_tokens_details": {
+              "thinking_tokens": 3299
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 39379
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2258,
+                "cache_read_input_tokens": 39435,
+                "cache_creation_input_tokens": 3254,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3254,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.317376,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5104903574,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMEallg",
+            "path": ".github/workflows/physlib-search-index.yml",
+            "published_run_id": "r-20261231T012235Z-810-correctness-b8a7e9"
+          },
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR extends the project's own LeanExplore indexing scripts to a Mathlib scope. LeanExplore is already credited with links in docs/cache-infrastructure.md, and the Mathlib registry entry gives its repo and licence; nothing uncredited is followed.",
+          "findings": [],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012324Z-810-attribution-d4c9ba",
+          "started_at": "2026-12-31T01:23:24Z",
+          "duration_s": 8.8,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 22169,
+            "cache_read_input_tokens": 28091,
+            "output_tokens": 624,
+            "output_tokens_details": {
+              "thinking_tokens": 92
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 22169
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 387,
+                "cache_read_input_tokens": 24781,
+                "cache_creation_input_tokens": 698,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 698,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.128959,
+          "cost_estimated": null,
+          "approved_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "approved_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Infrastructure-only PR adding a Mathlib scope to the existing search-index workflows and setup script; no new mathematical content, so roadmap fit does not apply. The shared limit and deadline changes exist only to support the larger Mathlib index, so this is one topic.",
+          "findings": [],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012324Z-810-scope-4131ae",
+          "started_at": "2026-12-31T01:23:24Z",
+          "duration_s": 9.7,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 22649,
+            "cache_read_input_tokens": 28752,
+            "output_tokens": 911,
+            "output_tokens_details": {
+              "thinking_tokens": 295
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 22649
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 511,
+                "cache_read_input_tokens": 25442,
+                "cache_creation_input_tokens": 517,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 517,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.137231,
+          "cost_estimated": null,
+          "approved_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "approved_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only CI workflows, shell/Python scripts and docs, and adds or changes no Lean declarations, so no Lean public surface is affected. The new CLI scope and the separate MCP server name keep no obsolete compatibility surface, and the manifest key `mathlib` matches lake-manifest.json.",
+          "findings": [],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012324Z-810-api-design-8015f3",
+          "started_at": "2026-12-31T01:23:24Z",
+          "duration_s": 11.6,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 23286,
+            "cache_read_input_tokens": 28767,
+            "output_tokens": 816,
+            "output_tokens_details": {
+              "thinking_tokens": 107
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 23286
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 434,
+                "cache_read_input_tokens": 25457,
+                "cache_creation_input_tokens": 1139,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1139,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.138519,
+          "cost_estimated": null,
+          "approved_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "approved_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR adds no Lean declarations; the new mathlib scope reuses the existing pinned/plan/unpack helpers instead of adding special-case copies, so there is no generality issue.",
+          "findings": [],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012324Z-810-generality-c33732",
+          "started_at": "2026-12-31T01:23:24Z",
+          "duration_s": 12.1,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 27119,
+            "cache_read_input_tokens": 27931,
+            "output_tokens": 1086,
+            "output_tokens_details": {
+              "thinking_tokens": 375
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 27119
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 706,
+                "cache_read_input_tokens": 24621,
+                "cache_creation_input_tokens": 5808,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5808,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.162925,
+          "cost_estimated": null,
+          "approved_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "approved_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only CI workflows, shell and Python scripts, and docs, and adds or edits no Lean proofs. Nothing falls within the proof-quality angle.",
+          "findings": [],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012336Z-810-proof-quality-b858ec",
+          "started_at": "2026-12-31T01:23:36Z",
+          "duration_s": 4.0,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 21570,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 255,
+            "output_tokens_details": {
+              "thinking_tokens": 71
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 21570
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 255,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 21570,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 21570,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.11362,
+          "cost_estimated": null,
+          "approved_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "approved_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR changes only CI workflows, scripts, tests and docs; it adds no Lean declarations, notation or namespaces for the naming rubric to judge.",
+          "findings": [],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012334Z-810-naming-5d608b",
+          "started_at": "2026-12-31T01:23:34Z",
+          "duration_s": 7.6,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 31311,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 535,
+            "output_tokens_details": {
+              "thinking_tokens": 236
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 31311
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 535,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 31311,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 31311,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.167925,
+          "cost_estimated": null,
+          "approved_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "approved_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "No Lean declarations or imports change; the Mathlib scope sits in the existing search-index script, setup script and reusable workflow, next to the physlib and project scopes. The new docs subsection follows the structure the project index already uses in docs/cache-infrastructure.md.",
+          "findings": [],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012333Z-810-placement-081566",
+          "started_at": "2026-12-31T01:23:33Z",
+          "duration_s": 10.4,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 22640,
+            "cache_read_input_tokens": 28519,
+            "output_tokens": 748,
+            "output_tokens_details": {
+              "thinking_tokens": 225
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 22640
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 316,
+                "cache_read_input_tokens": 25209,
+                "cache_creation_input_tokens": 741,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 741,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.13388,
+          "cost_estimated": null,
+          "approved_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "approved_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The mathlib scope reuses the existing pinned/unpack/describe/download/restore machinery, but the setup script's new --mathlib branch copies the Physlib fetch block and the project pruning loop line for line instead of sharing them.",
+          "findings": [
+            {
+              "file": "scripts/physlib-search-setup.sh",
+              "line": 152,
+              "issue": "The kept/`ls -dt` pruning loop (lines 152-157) is a verbatim clone of the project scope's loop at lines 183-188; only the glob prefix `mathlib-` vs `project-` differs. If one copy is fixed and the other is not, the two scopes prune differently.",
+              "fix": "Define one helper, e.g. `prune() { local kept=0; while IFS= read -r old; do kept=$((kept+1)); [ \"$kept\" -le 2 ] || rm -rf \"$old\"; done < <(ls -dt \"$INDEX_DIR\"/$1-???????????????????????????????????????? 2>/dev/null); }`, and call `prune mathlib` and `prune project`.",
+              "evidence": "physlib-search-setup.sh:152-157 and :183-188 are identical apart from `mathlib-` vs `project-` in the glob."
+            },
+            {
+              "file": "scripts/physlib-search-setup.sh",
+              "line": 141,
+              "issue": "The mathlib fetch block (lines 141-150: test for lean_explore.db, describe, say, download, unpack, rm -rf, mv) duplicates the Physlib block at lines 130-139; only the DATA directory, the message and the `--mathlib` flag differ.",
+              "fix": "Factor out one `fetch_pinned <data-dir> <label> [unpack-flag]` function and use it for both the physlib and mathlib scopes.",
+              "evidence": "physlib-search-setup.sh:130-139 vs :141-150 have the same command sequence: `describe \"$REF\"; download \"$REF\"; python3 ... unpack [--mathlib] \"$TMP/description.json\" \"$REF\" \"$TMP/index.tar.gz\" \"$TMP/index\"; rm -rf \"$DATA\"; mv \"$TMP/index\" \"$DATA\"`."
+            }
+          ],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012324Z-810-reuse-5602d7",
+          "started_at": "2026-12-31T01:23:24Z",
+          "duration_s": 22.8,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 30391,
+            "cache_read_input_tokens": 86552,
+            "output_tokens": 2378,
+            "output_tokens_details": {
+              "thinking_tokens": 729
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 30391
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1388,
+                "cache_read_input_tokens": 31832,
+                "cache_creation_input_tokens": 1869,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1869,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.216865,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5104903716,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMEamJA",
+            "path": "scripts/physlib-search-setup.sh",
+            "published_run_id": "r-20261231T012324Z-810-reuse-5602d7"
+          },
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The docs for the Mathlib scope give two different estimates for the unpacked index size, and the setup script's documentation is partly out of date now that there are three scopes.",
+          "findings": [
+            {
+              "file": "scripts/physlib_search_index.py",
+              "line": 46,
+              "issue": "The MAX_UNPACKED comment says the Mathlib index is 'an estimated 2 GB' unpacked, but the new docs section and the PR description say about 1.3 GB.",
+              "fix": "Use one estimate with its basis in both places, e.g. 'an estimated 1.3 GB for Mathlib'.",
+              "evidence": "physlib_search_index.py:46-47 '...and an estimated 2 GB for Mathlib'; docs/cache-infrastructure.md Mathlib section 'unpacks to an estimated 1.3 GB'"
+            },
+            {
+              "file": "docs/cache-infrastructure.md",
+              "line": 549,
+              "issue": "The 'Size and time' bullet still says 'an unpacked index about 250 MB', but the same section now documents `--mathlib`, which fetches an index estimated at 1.3 GB or more. This understates the disk users need.",
+              "fix": "Limit the 250 MB figure to the Physlib index and give the Mathlib estimate, or point to 'The Mathlib search index'.",
+              "evidence": "docs/cache-infrastructure.md:549 'the model 1.2 GB, an unpacked index about 250 MB'; :542 adds the `--mathlib` bullet just above it"
+            },
+            {
+              "file": "scripts/physlib-search-setup.sh",
+              "line": 2,
+              "issue": "The header still says the script sets up LeanExplore 'over the published Physlib search index', and line 23 calls the project index 'the other index', which is ambiguous now that `--mathlib` adds a third.",
+              "fix": "Say it sets up a published search index (Physlib by default, the project's with --project, Mathlib's with --mathlib), and on line 23 say 'the project index'.",
+              "evidence": "physlib-search-setup.sh:2 and :23 (grep hits), unchanged while the diff adds the --mathlib scope"
+            }
+          ],
+          "reviewed_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "reviewed_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T012336Z-810-documentation-089dc1",
+          "started_at": "2026-12-31T01:23:36Z",
+          "duration_s": 38.7,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 36142,
+            "cache_read_input_tokens": 93318,
+            "output_tokens": 3669,
+            "output_tokens_details": {
+              "thinking_tokens": 1774
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 36142
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1215,
+                "cache_read_input_tokens": 37844,
+                "cache_creation_input_tokens": 1608,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1608,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.272794,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5104903847,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMEampw",
+            "path": "scripts/physlib_search_index.py",
+            "published_run_id": "r-20261231T012336Z-810-documentation-089dc1"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8240443138,
+      "published_head_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2026-12-31T01:24:15.019360+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "generality",
+            "proof-quality",
+            "naming",
+            "placement",
+            "reuse",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "blocking_request",
+            "reuse": "blocking_request",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 1.790094,
+          "tokens": {
+            "input_tokens": 56,
+            "cached_input_tokens": 0,
+            "output_tokens": 16089,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "171c29b154d9bc97385dac24e06187617cd14568",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "3b555487a6eca79067b720447a80c2607f2a6d2f",
+          "merge_base_sha": "3b555487a6eca79067b720447a80c2607f2a6d2f",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "94ee93c6ad96445516f4c35142c9fc659d462697eb2021ae64c821d88d0641e8",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:0c7fd6aa116b0389ba51812e615519abc75c426fae99f2f183fc758fc9b0aed4",
+          "carried": [],
+          "run_ids": [
+            "r-20261231T012235Z-810-correctness-b8a7e9",
+            "r-20261231T012324Z-810-attribution-d4c9ba",
+            "r-20261231T012324Z-810-scope-4131ae",
+            "r-20261231T012324Z-810-api-design-8015f3",
+            "r-20261231T012324Z-810-generality-c33732",
+            "r-20261231T012336Z-810-proof-quality-b858ec",
+            "r-20261231T012334Z-810-naming-5d608b",
+            "r-20261231T012333Z-810-placement-081566",
+            "r-20261231T012324Z-810-reuse-5602d7",
+            "r-20261231T012336Z-810-documentation-089dc1"
           ]
         }
       ]
