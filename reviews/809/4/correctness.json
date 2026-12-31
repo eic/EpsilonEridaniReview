@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The four new or changed statements are faithful, and I approve. I tried to break each one and could not:\n\n- **The sum rule on an open interval** (`sum_zMoment_one_eq_one_of_isLOTimelikeDGLAPLogScaleEquation`): every hypothesis is now required only on `T`, both scales are positive with logarithms in `T`, and their order does not matter. Taking `T = Set.univ` gives back the previous statement.\n- **The general derivative lemma** (`hasDerivAt_momentVector`): it gives the derivative at one scale `\u03c4`. It assumes measurability near `\u03c4`, integrability at `\u03c4`, the domination bound, and that the Mellin transform at `n + 1` turns the generator into the matrix `\u03b3`. That is the pointwise content the old whole-line proof used.\n- **The leading-order timelike instance** (`hasDerivAt_momentVector_loTimelikeKernelMatrix`): it uses the same matrix at `n + 1` as the existing whole-line lemma, so nothing about the matrix changes.\n- **The conservation lemma** (`sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`): it relies on TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply`. That lemma needs an open, preconnected set and a coefficient continuous on it, which are exactly the assumptions stated here. Since `\u03b3 u = 0`, the constant `u` is a valid second solution, so the uniqueness argument is sound.\n- **Definitions used in the sum rule**: `zMoment` integrates over `Icc 0 1`, and the bridge from `momentVector` to `zMoment` runs through the existing `zMoment_eq_mellinMoment`. No new predicates or placeholders are introduced.\n\nEPSILONERIDANI-VERDICT-8949fb026c7e02ffa4131783\n\n{\"verdict\":\"approve\",\"summary\":\"The open-interval momentum sum rule, `hasDerivAt_momentVector`, its leading-order timelike instance, and the null-vector conservation lemma state the intended mathematics, with hypotheses required only on T, and T = univ recovers the old statements. The uniqueness step uses TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply` (open, preconnected set; coefficient continuous on it), which matches the stated assumptions; the PR adds no new predicates or placeholders.\",\"findings\":[]}",
+  "cost_usd": 0.165166,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 25984,
+    "cache_read_input_tokens": 28850,
+    "output_tokens": 1473,
+    "output_tokens_details": {
+      "thinking_tokens": 304
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 25984
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1104,
+        "cache_read_input_tokens": 25540,
+        "cache_creation_input_tokens": 3754,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3754,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261231T020806Z-809-correctness-af0863",
+  "started_at": "2026-12-31T02:08:06Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.165166,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 25984,
+        "cache_read_input_tokens": 28850,
+        "output_tokens": 1473,
+        "output_tokens_details": {
+          "thinking_tokens": 304
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 25984
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1104,
+            "cache_read_input_tokens": 25540,
+            "cache_creation_input_tokens": 3754,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3754,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.1
+    }
+  ],
+  "prompt_sha256": "12a32bb604e4e45a082c37cfe17bc68ed9fedafd8787343f3d1bfaba4acb54eb",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The open-interval momentum sum rule, `hasDerivAt_momentVector`, its leading-order timelike instance, and the null-vector conservation lemma state the intended mathematics, with hypotheses required only on T, and T = univ recovers the old statements. The uniqueness step uses TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply` (open, preconnected set; coefficient continuous on it), which matches the stated assumptions; the PR adds no new predicates or placeholders.",
+    "findings": []
+  }
+}

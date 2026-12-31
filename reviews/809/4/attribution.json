@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR on attribution: nothing in it needs credit that it doesn't already give.\n\nThe one significant formal source is TauCeti's uniqueness theorem for linear systems, `IsOpen.eqOn_of_hasDerivAt_clm_apply`. It exists at `upstream/TauCeti/TauCeti/Analysis/ODE/Gronwall/Uniqueness.lean:115`. `MomentSpace.lean` imports that module and calls the theorem by name. The other changes are restatements of in-repo results on an open interval, or rewiring of them. None of them copies an outside formalization. The touched files already have References sections for the physics. The roadmap is credited only in the PR description, as the rules require.\n\nEPSILONERIDANI-VERDICT-8a2982df2f22ad117e15745f\n\n{\"verdict\":\"approve\",\"summary\":\"The only significant formal source, TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply` (`Gronwall/Uniqueness.lean:115`), is imported in `MomentSpace.lean` and called there by name. The physics sources are already in the touched files' References sections, and the roadmap is credited only in the PR description.\",\"findings\":[]}",
+  "cost_usd": 0.146478,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 24968,
+    "cache_read_input_tokens": 28408,
+    "output_tokens": 797,
+    "output_tokens_details": {
+      "thinking_tokens": 125
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24968
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 504,
+        "cache_read_input_tokens": 25098,
+        "cache_creation_input_tokens": 3180,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3180,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 8.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20261231T020821Z-809-attribution-24656d",
+  "started_at": "2026-12-31T02:08:21Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.14647759999999999,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 24968,
+        "cache_read_input_tokens": 28408,
+        "output_tokens": 797,
+        "output_tokens_details": {
+          "thinking_tokens": 125
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24968
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 504,
+            "cache_read_input_tokens": 25098,
+            "cache_creation_input_tokens": 3180,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3180,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 8.7
+    }
+  ],
+  "prompt_sha256": "54d542c61f02062a42160ae7aa46622a9f11edd72da26b3c8d0970b12bca5601",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The only significant formal source, TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply` (`Gronwall/Uniqueness.lean:115`), is imported in `MomentSpace.lean` and called there by name. The physics sources are already in the touched files' References sections, and the roadmap is credited only in the PR description.",
+    "findings": []
+  }
+}

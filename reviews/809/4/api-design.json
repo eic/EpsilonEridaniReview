@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I'm approving: the public surface this PR exposes passes the Public API rubric.\n\n- **No compatibility layer:** `sum_zMoment_one_eq_one_of_isLOTimelikeDGLAPLogScaleEquation` is generalised from all log scales to an open preconnected set `T` under its existing name, with no alias or wrapper left behind.\n- **Each new public lemma has a consumer in the PR:**\n  - `hasDerivAt_momentVector` is used by the timelike lemma and by `isMomentSolution_momentVector`.\n  - `hasDerivAt_momentVector_loTimelikeKernelMatrix` is used by the sum-rule theorem and by `isMomentSolution_momentVector_loTimelikeKernelMatrix`.\n  - `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero` is used by the sum-rule theorem and by `sum_eq_one_of_isMomentSolution_of_sum_eq_zero`.\n- **No definitions added:** there is no characteristic API to demand, no `@[expose]`, and no `@[simp]` or `@[grind]` candidate among these theorems.\n- **Imports:** the two TauCeti imports in `MomentSpace.lean` are plain (non-public) imports.\n\nOne point I left out as outside this angle: `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero` (`MomentSpace.lean:589`) mentions only Mathlib types and is a general linear-ODE uniqueness fact. The repo already has a general ODE folder (`Mathematics/Analysis/ODE/`) where it could live. It is public, though, so it isn't hidden, and where it lives is a placement question rather than an API one.\n\nEPSILONERIDANI-VERDICT-29ab2cead7871b96c1a2af1f\n\n{\"verdict\":\"approve\",\"summary\":\"The sum-rule theorem is generalised to an open preconnected set of log scales under its existing name with no compatibility surface, and each of the three new public lemmas is used in this PR. The TauCeti imports are non-public, no definitions are added, and no characteristic API or automation annotation is missing.\",\"findings\":[]}",
+  "cost_usd": 0.166219,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 24802,
+    "cache_read_input_tokens": 29064,
+    "output_tokens": 1819,
+    "output_tokens_details": {
+      "thinking_tokens": 783
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24802
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1133,
+        "cache_read_input_tokens": 25754,
+        "cache_creation_input_tokens": 2358,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2358,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 18.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261231T020821Z-809-api-design-044b3c",
+  "started_at": "2026-12-31T02:08:21Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.16621879999999997,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 24802,
+        "cache_read_input_tokens": 29064,
+        "output_tokens": 1819,
+        "output_tokens_details": {
+          "thinking_tokens": 783
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24802
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1133,
+            "cache_read_input_tokens": 25754,
+            "cache_creation_input_tokens": 2358,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2358,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 18.8
+    }
+  ],
+  "prompt_sha256": "94e98325d301bd0396f9d105562e383740b478c73381b09127f4912d5a350ffc",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The sum-rule theorem is generalised to an open preconnected set of log scales under its existing name with no compatibility surface, and each of the three new public lemmas is used in this PR. The TauCeti imports are non-public, no definitions are added, and no characteristic API or automation annotation is missing.",
+    "findings": []
+  }
+}
