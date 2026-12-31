@@ -1,0 +1,210 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Relativity/Fermions/Dirac/LightFrontParity.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/Tensor/Decomposition.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/mathlib/Mathlib/LinearAlgebra/BilinearForm/Orthogonal.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MinkowskiProductExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 17,
+    "trace_truncated": false
+  },
+  "text": "I'm requesting changes for three reuse problems; the chiral-odd material itself is new and reuses the existing tensor and reflection API. The two problems from my last review are still there, and a new one turned up this round.\n\n1. **`ne_zero_of_minkowskiProduct_self_ne_zero` duplicates a Mathlib lemma.** Mathlib's `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self` (`Orthogonal.lean:55`) already proves it once applied to `minkowskiProduct.toBilinForm`; the two match by `rfl` (`toBilinForm_apply`). Its 4 call sites should use the Mathlib lemma, and the new lemma and its doc bullet should be deleted.\n2. **`diracBilinearForm_tensorGpdVertex_diracReflectionSolution` re-derives an existing step.** Its opening `simp only [...]` at `Tensor/Transversity.lean:233-235` repeats what `diracBilinearForm_diracReflectionSolution` (`SolutionSpace.lean:146`) states. That lemma still has no callers anywhere in the repo.\n3. **`onShellGpdDecomposition_diracReflectionSolution` does the same.** `ChiralEven.lean:272-273` expands the same two simp lemmas inline instead of calling `diracBilinearForm_diracReflectionSolution`.\n\nI left out two older inline proofs that the PR doesn't touch, because I wasn't sure they clear the materiality bar:\n- The `h\u03c3` step in `LightFrontParity.lean:169` covers part of what the new `reflectionSpin_mul_sigmaMatrix_mul_reflectionSpin` covers.\n- `hP` at `Tensor/Decomposition.lean:123` repeats the new `minkowskiProduct_avgMomentum_eq_zero_of_orthogonal`, with the arguments the other way round.\n\nEPSILONERIDANI-VERDICT-fc32654d6d6bcd940da070b3\n\n{\"verdict\":\"request_changes\",\"summary\":\"The chiral-odd material is new and reuses `tensorGpdSandwichPair_injective` and the reflection API, but `ne_zero_of_minkowskiProduct_self_ne_zero` is Mathlib's `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self` applied to `minkowskiProduct.toBilinForm`. Two reflection proofs still copy inline what `diracBilinearForm_diracReflectionSolution` states, and that lemma has no callers.\",\"findings\":[{\"file\":\"EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MinkowskiProductExtensions.lean\",\"line\":148,\"issue\":\"`ne_zero_of_minkowskiProduct_self_ne_zero` repeats Mathlib's `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self` for the bilinear form `minkowskiProduct.toBilinForm`; the two match by `rfl`.\",\"fix\":\"Delete the lemma and its doc bullet (line 34). At the 4 call sites (Tensor/InvariantFunctions.lean:122,177,218; Tensor/Transversity.lean:250) use `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self (B := minkowskiProduct.toBilinForm) e h`.\",\"evidence\":\"Mathlib/LinearAlgebra/BilinearForm/Orthogonal.lean:55 `theorem ne_zero_of_not_isOrtho_self {B : BilinForm K V} (x : V) (hx\u2081 : B x x \u2260 0) : x \u2260 0`; Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean:370 `toBilinForm_apply ... L.toBilinForm v w = L v w := rfl`; MinkowskiProductExtensions.lean already uses `minkowskiProduct.toBilinForm` with Mathlib `BilinForm` lemmas (lines 164-197).\"},{\"file\":\"EpsilonEridani/Particles/Parton/GPD/Tensor/Transversity.lean\",\"line\":233,\"issue\":\"`diracBilinearForm_tensorGpdVertex_diracReflectionSolution` re-derives the reflected-form step with `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`, which is exactly `diracBilinearForm_diracReflectionSolution`.\",\"fix\":\"Begin the proof with `rw [diracBilinearForm_diracReflectionSolution hp hp', (semiconjBy_diracReflection_tensorGpdVertex K hee hp hp' hn a c).eq, mul_assoc, diracReflection_mul_self]`, then close the scalar step.\",\"evidence\":\"SolutionSpace.lean:146 `diracBilinearForm_diracReflectionSolution` is proved by `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec]`, the same prefix as Tensor/Transversity.lean:233-235. Grep finds no caller of it anywhere in EpsilonEridani/.\"},{\"file\":\"EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean\",\"line\":272,\"issue\":\"Second instance: `onShellGpdDecomposition_diracReflectionSolution` also expands `coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec` inline instead of using `diracBilinearForm_diracReflectionSolution`.\",\"fix\":\"Rewrite `onShellGpdDecomposition_apply` back to `diracBilinearForm` of the summed vertex and apply `diracBilinearForm_diracReflectionSolution hp hp'`, then use the commute/semiconj lemmas on the conjugated matrix; otherwise delete the unused lemma.\",\"evidence\":\"ChiralEven.lean:272-273 `simp only [onShellGpdDecomposition_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`. In GPD/ the only hits for `diracBilinear_diracReflection_mulVec` are ChiralEven.lean:273 and Tensor/Transversity.lean:235.\"}]}",
+  "cost_usd": 0.852414,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 94158,
+    "cache_read_input_tokens": 1073422,
+    "output_tokens": 8341,
+    "output_tokens_details": {
+      "thinking_tokens": 3482
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 94158
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2220,
+        "cache_read_input_tokens": 96474,
+        "cache_creation_input_tokens": 994,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 994,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 69.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261231T153533Z-820-reuse-1a5487",
+  "started_at": "2026-12-31T15:35:33Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.8524144,
+      "usage": {
+        "input_tokens": 30,
+        "cache_creation_input_tokens": 94158,
+        "cache_read_input_tokens": 1073422,
+        "output_tokens": 8341,
+        "output_tokens_details": {
+          "thinking_tokens": 3482
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 94158
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2220,
+            "cache_read_input_tokens": 96474,
+            "cache_creation_input_tokens": 994,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 994,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 69.0
+    }
+  ],
+  "prompt_sha256": "385e6a4bce6d56e3c76ef5b7e08aad061cb611d2e83995aef280153550a4f6b3",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The chiral-odd material is new and reuses `tensorGpdSandwichPair_injective` and the reflection API, but `ne_zero_of_minkowskiProduct_self_ne_zero` is Mathlib's `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self` applied to `minkowskiProduct.toBilinForm`. Two reflection proofs still copy inline what `diracBilinearForm_diracReflectionSolution` states, and that lemma has no callers.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MinkowskiProductExtensions.lean",
+        "line": 148,
+        "issue": "`ne_zero_of_minkowskiProduct_self_ne_zero` repeats Mathlib's `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self` for the bilinear form `minkowskiProduct.toBilinForm`; the two match by `rfl`.",
+        "fix": "Delete the lemma and its doc bullet (line 34). At the 4 call sites (Tensor/InvariantFunctions.lean:122,177,218; Tensor/Transversity.lean:250) use `LinearMap.BilinForm.ne_zero_of_not_isOrtho_self (B := minkowskiProduct.toBilinForm) e h`.",
+        "evidence": "Mathlib/LinearAlgebra/BilinearForm/Orthogonal.lean:55 `theorem ne_zero_of_not_isOrtho_self {B : BilinForm K V} (x : V) (hx\u2081 : B x x \u2260 0) : x \u2260 0`; Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean:370 `toBilinForm_apply ... L.toBilinForm v w = L v w := rfl`; MinkowskiProductExtensions.lean already uses `minkowskiProduct.toBilinForm` with Mathlib `BilinForm` lemmas (lines 164-197)."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/Tensor/Transversity.lean",
+        "line": 233,
+        "issue": "`diracBilinearForm_tensorGpdVertex_diracReflectionSolution` re-derives the reflected-form step with `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`, which is exactly `diracBilinearForm_diracReflectionSolution`.",
+        "fix": "Begin the proof with `rw [diracBilinearForm_diracReflectionSolution hp hp', (semiconjBy_diracReflection_tensorGpdVertex K hee hp hp' hn a c).eq, mul_assoc, diracReflection_mul_self]`, then close the scalar step.",
+        "evidence": "SolutionSpace.lean:146 `diracBilinearForm_diracReflectionSolution` is proved by `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec]`, the same prefix as Tensor/Transversity.lean:233-235. Grep finds no caller of it anywhere in EpsilonEridani/."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
+        "line": 272,
+        "issue": "Second instance: `onShellGpdDecomposition_diracReflectionSolution` also expands `coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec` inline instead of using `diracBilinearForm_diracReflectionSolution`.",
+        "fix": "Rewrite `onShellGpdDecomposition_apply` back to `diracBilinearForm` of the summed vertex and apply `diracBilinearForm_diracReflectionSolution hp hp'`, then use the commute/semiconj lemmas on the conjugated matrix; otherwise delete the unused lemma.",
+        "evidence": "ChiralEven.lean:272-273 `simp only [onShellGpdDecomposition_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`. In GPD/ the only hits for `diracBilinear_diracReflection_mulVec` are ChiralEven.lean:273 and Tensor/Transversity.lean:235."
+      }
+    ]
+  }
+}
