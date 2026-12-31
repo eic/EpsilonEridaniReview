@@ -1,0 +1,157 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/MeasureTheory/Measure/Haar",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/MeasureTheory",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/mathlib/Mathlib/Dynamics/Ergodic/Action/Regular.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Jets/Frame",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 11,
+    "trace_truncated": false
+  },
+  "text": "This PR now passes the reuse check, so I'm approving. Both problems from the last review are fixed: the PR calls the TauCeti library directly instead of re-deriving it, and I found no other new declaration that something existing already replaces.\n\n- **Earlier findings:** the two wrapper files I flagged last time (`ModuleTopologyExtensions.lean` and `MulEquivHaarCharExtensions.lean`) are gone. The genericity files use TauCeti's `t2Space`, `secondCountableTopology` and `sigmaCompactSpace` lemmas with `Module.finBasis`. The private `measurePreserving_of_involutive` is now a short proof that calls TauCeti's `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one`.\n- **`LinearMap.ae_apply_ne_zero`:** Mathlib's `Measure.addHaar_submodule` needs a normed space. The new lemma covers the case with no norm chosen. I found no version of it in TauCeti or Mathlib.\n- **`MeasureTheory.ae_of_ae_ae_measurePreserving`:** it is built on Mathlib's `Measure.ae_ae_comm`. Mathlib has no lemma with this form; the closest uses are inside proofs in `Dynamics/Ergodic/Action/Regular.lean`.\n- **`Frame.onShellMomentum`:** a function of the same name already exists in `Relativity/Tensors/RealTensor/Vector/MassShell.lean`. That one is built for `Lorentz.Vector d` and `EuclideanSpace`, while the jet code works in a general frame on any space `V`, so the existing one can't be used here.\n- **New `Frame/Basic` helpers:** `spatialPart_eq_self_of_energy_eq_zero` just combines two existing lemmas (`spatialPart_eq_self_iff` and `energy_eq_zero_iff`), and the PR uses it several times. `exists_orthonormal_pair`, `domRestrict_ker_energy_ne_zero` and `apply_spatialPart_self_nonpos` have no existing counterpart.\n\nEPSILONERIDANI-VERDICT-0087a3744387fda700a297a8\n\n{\"verdict\":\"approve\",\"summary\":\"The earlier duplications are fixed: the PR now calls TauCeti's ModuleTopology lemmas and `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one` directly, and the wrapper files are gone. No other new declaration has an existing upstream or in-repo replacement; the existing `onShellMomentum` is built for `Lorentz.Vector d` and cannot serve the general jets `Frame`.\",\"findings\":[]}",
+  "cost_usd": 0.551153,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 74551,
+    "cache_read_input_tokens": 489071,
+    "output_tokens": 4026,
+    "output_tokens_details": {
+      "thinking_tokens": 1299
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 74551
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 971,
+        "cache_read_input_tokens": 77538,
+        "cache_creation_input_tokens": 323,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 323,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 45.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261231T163723Z-822-reuse-debdec",
+  "started_at": "2026-12-31T16:37:23Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.5511531999999999,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 74551,
+        "cache_read_input_tokens": 489071,
+        "output_tokens": 4026,
+        "output_tokens_details": {
+          "thinking_tokens": 1299
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 74551
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 971,
+            "cache_read_input_tokens": 77538,
+            "cache_creation_input_tokens": 323,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 323,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 45.2
+    }
+  ],
+  "prompt_sha256": "54da1b9680da0569ef33f98cc791a818e0a2791c3aa25ccf3fa91c25dbb17861",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The earlier duplications are fixed: the PR now calls TauCeti's ModuleTopology lemmas and `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one` directly, and the wrapper files are gone. No other new declaration has an existing upstream or in-repo replacement; the existing `onShellMomentum` is built for `Lorentz.Vector d` and cannot serve the general jets `Frame`.",
+    "findings": []
+  }
+}

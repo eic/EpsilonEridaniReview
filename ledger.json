@@ -24,7 +24,7 @@
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
-    "2026-12-31": 46.264595
+    "2026-12-31": 49.123559
   },
   "prs": {
     "280": {
@@ -54320,36 +54320,29 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The new `ModuleTopologyExtensions` file repeats three TauCeti lemmas, and the frame-independent `halfAngleDirection` lemmas and the private `coeff_ne` are filed under `Frame` instead of being exported next to `LinearMap.BilinForm.reflection`.",
+          "summary": "Both prior findings are resolved: the TauCeti duplicates are gone, and the half-angle lemmas moved to `Mathematics/LinearAlgebra/BilinearForm`. One general Haar-measure fact is still hidden as `private` in a jets frame file.",
           "findings": [
             {
-              "file": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
-              "line": 27,
-              "issue": "`IsModuleTopology.t2Space_of_finite_real`, `secondCountableTopology_of_finite_real` and `sigmaCompactSpace_of_finite_real` repeat existing TauCeti lemmas for the basis `Module.finBasis \u211d E`. The file already imports `TauCeti.Topology.Algebra.Module.ModuleTopology`.",
-              "fix": "Delete the file. At every `have := IsModuleTopology.*_of_finite_real V` call site (Genericity, OneDimensionalTies, Isotropic) use `TauCeti.ModuleTopology.t2Space (Module.finBasis \u211d V)`, `.secondCountableTopology` or `.sigmaCompactSpace` instead.",
-              "evidence": "upstream/TauCeti/TauCeti/Topology/Algebra/Module/ModuleTopology.lean:461 `theorem t2Space (b : _root_.Module.Basis \u03b9 K V) [T2Space K] : T2Space V`, :503 `theorem sigmaCompactSpace (b \u2026) [SigmaCompactSpace K]`, :509 `theorem secondCountableTopology (b \u2026) [SecondCountableTopology K]`. All assume `[IsModuleTopology K V]`."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
-              "line": 68,
-              "issue": "`Frame.halfAngleDirection`, `halfAngleDirection_def`, `apply_halfAngleDirection_self`, `apply_reflection_halfAngleDirection` and `ae_apply_reflection_ne` never use the frame `F`; their statements involve only `g : LinearMap.BilinForm \u211d V` and `g.reflection`. The `private coeff_ne` (line 111) is a plain fact about real numbers. General results are filed under `QFT.Jets.Frame` or hidden as `private`.",
-              "fix": "Move them, public, into a `LinearMap.BilinForm` extension next to `reflection` (e.g. `Mathematics/LinearAlgebra/BilinearForm/Reflection.lean`), named e.g. `LinearMap.BilinForm.halfAngleDirection` and `apply_reflection_halfAngleDirection`. Export `coeff_ne` from a general `Mathematics/` file.",
-              "evidence": "Line 68 `def halfAngleDirection (e\u2081 e\u2082 : V) (\u03c6 : \u211d) : V` has no `F` argument. Lines 80, 92 and 122 assume only `hg : g.IsSymm` and pairings under `g`. `Mathematics/LinearAlgebra/BilinearForm/Reflection.lean:61` defines `reflection (g : BilinForm K V)`."
+              "file": "EpsilonEridani/QFT/Jets/Frame/ReflectionInvariant.lean",
+              "line": 173,
+              "issue": "`private theorem measurePreserving_of_involutive` (a linear involution of a finite-dimensional real space preserves every additive Haar measure) mentions only upstream types and does not use the frame. It is general infrastructure hidden as `private` in `QFT/Jets/Frame`, and the PR already uses it on two spaces (`V` and `ker F.energy`).",
+              "fix": "Make it public as `LinearMap.measurePreserving_addHaar_of_involutive` (or similar) in the new `Mathematics/MeasureTheory/Measure/Lebesgue/EqHaarExtensions.lean`, and import it here.",
+              "evidence": "ReflectionInvariant.lean:173-179: its hypotheses are only `E`, `\u03bc.IsAddHaarMeasure`, `f : E \u2192\u2097[\u211d] E` and `Function.Involutive f`. The proof is `LinearEquiv.ofInvolutive` plus TauCeti `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one` (upstream/TauCeti/TauCeti/MeasureTheory/Measure/Haar/DistribChar/LinearEquiv.lean:88). Grep finds no public involution version anywhere. It is used at lines 185 and 205."
             }
           ],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160158Z-822-api-design-92c244",
-          "started_at": "2026-12-31T16:01:58Z",
-          "duration_s": 54.5,
+          "run_id": "r-20261231T163808Z-822-api-design-7bcbb0",
+          "started_at": "2026-12-31T16:38:08Z",
+          "duration_s": 35.3,
           "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 72272,
-            "cache_read_input_tokens": 329026,
-            "output_tokens": 6109,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 65137,
+            "cache_read_input_tokens": 182220,
+            "output_tokens": 4031,
             "output_tokens_details": {
-              "thinking_tokens": 3518
+              "thinking_tokens": 1822
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54358,17 +54351,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 72272
+              "ephemeral_5m_input_tokens": 65137
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1760,
-                "cache_read_input_tokens": 74323,
-                "cache_creation_input_tokens": 1259,
+                "output_tokens": 1605,
+                "cache_read_input_tokens": 64484,
+                "cache_creation_input_tokens": 3963,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1259,
+                  "ephemeral_5m_input_tokens": 3963,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54377,13 +54370,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.549401,
+          "cost_usd": 0.442789,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110676852,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJ69dA",
             "path": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
-            "published_run_id": "r-20261231T160158Z-822-api-design-92c244"
+            "published_run_id": "r-20261231T163808Z-822-api-design-7bcbb0"
           },
           "author_replies": []
         },
@@ -54393,36 +54386,36 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "`ModuleTopologyExtensions.lean` repeats lemmas that TauCeti already has in the module it imports. Basic `Frame` facts sit in the isotropic-measure file, so `OneDimensionalTies` imports `Frame.Isotropic` without using anything about isotropy.",
+          "summary": "Both earlier findings are fixed: `ModuleTopologyExtensions.lean` is removed and the basic `Frame` facts are in `Frame/Basic.lean`. Two problems remain: a general lemma about Haar measure is marked `private` inside a jet-physics file, and `ZeroSet.lean` imports a Mathlib module it never uses.",
           "findings": [
             {
-              "file": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
-              "line": 26,
-              "issue": "`IsModuleTopology.t2Space_of_finite_real`, `secondCountableTopology_of_finite_real` and `sigmaCompactSpace_of_finite_real` are \u211d-only copies of TauCeti lemmas that exist in the module this file imports. The file also puts material in the upstream `IsModuleTopology` namespace while depending on TauCeti, so it cannot move to PhyslibAlpha as a mirrored `*Extensions` file.",
-              "fix": "Delete this file. At the call sites in `Genericity.lean`, `OneDimensionalTies.lean` and `Isotropic.lean`, use `TauCeti.ModuleTopology.t2Space`, `TauCeti.ModuleTopology.secondCountableTopology` and `TauCeti.ModuleTopology.sigmaCompactSpace` with `Module.finBasis \u211d V`.",
-              "evidence": "upstream/TauCeti/TauCeti/Topology/Algebra/Module/ModuleTopology.lean:461 `theorem t2Space (b : _root_.Module.Basis \u03b9 K V) [T2Space K] : T2Space V`, :503 `theorem sigmaCompactSpace`, :509 `theorem secondCountableTopology`. The new file has `import TauCeti.Topology.Algebra.Module.ModuleTopology`."
+              "file": "EpsilonEridani/QFT/Jets/Frame/ReflectionInvariant.lean",
+              "line": 172,
+              "issue": "`measurePreserving_of_involutive` is a general fact: a linear involution of a finite-dimensional real space preserves every additive Haar measure. Nothing in it is about `Frame`, yet it sits marked `private` in the jets reflection-invariance file. Marking it `private` does not make this the right place for it.",
+              "fix": "Make it public as `LinearMap.measurePreserving_addHaar_of_involutive`, or similar, in a `Mathematics/MeasureTheory/Measure/...Extensions.lean` module next to the Haar-measure material. Import it from `ReflectionInvariant.lean`.",
+              "evidence": "Its signature mentions only `E`, `\u03bc`, `f : E \u2192\u2097[\u211d] E` and `Function.Involutive f`. The proof just applies TauCeti's `measurePreserving_addHaar_of_det_sq_eq_one` (TauCeti/MeasureTheory/Measure/Haar/DistribChar/LinearEquiv.lean:88), which is general. `QFT/PerturbationTheory/FeynmanIntegrals/MomentumRouting/ChangeOfBasis.lean:195` already uses the same pattern outside jets."
             },
             {
-              "file": "EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
-              "line": 178,
-              "issue": "`Frame.apply_spatialPart_self_nonpos` and `Frame.exists_orthonormal_pair` are basic facts about the frame's spatial form and have nothing to do with reflections or isotropic measures. `OneDimensionalTies.lean` imports `Frame.Isotropic` only for `apply_spatialPart_self_nonpos` (and for `onShell`, which `Frame.MassShell` provides), and uses nothing about isotropy.",
-              "fix": "Move both lemmas to `QFT/Jets/Frame/Basic.lean`, next to `spatialNorm_sq` and `spatialPart_eq_self_iff`. In `OneDimensionalTies.lean`, replace `public import EpsilonEridani.QFT.Jets.Frame.Isotropic` with `public import EpsilonEridani.QFT.Jets.Frame.MassShell`.",
-              "evidence": "Frame/Basic.lean:212 `spatialPart_eq_self_iff` and :268 `spatialNorm_sq` cover the same topic. In OneDimensionalTies.lean, the only uses of declarations from Isotropic.lean are `F.apply_spatialPart_self_nonpos hneg` (lines 145 and 170); it never uses `IsIsotropic`, `halfAngleDirection` or reflections."
+              "file": "EpsilonEridani/Mathematics/SpecialFunctions/Trigonometric/ZeroSet.lean",
+              "line": 11,
+              "issue": "`import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` is unused. The proofs only use trigonometric values and shift identities, `Real.sq_sqrt`, `AnalyticOnNhd.preimage_zero_mem_codiscrete` and `ae_restrict_le_codiscreteWithin`, and none of these come from `Bounds`.",
+              "fix": "Delete the import.",
+              "evidence": "`cos_pi_div_four` and `sin_pi_div_four` are in Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean:733,740. `preimage_zero_mem_codiscrete` is in Mathlib/Analysis/Analytic/Order.lean:772. `ae_restrict_le_codiscreteWithin` is in Mathlib/MeasureTheory/Topology.lean:25. `analyticAt_cos` and `analyticAt_sin` are in Trigonometric/Deriv.lean. All of these modules are imported separately."
             }
           ],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160218Z-822-placement-0783ff",
-          "started_at": "2026-12-31T16:02:18Z",
-          "duration_s": 50.9,
+          "run_id": "r-20261231T163808Z-822-placement-47c908",
+          "started_at": "2026-12-31T16:38:08Z",
+          "duration_s": 46.4,
           "usage": {
-            "input_tokens": 16,
-            "cache_creation_input_tokens": 81234,
-            "cache_read_input_tokens": 355137,
-            "output_tokens": 5593,
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 70675,
+            "cache_read_input_tokens": 331002,
+            "output_tokens": 5189,
             "output_tokens_details": {
-              "thinking_tokens": 3048
+              "thinking_tokens": 3051
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54431,17 +54424,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 81234
+              "ephemeral_5m_input_tokens": 70675
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1689,
-                "cache_read_input_tokens": 83561,
-                "cache_creation_input_tokens": 983,
+                "output_tokens": 1276,
+                "cache_read_input_tokens": 70408,
+                "cache_creation_input_tokens": 3577,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 983,
+                  "ephemeral_5m_input_tokens": 3577,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54450,13 +54443,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.589121,
+          "cost_usd": 0.523411,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677133,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJ6-jQ",
             "path": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
-            "published_run_id": "r-20261231T160218Z-822-placement-0783ff"
+            "published_run_id": "r-20261231T163808Z-822-placement-47c908"
           },
           "author_replies": []
         },
@@ -54465,37 +54458,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The genericity statements are at the natural level, but two new `Mathematics/` modules re-prove narrow special cases of more general lemmas TauCeti already provides.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
-              "line": 27,
-              "issue": "`IsModuleTopology.t2Space_of_finite_real`, `secondCountableTopology_of_finite_real` (l.31) and `sigmaCompactSpace_of_finite_real` (l.36) are real-scalar special cases of TauCeti's versions, which work over any topological semiring and any basis. All uses are in Genericity.lean (l.100,161,197,221,272,357,360,361,384,387,389), OneDimensionalTies.lean (l.125,146,168,170) and Isotropic.lean (l.238,250,290).",
-              "fix": "Delete the module. At each use write `TauCeti.ModuleTopology.t2Space (Module.finBasis \u211d V)` (likewise `secondCountableTopology` and `sigmaCompactSpace`).",
-              "evidence": "upstream/TauCeti/TauCeti/Topology/Algebra/Module/ModuleTopology.lean:461 `theorem t2Space (b : _root_.Module.Basis \u03b9 K V) [T2Space K] : T2Space V`, :503 `theorem sigmaCompactSpace (b ...) [SigmaCompactSpace K]`, :509 `theorem secondCountableTopology (b ...) [SecondCountableTopology K]`, with `[IsModuleTopology K V]` and the module already imported by this file."
-            },
-            {
-              "file": "EpsilonEridani/Mathematics/MeasureTheory/Measure/Haar/MulEquivHaarCharExtensions.lean",
-              "line": 42,
-              "issue": "`LinearMap.measurePreserving_of_involutive` (real scalars, involution only) is a special case of TauCeti's `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one`, since an involution has det\u00b2 = det(f\u2218f) = 1. The only use of `ContinuousMulEquiv.measurePreserving_of_involutive` (l.26) is inside this lemma, so it also goes. Call sites: Isotropic.lean l.239 and l.260.",
-              "fix": "Delete the module. At both call sites apply `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one (LinearEquiv.ofInvolutive f hf) \u03bc` with det\u00b2 = 1 from `LinearMap.det_comp` and involutivity. Callers already have `IsModuleTopology \u211d V` and `Module.Finite \u211d V`, and Genericity.lean builds the instance for `ker F.energy` via `isModuleTopologyOfFiniteDimensional`.",
-              "evidence": "upstream/TauCeti/TauCeti/MeasureTheory/Measure/Haar/DistribChar/LinearEquiv.lean:88 `theorem measurePreserving_addHaar_of_det_sq_eq_one (e : V \u2243\u2097[K] V) (\u03bc : Measure V) [\u03bc.IsAddHaarMeasure] (hdet : e.det ^ 2 = 1) : MeasurePreserving e \u03bc \u03bc` under `[IsModuleTopology K V] [FiniteDimensional K V] [BorelSpace V]` (l.37-40); grep shows the PR lemmas used only at Isotropic.lean:239,260 and MulEquivHaarCharExtensions.lean:50."
-            }
-          ],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "verdict": "approve",
+          "summary": "The genericity results sit at the natural level: one general theorem for independent, reflection-invariant, nondegenerate distributions, with the Haar and fixed-mass cases derived from it, and the new Mathematics lemmas stated without unnecessary norm or special-case assumptions. Both prior findings are resolved: the ModuleTopologyExtensions special cases are gone in favour of TauCeti's basis-based instances, and the involution lemma is now a private two-line use of TauCeti's `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one`.",
+          "findings": [],
+          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160158Z-822-generality-3d0836",
-          "started_at": "2026-12-31T16:01:58Z",
-          "duration_s": 76.6,
+          "run_id": "r-20261231T163808Z-822-generality-030d37",
+          "started_at": "2026-12-31T16:38:08Z",
+          "duration_s": 42.6,
           "usage": {
-            "input_tokens": 18,
-            "cache_creation_input_tokens": 91974,
-            "cache_read_input_tokens": 534656,
-            "output_tokens": 7463,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 65587,
+            "cache_read_input_tokens": 309118,
+            "output_tokens": 3585,
             "output_tokens_details": {
-              "thinking_tokens": 4185
+              "thinking_tokens": 2176
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54504,17 +54482,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 91974
+              "ephemeral_5m_input_tokens": 65587
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1857,
-                "cache_read_input_tokens": 92363,
-                "cache_creation_input_tokens": 2921,
+                "output_tokens": 898,
+                "cache_read_input_tokens": 66663,
+                "cache_creation_input_tokens": 2234,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2921,
+                  "ephemeral_5m_input_tokens": 2234,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54523,7 +54501,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.716133,
+          "cost_usd": 0.461507,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677008,
@@ -54531,44 +54509,32 @@
             "path": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
             "published_run_id": "r-20261231T160158Z-822-generality-3d0836"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "approved_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "documentation": {
           "rubric": "documentation",
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The new modules and public declarations are documented accurately, except that the `Partition.lean` docstrings for the new partition lemma say more than its statement proves. Both docstrings say the partition covers exactly the labels not yet in a completed jet, but the theorem only proves it covers some subset `I' \u2286 I` of the input labels.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Jets/Algorithm/Partition.lean",
-              "line": 118,
-              "issue": "The docstring of `exists_finpartition_pseudojets_of_reflTransGen_clusterStep_eScheme` says the partition is of the labels 'of the particles not yet in a completed jet'. The statement only gives `\u2203 I' \u2286 I, \u2203 P : Finpartition I', \u2026`; the proof drops the link between `I'` and the completed jets (`obtain \u27e8T, J, hT, -, hI\u27e9`).",
-              "fix": "Either cut the docstring to 'a partition of a subset of the input labels', or strengthen the statement so that it also says `I'` plus the completed-jet labels make up `I`.",
-              "evidence": "Statement: `\u2203 I' \u2286 I, \u2203 P : Finpartition I', P.parts.val.map (fun B => \u2211 i \u2208 B, p i) = t.pseudojets`. Nothing in it mentions `t.jets`."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Jets/Algorithm/Partition.lean",
-              "line": 20,
-              "issue": "The module docstring has the same overclaim: 'the sums over the blocks of a `Finpartition` of the labels not yet in a completed jet'.",
-              "fix": "Say 'a `Finpartition` of a subset of the labels', in line with whichever fix the theorem docstring gets.",
-              "evidence": "Same statement as above. Only `I' \u2286 I` is proved."
-            }
-          ],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "verdict": "approve",
+          "summary": "All new modules and public declarations carry accurate docstrings, and the earlier overclaim in `Partition.lean` is fixed: both docstrings now say the partition is of a subset of the labels, matching `\u2203 I' \u2286 I`. The cross-references in the docstrings (`genKtDist_eq_zero_of_angle_eq_zero`, `durhamDist_eq_zero_of_cosAngle_eq_one`, `angle_eq_zero_iff_cosAngle_eq_one`, `jets_eq_of_isPairTieFree`) all exist.",
+          "findings": [],
+          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160252Z-822-documentation-409209",
-          "started_at": "2026-12-31T16:02:52Z",
-          "duration_s": 41.3,
+          "run_id": "r-20261231T163939Z-822-documentation-2af875",
+          "started_at": "2026-12-31T16:39:39Z",
+          "duration_s": 30.3,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 52976,
-            "cache_read_input_tokens": 55107,
-            "output_tokens": 4285,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 56072,
+            "cache_read_input_tokens": 117420,
+            "output_tokens": 3482,
             "output_tokens_details": {
-              "thinking_tokens": 3035
+              "thinking_tokens": 2564
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54577,17 +54543,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 52976
+              "ephemeral_5m_input_tokens": 56072
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1564,
-                "cache_read_input_tokens": 51797,
-                "cache_creation_input_tokens": 4489,
+                "output_tokens": 729,
+                "cache_read_input_tokens": 59111,
+                "cache_creation_input_tokens": 271,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4489,
+                  "ephemeral_5m_input_tokens": 271,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54596,7 +54562,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.361617,
+          "cost_usd": 0.373508,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677447,
@@ -54604,7 +54570,10 @@
             "path": "EpsilonEridani/QFT/Jets/Algorithm/Partition.lean",
             "published_run_id": "r-20261231T160252Z-822-documentation-409209"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "approved_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "naming": {
           "rubric": "naming",
@@ -54612,36 +54581,29 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "Two names are inconsistent or misleading: `Frame.onShell` does not follow the repo's existing name for the same thing (`onShellMomentum`), and `Frame.IsIsotropic` packs a nondegeneracy condition into a standard word that does not imply it.",
+          "summary": "The prior naming findings are resolved (`onShellMomentum`, `IsReflectionInvariantNondegenerate`), but `halfAngleDirection` is put in Mathlib's `LinearMap.BilinForm` namespace although it takes no bilinear form.",
           "findings": [
             {
-              "file": "EpsilonEridani/QFT/Jets/Frame/MassShell.lean",
-              "line": 31,
-              "issue": "`Frame.onShell m x` returns the momentum with mass `m` and spatial part `x`. The repo already names that construction `onShellMomentum m p`, and naming rule 3 says a function is named after its return value (a momentum), not an adjective. Every lemma built on it inherits the odd name: `energy_onShell`, `spatialPart_onShell`, `apply_onShell_self`, `continuous_onShell`, `isIsotropic_map_onShell`, `sigmaFinite_map_onShell`, `ae_isPairTieFree_onShell`, `ae_jets_eq_onShell`, `not_ae_isPairTieFree_onShell_of_finrank_eq_one`.",
-              "fix": "Rename to `Frame.onShellMomentum` and rename the lemmas to match (`energy_onShellMomentum`, `apply_onShellMomentum_self`, `isIsotropic_map_onShellMomentum`, \u2026).",
-              "evidence": "code/EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MassShell.lean:180 `def onShellMomentum (m : \u211d) (p : EuclideanSpace \u211d (Fin d)) : Lorentz.Vector d`, built from `onShellEnergy` (line 76)."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
-              "line": 220,
-              "issue": "`IsIsotropic` requires more than its name says. Besides invariance under reflections, its field `ae_apply_ne_zero` (line 225) demands `g v p \u2260 0` for almost every `p`. So a measure that is isotropic in the usual sense, such as a Dirac mass at `0` or at `F.n`, is not `IsIsotropic`. In this bilinear-form setting \"isotropic\" also already means a vector with `g v v = 0`, as in the repo's own \"non-isotropic vectors\". The name misleads anyone reading `isIsotropic_of_isAddHaarMeasure` or the hypotheses of `ae_isPairTieFree_of_isIsotropic`.",
-              "fix": "Use a name that states both conditions, e.g. `IsReflectionInvariantNondegenerate`, or rename to `IsReflectionInvariant` and make the nondegeneracy condition a separate hypothesis of `ae_isPairTieFree_of_isIsotropic`. Rename the related lemmas to match.",
-              "evidence": "Isotropic.lean:225 `ae_apply_ne_zero : \u2200 v, F.energy v = 0 \u2192 g v v = -1 \u2192 \u2200\u1d50 p \u2202\u03bc, g v p \u2260 0`; LightConeBasis/Basic.lean:105 \"an orthogonal family of non-isotropic\"; TransverseBoost.lean:90 \"isotropic vector `n\u208a`\"."
+              "file": "EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/HalfAngleReflection.lean",
+              "line": 42,
+              "issue": "`LinearMap.BilinForm.halfAngleDirection (e\u2081 e\u2082 : V) (\u03c6 : \u211d)` and `halfAngleDirection_def` take no `BilinForm`; the first explicit argument is a plain vector. Dot notation on a form cannot work, and the name wrongly suggests the direction depends on a form. Placing it in Mathlib's namespace therefore breaks the namespace rule.",
+              "fix": "Move `halfAngleDirection` and `halfAngleDirection_def` to the `EpsilonEridani` namespace, e.g. `EpsilonEridani.halfAngleDirection`. Keep the `g`-taking lemmas (`apply_halfAngleDirection_self`, `apply_reflection_halfAngleDirection`, `ae_apply_reflection_ne`) in `LinearMap.BilinForm`, and update the `open ... (halfAngleDirection halfAngleDirection_def)` lines in Genericity.lean and ReflectionInvariant.lean.",
+              "evidence": "HalfAngleReflection.lean:42 `def halfAngleDirection (e\u2081 e\u2082 : V) (\u03c6 : \u211d) : V := Real.cos (\u03c6 / 2) \u2022 e\u2081 + Real.sin (\u03c6 / 2) \u2022 e\u2082` inside `namespace LinearMap.BilinForm`. By contrast the sibling `reflection` (Reflection.lean:61) takes `(g : BilinForm K V)` as its first explicit argument."
             }
           ],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160228Z-822-naming-5caeb1",
-          "started_at": "2026-12-31T16:02:28Z",
-          "duration_s": 73.5,
+          "run_id": "r-20261231T163850Z-822-naming-407e8d",
+          "started_at": "2026-12-31T16:38:50Z",
+          "duration_s": 48.6,
           "usage": {
-            "input_tokens": 16,
-            "cache_creation_input_tokens": 80779,
-            "cache_read_input_tokens": 369262,
-            "output_tokens": 7299,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 70402,
+            "cache_read_input_tokens": 208869,
+            "output_tokens": 5639,
             "output_tokens_details": {
-              "thinking_tokens": 4685
+              "thinking_tokens": 3946
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54650,17 +54612,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 80779
+              "ephemeral_5m_input_tokens": 70402
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1248,
-                "cache_read_input_tokens": 82968,
-                "cache_creation_input_tokens": 1121,
+                "output_tokens": 2119,
+                "cache_read_input_tokens": 72249,
+                "cache_creation_input_tokens": 1463,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1121,
+                  "ephemeral_5m_input_tokens": 1463,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54669,13 +54631,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.623791,
+          "cost_usd": 0.506596,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677299,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJ6_Mw",
             "path": "EpsilonEridani/QFT/Jets/Frame/MassShell.lean",
-            "published_run_id": "r-20261231T160228Z-822-naming-5caeb1"
+            "published_run_id": "r-20261231T163850Z-822-naming-407e8d"
           },
           "author_replies": []
         },
@@ -54684,37 +54646,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "block",
-          "summary": "The three new `IsModuleTopology` lemmas just call TauCeti's `ModuleTopology.t2Space`/`secondCountableTopology`/`sigmaCompactSpace` with the basis set to `Module.finBasis \u211d E`, and the involution Haar-invariance lemmas re-derive TauCeti's `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one`. The rest of the new material has no located duplicate.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
-              "line": 26,
-              "issue": "`IsModuleTopology.t2Space_of_finite_real`, `secondCountableTopology_of_finite_real`, `sigmaCompactSpace_of_finite_real` are TauCeti lemmas with the basis fixed to `Module.finBasis \u211d E`; the file already imports the TauCeti module that defines them.",
-              "fix": "Delete the file and use `TauCeti.ModuleTopology.t2Space (Module.finBasis \u211d V)` (likewise `.secondCountableTopology`, `.sigmaCompactSpace`) at every call site in Genericity.lean, OneDimensionalTies.lean and Isotropic.lean.",
-              "evidence": "upstream/TauCeti/TauCeti/Topology/Algebra/Module/ModuleTopology.lean:461 `theorem t2Space (b : _root_.Module.Basis \u03b9 K V) [T2Space K] : T2Space V`, :503 `theorem sigmaCompactSpace (b ...) [SigmaCompactSpace K]`, :509 `theorem secondCountableTopology (b ...) [SecondCountableTopology K]`, all under `[IsModuleTopology K V]`."
-            },
-            {
-              "file": "EpsilonEridani/Mathematics/MeasureTheory/Measure/Haar/MulEquivHaarCharExtensions.lean",
-              "line": 42,
-              "issue": "`LinearMap.measurePreserving_of_involutive` re-derives TauCeti's Haar invariance for linear automorphisms with `det ^ 2 = 1`. Its helper `ContinuousMulEquiv.measurePreserving_of_involutive` (with its additive version) has no other consumer, and line 49 rebuilds second countability by hand.",
-              "fix": "Delete the file. In Isotropic.lean (`isIsotropic_of_isAddHaarMeasure`, `isIsotropic_map_onShell`) use `(LinearEquiv.ofInvolutive f hf).measurePreserving_addHaar_of_det_sq_eq_one \u03bc (by rw [sq, \u2190 map_mul]; ...)`, supplying `isModuleTopologyOfFiniteDimensional` on `ker F.energy` as Genericity.lean does.",
-              "evidence": "upstream/TauCeti/TauCeti/MeasureTheory/Measure/Haar/DistribChar/LinearEquiv.lean:88 `theorem measurePreserving_addHaar_of_det_sq_eq_one (e : V \u2243\u2097[K] V) (\u03bc : Measure V) [\u03bc.IsAddHaarMeasure] (hdet : e.det ^ 2 = 1) : MeasurePreserving e \u03bc \u03bc` under `[IsModuleTopology K V]`; already used in code/EpsilonEridani/QFT/PerturbationTheory/FeynmanIntegrals/MomentumRouting/ChangeOfBasis.lean:195."
-            }
-          ],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "verdict": "approve",
+          "summary": "The earlier duplications are fixed: the PR now calls TauCeti's ModuleTopology lemmas and `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one` directly, and the wrapper files are gone. No other new declaration has an existing upstream or in-repo replacement; the existing `onShellMomentum` is built for `Lorentz.Vector d` and cannot serve the general jets `Frame`.",
+          "findings": [],
+          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160158Z-822-reuse-254856",
-          "started_at": "2026-12-31T16:01:58Z",
-          "duration_s": 120.9,
+          "run_id": "r-20261231T163723Z-822-reuse-debdec",
+          "started_at": "2026-12-31T16:37:23Z",
+          "duration_s": 45.2,
           "usage": {
-            "input_tokens": 32,
-            "cache_creation_input_tokens": 93690,
-            "cache_read_input_tokens": 1088421,
-            "output_tokens": 11436,
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 74551,
+            "cache_read_input_tokens": 489071,
+            "output_tokens": 4026,
             "output_tokens_details": {
-              "thinking_tokens": 4699
+              "thinking_tokens": 1299
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54723,17 +54670,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 93690
+              "ephemeral_5m_input_tokens": 74551
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 2445,
-                "cache_read_input_tokens": 95636,
-                "cache_creation_input_tokens": 1364,
+                "output_tokens": 971,
+                "cache_read_input_tokens": 77538,
+                "cache_creation_input_tokens": 323,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1364,
+                  "ephemeral_5m_input_tokens": 323,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54742,7 +54689,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.914982,
+          "cost_usd": 0.551153,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110676727,
@@ -54750,7 +54697,10 @@
             "path": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
             "published_run_id": "r-20261231T160158Z-822-reuse-254856"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "approved_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "proof-quality": {
           "rubric": "proof-quality",
@@ -54848,7 +54798,7 @@
         }
       },
       "scoreboard_comment_id": 8258912216,
-      "published_head_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
+      "published_head_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
       "rounds": [
         {
           "round": 1,
@@ -54907,6 +54857,57 @@
             "r-20261231T160228Z-822-naming-5caeb1",
             "r-20261231T160158Z-822-reuse-254856",
             "r-20261231T160309Z-822-proof-quality-5774bc"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-31T16:40:09.739596+00:00",
+          "mode": "commit",
+          "ran": [
+            "reuse",
+            "api-design",
+            "generality",
+            "placement",
+            "naming",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "stale",
+            "reuse": "green",
+            "scope": "stale",
+            "attribution": "stale",
+            "api-design": "blocking_request",
+            "generality": "green",
+            "placement": "blocking_request",
+            "naming": "blocking_request",
+            "documentation": "green",
+            "proof-quality": "blocking_request"
+          },
+          "cost": 2.858964,
+          "tokens": {
+            "input_tokens": 66,
+            "cached_input_tokens": 0,
+            "output_tokens": 25952,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "12fc2bbdde06143308e51a36a91a810b82e88154",
+          "merge_base_sha": "12fc2bbdde06143308e51a36a91a810b82e88154",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "ba2b6f3815c2b27a57e65e37beeeed97c1eff1d0201179b9cc85ab0250b7151d",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "carried": [],
+          "run_ids": [
+            "r-20261231T163723Z-822-reuse-debdec",
+            "r-20261231T163808Z-822-api-design-7bcbb0",
+            "r-20261231T163808Z-822-generality-030d37",
+            "r-20261231T163808Z-822-placement-47c908",
+            "r-20261231T163850Z-822-naming-407e8d",
+            "r-20261231T163939Z-822-documentation-2af875"
           ]
         }
       ]
