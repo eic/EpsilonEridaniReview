@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The PR directly delivers the roadmap paragraph it cites: TransverseMomentumDistributions \u00a71.6, \"Projection on a future causal vector\" (`roadmap/.../TransverseMomentumDistributions/README.md:597-605`). The new theorems cover each part of that paragraph:\n- the eigenvalues with their multiplicities;\n- the determinant, `(v\u00b7v)\u00b2`;\n- the criterion for when the matrix is positive semidefinite;\n- the non-negative trace for future causal vectors;\n- the `\u03b3\u207a` case;\n- the space-like case, where the trace can take either sign.\n\nThe earlier theorem it builds on is already on `main`: `posSemidef_of_tendsto_regularQuarkSpinMatrix`, at `PositiveDefinite.lean:264`. The PR's only change to existing code splits `toMatrix_vectorSpinInsertion` out of `isHermitian_vectorSpinInsertion`, and the new results need that lemma, so it is part of the same topic. `Matrix.exists_posSemidef_trace_mul_eq` is also needed directly, for the space-like statement. Together this is one target delivered as one unit.\n\nEPSILONERIDANI-VERDICT-70a91c68e04bce90495e5e81\n\n{\"verdict\":\"approve\",\"summary\":\"Directly implements TransverseMomentumDistributions \u00a71.6 'Projection on a future causal vector' (README.md:597-605), building on posSemidef_of_tendsto_regularQuarkSpinMatrix already on main. Single topic; the extracted toMatrix_vectorSpinInsertion and the generic eigenvector-trace lemma are direct prerequisites.\",\"findings\":[]}",
+  "cost_usd": 0.140676,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 22947,
+    "cache_read_input_tokens": 27127,
+    "output_tokens": 1025,
+    "output_tokens_details": {
+      "thinking_tokens": 141
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 22947
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 689,
+        "cache_read_input_tokens": 23817,
+        "cache_creation_input_tokens": 2440,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2440,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 10.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261231T164019Z-821-scope-47fa92",
+  "started_at": "2026-12-31T16:40:19Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1406764,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 22947,
+        "cache_read_input_tokens": 27127,
+        "output_tokens": 1025,
+        "output_tokens_details": {
+          "thinking_tokens": 141
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 22947
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 689,
+            "cache_read_input_tokens": 23817,
+            "cache_creation_input_tokens": 2440,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2440,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 10.4
+    }
+  ],
+  "prompt_sha256": "6adc8f96635ed30181b2526d5d7714128f1a7265eb5617650eca53516c6b3707",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Directly implements TransverseMomentumDistributions \u00a71.6 'Projection on a future causal vector' (README.md:597-605), building on posSemidef_of_tendsto_regularQuarkSpinMatrix already on main. Single topic; the extracted toMatrix_vectorSpinInsertion and the generic eigenvector-trace lemma are direct prerequisites.",
+    "findings": []
+  }
+}

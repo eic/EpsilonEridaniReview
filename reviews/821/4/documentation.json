@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GTMD/LeadingTwist.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "No documentation problems found; approving.\n\n- **New module:** `VectorSpinInsertion.lean` has an accurate module docstring. It correctly says the blocks are `v\u2070 \u00b1 \ud835\udc2f\u00b7\u03c3` (this is what `hupper` and `hlower` prove) and that the matrix is indefinite for space-like `v`. It also says the multiplicities are those of the characteristic-polynomial roots, so the `\ud835\udc2f = 0` case is covered.\n- **`\u03b3\u207a` theorem:** the docstring identifies `\u03b3\u00b7w` for `w = ofLightFront 0 1 0` with `\u03b3\u207a`. I checked this against `ofLightFront a b kT`, which has plus component `a` and minus component `b` (`LightFront.lean:276-277`). So `w` has minus component 1 and `\u03b3\u00b7w = \u03b3\u207a`. `LeadingTwist.lean:341` uses the same identification.\n- **Correlator theorems:** their docstrings limit the claims to `\u039b \u2192 \u221e` and say \"real and non-negative\". That matches `0 \u2264 c` under `ComplexOrder`.\n\nEPSILONERIDANI-VERDICT-334abb06be618392c4610cf6\n\n{\"verdict\": \"approve\", \"summary\": \"The new module docstring and every new public theorem's docstring match their statements: the block-diagonal form, the multiplicities stated as roots of the characteristic polynomial, \u03b3\u00b7(ofLightFront 0 1 0) = \u03b3\u207a (minus component 1 per `LightFront.lean:276`), and the limit-only scope of the correlator results.\", \"findings\": []}",
+  "cost_usd": 0.19355,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 26581,
+    "cache_read_input_tokens": 54003,
+    "output_tokens": 2491,
+    "output_tokens_details": {
+      "thinking_tokens": 1466
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 26581
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1351,
+        "cache_read_input_tokens": 27528,
+        "cache_creation_input_tokens": 2363,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2363,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 25.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20261231T164113Z-821-documentation-689524",
+  "started_at": "2026-12-31T16:41:13Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1935496,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 26581,
+        "cache_read_input_tokens": 54003,
+        "output_tokens": 2491,
+        "output_tokens_details": {
+          "thinking_tokens": 1466
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 26581
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1351,
+            "cache_read_input_tokens": 27528,
+            "cache_creation_input_tokens": 2363,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2363,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 25.8
+    }
+  ],
+  "prompt_sha256": "1806328b1dece2b184b15f16ee5f68daa64d698d6492f945114a90b206969cc4",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new module docstring and every new public theorem's docstring match their statements: the block-diagonal form, the multiplicities stated as roots of the characteristic polynomial, \u03b3\u00b7(ofLightFront 0 1 0) = \u03b3\u207a (minus component 1 per `LightFront.lean:276`), and the limit-only scope of the correlator results.",
+    "findings": []
+  }
+}

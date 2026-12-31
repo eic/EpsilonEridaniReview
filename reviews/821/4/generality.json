@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "I'm approving: the statements in this PR sit at the natural level, with no unused or overly strong assumptions and no proof repeated for a special case.\n\n- **General statements:** the characteristic polynomial, determinant, eigenvalue and positivity results hold for every Lorentz vector `v`.\n- **Space-like results:** the hypothesis `\u27eav, v\u27eb\u2098 < 0` is exactly what you need to get both a negative and a positive eigenvalue.\n- **Matrix helper:** `Matrix.exists_posSemidef_trace_mul_eq` is stated for any `RCLike` field and any finite index type.\n- **Correlator results:** the correlator positivity is proved once for any spin insertion whose chiral matrix is positive semidefinite. The future-cone result follows from it, and the `\u03b3\u207a` theorem is a one-line special case of the future-cone result.\n\nEPSILONERIDANI-VERDICT-85d76b364de7078148d9b88d\n\n{\"verdict\":\"approve\",\"summary\":\"The statements sit at the natural level: eigenvalue, determinant and positivity results are general in `v`, the correlator positivity is proved for any positive-semidefinite spin insertion and specialized to the future cone and then to `\u03b3\u207a` without repeating the proof, and the matrix helper is stated over `RCLike`. No unused or overly strong assumptions, and no proof duplicated for a special case.\",\"findings\":[]}",
+  "cost_usd": 0.144371,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 23058,
+    "cache_read_input_tokens": 26324,
+    "output_tokens": 1190,
+    "output_tokens_details": {
+      "thinking_tokens": 548
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 23058
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 499,
+        "cache_read_input_tokens": 23014,
+        "cache_creation_input_tokens": 3354,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3354,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20261231T164030Z-821-generality-b07629",
+  "started_at": "2026-12-31T16:40:30Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1443708,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 23058,
+        "cache_read_input_tokens": 26324,
+        "output_tokens": 1190,
+        "output_tokens_details": {
+          "thinking_tokens": 548
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 23058
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 499,
+            "cache_read_input_tokens": 23014,
+            "cache_creation_input_tokens": 3354,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3354,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.6
+    }
+  ],
+  "prompt_sha256": "3c2bcbf4376ead3bdc59cf0d2eaf5732fd5a9eda4361520e45c83aa9ab5e506b",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The statements sit at the natural level: eigenvalue, determinant and positivity results are general in `v`, the correlator positivity is proved for any positive-semidefinite spin insertion and specialized to the future cone and then to `\u03b3\u207a` without repeating the proof, and the matrix helper is stated over `RCLike`. No unused or overly strong assumptions, and no proof duplicated for a special case.",
+    "findings": []
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/TransverseMomentumDistributions/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false
+  },
+  "text": "I found no Public API issues and recommend approval.\n\n- **Placement:** The two new general results sit in their natural modules and are public: `toMatrix_vectorSpinInsertion` in `GammaMatricesExtensions` and `Matrix.exists_posSemidef_trace_mul_eq` in `Matrix/PosSemidef`.\n- **No duplicates:** I searched Mathlib, TauCeti and Physlib for an existing version of the eigenvector-to-trace lemma. The only close match is Mathlib's `trace_vecMulVec`, which that lemma builds on rather than duplicates.\n- **No hidden helpers or exposed bodies:** The new files contain no `private` declarations and no `@[expose]`. The prior review's helper `norm_spatialPart_sq` is gone, and the 2\u00d72 characteristic-polynomial step is a local `have`.\n- **Roadmap fit:** The new theorems map onto the roadmap paragraph \"Projection on a future causal vector\", including the `\u03b3\u207a` case it names and the space-like counterexample it describes.\n- **Annotations:** None are missing. These lemmas characterize specific matrices and are not rewrite normal forms.\n- **Compatibility:** `isHermitian_vectorSpinInsertion` is kept under its old name with a shorter proof. No alias, wrapper or shim is added.\n\nEPSILONERIDANI-VERDICT-402b7938e0379fac83f2390c\n\n{\"verdict\":\"approve\",\"summary\":\"The new results are public, general ones are placed in their canonical modules (`GammaMatricesExtensions`, `Matrix/PosSemidef`), and nothing is hidden as `private` or exposed with `@[expose]`. No duplicate of an upstream declaration, no compatibility layer, and no missing automation annotation was found.\",\"findings\":[]}",
+  "cost_usd": 0.225622,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 31807,
+    "cache_read_input_tokens": 91774,
+    "output_tokens": 2410,
+    "output_tokens_details": {
+      "thinking_tokens": 1039
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 31807
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 774,
+        "cache_read_input_tokens": 34615,
+        "cache_creation_input_tokens": 502,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 502,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 23.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261231T164030Z-821-api-design-af012b",
+  "started_at": "2026-12-31T16:40:30Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2256218,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 31807,
+        "cache_read_input_tokens": 91774,
+        "output_tokens": 2410,
+        "output_tokens_details": {
+          "thinking_tokens": 1039
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 31807
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 774,
+            "cache_read_input_tokens": 34615,
+            "cache_creation_input_tokens": 502,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 502,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 23.7
+    }
+  ],
+  "prompt_sha256": "e67dbceb4718751a25588519c9aa408ed6b019b1323aeb1a081fe2bd4e2a5a72",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new results are public, general ones are placed in their canonical modules (`GammaMatricesExtensions`, `Matrix/PosSemidef`), and nothing is hidden as `private` or exposed with `@[expose]`. No duplicate of an upstream declaration, no compatibility layer, and no missing automation annotation was found.",
+    "findings": []
+  }
+}
