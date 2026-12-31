@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR only changes CI and scripts. It adds no new mathematics, so the roadmap-fit test doesn't apply. It is also one topic. Verdict: approve.\n\n- **Roadmap fit:** the rubric's roadmap test covers only new definitions, theorems, instances or files. This diff touches workflows, scripts, the docs and the script tests, so a missing roadmap target is not a reason to request changes.\n- **Single topic:** the PR adds a `mathlib` scope to the existing search-index pipeline. The changes that reach the other scopes are the 180-minute embedding stop and the raised size and time limits. They are there for the larger Mathlib index and its multi-run first build, so they are not an unrelated refactor bundled in.\n\nEPSILONERIDANI-VERDICT-68faa73db09f1217e297b0ba\n\n{\"verdict\":\"approve\",\"summary\":\"This PR only touches CI and scripts: it adds a Mathlib scope to the existing search-index workflows, setup script and docs, and has no new mathematics, so roadmap fit does not apply. The shared deadline and limit changes are there to support the larger Mathlib index, so the PR is one topic.\",\"findings\":[]}",
+  "cost_usd": 0.1372,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 24950,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 589,
+    "output_tokens_details": {
+      "thinking_tokens": 193
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 24950
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 589,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 24950,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 24950,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 7.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20261231T034914Z-810-scope-d7d9d6",
+  "started_at": "2026-12-31T03:49:14Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1372,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 24950,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 589,
+        "output_tokens_details": {
+          "thinking_tokens": 193
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 24950
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 589,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 24950,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 24950,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 7.8
+    }
+  ],
+  "prompt_sha256": "14adb6cbab6b9a34b3de9503e52c2b497ecce3450cd59b0982abd30cd32f16f8",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "This PR only touches CI and scripts: it adds a Mathlib scope to the existing search-index workflows, setup script and docs, and has no new mathematics, so roadmap fit does not apply. The shared deadline and limit changes are there to support the larger Mathlib index, so the PR is one topic.",
+    "findings": []
+  }
+}
