@@ -24,7 +24,7 @@
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
-    "2026-12-31": 26.865311
+    "2026-12-31": 28.879469
   },
   "prs": {
     "280": {
@@ -51765,21 +51765,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The four new density-level theorems and the interval closed-form lemma correctly project the flavour-space moment evolution onto (\u03a3_n, g_n), with \u03b3^S at Mellin index n+1, the correct integrated-coupling exponential, and the textbook asymptotic gluon fraction 4C_F/(4C_F+2n_fT_F). The hypotheses are the existing moment-theorem hypotheses restricted locally, and none of the claimed content has been moved into them.",
+          "summary": "The new theorems project the flavour-space moment evolution onto (\u03a3_n, g_n) with \u03b3^S at the Mellin index n+1, prove the integrated-coupling exponential on an open interval, and give the textbook asymptotic gluon fraction. Their hypotheses are the existing moment-theorem hypotheses, required only locally, and none of the claimed content has been moved into them.",
           "findings": [],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145008Z-819-correctness-cebac0",
-          "started_at": "2026-12-31T14:50:08Z",
-          "duration_s": 17.8,
+          "run_id": "r-20261231T150731Z-819-correctness-24930d",
+          "started_at": "2026-12-31T15:07:31Z",
+          "duration_s": 19.4,
           "usage": {
             "input_tokens": 6,
-            "cache_creation_input_tokens": 35295,
-            "cache_read_input_tokens": 56192,
-            "output_tokens": 1983,
+            "cache_creation_input_tokens": 34222,
+            "cache_read_input_tokens": 56595,
+            "output_tokens": 1621,
             "output_tokens_details": {
-              "thinking_tokens": 563
+              "thinking_tokens": 431
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -51788,17 +51788,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 35295
+              "ephemeral_5m_input_tokens": 34222
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1275,
-                "cache_read_input_tokens": 30795,
-                "cache_creation_input_tokens": 7810,
+                "output_tokens": 902,
+                "cache_read_input_tokens": 30078,
+                "cache_creation_input_tokens": 7454,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 7810,
+                  "ephemeral_5m_input_tokens": 7454,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -51807,10 +51807,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.227397,
+          "cost_usd": 0.214873,
           "cost_estimated": null,
-          "approved_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "approved_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -51821,21 +51821,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new singlet-moments file cites its informal sources (Furmanski\u2013Petronzio; Ellis\u2013Stirling\u2013Webber \u00a74.3) as its sibling files do, and its docstrings name the in-repo declarations it builds on. No vendored or uncredited outside material was found, and the roadmap is credited only in the PR description.",
+          "summary": "The new singlet-moments file cites the same informal sources as its sibling (Furmanski\u2013Petronzio; Ellis\u2013Stirling\u2013Webber \u00a74.3), and its docstrings name the in-repo declarations it builds on (`exp_smul_gammaS`, `IsMomentSolution.eq_momentEvolution_mulVec`, `isMomentSolution_momentVector_loKernelMatrix`). The new helpers in Basic.lean and MomentSpace.lean are routine compositions of Mathlib lemmas with no identifiable uncredited source, and the roadmap is credited only in the PR description.",
           "findings": [],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145026Z-819-attribution-e26e60",
-          "started_at": "2026-12-31T14:50:26Z",
-          "duration_s": 9.9,
+          "run_id": "r-20261231T150751Z-819-attribution-73bf21",
+          "started_at": "2026-12-31T15:07:51Z",
+          "duration_s": 9.1,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 21181,
-            "cache_read_input_tokens": 24943,
-            "output_tokens": 943,
+            "cache_creation_input_tokens": 20172,
+            "cache_read_input_tokens": 26054,
+            "output_tokens": 743,
             "output_tokens_details": {
-              "thinking_tokens": 133
+              "thinking_tokens": 137
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -51844,17 +51844,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 21181
+              "ephemeral_5m_input_tokens": 20172
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 609,
-                "cache_read_input_tokens": 21633,
-                "cache_creation_input_tokens": 2858,
+                "output_tokens": 492,
+                "cache_read_input_tokens": 22744,
+                "cache_creation_input_tokens": 738,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2858,
+                  "ephemeral_5m_input_tokens": 738,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -51863,10 +51863,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.12977,
+          "cost_usd": 0.120947,
           "cost_estimated": null,
-          "approved_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "approved_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -51876,30 +51876,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The rename leaves no stale path and the four new theorems match the existing moment API. However, `eq_exp_mulVec_of_hasDerivAt_smul_mulVec` proves inline a general derivative lemma for `integratedCouplingLogScale` under local continuity; it should be a public lemma in `Basic.lean`.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
-              "line": 379,
-              "issue": "The inline `have ht` proves `HasDerivAt (integratedCouplingLogScale a \u03c4\u2080) (a s / (2\u03c0)) s` for `a` continuous only on an open preconnected `T`. This general fact about the `@[no_expose]` integrated coupling is hidden in one proof. The public `hasDerivAt_integratedCouplingLogScale` needs `Continuous a` on the whole line, so any user working above a Landau pole must unfold the definition again.",
-              "fix": "Add a public `hasDerivAt_integratedCouplingLogScale_of_continuousOn` (hypotheses `IsOpen T`, `IsPreconnected T`, `ContinuousOn a T`, `\u03c4\u2080 \u2208 T`, `s \u2208 T`) in `Evolution/Basic.lean` next to `hasDerivAt_integratedCouplingLogScale`, and use it here.",
-              "evidence": "Basic.lean:308 `lemma hasDerivAt_integratedCouplingLogScale {a : \u211d \u2192 \u211d} (ha : Continuous a)` is the only derivative lemma for the definition, and Basic.lean:277 has `@[no_expose] def integratedCouplingLogScale`. The new proof unfolds it at MomentSpace.lean:381 with `rw [funext (integratedCouplingLogScale_def a \u03c4\u2080)]` followed by `intervalIntegral.integral_hasDerivAt_right`."
-            }
-          ],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "verdict": "approve",
+          "summary": "The prior finding is fixed: the local-continuity derivative of `integratedCouplingLogScale` is now a public lemma in `Basic.lean`, and the open-interval closed form uses it. The rename leaves no stale path or forwarding module, and the new theorems fit the existing moment API without exposing bodies or adding definitions that need characteristic lemmas.",
+          "findings": [],
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145026Z-819-api-design-514a63",
-          "started_at": "2026-12-31T14:50:26Z",
-          "duration_s": 31.1,
+          "run_id": "r-20261231T150702Z-819-api-design-451331",
+          "started_at": "2026-12-31T15:07:02Z",
+          "duration_s": 14.4,
           "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 30444,
-            "cache_read_input_tokens": 129485,
-            "output_tokens": 3423,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 26582,
+            "cache_read_input_tokens": 52091,
+            "output_tokens": 1389,
             "output_tokens_details": {
-              "thinking_tokens": 1338
+              "thinking_tokens": 456
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -51908,17 +51900,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 30444
+              "ephemeral_5m_input_tokens": 26582
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 1616,
-                "cache_read_input_tokens": 30055,
-                "cache_creation_input_tokens": 3699,
+                "input_tokens": 4,
+                "output_tokens": 767,
+                "cache_read_input_tokens": 24984,
+                "cache_creation_input_tokens": 4908,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3699,
+                  "ephemeral_5m_input_tokens": 4908,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -51927,10 +51919,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.246633,
+          "cost_usd": 0.17114,
           "cost_estimated": null,
-          "approved_sha": "9487deb4006401381f2df81b6ad21d64b9b55007",
-          "approved_digest": "v1:895fe9a91169231e14aaa6946bf859ca655df35757ff8b89723d21bb38023ad4",
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": {
             "comment_id": 5110137142,
@@ -51946,21 +51938,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "New material advances CollinearEvolution \u00a73.5 \"The singlet solution\" by showing that the moments of an x-space solution evolve by the existing closed form for exp(\u03c4\u03b3^S); the asymptotic-partition corollary is the \u00a73.5 example at README lines 841\u2013843. The interval-ODE lemma is a direct prerequisite and the move to Singlet/Solution.lean places it next to the new file, so the PR is a single topic.",
+          "summary": "New material advances CollinearEvolution \u00a73.5 'The singlet solution' by tying moments of an x-space DGLAP solution to the existing closed form exp(t\u03b3^S), with the asymptotic-partition corollary matching the \u00a73.5 example (README 841\u2013843); the interval-coupling lemmas are direct prerequisites and the Singlet/ relocation accompanies the new file, so the PR is one topic.",
           "findings": [],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145026Z-819-scope-3a708c",
-          "started_at": "2026-12-31T14:50:26Z",
-          "duration_s": 15.0,
+          "run_id": "r-20261231T150751Z-819-scope-e797b7",
+          "started_at": "2026-12-31T15:07:51Z",
+          "duration_s": 14.8,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 24412,
-            "cache_read_input_tokens": 76344,
-            "output_tokens": 1598,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 24650,
+            "cache_read_input_tokens": 51646,
+            "output_tokens": 1640,
             "output_tokens_details": {
-              "thinking_tokens": 325
+              "thinking_tokens": 420
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -51969,17 +51961,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 24412
+              "ephemeral_5m_input_tokens": 24650
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 615,
-                "cache_read_input_tokens": 27129,
-                "cache_creation_input_tokens": 593,
+                "input_tokens": 4,
+                "output_tokens": 1083,
+                "cache_read_input_tokens": 24895,
+                "cache_creation_input_tokens": 3065,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 593,
+                  "ephemeral_5m_input_tokens": 3065,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -51988,10 +51980,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.169329,
+          "cost_usd": 0.166411,
           "cost_estimated": null,
-          "approved_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "approved_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -52002,21 +51994,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new statements use the same hypotheses as the existing moment theorems they build on (`hasDerivAt_momentVector`, `isMomentSolution_momentVector_loKernelMatrix`), and the general open-interval closed form is proved first, with the density and asymptotic statements derived from it. No assumption is unused or stronger than upstream convention, and no abstraction lacks a use.",
+          "summary": "The open-interval closed form is proved once and the density-level exponential and asymptotic statements are derived from it; hypotheses match those of the existing moment theorems (`hasDerivAt_momentVector`, `isMomentSolution_momentVector_loKernelMatrix`) and the open-preconnected-set convention of `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`. No assumption is unused or stronger than needed, and no abstraction lacks a use.",
           "findings": [],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145026Z-819-generality-260235",
-          "started_at": "2026-12-31T14:50:26Z",
-          "duration_s": 35.1,
+          "run_id": "r-20261231T150751Z-819-generality-3c9da1",
+          "started_at": "2026-12-31T15:07:51Z",
+          "duration_s": 29.3,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 43145,
-            "cache_read_input_tokens": 89411,
-            "output_tokens": 3184,
+            "cache_creation_input_tokens": 34480,
+            "cache_read_input_tokens": 52469,
+            "output_tokens": 3390,
             "output_tokens_details": {
-              "thinking_tokens": 1835
+              "thinking_tokens": 2089
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52025,17 +52017,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 43145
+              "ephemeral_5m_input_tokens": 34480
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 1240,
-                "cache_read_input_tokens": 41212,
-                "cache_creation_input_tokens": 5243,
+                "input_tokens": 4,
+                "output_tokens": 2356,
+                "cache_read_input_tokens": 26560,
+                "cache_creation_input_tokens": 11230,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5243,
+                  "ephemeral_5m_input_tokens": 11230,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52044,10 +52036,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.297319,
+          "cost_usd": 0.250726,
           "cost_estimated": null,
-          "approved_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "approved_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -52058,202 +52050,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new singlet\u2013gluon moment theorems and the open-interval closed form eq_exp_mulVec_of_hasDerivAt_smul_mulVec have no existing counterpart in EpsilonEridani or upstream; the global IsMomentSolution.eq_momentEvolution_mulVec and hasDerivAt_integratedCouplingLogScale require a coupling continuous on the whole line, so they cannot replace the local versions. Proofs reuse IsOpen.eqOn_of_hasDerivAt_clm_apply, HasDerivAt.matrix_exp_smul_const', hasDerivAt_momentVector, mellinDis_dglapGenerator_loKernelMatrix, singletGluon_flavorBlindMatrix_mulVec_eq_gammaS_mulVec and tendsto_exp_smul_gammaS_two_mulVec rather than re-deriving them.",
+          "summary": "The singlet\u2013gluon moment theorems, the open-interval closed form `eq_exp_mulVec_of_hasDerivAt_smul_mulVec` and `hasDerivAt_integratedCouplingLogScale_of_continuousOn` have no existing counterpart in EpsilonEridani or upstream, since the whole-line `IsMomentSolution.eq_momentEvolution_mulVec` and `hasDerivAt_integratedCouplingLogScale` need a coupling continuous everywhere. Proofs reuse `IsOpen.eqOn_of_hasDerivAt_clm_apply`, `HasDerivAt.matrix_exp_smul_const'`, `intervalIntegral.integral_hasDerivAt_right`, `hasDerivAt_momentVector`, `mellinDis_dglapGenerator_loKernelMatrix`, `singletGluon_flavorBlindMatrix_mulVec_eq_gammaS_mulVec` and `tendsto_exp_smul_gammaS_two_mulVec` instead of re-deriving them.",
           "findings": [],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145026Z-819-reuse-b359bd",
-          "started_at": "2026-12-31T14:50:26Z",
-          "duration_s": 39.6,
-          "usage": {
-            "input_tokens": 20,
-            "cache_creation_input_tokens": 49048,
-            "cache_read_input_tokens": 285612,
-            "output_tokens": 4501,
-            "output_tokens_details": {
-              "thinking_tokens": 1385
-            },
-            "server_tool_use": {
-              "web_search_requests": 0,
-              "web_fetch_requests": 0
-            },
-            "service_tier": "standard",
-            "cache_creation": {
-              "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 49048
-            },
-            "inference_geo": "global",
-            "iterations": [
-              {
-                "input_tokens": 2,
-                "output_tokens": 1522,
-                "cache_read_input_tokens": 45856,
-                "cache_creation_input_tokens": 6502,
-                "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6502,
-                  "ephemeral_1h_input_tokens": 0
-                },
-                "type": "message"
-              }
-            ],
-            "speed": "standard",
-            "fallback_credit": null
-          },
-          "cost_usd": 0.392462,
-          "cost_estimated": null,
-          "approved_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "approved_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
-          "approved_rubrics_version": "30e3cfe49d22c07d",
-          "thread": null,
-          "author_replies": []
-        },
-        "naming": {
-          "rubric": "naming",
-          "provider": "claude",
-          "model": "claude-opus-5-5",
-          "effort": "high",
-          "verdict": "approve",
-          "summary": "The new names (`hasDerivAt_singletGluon_momentVector`, `isMomentSolution_singletGluon_momentVector`, `singletGluon_momentVector_eq_exp_mulVec`, `tendsto_singletGluon_momentVector_one`, `eq_exp_mulVec_of_hasDerivAt_smul_mulVec`) describe their conclusions and match adjacent declarations such as `IsMomentSolution.eq_momentEvolution_mulVec` and `tendsto_exp_smul_gammaS_two_mulVec`. The new material stays in the project namespace, and the PR adds no notation.",
-          "findings": [],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
-          "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145036Z-819-naming-41ff43",
-          "started_at": "2026-12-31T14:50:36Z",
-          "duration_s": 18.3,
-          "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 30208,
-            "cache_read_input_tokens": 34812,
-            "output_tokens": 1477,
-            "output_tokens_details": {
-              "thinking_tokens": 553
-            },
-            "server_tool_use": {
-              "web_search_requests": 0,
-              "web_fetch_requests": 0
-            },
-            "service_tier": "standard",
-            "cache_creation": {
-              "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 30208
-            },
-            "inference_geo": "global",
-            "iterations": [
-              {
-                "input_tokens": 2,
-                "output_tokens": 815,
-                "cache_read_input_tokens": 31502,
-                "cache_creation_input_tokens": 2016,
-                "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2016,
-                  "ephemeral_1h_input_tokens": 0
-                },
-                "type": "message"
-              }
-            ],
-            "speed": "standard",
-            "fallback_credit": null
-          },
-          "cost_usd": 0.187558,
-          "cost_estimated": null,
-          "approved_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "approved_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
-          "approved_rubrics_version": "30e3cfe49d22c07d",
-          "thread": null,
-          "author_replies": []
-        },
-        "placement": {
-          "rubric": "placement",
-          "provider": "claude",
-          "model": "claude-opus-5-5",
-          "effort": "high",
-          "verdict": "approve",
-          "summary": "The singlet files are now grouped under `Evolution/Singlet/` with every reference to the old path updated, and the new declarations sit in fitting homes (`Moments.lean` downstream of both `Generator` and `Singlet/Solution`, the generic interval closed form in `MomentSpace.lean` next to `eq_momentEvolution_mulVec`). No import is unused or too broad.",
-          "findings": [],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
-          "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T144942Z-819-placement-2578ee",
-          "started_at": "2026-12-31T14:49:42Z",
-          "duration_s": 26.3,
-          "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 25995,
-            "cache_read_input_tokens": 149586,
-            "output_tokens": 2824,
-            "output_tokens_details": {
-              "thinking_tokens": 707
-            },
-            "server_tool_use": {
-              "web_search_requests": 0,
-              "web_fetch_requests": 0
-            },
-            "service_tier": "standard",
-            "cache_creation": {
-              "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 25995
-            },
-            "inference_geo": "global",
-            "iterations": [
-              {
-                "input_tokens": 2,
-                "output_tokens": 770,
-                "cache_read_input_tokens": 27450,
-                "cache_creation_input_tokens": 1855,
-                "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1855,
-                  "ephemeral_1h_input_tokens": 0
-                },
-                "type": "message"
-              }
-            ],
-            "speed": "standard",
-            "fallback_credit": null
-          },
-          "cost_usd": 0.216428,
-          "cost_estimated": null,
-          "thread": {
-            "comment_id": 5110038299,
-            "node_id": "PRRC_kwDOUtT1-s8AAAABMJT_Gw",
-            "path": "EpsilonEridani/QFT/Factorization/Evolution/SingletMoments.lean",
-            "published_run_id": "r-20261231T143717Z-819-placement-a1dcae"
-          },
-          "author_replies": [],
-          "approved_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "approved_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
-          "approved_rubrics_version": "30e3cfe49d22c07d"
-        },
-        "proof-quality": {
-          "rubric": "proof-quality",
-          "provider": "claude",
-          "model": "claude-opus-5-5",
-          "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The Moments.lean proofs are short compositions of existing lemmas, with no change/show and no reliance on definitional equality. The new interval closed-form proof buries a reusable fact, the derivative of the integrated coupling under local continuity, in an inline `have`.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
-              "line": 379,
-              "issue": "The local `ht` re-derives, inline via `intervalIntegral.integral_hasDerivAt_right`, that `integratedCouplingLogScale a \u03c4\u2080` has derivative `a s / 2\u03c0` at points of an open preconnected `T` where `a` is continuous. This is the local version of `hasDerivAt_integratedCouplingLogScale` and is needed by any Landau-pole-aware result.",
-              "fix": "Move it to `Basic.lean` next to `hasDerivAt_integratedCouplingLogScale` as a lemma (e.g. `hasDerivAt_integratedCouplingLogScale_of_continuousOn (hTo) (hTc) (ha : ContinuousOn a T) (h\u03c4\u2080 : \u03c4\u2080 \u2208 T) (hs : s \u2208 T)`), or generalise the existing lemma, and use it here.",
-              "evidence": "Basic.lean:308 `lemma hasDerivAt_integratedCouplingLogScale {a : \u211d \u2192 \u211d} (ha : Continuous a) (\u03c4\u2080 \u03c4 : \u211d)` assumes global continuity. Grep finds no ContinuousOn variant; the only other HasDerivAt of `integratedCouplingLogScale` is this inline `have` at MomentSpace.lean:380."
-            }
-          ],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
-          "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145054Z-819-proof-quality-22cd3a",
-          "started_at": "2026-12-31T14:50:54Z",
-          "duration_s": 33.9,
+          "run_id": "r-20261231T150751Z-819-reuse-af6844",
+          "started_at": "2026-12-31T15:07:51Z",
+          "duration_s": 30.1,
           "usage": {
             "input_tokens": 16,
-            "cache_creation_input_tokens": 33168,
-            "cache_read_input_tokens": 185339,
-            "output_tokens": 3095,
+            "cache_creation_input_tokens": 34923,
+            "cache_read_input_tokens": 194483,
+            "output_tokens": 3383,
             "output_tokens_details": {
-              "thinking_tokens": 1157
+              "thinking_tokens": 1091
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52262,14 +52073,14 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 33168
+              "ephemeral_5m_input_tokens": 34923
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1190,
-                "cache_read_input_tokens": 36139,
+                "output_tokens": 1105,
+                "cache_read_input_tokens": 37894,
                 "cache_creation_input_tokens": 339,
                 "cache_creation": {
                   "ephemeral_5m_input_tokens": 339,
@@ -52281,10 +52092,183 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.264872,
+          "cost_usd": 0.281236,
           "cost_estimated": null,
-          "approved_sha": "9487deb4006401381f2df81b6ad21d64b9b55007",
-          "approved_digest": "v1:895fe9a91169231e14aaa6946bf859ca655df35757ff8b89723d21bb38023ad4",
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "New names describe their conclusions and match adjacent declarations (`IsDGLAPGeneratorLogScaleEquation.hasDerivAt_momentVector`, `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`, `tendsto_exp_smul_gammaS_two_mulVec`), all in the project namespace. The PR adds no notation.",
+          "findings": [],
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T150800Z-819-naming-09def8",
+          "started_at": "2026-12-31T15:08:00Z",
+          "duration_s": 13.6,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 34331,
+            "cache_read_input_tokens": 35999,
+            "output_tokens": 1603,
+            "output_tokens_details": {
+              "thinking_tokens": 384
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 34331
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1102,
+                "cache_read_input_tokens": 32689,
+                "cache_creation_input_tokens": 4952,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4952,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.210931,
+          "cost_estimated": null,
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The singlet files are grouped under `Evolution/Singlet/`, no reference to the old `SingletSolution` path remains, and each new declaration is in its natural home. The one new import, `Mathlib.Analysis.Calculus.Deriv.Prod`, is used (`hasDerivAt_pi`), and none is too broad.",
+          "findings": [],
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T150751Z-819-placement-f5c9b5",
+          "started_at": "2026-12-31T15:07:51Z",
+          "duration_s": 16.2,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 27204,
+            "cache_read_input_tokens": 110865,
+            "output_tokens": 1731,
+            "output_tokens_details": {
+              "thinking_tokens": 521
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 27204
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 725,
+                "cache_read_input_tokens": 30168,
+                "cache_creation_input_tokens": 346,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 346,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.192861,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5110038299,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMJT_Gw",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/SingletMoments.lean",
+            "published_run_id": "r-20261231T143717Z-819-placement-a1dcae"
+          },
+          "author_replies": [],
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The local derivative of the integrated coupling, which my previous review found inline, is now the lemma `hasDerivAt_integratedCouplingLogScale_of_continuousOn` (Basic.lean:311), and MomentSpace.lean:384 uses it. The new proofs are short combinations of existing lemmas, with no `change`/`show` and no undocumented definitional-equality steps.",
+          "findings": [],
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20261231T150716Z-819-proof-quality-0992cf",
+          "started_at": "2026-12-31T15:07:16Z",
+          "duration_s": 15.0,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 26129,
+            "cache_read_input_tokens": 51803,
+            "output_tokens": 1098,
+            "output_tokens_details": {
+              "thinking_tokens": 334
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 26129
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 413,
+                "cache_read_input_tokens": 25356,
+                "cache_creation_input_tokens": 4083,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4083,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.162998,
+          "cost_estimated": null,
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": {
             "comment_id": 5110137245,
@@ -52300,21 +52284,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new module docstring, the MomentSpace bullet and the five theorem docstrings describe their statements accurately (index convention, n \u2265 1, interval and continuity hypotheses), the referenced declarations exist, and no reference to the renamed SingletSolution path remains. Nothing overclaims and the file contains no process or roadmap narrative.",
+          "summary": "The new module docstring, the MomentSpace and Basic docstring bullets, and the docstrings of the four new Moments.lean theorems and the two new helper lemmas match their statements (index convention N = n + 1, n \u2265 1, open-interval and continuity hypotheses, f_g formula), and every declaration they reference exists. No references to the old SingletSolution path remain, and no process or roadmap narrative appears in the files.",
           "findings": [],
-          "reviewed_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "reviewed_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "reviewed_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "reviewed_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145041Z-819-documentation-305b47",
-          "started_at": "2026-12-31T14:50:41Z",
-          "duration_s": 17.8,
+          "run_id": "r-20261231T150805Z-819-documentation-5f2a4a",
+          "started_at": "2026-12-31T15:08:05Z",
+          "duration_s": 26.2,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 31383,
-            "cache_read_input_tokens": 104768,
-            "output_tokens": 1988,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 34639,
+            "cache_read_input_tokens": 93799,
+            "output_tokens": 2502,
             "output_tokens_details": {
-              "thinking_tokens": 870
+              "thinking_tokens": 1035
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52323,17 +52307,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 31383
+              "ephemeral_5m_input_tokens": 34639
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 545,
-                "cache_read_input_tokens": 29168,
-                "cache_creation_input_tokens": 5525,
+                "input_tokens": 2,
+                "output_tokens": 738,
+                "cache_read_input_tokens": 37222,
+                "cache_creation_input_tokens": 727,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5525,
+                  "ephemeral_5m_input_tokens": 727,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52342,17 +52326,17 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.217677,
+          "cost_usd": 0.242035,
           "cost_estimated": null,
-          "approved_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
-          "approved_digest": "v1:8ae2b075c17a9d1c5bd7830b7dd685dce76a0f09b92542e1aa4377e3bfb09566",
+          "approved_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "approved_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
         }
       },
       "scoreboard_comment_id": 8256875629,
-      "published_head_sha": "7621e48a135e7bf7837efb7cde467dd1764d2973",
+      "published_head_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
       "rounds": [
         {
           "round": 1,
@@ -52470,6 +52454,65 @@
             "r-20261231T145026Z-819-generality-260235",
             "r-20261231T145026Z-819-reuse-b359bd",
             "r-20261231T145054Z-819-proof-quality-22cd3a"
+          ]
+        },
+        {
+          "round": 3,
+          "ts": "2026-12-31T15:08:32.081279+00:00",
+          "mode": "commit",
+          "ran": [
+            "api-design",
+            "proof-quality",
+            "correctness",
+            "attribution",
+            "scope",
+            "placement",
+            "naming",
+            "generality",
+            "reuse",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 2.014158,
+          "tokens": {
+            "input_tokens": 84,
+            "cached_input_tokens": 0,
+            "output_tokens": 19100,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "7e6f9841ef2ca631d6cb0c7dee04e4ab3d8f59a8",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "95c3d0b796a3dd009b1d192b2426d320a5377d23",
+          "merge_base_sha": "95c3d0b796a3dd009b1d192b2426d320a5377d23",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "57a4556e04147ccc3ff80b4b33ec5798ec16fc1c370fab931be145713b5445a1",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:9afed205a616b8e5e0c010277e27007eed498d835aa85b0e04d4a51dbc33817d",
+          "carried": [],
+          "run_ids": [
+            "r-20261231T150702Z-819-api-design-451331",
+            "r-20261231T150716Z-819-proof-quality-0992cf",
+            "r-20261231T150731Z-819-correctness-24930d",
+            "r-20261231T150751Z-819-attribution-73bf21",
+            "r-20261231T150751Z-819-scope-e797b7",
+            "r-20261231T150751Z-819-placement-f5c9b5",
+            "r-20261231T150800Z-819-naming-09def8",
+            "r-20261231T150751Z-819-generality-3c9da1",
+            "r-20261231T150751Z-819-reuse-af6844",
+            "r-20261231T150805Z-819-documentation-5f2a4a"
           ]
         }
       ]

@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "I approve: the new names describe their conclusions, match nearby declarations, and the PR adds no notation.\n\n- **`hasDerivAt_singletGluon_momentVector` and `isMomentSolution_singletGluon_momentVector`** match the existing `IsDGLAPGeneratorLogScaleEquation.hasDerivAt_momentVector` and `\u2026isMomentSolution_momentVector*` (`Generator.lean:1083`, `:1117`), with `singletGluon` added for the projection.\n- **`eq_exp_mulVec_of_hasDerivAt_smul_mulVec`** follows the sibling `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero` (`MomentSpace.lean:613`). The `of_` part names the derivative hypothesis, and the conclusion `F \u03c4 = exp \u2026 *\u1d65 F \u03c4\u2080` matches the `eq_exp_mulVec` prefix.\n- **`hasDerivAt_integratedCouplingLogScale_of_continuousOn`** is the existing `hasDerivAt_integratedCouplingLogScale` with the weaker continuity hypothesis named in the suffix.\n- **`tendsto_singletGluon_momentVector_one`** uses `_one` for the moment index `momentVector f 1` in the conclusion. This mirrors `tendsto_exp_smul_gammaS_two_mulVec` (`Singlet/Solution.lean:421`), which names its index the same way.\n- **Namespaces:** everything stays under `EpsilonEridani.QFT.Factorization.Evolution`. The dot-notation declarations sit on the project's own `IsDGLAPGeneratorLogScaleEquation`.\n- **File move:** the move to `Singlet/Solution.lean` keeps the file name in UpperCamelCase.\n\nEPSILONERIDANI-VERDICT-407fd1080e073f90b037128c\n\n{\"verdict\": \"approve\", \"summary\": \"New names describe their conclusions and match adjacent declarations (`IsDGLAPGeneratorLogScaleEquation.hasDerivAt_momentVector`, `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`, `tendsto_exp_smul_gammaS_two_mulVec`), all in the project namespace. The PR adds no notation.\", \"findings\": []}",
+  "cost_usd": 0.210931,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 34331,
+    "cache_read_input_tokens": 35999,
+    "output_tokens": 1603,
+    "output_tokens_details": {
+      "thinking_tokens": 384
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 34331
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1102,
+        "cache_read_input_tokens": 32689,
+        "cache_creation_input_tokens": 4952,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4952,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 13.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261231T150800Z-819-naming-09def8",
+  "started_at": "2026-12-31T15:08:00Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2109308,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 34331,
+        "cache_read_input_tokens": 35999,
+        "output_tokens": 1603,
+        "output_tokens_details": {
+          "thinking_tokens": 384
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 34331
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1102,
+            "cache_read_input_tokens": 32689,
+            "cache_creation_input_tokens": 4952,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4952,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 13.6
+    }
+  ],
+  "prompt_sha256": "da2295c5c64dd518dcafd39e9dd8dca774565ed62e1fa72ea757bff5b54e0375",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New names describe their conclusions and match adjacent declarations (`IsDGLAPGeneratorLogScaleEquation.hasDerivAt_momentVector`, `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`, `tendsto_exp_smul_gammaS_two_mulVec`), all in the project namespace. The PR adds no notation.",
+    "findings": []
+  }
+}

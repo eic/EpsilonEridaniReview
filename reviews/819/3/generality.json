@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "I'm approving. The new statements sit at the right level of generality, and nothing in them is unused or stronger than needed.\n\n- **General result first:** the open-interval closed form `eq_exp_mulVec_of_hasDerivAt_smul_mulVec` is proved on its own. The density-level exponential and the asymptotic partition both come from it rather than repeating the uniqueness argument.\n- **Matching hypotheses:** the new theorems use the same integrability, plus-part and domination hypotheses as `hasDerivAt_momentVector` (`Generator.lean:1083`) and `isMomentSolution_momentVector_loKernelMatrix` (`Generator.lean:1185`).\n- **Each assumption is needed:** `hnf` is used to rewrite the flavour matrix into `\u03b3^S`, `hn` gives convergence at `N = n + 1`, and `IsPreconnected T` gives integrability over `[\u03c4\u2080, \u03c4]`.\n- **Same pattern as existing code:** the open-set form matches `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero` (`MomentSpace.lean:613`).\n\nOne borderline point I chose not to file: the existing `hasDerivAt_integratedCouplingLogScale` is now the whole-line case of the new `_of_continuousOn` lemma but keeps its own short proof. Mathlib also keeps a separate continuous-function version of this kind of lemma, so I didn't count it as material duplication.\n\nEPSILONERIDANI-VERDICT-768ff3def1b8540ecfb72961\n\n{\"verdict\": \"approve\", \"summary\": \"The open-interval closed form is proved once and the density-level exponential and asymptotic statements are derived from it; hypotheses match those of the existing moment theorems (`hasDerivAt_momentVector`, `isMomentSolution_momentVector_loKernelMatrix`) and the open-preconnected-set convention of `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`. No assumption is unused or stronger than needed, and no abstraction lacks a use.\", \"findings\": []}",
+  "cost_usd": 0.250726,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 34480,
+    "cache_read_input_tokens": 52469,
+    "output_tokens": 3390,
+    "output_tokens_details": {
+      "thinking_tokens": 2089
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 34480
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 2356,
+        "cache_read_input_tokens": 26560,
+        "cache_creation_input_tokens": 11230,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 11230,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 29.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20261231T150751Z-819-generality-3c9da1",
+  "started_at": "2026-12-31T15:07:51Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2507258,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 34480,
+        "cache_read_input_tokens": 52469,
+        "output_tokens": 3390,
+        "output_tokens_details": {
+          "thinking_tokens": 2089
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 34480
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 2356,
+            "cache_read_input_tokens": 26560,
+            "cache_creation_input_tokens": 11230,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 11230,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 29.3
+    }
+  ],
+  "prompt_sha256": "acbf082aa5997f5e220259dc593f9ec4373449c49955af6ac7139f3164ee1c56",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The open-interval closed form is proved once and the density-level exponential and asymptotic statements are derived from it; hypotheses match those of the existing moment theorems (`hasDerivAt_momentVector`, `isMomentSolution_momentVector_loKernelMatrix`) and the open-preconnected-set convention of `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`. No assumption is unused or stronger than needed, and no abstraction lacks a use.",
+    "findings": []
+  }
+}
