@@ -1,0 +1,138 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/Analysis/ODE/Gronwall/Uniqueness.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/PDF/Nuclear/SumRuleEvolution.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false
+  },
+  "text": "Searches turned up no existing declaration that the two new lemmas duplicate. Verdict follows.\n\nEPSILONERIDANI-VERDICT-14be39c4df89a505c9ef5a0e\n\n{\"verdict\":\"approve\",\"summary\":\"The PR adds two new lemmas, `hasDerivAt_momentVector` and `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`, and no existing declaration duplicates either one. The whole-line statements are now proved from them, and the uniqueness argument reuses TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply` (TauCeti's matrix version, `IsOpen.eqOn_of_hasDerivAt_mulVec`, needs the domain field to match the matrix field, which fails here for \u211d \u2192 (\u03b9 \u2192 \u2102)), so I approve.\",\"findings\":[]}",
+  "cost_usd": 0.273622,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 38708,
+    "cache_read_input_tokens": 156531,
+    "output_tokens": 2436,
+    "output_tokens_details": {
+      "thinking_tokens": 1187
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 38708
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 597,
+        "cache_read_input_tokens": 39933,
+        "cache_creation_input_tokens": 2085,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2085,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 32.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20261231T013502Z-809-reuse-fd4726",
+  "started_at": "2026-12-31T01:35:02Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.27362220000000004,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 38708,
+        "cache_read_input_tokens": 156531,
+        "output_tokens": 2436,
+        "output_tokens_details": {
+          "thinking_tokens": 1187
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 38708
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 597,
+            "cache_read_input_tokens": 39933,
+            "cache_creation_input_tokens": 2085,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2085,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 32.8
+    }
+  ],
+  "prompt_sha256": "702a108ca8f3d927ee7596a2a5c731daa5720ff12aa79d9c543f6435a7b52c89",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR adds two new lemmas, `hasDerivAt_momentVector` and `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`, and no existing declaration duplicates either one. The whole-line statements are now proved from them, and the uniqueness argument reuses TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply` (TauCeti's matrix version, `IsOpen.eqOn_of_hasDerivAt_mulVec`, needs the domain field to match the matrix field, which fails here for \u211d \u2192 (\u03b9 \u2192 \u2102)), so I approve.",
+    "findings": []
+  }
+}

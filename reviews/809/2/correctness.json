@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I re-checked this PR for correctness, and I'm approving it with no findings.\n\n- **Main theorem:** `sum_zMoment_one_eq_one_of_isLOTimelikeDGLAPLogScaleEquation` (`Timelike.lean:274`) states the sum rule faithfully on an open interval `T`. Every hypothesis is now limited to `T`, the conclusion still holds for each parton `i`, and `T = Set.univ` gives back the previous statement.\n- **New lemmas:** `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero` and `hasDerivAt_momentVector` state the claims the PR describes, and none of their hypotheses is trivial or does the real work. The local bound only has to hold on some small ball, which you can always pick inside the open set `T`.\n- **Last round's finding:** the false claim \"the sums are not conserved for other initial values\" is gone from the current code, so that finding is resolved.\n\nEPSILONERIDANI-VERDICT-d3e35ddba10e6e9374286268\n\n{\"verdict\":\"approve\",\"summary\":\"The open-interval momentum sum rule and the two new lemmas state the intended mathematics: hypotheses are limited to T, the conclusion holds for each parton, and T = univ recovers the old statement. The false docstring claim from the earlier round has been removed.\",\"findings\":[]}",
+  "cost_usd": 0.18568,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 28183,
+    "cache_read_input_tokens": 54163,
+    "output_tokens": 1695,
+    "output_tokens_details": {
+      "thinking_tokens": 716
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 28183
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 485,
+        "cache_read_input_tokens": 28400,
+        "cache_creation_input_tokens": 3093,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3093,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 19.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261231T013412Z-809-correctness-c99de8",
+  "started_at": "2026-12-31T01:34:12Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.18567959999999997,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 28183,
+        "cache_read_input_tokens": 54163,
+        "output_tokens": 1695,
+        "output_tokens_details": {
+          "thinking_tokens": 716
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 28183
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 485,
+            "cache_read_input_tokens": 28400,
+            "cache_creation_input_tokens": 3093,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3093,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 19.0
+    }
+  ],
+  "prompt_sha256": "94f2cffe218d858b8da71919f5965931c648dc430110a14164ca55e1450ca791",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The open-interval momentum sum rule and the two new lemmas state the intended mathematics: hypotheses are limited to T, the conclusion holds for each parton, and T = univ recovers the old statement. The false docstring claim from the earlier round has been removed.",
+    "findings": []
+  }
+}

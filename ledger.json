@@ -24,7 +24,7 @@
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
-    "2026-12-31": 3.819801
+    "2026-12-31": 5.846173
   },
   "prs": {
     "280": {
@@ -49612,30 +49612,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The open-interval momentum sum rule theorem is stated faithfully: the hypotheses are restricted to `T` correctly, the conclusion is the sum rule for each parton, and `T = univ` gives back the old statement. One docstring sentence makes a false mathematical claim about which initial values are conserved.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
-              "line": 282,
-              "issue": "The docstring says 'the sums are not conserved for other initial values'. That is false: any constant start c\u00b71 lies in the kernel of \u03b3(2)\u1d40 and is conserved, and every start is conserved when \u03b1s \u2261 0.",
-              "fix": "Reword it, e.g. 'in general the sums are conserved only for initial values in the kernel of \u03b3(2)\u1d40, such as constant vectors', or delete the clause.",
-              "evidence": "The proof's own `hone : \u03b3 *\u1d65 1 = 0` makes `\u03c4 \u21a6 c \u2022 1` a solution of the same linear system for every c, so a sum that starts at c stays constant."
-            }
-          ],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "verdict": "approve",
+          "summary": "The open-interval momentum sum rule and the two new lemmas state the intended mathematics: hypotheses are limited to T, the conclusion holds for each parton, and T = univ recovers the old statement. The false docstring claim from the earlier round has been removed.",
+          "findings": [],
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T004954Z-809-correctness-7fb46f",
-          "started_at": "2026-12-31T00:49:54Z",
-          "duration_s": 33.1,
+          "run_id": "r-20261231T013412Z-809-correctness-c99de8",
+          "started_at": "2026-12-31T01:34:12Z",
+          "duration_s": 19.0,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 27391,
-            "cache_read_input_tokens": 73464,
-            "output_tokens": 3464,
+            "cache_creation_input_tokens": 28183,
+            "cache_read_input_tokens": 54163,
+            "output_tokens": 1695,
             "output_tokens_details": {
-              "thinking_tokens": 1849
+              "thinking_tokens": 716
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -49644,17 +49636,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 27391
+              "ephemeral_5m_input_tokens": 28183
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1092,
-                "cache_read_input_tokens": 30007,
-                "cache_creation_input_tokens": 694,
+                "output_tokens": 485,
+                "cache_read_input_tokens": 28400,
+                "cache_creation_input_tokens": 3093,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 694,
+                  "ephemeral_5m_input_tokens": 3093,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -49663,7 +49655,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.22096,
+          "cost_usd": 0.18568,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5104678067,
@@ -49671,7 +49663,10 @@
             "path": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
             "published_run_id": "r-20261231T004954Z-809-correctness-7fb46f"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "scope": {
           "rubric": "scope",
@@ -49679,21 +49674,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Generalises and re-proves a theorem already on main, moving it from all log scales to an open interval, which matches Hadronization \u00a72.4 (README.md line 617); this is in scope as rework of merged material. One topic: one theorem plus updates to its module docstrings.",
+          "summary": "Generalises the merged timelike momentum-sum-rule theorem from all log scales to an open interval, which matches Hadronization \u00a72.4 (README.md:619), so it is in scope as rework of material already on main. Single topic: one theorem, the two lemmas its new proof uses, re-proofs of the existing whole-line statements through them, and docstring updates.",
           "findings": [],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005027Z-809-scope-0d553c",
-          "started_at": "2026-12-31T00:50:27Z",
-          "duration_s": 8.5,
+          "run_id": "r-20261231T013535Z-809-scope-946e2c",
+          "started_at": "2026-12-31T01:35:35Z",
+          "duration_s": 14.9,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 14935,
-            "cache_read_input_tokens": 20812,
-            "output_tokens": 661,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 21103,
+            "cache_read_input_tokens": 49089,
+            "output_tokens": 923,
             "output_tokens_details": {
-              "thinking_tokens": 126
+              "thinking_tokens": 171
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -49702,17 +49697,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 14935
+              "ephemeral_5m_input_tokens": 21103
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 429,
-                "cache_read_input_tokens": 17502,
-                "cache_creation_input_tokens": 743,
+                "input_tokens": 4,
+                "output_tokens": 469,
+                "cache_read_input_tokens": 23278,
+                "cache_creation_input_tokens": 1135,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 743,
+                  "ephemeral_5m_input_tokens": 1135,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -49721,10 +49716,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.092073,
+          "cost_usd": 0.133825,
           "cost_estimated": null,
-          "approved_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "approved_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -49735,21 +49730,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The only main formal source, TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply`, is imported and called by name, and the existing References section already credits the physics sources. Nothing is copied or closely adapted without credit.",
+          "summary": "The central formal source, TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply`, is imported and called by name, and the References sections of the touched files already cite the physics sources. Nothing is copied or closely adapted without credit, and no file credits the roadmap.",
           "findings": [],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005027Z-809-attribution-d2d836",
-          "started_at": "2026-12-31T00:50:27Z",
-          "duration_s": 12.1,
+          "run_id": "r-20261231T013535Z-809-attribution-717266",
+          "started_at": "2026-12-31T01:35:35Z",
+          "duration_s": 12.9,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 15447,
-            "cache_read_input_tokens": 20150,
-            "output_tokens": 1053,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 26802,
+            "cache_read_input_tokens": 47533,
+            "output_tokens": 949,
             "output_tokens_details": {
-              "thinking_tokens": 360
+              "thinking_tokens": 97
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -49758,17 +49753,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 15447
+              "ephemeral_5m_input_tokens": 26802
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 552,
-                "cache_read_input_tokens": 16840,
-                "cache_creation_input_tokens": 1917,
+                "output_tokens": 472,
+                "cache_read_input_tokens": 22392,
+                "cache_creation_input_tokens": 7720,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1917,
+                  "ephemeral_5m_input_tokens": 7720,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -49777,10 +49772,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.102341,
+          "cost_usd": 0.162521,
           "cost_estimated": null,
-          "approved_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "approved_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -49791,21 +49786,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR generalizes the statement of one existing theorem to an open preconnected set of log scales, keeps its canonical name, adds no declarations, leaves no compatibility surface, and keeps the new TauCeti imports private. The public surface is unchanged apart from the strictly more general statement.",
+          "summary": "The PR generalizes the timelike sum-rule theorem to an open preconnected set of log scales under its canonical name and adds two public lemmas, `hasDerivAt_momentVector` and `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`, from which the old whole-line statements are now proved. Neither lemma duplicates existing API, no compatibility surface remains, and the new TauCeti imports are non-public.",
           "findings": [],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005027Z-809-api-design-12a457",
-          "started_at": "2026-12-31T00:50:27Z",
-          "duration_s": 21.0,
+          "run_id": "r-20261231T013535Z-809-api-design-40393c",
+          "started_at": "2026-12-31T01:35:35Z",
+          "duration_s": 27.4,
           "usage": {
             "input_tokens": 6,
-            "cache_creation_input_tokens": 20529,
-            "cache_read_input_tokens": 41867,
-            "output_tokens": 1810,
+            "cache_creation_input_tokens": 28351,
+            "cache_read_input_tokens": 55787,
+            "output_tokens": 2663,
             "output_tokens_details": {
-              "thinking_tokens": 688
+              "thinking_tokens": 1407
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -49814,17 +49809,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 20529
+              "ephemeral_5m_input_tokens": 28351
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 740,
-                "cache_read_input_tokens": 21043,
-                "cache_creation_input_tokens": 2796,
+                "output_tokens": 864,
+                "cache_read_input_tokens": 29960,
+                "cache_creation_input_tokens": 1701,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2796,
+                  "ephemeral_5m_input_tokens": 1701,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -49833,10 +49828,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.147242,
+          "cost_usd": 0.206196,
           "cost_estimated": null,
-          "approved_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "approved_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -49847,21 +49842,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The changed theorem stays in its canonical home, `Evolution/Timelike.lean`. Both new TauCeti imports are specific modules and the proof uses both (`IsOpen.eqOn_of_hasDerivAt_clm_apply`, `mulVecCLM`).",
+          "summary": "Each new lemma sits next to the result it generalises: `hasDerivAt_momentVector` before `isMomentSolution_momentVector` in Generator.lean, the null-vector lemma before `sum_eq_one_of_isMomentSolution_of_sum_eq_zero` in MomentSpace.lean, and the sum rule stays in Timelike.lean. The two new TauCeti imports are specific modules, private, and used by the proof (`IsOpen.eqOn_of_hasDerivAt_clm_apply`, `mulVecCLM`).",
           "findings": [],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005036Z-809-placement-71bbec",
-          "started_at": "2026-12-31T00:50:36Z",
-          "duration_s": 15.8,
+          "run_id": "r-20261231T013535Z-809-placement-1973b4",
+          "started_at": "2026-12-31T01:35:35Z",
+          "duration_s": 18.8,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 17289,
-            "cache_read_input_tokens": 39270,
-            "output_tokens": 1529,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 30938,
+            "cache_read_input_tokens": 57570,
+            "output_tokens": 1960,
             "output_tokens_details": {
-              "thinking_tokens": 449
+              "thinking_tokens": 654
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -49870,17 +49865,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 17289
+              "ephemeral_5m_input_tokens": 30938
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 660,
-                "cache_read_input_tokens": 18695,
-                "cache_creation_input_tokens": 1904,
+                "output_tokens": 999,
+                "cache_read_input_tokens": 31990,
+                "cache_creation_input_tokens": 2258,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1904,
+                  "ephemeral_5m_input_tokens": 2258,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -49889,10 +49884,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.124903,
+          "cost_usd": 0.205436,
           "cost_estimated": null,
-          "approved_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "approved_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -49903,21 +49898,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "No new declarations or notation; the existing theorem name `sum_zMoment_one_eq_one_of_isLOTimelikeDGLAPLogScaleEquation` still accurately describes the conclusion and its key hypothesis after the hypotheses move to an open interval `T`.",
+          "summary": "The new declarations `IsDGLAPGeneratorLogScaleEquation.hasDerivAt_momentVector` and `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero` are named after their conclusions and hypotheses, matching the neighbouring `hasDerivAt_ofReal_mellinMoment` and `sum_eq_one_of_isMomentSolution_of_sum_eq_zero`. The changed sum-rule theorem keeps an accurate name, and the PR adds no notation.",
           "findings": [],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005039Z-809-naming-7a0c23",
-          "started_at": "2026-12-31T00:50:39Z",
-          "duration_s": 12.8,
+          "run_id": "r-20261231T013548Z-809-naming-dd4b31",
+          "started_at": "2026-12-31T01:35:48Z",
+          "duration_s": 16.9,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 24061,
-            "cache_read_input_tokens": 57021,
-            "output_tokens": 949,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 30169,
+            "cache_read_input_tokens": 34998,
+            "output_tokens": 1922,
             "output_tokens_details": {
-              "thinking_tokens": 214
+              "thinking_tokens": 902
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -49926,17 +49921,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 24061
+              "ephemeral_5m_input_tokens": 30169
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 542,
-                "cache_read_input_tokens": 27027,
-                "cache_creation_input_tokens": 344,
+                "output_tokens": 1232,
+                "cache_read_input_tokens": 31688,
+                "cache_creation_input_tokens": 1791,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 344,
+                  "ephemeral_5m_input_tokens": 1791,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -49945,10 +49940,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.150713,
+          "cost_usd": 0.196301,
           "cost_estimated": null,
-          "approved_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "approved_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -49958,22 +49953,30 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "approve",
-          "summary": "The interval version keeps exactly the hypotheses TauCeti's uniqueness lemma needs (open, preconnected `T`; coupling continuous on `T`) and reduces to the old statement at `T = Set.univ`. It reuses the general uniqueness lemma instead of re-proving it, and the remaining whole-line moment-space lemmas are separate API, not duplicates.",
-          "findings": [],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "verdict": "request_changes",
+          "summary": "The interval lemmas use only the hypotheses TauCeti's uniqueness theorem needs, and the whole-line statements now follow from them. The PR applies that general-first approach in `Generator.lean` and `MomentSpace.lean` but not to the timelike kernel, so the Mellin-transform step for that kernel is proved twice: for all log scales at a general index `n \u2265 1`, and locally at `n = 1` inside the sum-rule proof.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+              "line": 291,
+              "issue": "The `hd` block inside `sum_zMoment_one_eq_one_of_isLOTimelikeDGLAPLogScaleEquation` repeats, locally and only at `n = 1`, the reduction already in `isMomentSolution_momentVector_loTimelikeKernelMatrix` (lines 253-260), which covers all log scales at any `n \u2265 1`. Both call `mellinDis_dglapGenerator_loTimelikeKernelMatrix c` (lines 259 and 300) with the same convergence arguments. The general local result at an index `n \u2265 1` is easy to state but missing.",
+              "fix": "Add `IsDGLAPGeneratorLogScaleEquation.hasDerivAt_momentVector_loTimelikeKernelMatrix`, built on `hasDerivAt_momentVector`, with `(hT : T \u2208 nhds \u03c4) (hn : 1 \u2264 n)` and local versions of `hint`, `hplus` and `hbound`. Its conclusion is `HasDerivAt (momentVector f n) ((\u03b1s(e^\u03c4)/2\u03c0 : \u2102) \u2022 (flavorBlindMatrix (gammaQQ c (n+1)) \u2026 *\u1d65 momentVector f n \u03c4)) \u03c4`. Derive the whole-line `isMomentSolution_momentVector_loTimelikeKernelMatrix` from it, and use it for `hd` at `n = 1`.",
+              "evidence": "Grep: Timelike.lean:259 `exact mellinDis_dglapGenerator_loTimelikeKernelMatrix c hN (fun t => Convolution.mellinDisConvergent_natCast_add_one_iff.mpr (hint t \u03c4)) (fun _ t => Or.inr (hplus t \u03c4))`, and Timelike.lean:300 `exact mellinDis_dglapGenerator_loTimelikeKernelMatrix c (by norm_num) (fun t => h2 \u25b8 Convolution.mellinDisConvergent_natCast_add_one_iff.mpr \u2026) fun _ t => Or.inr (hplus h t \u03c4 h\u03c4)`. The PR already derives `isMomentSolution_momentVector` from `hasDerivAt_momentVector` in Generator.lean; the timelike layer lacks that local lemma."
+            }
+          ],
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005027Z-809-generality-0dba66",
-          "started_at": "2026-12-31T00:50:27Z",
-          "duration_s": 34.3,
+          "run_id": "r-20261231T013535Z-809-generality-a1a9f8",
+          "started_at": "2026-12-31T01:35:35Z",
+          "duration_s": 29.5,
           "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 30306,
-            "cache_read_input_tokens": 117822,
-            "output_tokens": 3509,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 24607,
+            "cache_read_input_tokens": 51690,
+            "output_tokens": 3321,
             "output_tokens_details": {
-              "thinking_tokens": 1985
+              "thinking_tokens": 1662
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -49982,17 +49985,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 30306
+              "ephemeral_5m_input_tokens": 24607
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 971,
-                "cache_read_input_tokens": 28737,
-                "cache_creation_input_tokens": 4879,
+                "output_tokens": 1482,
+                "cache_read_input_tokens": 26661,
+                "cache_creation_input_tokens": 1256,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4879,
+                  "ephemeral_5m_input_tokens": 1256,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -50001,12 +50004,17 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.24533,
+          "cost_usd": 0.199817,
           "cost_estimated": null,
           "approved_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
           "approved_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
           "approved_rubrics_version": "30e3cfe49d22c07d",
-          "thread": null,
+          "thread": {
+            "comment_id": 5104991922,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMEf-sg",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+            "published_run_id": "r-20261231T013535Z-809-generality-a1a9f8"
+          },
           "author_replies": []
         },
         "reuse": {
@@ -50015,21 +50023,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR adds no new declarations; the rewritten proof is assembled from existing EpsilonEridani lemmas (hasDerivAt_ofReal_mellinMoment, mellinDis_dglapGenerator_loTimelikeKernelMatrix, one_vecMul_flavorBlindMatrix_two_eq_zero) and TauCeti's IsOpen.eqOn_of_hasDerivAt_clm_apply and mulVecCLM. The closest existing results (sum_eq_one_of_isMomentSolution_of_sum_eq_zero, momentSolution_unique) cover all log scales only and cannot replace an interval statement.",
+          "summary": "The PR adds two new lemmas, `hasDerivAt_momentVector` and `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`, and no existing declaration duplicates either one. The whole-line statements are now proved from them, and the uniqueness argument reuses TauCeti's `IsOpen.eqOn_of_hasDerivAt_clm_apply` (TauCeti's matrix version, `IsOpen.eqOn_of_hasDerivAt_mulVec`, needs the domain field to match the matrix field, which fails here for \u211d \u2192 (\u03b9 \u2192 \u2102)), so I approve.",
           "findings": [],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005027Z-809-reuse-4b9783",
-          "started_at": "2026-12-31T00:50:27Z",
-          "duration_s": 41.0,
+          "run_id": "r-20261231T013502Z-809-reuse-fd4726",
+          "started_at": "2026-12-31T01:35:02Z",
+          "duration_s": 32.8,
           "usage": {
-            "input_tokens": 24,
-            "cache_creation_input_tokens": 56888,
-            "cache_read_input_tokens": 392754,
-            "output_tokens": 4261,
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 38708,
+            "cache_read_input_tokens": 156531,
+            "output_tokens": 2436,
             "output_tokens_details": {
-              "thinking_tokens": 1565
+              "thinking_tokens": 1187
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -50038,17 +50046,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 56888
+              "ephemeral_5m_input_tokens": 38708
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 897,
-                "cache_read_input_tokens": 52846,
-                "cache_creation_input_tokens": 7352,
+                "output_tokens": 597,
+                "cache_read_input_tokens": 39933,
+                "cache_creation_input_tokens": 2085,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 7352,
+                  "ephemeral_5m_input_tokens": 2085,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -50057,10 +50065,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.448307,
+          "cost_usd": 0.273622,
           "cost_estimated": null,
-          "approved_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "approved_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -50070,30 +50078,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The module docstrings correctly describe the new open-interval statement, but the theorem docstring's second paragraph narrates the proof and ends with a false claim that the sums are not conserved for other initial values.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
-              "line": 282,
-              "issue": "The theorem docstring says \"the sums are not conserved for other initial values\". That is false: every constant vector k\u00b71 is also conserved, since \u03b3(2)\u1d40 annihilates 1, and every initial value is conserved when \u03b1s vanishes on T. The theorem does not state this either. The rest of the paragraph (lines 280\u2013283: linear system, constant solution, \"Continuity of the coupling is what gives uniqueness\") describes the proof, not the result.",
-              "fix": "Delete the false clause. Either drop the proof narration in lines 280\u2013283 or reduce it to a statement about the result, e.g. that the hadron-summed first moments solve the linear system of \u03b3(2)\u1d40, whose rows sum to zero.",
-              "evidence": "The proof's own `hone : \u03b3 *\u1d65 (1 : Species Flavor \u2192 \u2102) = 0` together with linearity gives \u03b3 *\u1d65 (k \u2022 1) = 0, so w = fun _ => k \u2022 1 solves the same ODE as w = fun _ => 1 for every k. The sums starting at k\u00b71 therefore stay constant."
-            }
-          ],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "verdict": "approve",
+          "summary": "The new and changed docstrings describe the open-interval sum rule and the two new lemmas accurately, with hypotheses restricted to T as the statements require. The false claim about non-conservation for other initial values, flagged in the prior round, has been removed.",
+          "findings": [],
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005048Z-809-documentation-c10f0a",
-          "started_at": "2026-12-31T00:50:48Z",
-          "duration_s": 29.4,
+          "run_id": "r-20261231T013431Z-809-documentation-f921ab",
+          "started_at": "2026-12-31T01:34:31Z",
+          "duration_s": 30.7,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 24797,
-            "cache_read_input_tokens": 47153,
-            "output_tokens": 2751,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 36251,
+            "cache_read_input_tokens": 124652,
+            "output_tokens": 3309,
             "output_tokens_details": {
-              "thinking_tokens": 1689
+              "thinking_tokens": 1711
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -50102,17 +50102,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 24797
+              "ephemeral_5m_input_tokens": 36251
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 714,
-                "cache_read_input_tokens": 26994,
-                "cache_creation_input_tokens": 1113,
+                "output_tokens": 613,
+                "cache_read_input_tokens": 36955,
+                "cache_creation_input_tokens": 2606,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1113,
+                  "ephemeral_5m_input_tokens": 2606,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -50121,7 +50121,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.188468,
+          "cost_usd": 0.272413,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5104678137,
@@ -50129,44 +50129,32 @@
             "path": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
             "published_run_id": "r-20261231T005048Z-809-documentation-c10f0a"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "proof-quality": {
           "rubric": "proof-quality",
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The new proof is commented and short, but one step closes its goal only by silently unfolding `momentVector`. Its per-hadron derivative step also repeats, on `T`, reasoning that already exists only for the whole line and should be a reusable lemma.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
-              "line": 319,
-              "issue": "`exact key` works only because `momentVector` silently unfolds to its definition. The goal mentions `momentVector (D h) 1 s j` and `\u03b3 *\u1d65 momentVector (D h) 1 \u03c4`, but after the `simp only` and `rw` steps `key` mentions `((mellinMoment (D h) 1 j (exp s) : \u211d) : \u2102)` and `\u03b3 *\u1d65 fun j => \u2191(mellinMoment \u2026)`.",
-              "fix": "Use the existing simp lemma instead, e.g. `simpa only [momentVector_apply] using key`, or `simp only [momentVector_apply]` on the goal before `exact key`.",
-              "evidence": "MomentSpace.lean:603 defines `momentVector f n \u03c4 i := ((mellinMoment f n i (exp \u03c4) : \u211d) : \u2102)`, and `momentVector_apply` (MomentSpace.lean:609, `@[simp]`, `(rfl)`) states this. Nothing in lines 316\u2013319 rewrites with it, and no comment explains the unfolding."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
-              "line": 302,
-              "issue": "`hd` (lines 302\u2013319) proves that the moment vector of a timelike solution has derivative `(\u03b1s(e^\u03c4)/2\u03c0) \u2022 \u03b3(2)\u1d40 *\u1d65 momentVector` at every `\u03c4` in an open `T`, but only inside this proof. The same argument already appears twice, for the whole line only: `isMomentSolution_momentVector` (Generator.lean:1093\u20131100, `hasDerivAt_ofReal_mellinMoment` plus the Mellin generator identity) and `isMomentSolution_momentVector_loTimelikeKernelMatrix` (Timelike.lean:258\u2013266).",
-              "fix": "Extract a lemma, e.g. `IsDGLAPGeneratorLogScaleEquation.hasDerivAt_momentVector_loTimelikeKernelMatrix` (open `T`, `\u03c4 \u2208 T`, `n \u2265 1`), and use it both here and in the `univ` / `IsMomentSolution` versions.",
-              "evidence": "Generator.lean:1095 `have hA := hf.hasDerivAt_ofReal_mellinMoment Filter.univ_mem \u2026` and Timelike.lean:264 `exact mellinDis_dglapGenerator_loTimelikeKernelMatrix c hN \u2026` follow the same steps as Timelike.lean:307 and 312."
-            }
-          ],
-          "reviewed_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
-          "reviewed_digest": "v1:80df59e3af731fe55b54385d6c60a84b55cf30ad8bc0a5cd2d0bb8295c76b11f",
+          "verdict": "approve",
+          "summary": "Both earlier findings are fixed: the derivative step is now the reusable lemma `hasDerivAt_momentVector`, and the unfolding of `momentVector` now goes through `momentVector_apply` by name. The new proofs are short, commented and rely on no undocumented definitional equality.",
+          "findings": [],
+          "reviewed_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "reviewed_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T005052Z-809-proof-quality-bc5636",
-          "started_at": "2026-12-31T00:50:52Z",
-          "duration_s": 41.7,
+          "run_id": "r-20261231T013431Z-809-proof-quality-3d7f9e",
+          "started_at": "2026-12-31T01:34:31Z",
+          "duration_s": 18.9,
           "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 37408,
-            "cache_read_input_tokens": 150370,
-            "output_tokens": 4610,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 29190,
+            "cache_read_input_tokens": 25934,
+            "output_tokens": 1970,
             "output_tokens_details": {
-              "thinking_tokens": 1980
+              "thinking_tokens": 1083
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -50175,17 +50163,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 37408
+              "ephemeral_5m_input_tokens": 29190
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 1994,
-                "cache_read_input_tokens": 38641,
-                "cache_creation_input_tokens": 2077,
+                "input_tokens": 4,
+                "output_tokens": 1465,
+                "cache_read_input_tokens": 22624,
+                "cache_creation_input_tokens": 9876,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2077,
+                  "ephemeral_5m_input_tokens": 9876,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -50194,7 +50182,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.30937,
+          "cost_usd": 0.190561,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5104678200,
@@ -50202,11 +50190,14 @@
             "path": "EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
             "published_run_id": "r-20261231T005052Z-809-proof-quality-bc5636"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "approved_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8239753288,
-      "published_head_sha": "b456f4c25c0b21d6e58cca06ed2557afc74106d6",
+      "published_head_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
       "rounds": [
         {
           "round": 1,
@@ -50265,6 +50256,65 @@
             "r-20261231T005027Z-809-reuse-4b9783",
             "r-20261231T005048Z-809-documentation-c10f0a",
             "r-20261231T005052Z-809-proof-quality-bc5636"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2026-12-31T01:36:04.938988+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "proof-quality",
+            "documentation",
+            "reuse",
+            "attribution",
+            "scope",
+            "placement",
+            "api-design",
+            "generality",
+            "naming"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "blocking_request",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 2.026372,
+          "tokens": {
+            "input_tokens": 78,
+            "cached_input_tokens": 0,
+            "output_tokens": 21148,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "8b39e911f983a7075b339018a5dbbac584acb484",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "863e508c52452b7f1ba270f5638384809d5e6d96",
+          "merge_base_sha": "863e508c52452b7f1ba270f5638384809d5e6d96",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "abc7230e48a124452c368964164a33affede4a2b5d6b949feb56b80bab402406",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:91e9f57825fb3e8cc4b09c6d3dec74c886cc7e8e396f096a03cd9825f63575b1",
+          "carried": [],
+          "run_ids": [
+            "r-20261231T013412Z-809-correctness-c99de8",
+            "r-20261231T013431Z-809-proof-quality-3d7f9e",
+            "r-20261231T013431Z-809-documentation-f921ab",
+            "r-20261231T013502Z-809-reuse-fd4726",
+            "r-20261231T013535Z-809-attribution-717266",
+            "r-20261231T013535Z-809-scope-946e2c",
+            "r-20261231T013535Z-809-placement-1973b4",
+            "r-20261231T013535Z-809-api-design-40393c",
+            "r-20261231T013535Z-809-generality-a1a9f8",
+            "r-20261231T013548Z-809-naming-dd4b31"
           ]
         }
       ]
