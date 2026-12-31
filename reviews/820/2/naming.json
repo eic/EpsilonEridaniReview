@@ -1,0 +1,113 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Fermions/Dirac",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false
+  },
+  "text": "The two names flagged in the prior review have been fixed. `Transversity.lean:247` is now `\u2026_deltaOrthN_snd_eq_zero` and `Transversity.lean:256` is now `\u2026_fst_eq_zero_of_orthogonal`, so both match their sibling `onShellGpdDecomposition_symm_snd_eq_zero`. I found no new naming problems, so I'm approving.\n\n- **New names:** they follow nearby conventions. `tensorSpinInsertion` matches `vectorSpinInsertion`, and the `reflectionSpin_congr_*` lemmas match the existing `transverseReflectionSpin_congr_*`.\n- **Kinematics lemmas:** the new ones sit in the `OffForwardKinematics` namespace (Kinematics/Basic.lean:197), as they should.\n- **Notation:** all new notation (`n\u0302`, `w`, `\ud835\udcd1`) is `local`.\n\nEPSILONERIDANI-VERDICT-d3cf2ef1ca57d6bcc3a0f38b\n\n{\"verdict\":\"approve\",\"summary\":\"The prior findings are fixed: the two vanishing lemmas in Transversity.lean now end in `_snd_eq_zero` and `_fst_eq_zero_of_orthogonal`, matching their siblings. All other new names describe their conclusions consistently with nearby declarations, and all new notation is local.\",\"findings\":[]}",
+  "cost_usd": 0.454723,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 76589,
+    "cache_read_input_tokens": 77409,
+    "output_tokens": 2814,
+    "output_tokens_details": {
+      "thinking_tokens": 1949
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 76589
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 563,
+        "cache_read_input_tokens": 74099,
+        "cache_creation_input_tokens": 5800,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5800,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 28.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261231T145833Z-820-naming-503404",
+  "started_at": "2026-12-31T14:58:33Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.45472280000000004,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 76589,
+        "cache_read_input_tokens": 77409,
+        "output_tokens": 2814,
+        "output_tokens_details": {
+          "thinking_tokens": 1949
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 76589
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 563,
+            "cache_read_input_tokens": 74099,
+            "cache_creation_input_tokens": 5800,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5800,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 28.2
+    }
+  ],
+  "prompt_sha256": "87f1a3e917edd0677948fb8bfea4334dac269f73f30a2e7c9f2b631ddfc0554f",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The prior findings are fixed: the two vanishing lemmas in Transversity.lean now end in `_snd_eq_zero` and `_fst_eq_zero_of_orthogonal`, matching their siblings. All other new names describe their conclusions consistently with nearby declarations, and all new notation is local.",
+    "findings": []
+  }
+}
