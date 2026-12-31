@@ -24,7 +24,7 @@
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
-    "2026-12-31": 45.440618
+    "2026-12-31": 46.264595
   },
   "prs": {
     "280": {
@@ -53867,30 +53867,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The correlator positivity proof now rests on `Matrix.PosSemidef.hadamard` and reads cleanly; the remaining issue is `norm_spatialPart_sq`, which still closes by implicit definitional unfolding of `spatialPart` through the `WithLp` wrapper.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Relativity/Fermions/Dirac/VectorSpinInsertion.lean",
-              "line": 56,
-              "issue": "The final `simp only [Complex.ofReal_add, Complex.ofReal_pow]` closes the goal only by matching `v.spatialPart i` with `v (Sum.inr i)` up to definitional equality, through the `abbrev spatialPart := WithLp.toLp 2 fun i => v (Sum.inr i)` wrapper. The old `rfl` was replaced, but the proof still relies on the same undocumented definitional equality.",
-              "fix": "Add Physlib's `Lorentz.Vector.spatialPart_apply_eq_toCoord` to the `simp only` set, so the step goes through a named lemma rather than definitional unfolding.",
-              "evidence": "upstream/Physlib/Physlib/Relativity/Tensors/RealTensor/Vector/Basic.lean:371-375 defines the `abbrev` and `spatialPart_apply_eq_toCoord \u2026 := rfl`. Physlib's own proofs at lines 495 and 501 use `simpa [spatialPart_apply_eq_toCoord]` for this step."
-            }
-          ],
-          "reviewed_sha": "957b43e32f2464534a81524a4f2af5b46bb5abbc",
-          "reviewed_digest": "v1:2dd4ff5e5276e833fe57e964a41e81ac9a01addaaccdc456cc87025bcf5c48e4",
+          "verdict": "approve",
+          "summary": "The earlier problem in `norm_spatialPart_sq`, where the proof relied on unstated definitional unfolding through `WithLp`, is fixed by explicit rewrites with `spatialPart_apply_eq_toCoord`. The remaining proofs use reusable lemmas (`toMatrix_vectorSpinInsertion`, `exists_posSemidef_trace_mul_eq`) and are robust and readable.",
+          "findings": [],
+          "reviewed_sha": "5d3661e9d974981b8e380968e79e9e0d3a0c38cb",
+          "reviewed_digest": "v1:46e0a9482e6b49c4f17448851ebe8aef9a36ab6e1e0f211bc247b4d571911de8",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T154453Z-821-proof-quality-2583b4",
-          "started_at": "2026-12-31T15:44:53Z",
-          "duration_s": 50.4,
+          "run_id": "r-20261231T160440Z-821-proof-quality-dc4f06",
+          "started_at": "2026-12-31T16:04:40Z",
+          "duration_s": 19.8,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 38309,
-            "cache_read_input_tokens": 99169,
-            "output_tokens": 5534,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 25284,
+            "cache_read_input_tokens": 26689,
+            "output_tokens": 2139,
             "output_tokens_details": {
-              "thinking_tokens": 4058
+              "thinking_tokens": 1212
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53899,17 +53891,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 38309
+              "ephemeral_5m_input_tokens": 25284
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 896,
-                "cache_read_input_tokens": 38330,
-                "cache_creation_input_tokens": 3289,
+                "input_tokens": 4,
+                "output_tokens": 1706,
+                "cache_read_input_tokens": 23379,
+                "cache_creation_input_tokens": 5215,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3289,
+                  "ephemeral_5m_input_tokens": 5215,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53918,7 +53910,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.322099,
+          "cost_usd": 0.174562,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110333969,
@@ -53926,7 +53918,10 @@
             "path": "EpsilonEridani/Relativity/Fermions/Dirac/VectorSpinInsertion.lean",
             "published_run_id": "r-20261231T154453Z-821-proof-quality-2583b4"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "5d3661e9d974981b8e380968e79e9e0d3a0c38cb",
+          "approved_digest": "v1:46e0a9482e6b49c4f17448851ebe8aef9a36ab6e1e0f211bc247b4d571911de8",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "reuse": {
           "rubric": "reuse",
@@ -53934,29 +53929,29 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The earlier duplication is fixed: `isHermitian_vectorSpinInsertion` now uses `toMatrix_vectorSpinInsertion`. The new `Lorentz.Vector.norm_spatialPart_le_timeComponent_iff` adds nothing new: it follows from two Physlib lemmas, `Minkowski.causallyFollows_iff_norm` and `Lorentz.Vector.causallyFollows_zero_iff`, which EpsilonEridani already combines for this exact step.",
+          "summary": "The earlier duplication is fixed: the PR now uses `Minkowski.causallyFollows_iff_norm` and `Lorentz.Vector.causallyFollows_zero_iff` directly. The block charpoly proof and the private `norm_spatialPart_sq` recompute, entry by entry, the trace and determinant of `v_\u03bc\u03c3^\u03bc` and `v^\u03bc\u03c3^\u03bc`, which PhyslibFrontier's `Lorentz.Vector.toHermitianMatrix` API already provides.",
           "findings": [
             {
-              "file": "EpsilonEridani/Relativity/Tensors/RealTensor/Vector/MinkowskiProductExtensions.lean",
-              "line": 318,
-              "issue": "`norm_spatialPart_le_timeComponent_iff` (`\u2016v.spatialPart\u2016 \u2264 v\u2070 \u2194 0 \u2264 v\u2070 \u2227 0 \u2264 \u27eav, v\u27eb\u2098`) follows from two existing Physlib lemmas. Combined, they give the same iff with the conjuncts swapped, up to `sub_zero`. The lemma's only consumer is `posSemidef_toMatrix_vectorSpinInsertion_iff`.",
-              "fix": "Delete the lemma and its docstring bullet. In `posSemidef_toMatrix_vectorSpinInsertion_iff` (VectorSpinInsertion.lean:116), use `have hc := (Minkowski.causallyFollows_iff_norm 0 v).symm.trans Lorentz.Vector.causallyFollows_zero_iff; simp only [sub_zero] at hc` and rewrite with `hc` and `and_comm` instead of `\u2190 norm_spatialPart_le_timeComponent_iff`.",
-              "evidence": "PhyslibAlpha/Relativity/Causality/LightCone.lean:81 `causallyFollows_iff_norm (p q : SpaceTime d) : causallyFollows p q \u2194 \u2016(q - p).spatialPart\u2016 \u2264 (q - p).timeComponent`, where `SpaceTime d` is an abbrev for `Lorentz.Vector d` (SpaceTime/Basic.lean:85). Physlib/Relativity/Causality/CausallyFollows.lean:63 `causallyFollows_zero_iff : causallyFollows 0 u \u2194 0 \u2264 \u27eau, u\u27eb\u2098 \u2227 0 \u2264 u.timeComponent`. EpsilonEridani already combines the two at QFT/Scattering/DIS/Corrections/SoftEmission/EikonalError.lean:394-395."
+              "file": "EpsilonEridani/Relativity/Fermions/Dirac/VectorSpinInsertion.lean",
+              "line": 61,
+              "issue": "`charpoly_toMatrix_vectorSpinInsertion` (and with it `det_toMatrix_vectorSpinInsertion`) gets each block's trace `2v\u2070` and determinant `(v\u2070)\u00b2-|\ud835\udc2f|\u00b2` by unfolding Pauli entries and using the private `norm_spatialPart_sq`. PhyslibFrontier already proves these facts: the blocks of `toMatrix_vectorSpinInsertion` are `toHermitianMatrix v` (lower) and its adjugate (upper).",
+              "fix": "State the blocks of `toMatrix_vectorSpinInsertion` as `(toHermitianMatrix v).adjugate` and `toHermitianMatrix v`, via `PhyslibAlpha`'s `pauliSelfAdjoint'_coe` and `adjugate_toHermitianMatrix`. Then get each block's charpoly from `charpoly_fin_two`, with determinant from `det_toHermitianMatrix` (plus `det_adjugate` for the upper block) and trace from `toHermitianMatrix_add_adjugate`. Rewrite `\u27eav,v\u27eb\u2098` with `minkowskiProduct_self_eq_sq_sub`, and delete `norm_spatialPart_sq` and the component bash.",
+              "evidence": "PhyslibFrontier/Relativity/Tensors/RealTensor/Vector/ToHermitianMatrix.lean: :108 `toHermitianMatrix v = \u2211 \u03bc, v \u03bc \u2022 (pauliSelfAdjoint' \u03bc).1`; :149 `adjugate_toHermitianMatrix : (toHermitianMatrix v).adjugate = \u2211 \u03bc, v \u03bc \u2022 \u03c3 \u03bc`; :191 `det_toHermitianMatrix : (toHermitianMatrix v).det = \u27eav, v\u27eb\u2098`; :206 `toHermitianMatrix_add_adjugate : toHermitianMatrix v + adjugate = (2 * v.timeComponent) \u2022 1`. PhyslibAlpha/Particles/QED/LorentzInvariance.lean:123 `pauliSelfAdjoint'_coe : (pauliSelfAdjoint' \u03bc).1 = \u03b7 \u03bc \u03bc \u2022 \u03c3 \u03bc`, which matches the PR's lower block `\u2211 \u03bc, (minkowskiMatrix \u03bc \u03bc * v \u03bc) \u2022 \u03c3 \u03bc`. PhyslibFrontier is already a dependency (code/lakefile.toml; imported in Relativity/Causality/CausallyFollowsExtensions.lean)."
             }
           ],
-          "reviewed_sha": "957b43e32f2464534a81524a4f2af5b46bb5abbc",
-          "reviewed_digest": "v1:2dd4ff5e5276e833fe57e964a41e81ac9a01addaaccdc456cc87025bcf5c48e4",
+          "reviewed_sha": "5d3661e9d974981b8e380968e79e9e0d3a0c38cb",
+          "reviewed_digest": "v1:46e0a9482e6b49c4f17448851ebe8aef9a36ab6e1e0f211bc247b4d571911de8",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T154339Z-821-reuse-c10d2b",
-          "started_at": "2026-12-31T15:43:39Z",
-          "duration_s": 74.0,
+          "run_id": "r-20261231T160317Z-821-reuse-b8ea60",
+          "started_at": "2026-12-31T16:03:17Z",
+          "duration_s": 82.6,
           "usage": {
             "input_tokens": 25,
-            "cache_creation_input_tokens": 84982,
-            "cache_read_input_tokens": 627844,
-            "output_tokens": 8514,
+            "cache_creation_input_tokens": 74327,
+            "cache_read_input_tokens": 570698,
+            "output_tokens": 8177,
             "output_tokens_details": {
-              "thinking_tokens": 4442
+              "thinking_tokens": 3575
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53965,17 +53960,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 84982
+              "ephemeral_5m_input_tokens": 74327
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1533,
-                "cache_read_input_tokens": 83533,
-                "cache_creation_input_tokens": 4759,
+                "output_tokens": 2141,
+                "cache_read_input_tokens": 70657,
+                "cache_creation_input_tokens": 6980,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4759,
+                  "ephemeral_5m_input_tokens": 6980,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53984,19 +53979,19 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.720859,
+          "cost_usd": 0.649415,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110333578,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJmAig",
             "path": "EpsilonEridani/Relativity/Fermions/Dirac/VectorSpinInsertion.lean",
-            "published_run_id": "r-20261231T154339Z-821-reuse-c10d2b"
+            "published_run_id": "r-20261231T160317Z-821-reuse-b8ea60"
           },
           "author_replies": []
         }
       },
       "scoreboard_comment_id": 8257797192,
-      "published_head_sha": "957b43e32f2464534a81524a4f2af5b46bb5abbc",
+      "published_head_sha": "5d3661e9d974981b8e380968e79e9e0d3a0c38cb",
       "rounds": [
         {
           "round": 1,
@@ -54102,6 +54097,49 @@
             "r-20261231T154453Z-821-api-design-103901",
             "r-20261231T154453Z-821-placement-11d304",
             "r-20261231T154453Z-821-proof-quality-2583b4"
+          ]
+        },
+        {
+          "round": 3,
+          "ts": "2026-12-31T16:05:00.419114+00:00",
+          "mode": "commit",
+          "ran": [
+            "reuse",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "stale",
+            "reuse": "blocking_request",
+            "scope": "stale",
+            "attribution": "stale",
+            "api-design": "stale",
+            "generality": "stale",
+            "placement": "stale",
+            "naming": "stale",
+            "documentation": "stale",
+            "proof-quality": "green"
+          },
+          "cost": 0.823977,
+          "tokens": {
+            "input_tokens": 31,
+            "cached_input_tokens": 0,
+            "output_tokens": 10316,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "5d3661e9d974981b8e380968e79e9e0d3a0c38cb",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "480f3bf4f667244c8ce54e5b55bbe66138e99708",
+          "merge_base_sha": "480f3bf4f667244c8ce54e5b55bbe66138e99708",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "1e6e29b94f3b3cdca2e1ee23cdca25ee906df1e80fa2350403bca8db4b159a8b",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:46e0a9482e6b49c4f17448851ebe8aef9a36ab6e1e0f211bc247b4d571911de8",
+          "carried": [],
+          "run_ids": [
+            "r-20261231T160317Z-821-reuse-b8ea60",
+            "r-20261231T160440Z-821-proof-quality-dc4f06"
           ]
         }
       ]
