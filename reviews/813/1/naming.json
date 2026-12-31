@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "This PR only changes import lines, so from the naming angle I approve it. I found nothing to report.\n\n- **No new names:** the diff adds and removes `import` lines only. It introduces no declarations, namespaces or notation.\n- **Nothing renamed or moved:** every declaration name stays the same, so there are no theorem names or namespaces to compare against upstream terminology.\n- **No notation:** nothing scoped or unscoped is introduced.\n\nEPSILONERIDANI-VERDICT-da35b4bdc85c9f28984ffdc3\n\n{\"verdict\": \"approve\", \"summary\": \"The diff only narrows `public import Mathlib` to specific modules and adds the imports that dependent modules now need; it introduces, renames and moves no declarations, namespaces or notation. Nothing needs review from the naming and notation angle.\", \"findings\": []}",
+  "cost_usd": 0.2014,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 38414,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 433,
+    "output_tokens_details": {
+      "thinking_tokens": 153
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 38414
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 433,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 38414,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 38414,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 6.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261231T054024Z-813-naming-be5444",
+  "started_at": "2026-12-31T05:40:24Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2014,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 38414,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 433,
+        "output_tokens_details": {
+          "thinking_tokens": 153
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 38414
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 433,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 38414,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 38414,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 6.2
+    }
+  ],
+  "prompt_sha256": "6a9a01861430066e26d7daf7e472ece0b5fe6ee1ea468393bcfde60e5d214e7e",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The diff only narrows `public import Mathlib` to specific modules and adds the imports that dependent modules now need; it introduces, renames and moves no declarations, namespaces or notation. Nothing needs review from the naming and notation angle.",
+    "findings": []
+  }
+}

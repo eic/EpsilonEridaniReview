@@ -1,0 +1,102 @@
+{
+  "returncode": 0,
+  "tool_trace": [],
+  "tool_trace_meta": {
+    "total_calls": 0,
+    "trace_truncated": false
+  },
+  "text": "I found no correctness or faithfulness issues. The diff changes only import lines: no definition, theorem statement, hypothesis or structure field is added or changed.\n\nThe one way an import-only change could alter meaning is if a statement elaborated against a different instance once all of Mathlib stopped arriving. Nothing in the diff points to that, and I did not check it declaration by declaration. If a needed instance were missing, the build would fail, and CI reports a passing build. The PR description does not match the diff in a few places, for example `Particles/Fragmentation/Basic`, which the description says imports nothing from Mathlib directly. That belongs to another reviewer's angle, so I left it out of the findings.\n\nEPSILONERIDANI-VERDICT-9580ddafec332b3b6e2440d2\n\n{\"verdict\":\"approve\",\"summary\":\"Import-only refactor with no declaration changes; no statement, definition, or hypothesis is altered, so there is nothing new to mis-formalize. CI confirms every module still elaborates against the narrowed imports.\",\"findings\":[]}",
+  "cost_usd": 0.166065,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 28983,
+    "cache_read_input_tokens": 3310,
+    "output_tokens": 1024,
+    "output_tokens_details": {
+      "thinking_tokens": 676
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 28983
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1024,
+        "cache_read_input_tokens": 3310,
+        "cache_creation_input_tokens": 28983,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 28983,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 12.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261231T054007Z-813-correctness-6134a9",
+  "started_at": "2026-12-31T05:40:07Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.166065,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 28983,
+        "cache_read_input_tokens": 3310,
+        "output_tokens": 1024,
+        "output_tokens_details": {
+          "thinking_tokens": 676
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 28983
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1024,
+            "cache_read_input_tokens": 3310,
+            "cache_creation_input_tokens": 28983,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 28983,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 12.0
+    }
+  ],
+  "prompt_sha256": "d237febe2a9a912800faf08db58a73c0999d6a8145d33c881649a84a5cad6db2",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Import-only refactor with no declaration changes; no statement, definition, or hypothesis is altered, so there is nothing new to mis-formalize. CI confirms every module still elaborates against the narrowed imports.",
+    "findings": []
+  }
+}
