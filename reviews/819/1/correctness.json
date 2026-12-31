@@ -1,0 +1,133 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "<outside-workspace>",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false
+  },
+  "text": "I found no faithfulness problems, so I'm approving PR #819.\n\n- **Moments and matrix index:** `momentVector f n` holds the moments `\u222b x\u207f f`, and `singletGluon` gives `(\u03a3, g)` with \u03a3 the sum over quarks and antiquarks. The matrix `gammaS c (n+1)` is `!![\u03b3_qq, 2n_f \u03b3_qg; \u03b3_gq, \u03b3_gg]`. The x-power index `n` and the Mellin index `n+1` match the existing `hasDerivAt_momentVector`.\n- **Local derivative theorem:** it takes the existing flavour-space theorem and pushes it through the linear map `singletGluon`, using `singletGluon_flavorBlindMatrix_mulVec_eq_gammaS_mulVec`. No content is hidden in the hypotheses: they are the same as in the existing `\u2026_loKernelMatrix` moment theorems.\n- **Closed form:** `momentEvolution` is defined as `exp(integratedCouplingLogScale \u2026 \u2022 S.gamma N)`, and `IsMomentSolution.eq_momentEvolution_mulVec` gives `F \u03c4 = momentEvolution \u2026 *\u1d65 F \u03c4\u2080`. So the stated form `exp(t \u03b3^S(n+1)) (\u03a3_n, g_n)(\u03c4\u2080)` follows.\n- **Asymptotic limit:** at n = 1 the matrix is `\u03b3^S(2)`, and `f_g = 4C_F/(4C_F + 2n_f T_F)`. With standard QCD factors this is 16/(16+3n_f), the textbook asymptotic gluon momentum fraction. The condition `2C_F + n_f T_F > 0` is the one `tendsto_exp_smul_gammaS_two_mulVec` already requires.\n- **Excluding n = 0:** this is correct, because the Mellin transforms of the regular parts of `P_gq` and `P_gg` diverge at N = 1.\n\nEPSILONERIDANI-VERDICT-2f19cf51d0ed512ee7cddba6\n\n{\"verdict\":\"approve\",\"summary\":\"All four statements correctly project the existing flavour-space moment evolution onto (\u03a3_n, g_n) with \u03b3^S at Mellin index n+1, matching the x-power/Mellin index convention, the momentEvolution closed form, and the textbook asymptotic gluon fraction 4C_F/(4C_F+2n_fT_F); hypotheses are exactly those of the existing loKernelMatrix moment theorems, with no content relocated.\",\"findings\":[]}",
+  "cost_usd": 0.36582,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 50630,
+    "cache_read_input_tokens": 190970,
+    "output_tokens": 3721,
+    "output_tokens_details": {
+      "thinking_tokens": 1448
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 50630
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1201,
+        "cache_read_input_tokens": 52284,
+        "cache_creation_input_tokens": 1656,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1656,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 35.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20261231T143632Z-819-correctness-e852fc",
+  "started_at": "2026-12-31T14:36:32Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.36582,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 50630,
+        "cache_read_input_tokens": 190970,
+        "output_tokens": 3721,
+        "output_tokens_details": {
+          "thinking_tokens": 1448
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 50630
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1201,
+            "cache_read_input_tokens": 52284,
+            "cache_creation_input_tokens": 1656,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1656,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 35.4
+    }
+  ],
+  "prompt_sha256": "8347a21f1cc289afb86b620d36f3d528d54e603131269d98ce396bddc6f55856",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "All four statements correctly project the existing flavour-space moment evolution onto (\u03a3_n, g_n) with \u03b3^S at Mellin index n+1, matching the x-power/Mellin index convention, the momentEvolution closed form, and the textbook asymptotic gluon fraction 4C_F/(4C_F+2n_fT_F); hypotheses are exactly those of the existing loKernelMatrix moment theorems, with no content relocated.",
+    "findings": []
+  }
+}

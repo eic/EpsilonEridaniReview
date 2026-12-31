@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "The public surface is sound, so I'm approving. The PR adds four public theorems and no definitions, so there is no characteristic API, extensionality or `@[simp]`/`@[grind]` question to raise.\n\n- **Matches existing patterns:** the four theorems follow the shape of `IsDGLAPGeneratorLogScaleEquation.hasDerivAt_momentVector`, `isMomentSolution_momentVector_loKernelMatrix` and `tendsto_exp_smul_gammaS_two_mulVec`. They use the same hypotheses and the same `S`/`h\u03b1`/`hS` convention.\n- **No duplicates:** none of the four names existed on `main` before this PR (grep).\n- **Nothing to hide or relocate:** there are no `private` helpers, no `@[expose]`, and no compatibility layer.\n\nEPSILONERIDANI-VERDICT-80481f2a4dd18b89689ce1e8\n\n{\"verdict\":\"approve\",\"summary\":\"Four new public theorems with no new definitions; their signatures follow the existing `IsDGLAPGeneratorLogScaleEquation` moment API (local `hasDerivAt`, `isMomentSolution` over an arbitrary `S` with `h\u03b1`/`hS`, closed form, asymptotic limit), with no duplicate names, private helpers, exposed bodies or compatibility surface. No characteristic-API or automation-annotation gaps arise.\",\"findings\":[]}",
+  "cost_usd": 0.173757,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 27682,
+    "cache_read_input_tokens": 43875,
+    "output_tokens": 1327,
+    "output_tokens_details": {
+      "thinking_tokens": 418
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 27682
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 680,
+        "cache_read_input_tokens": 22350,
+        "cache_creation_input_tokens": 8642,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 8642,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20261231T143708Z-819-api-design-3ac04f",
+  "started_at": "2026-12-31T14:37:08Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.173757,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 27682,
+        "cache_read_input_tokens": 43875,
+        "output_tokens": 1327,
+        "output_tokens_details": {
+          "thinking_tokens": 418
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 27682
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 680,
+            "cache_read_input_tokens": 22350,
+            "cache_creation_input_tokens": 8642,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 8642,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.0
+    }
+  ],
+  "prompt_sha256": "14dd667dd826ffcb4a480ae942327c2d3b14d48d4abb4371a810f827978b5914",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Four new public theorems with no new definitions; their signatures follow the existing `IsDGLAPGeneratorLogScaleEquation` moment API (local `hasDerivAt`, `isMomentSolution` over an arbitrary `S` with `h\u03b1`/`hS`, closed form, asymptotic limit), with no duplicate names, private helpers, exposed bodies or compatibility surface. No characteristic-API or automation-annotation gaps arise.",
+    "findings": []
+  }
+}
