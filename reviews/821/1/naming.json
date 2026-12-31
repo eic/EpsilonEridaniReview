@@ -1,0 +1,143 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Fermions/Dirac",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 8,
+    "trace_truncated": false
+  },
+  "text": "No naming changes needed: I'm approving this PR from the naming angle.\n\n- **Consistency with nearby code:** the new `toMatrix_*` names follow existing ones such as `toMatrix_gammaMatrix_ofLightFront` and `toMatrix_spaceTimeReflectionSpin`.\n- **Correlator lemmas:** the new names follow `posSemidef_of_tendsto_regularQuarkSpinMatrix` in the same `IsCutoffLimit` namespace.\n- **`gammaPlus`:** the name fits the statement. `ofLightFront 0 1 0` has minus component 1, so `\u03b3\u00b7w` is `\u03b3\u207a`. The other `gammaPlus` in the repo (an anomalous-dimension eigenvalue in `QFT/Factorization/Evolution`) lives in a different namespace, so the two don't clash.\n- **`_iff` names:** both are genuine two-way statements.\n- **Notation:** the only new notation is a file-local `mat` shorthand.\n\nEPSILONERIDANI-VERDICT-3e3bc11a7da80e32d4e00363\n\n{\"verdict\": \"approve\", \"summary\": \"New names describe their conclusions in the repo's established style (`toMatrix_*` names as in `toMatrix_gammaMatrix_ofLightFront`, correlator lemmas as in `posSemidef_of_tendsto_regularQuarkSpinMatrix`), and both `_iff` lemmas prove both directions. `gammaPlus` correctly names `\u03b3\u00b7(ofLightFront 0 1 0)`, and the only new notation is a file-local `mat`.\", \"findings\": []}",
+  "cost_usd": 0.375455,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 49635,
+    "cache_read_input_tokens": 233120,
+    "output_tokens": 4030,
+    "output_tokens_details": {
+      "thinking_tokens": 2008
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 49635
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1238,
+        "cache_read_input_tokens": 50539,
+        "cache_creation_input_tokens": 2406,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2406,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 43.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20261231T151723Z-821-naming-8aee00",
+  "started_at": "2026-12-31T15:17:23Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.37545500000000004,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 49635,
+        "cache_read_input_tokens": 233120,
+        "output_tokens": 4030,
+        "output_tokens_details": {
+          "thinking_tokens": 2008
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 49635
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1238,
+            "cache_read_input_tokens": 50539,
+            "cache_creation_input_tokens": 2406,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2406,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 43.5
+    }
+  ],
+  "prompt_sha256": "ab0966032a94f27f951f25cbdbd4c5db6ecf33696e844cca84d13c404a736e6e",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New names describe their conclusions in the repo's established style (`toMatrix_*` names as in `toMatrix_gammaMatrix_ofLightFront`, correlator lemmas as in `posSemidef_of_tendsto_regularQuarkSpinMatrix`), and both `_iff` lemmas prove both directions. `gammaPlus` correctly names `\u03b3\u00b7(ofLightFront 0 1 0)`, and the only new notation is a file-local `mat`.",
+    "findings": []
+  }
+}
