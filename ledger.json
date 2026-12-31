@@ -24,7 +24,7 @@
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
-    "2026-12-31": 32.247676
+    "2026-12-31": 34.653742
   },
   "prs": {
     "280": {
@@ -52693,36 +52693,36 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The earlier duplicated injectivity proof is fixed: `tensorGpdPair_injective` now uses `tensorGpdSandwichPair_injective`, and the new chiral-odd material is otherwise new and built on existing API. Two reflection proofs in the diff repeat inline what `diracBilinearForm_diracReflectionSolution` already states, and nothing uses that lemma.",
+          "summary": "The chiral-odd material is new and reuses `tensorGpdSandwichPair_injective` and the existing reflection API. Two reflection proofs still copy inline what `diracBilinearForm_diracReflectionSolution` states, and nothing in the repo uses that lemma.",
           "findings": [
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
               "line": 234,
-              "issue": "`diracBilinearForm_tensorGpdVertex_diracReflectionSolution` re-derives the reflected-form step with `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`. That step is exactly `diracBilinearForm_diracReflectionSolution` (SolutionSpace.lean:146), and nothing in the repo calls that lemma.",
-              "fix": "Start the proof with `rw [diracBilinearForm_diracReflectionSolution hp hp', (semiconjBy_diracReflection_tensorGpdVertex K hee hp hp' hn a c).eq, mul_assoc, diracReflection_mul_self, mul_smul_comm, mul_one, map_smul]` (finish with `smul_eq_mul`/`LinearMap.smul_apply`). Do not repeat the expansion through `diracBilinear_diracReflection_mulVec`.",
-              "evidence": "grep `diracBilinearForm_diracReflectionSolution` finds only its definition (SolutionSpace.lean:146) and its docstring mention (line 28). Its own proof is `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec]`, the same prefix used at Transversity.lean:234-235."
+              "issue": "`diracBilinearForm_tensorGpdVertex_diracReflectionSolution` re-derives the reflected-form step with `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`. That step is exactly `diracBilinearForm_diracReflectionSolution` (SolutionSpace.lean:146).",
+              "fix": "Start with `rw [diracBilinearForm_diracReflectionSolution hp hp', (semiconjBy_diracReflection_tensorGpdVertex K hee hp hp' hn a c).eq]`, then finish with `mul_assoc, diracReflection_mul_self, mul_smul_comm, mul_one, map_smul`.",
+              "evidence": "grep finds `diracBilinearForm_diracReflectionSolution` only at its definition (SolutionSpace.lean:146) and in its docstring (line 28). Its proof is `simp only [diracBilinearForm_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec]`, the same prefix as Transversity.lean:234-235."
             },
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
-              "line": 273,
-              "issue": "Second instance of the same problem: `onShellGpdDecomposition_diracReflectionSolution` also expands `coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec` inline instead of using `diracBilinearForm_diracReflectionSolution`.",
-              "fix": "Write the left side through `diracBilinearForm` (the definition of `onShellGpdDecomposition` is `diracBilinearForm \u2218 coprod`). Then rewrite with `diracBilinearForm_diracReflectionSolution hp hp'` and the commute/semiconj lemmas for the two vertices. If the lemma has no consumer after that, delete it instead.",
-              "evidence": "ChiralEven.lean:272-273 `simp only [onShellGpdDecomposition_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`; nothing in the repo uses `diracBilinearForm_diracReflectionSolution`."
+              "line": 272,
+              "issue": "Second instance: `onShellGpdDecomposition_diracReflectionSolution` also expands `coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec` inline instead of using `diracBilinearForm_diracReflectionSolution`. The lemma has no caller anywhere in the repo.",
+              "fix": "Rewrite through `diracBilinearForm` and apply `diracBilinearForm_diracReflectionSolution hp hp'` before the vertex commute/anticommute rewrites. Otherwise delete the unused lemma.",
+              "evidence": "ChiralEven.lean:272-273 `simp only [onShellGpdDecomposition_apply, coe_diracReflectionSolution_apply, diracBilinear_diracReflection_mulVec, ...]`. The only grep hits for `diracBilinear_diracReflection_mulVec` in GPD/ are ChiralEven.lean:273 and Transversity.lean:235."
             }
           ],
-          "reviewed_sha": "59f6f04fdd43b41f382f74ad9a393622bb9aff78",
-          "reviewed_digest": "v1:231ccda8a5347941ae5ca69816a57049ed25ca8095f0f48ebd10ea6fdf76794d",
+          "reviewed_sha": "47850ce62e5cdc2d3bb04d0f85ce2d3b19096fe3",
+          "reviewed_digest": "v1:4442f42e5eb809de4cb32f4a9b3e6e2a1d14229497b0fd6a611eae8a16c3f048",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145755Z-820-reuse-a7d883",
-          "started_at": "2026-12-31T14:57:55Z",
-          "duration_s": 38.6,
+          "run_id": "r-20261231T151729Z-820-reuse-8371c4",
+          "started_at": "2026-12-31T15:17:29Z",
+          "duration_s": 45.6,
           "usage": {
             "input_tokens": 16,
-            "cache_creation_input_tokens": 88962,
-            "cache_read_input_tokens": 490282,
-            "output_tokens": 4622,
+            "cache_creation_input_tokens": 88447,
+            "cache_read_input_tokens": 479443,
+            "output_tokens": 4486,
             "output_tokens_details": {
-              "thinking_tokens": 1616
+              "thinking_tokens": 1242
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52731,17 +52731,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 88962
+              "ephemeral_5m_input_tokens": 88447
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1667,
-                "cache_read_input_tokens": 91168,
-                "cache_creation_input_tokens": 1104,
+                "output_tokens": 1820,
+                "cache_read_input_tokens": 90923,
+                "cache_creation_input_tokens": 834,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1104,
+                  "ephemeral_5m_input_tokens": 834,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52750,13 +52750,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.63537,
+          "cost_usd": 0.627908,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110060308,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJVVFA",
             "path": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
-            "published_run_id": "r-20261231T145755Z-820-reuse-a7d883"
+            "published_run_id": "r-20261231T151729Z-820-reuse-8371c4"
           },
           "author_replies": []
         },
@@ -52766,43 +52766,43 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The flat `Tensor*` sibling issue is fixed by the new `GPD/Tensor/` directory. The pure kinematics fact `exists_minkowskiProduct_self_eq_neg_one_orthogonal` still lives in `ChiralEven.lean`, and the same fact is copied as a private lemma in `Tensor/InvariantFunctions.lean` and inline in `Tensor/Decomposition.lean`.",
+          "summary": "The new `GPD/Tensor/` directory leaves out `Transversity.lean`, which now carries the new tensor decomposition API. The kinematics lemma `exists_minkowskiProduct_self_eq_neg_one_orthogonal` still sits in the parity file `ChiralEven.lean`, with private and inline copies of its consequences elsewhere.",
           "findings": [
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
               "line": 105,
-              "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a statement about `OffForwardKinematics` alone (a unit normal orthogonal to p, p' and n\u0302). It uses no gamma matrices or parity, yet it sits in the chiral-even parity file.",
-              "fix": "Move it to `Kinematics/Basic.lean` as `OffForwardKinematics.exists_minkowskiProduct_self_eq_neg_one_orthogonal`, next to `exists_eq_smul_of_orthogonal`.",
-              "evidence": "`Kinematics/Basic.lean:13` already imports `EpsilonEridani.Relativity.Causality.TimeLikeExtensions`, which provides `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero`. This PR adds `exists_eq_smul_of_orthogonal` there with the same orthogonality hypotheses."
+              "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a fact about `OffForwardKinematics` alone (a unit normal to p, p' and n\u0302) and uses no gamma matrices or parity, yet it sits in the chiral-even parity file. Because of that, the lower-level `Tensor/Decomposition.lean:118-120` cannot use it and builds the same normal inline.",
+              "fix": "Move it to `Kinematics/Basic.lean` next to `exists_eq_smul_of_orthogonal`. Then use it in `Tensor/Decomposition.lean:118` in place of the inline construction.",
+              "evidence": "`Kinematics/Basic.lean:13` imports `EpsilonEridani.Relativity.Causality.TimeLikeExtensions`, which provides `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero`. `Tensor/Decomposition.lean:118-120` repeats the body of `ChiralEven.lean:108-110`."
             },
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
-              "line": 115,
-              "issue": "The private `exists_normal` is another copy of the same kinematics fact: a nonzero normal to p, p' and n\u0302. It is hidden as `private` in the tensor file instead of being stated once in its canonical home.",
-              "fix": "After the move, state the `e \u2260 0` form (or derive it at the call site) from the lemma in `Kinematics/Basic.lean`, and delete the private wrapper.",
-              "evidence": "`exists_normal` is proved only by `exists_minkowskiProduct_self_eq_neg_one_orthogonal K hm` plus `e \u2260 0` from `\u27eae, e\u27eb\u2098 = -1`. It is used at lines 126, 180 and 221."
+              "line": 114,
+              "issue": "The private `ne_zero_of_minkowskiProduct_self_eq_neg_one` exists only to get `e \u2260 0` from that normal, and `Transversity.lean:247` repeats it inline (`have he : e \u2260 0 := by rintro rfl; simp at hee`). Marking it `private` does not give it a proper home.",
+              "fix": "Have the moved kinematics lemma also return `e \u2260 0`, or state it once publicly in `Kinematics/Basic.lean`. Delete the private lemma and the inline copy.",
+              "evidence": "Grep: the private lemma is used at `Tensor/InvariantFunctions.lean:127,182,223`, always on the output of `exists_minkowskiProduct_self_eq_neg_one_orthogonal`. The same proof appears inline at `Transversity.lean:246-247`."
             },
             {
-              "file": "EpsilonEridani/Particles/Parton/GPD/Tensor/Decomposition.lean",
-              "line": 118,
-              "issue": "The same construction is written out inline: `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero (by decide) ... ![n\u0302, K.pPrime]`. While the lemma stays in `ChiralEven.lean`, this lower file cannot use it.",
-              "fix": "Once the lemma lives in `Kinematics/Basic.lean`, use it here as well.",
-              "evidence": "`Tensor/Decomposition.lean:118-120` matches the body of `ChiralEven.lean:108-110`."
+              "file": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
+              "line": 220,
+              "issue": "The PR creates `GPD/Tensor/` for the tensor material but adds `onShellTensorGpdDecomposition`, `tensorGpdPair` and the tensor-form vanishing lemmas to `Transversity.lean`, which stays at the top level of `GPD/`. In the import chain it sits between `Tensor/Decomposition.lean` and `Tensor/InvariantFunctions.lean`, so a reader looking in `Tensor/` misses it.",
+              "fix": "`git mv` it to `GPD/Tensor/Transversity.lean` and update its imports (mechanical; no renames).",
+              "evidence": "`Tensor/InvariantFunctions.lean` imports `EpsilonEridani.Particles.Parton.GPD.Transversity`, and `Transversity.lean` imports `GPD.Tensor.Decomposition`."
             }
           ],
-          "reviewed_sha": "59f6f04fdd43b41f382f74ad9a393622bb9aff78",
-          "reviewed_digest": "v1:231ccda8a5347941ae5ca69816a57049ed25ca8095f0f48ebd10ea6fdf76794d",
+          "reviewed_sha": "47850ce62e5cdc2d3bb04d0f85ce2d3b19096fe3",
+          "reviewed_digest": "v1:4442f42e5eb809de4cb32f4a9b3e6e2a1d14229497b0fd6a611eae8a16c3f048",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145833Z-820-placement-2aba94",
-          "started_at": "2026-12-31T14:58:33Z",
-          "duration_s": 34.5,
+          "run_id": "r-20261231T151815Z-820-placement-26bb2a",
+          "started_at": "2026-12-31T15:18:15Z",
+          "duration_s": 38.7,
           "usage": {
             "input_tokens": 10,
-            "cache_creation_input_tokens": 70737,
-            "cache_read_input_tokens": 207959,
-            "output_tokens": 4129,
+            "cache_creation_input_tokens": 74202,
+            "cache_read_input_tokens": 211645,
+            "output_tokens": 4536,
             "output_tokens_details": {
-              "thinking_tokens": 1999
+              "thinking_tokens": 1905
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52811,17 +52811,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 70737
+              "ephemeral_5m_input_tokens": 74202
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 2354,
-                "cache_read_input_tokens": 72268,
-                "cache_creation_input_tokens": 1779,
+                "output_tokens": 2094,
+                "cache_read_input_tokens": 75399,
+                "cache_creation_input_tokens": 2113,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1779,
+                  "ephemeral_5m_input_tokens": 2113,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52830,13 +52830,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.477897,
+          "cost_usd": 0.504099,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110060627,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJVWUw",
             "path": "EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
-            "published_run_id": "r-20261231T145833Z-820-placement-2aba94"
+            "published_run_id": "r-20261231T151815Z-820-placement-26bb2a"
           },
           "author_replies": []
         },
@@ -52845,30 +52845,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The tensor statements are pitched at the right level and the earlier linearity finding is fixed, but `onShellGpdDecomposition_symm_tensorGpdVertex_deltaOrthN_snd_eq_zero` asks the caller for a normal `e` and four hypotheses that its conclusion does not use.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
-              "line": 247,
-              "issue": "`onShellGpdDecomposition_symm_tensorGpdVertex_deltaOrthN_snd_eq_zero` picks up `{e}`, `he`, `hp`, `hp'`, `hn` from `include he hp hp' hn` (lines 241-244), but its conclusion `((onShellGpdDecomposition K hm ht).symm (\ud835\udcd1 (tensorGpdVertex K w c))).2 = 0` never mentions `e`. With `hm`, such a normal always exists, so every caller has to supply a witness the statement does not need.",
-              "fix": "State it with only `(hm) (ht) (c)`: move it before the `include`, and inside the proof get `e` from `exists_minkowskiProduct_self_eq_neg_one_orthogonal K hm`, as `vectorGpdSandwich_coprod_unscaledAxialGpdSandwich_injective` in ChiralEven.lean already does. Then update the two call sites (Transversity.lean:279, Tensor/InvariantFunctions.lean:284) to drop `he hp hp' hn`.",
-              "evidence": "Transversity.lean:247-248 conclusion is free of `e`; `e` is only used in the proof (lines 249-253) to call `onShellGpdDecomposition_symm_snd_eq_zero`; ChiralEven.lean `vectorGpdSandwich_coprod_unscaledAxialGpdSandwich_injective` obtains `e` internally from `hm` alone."
-            }
-          ],
-          "reviewed_sha": "59f6f04fdd43b41f382f74ad9a393622bb9aff78",
-          "reviewed_digest": "v1:231ccda8a5347941ae5ca69816a57049ed25ca8095f0f48ebd10ea6fdf76794d",
+          "verdict": "approve",
+          "summary": "The earlier unused-normal finding is fixed: `onShellGpdDecomposition_symm_tensorGpdVertex_deltaOrthN_snd_eq_zero` now sits before `include he hp hp' hn` and finds its normal from `hm`. The other statements (`tensorSpinInsertion`, the reflection congruences, `exists_eq_smul_of_orthogonal`, `onShellTensorGpdDecomposition`, and the uniqueness and existence theorems) carry only the hypotheses they use, at the natural level.",
+          "findings": [],
+          "reviewed_sha": "47850ce62e5cdc2d3bb04d0f85ce2d3b19096fe3",
+          "reviewed_digest": "v1:4442f42e5eb809de4cb32f4a9b3e6e2a1d14229497b0fd6a611eae8a16c3f048",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145833Z-820-generality-385e8a",
-          "started_at": "2026-12-31T14:58:33Z",
-          "duration_s": 32.8,
+          "run_id": "r-20261231T151815Z-820-generality-870375",
+          "started_at": "2026-12-31T15:18:15Z",
+          "duration_s": 25.3,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 67083,
-            "cache_read_input_tokens": 133718,
-            "output_tokens": 3696,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 62246,
+            "cache_read_input_tokens": 67357,
+            "output_tokens": 2318,
             "output_tokens_details": {
-              "thinking_tokens": 2499
+              "thinking_tokens": 1789
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52877,17 +52869,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 67083
+              "ephemeral_5m_input_tokens": 62246
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 1112,
-                "cache_read_input_tokens": 66547,
-                "cache_creation_input_tokens": 3846,
+                "input_tokens": 2,
+                "output_tokens": 1095,
+                "cache_read_input_tokens": 64047,
+                "cache_creation_input_tokens": 1509,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3846,
+                  "ephemeral_5m_input_tokens": 1509,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52896,7 +52888,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.436111,
+          "cost_usd": 0.371077,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110060498,
@@ -52904,7 +52896,10 @@
             "path": "EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
             "published_run_id": "r-20261231T145833Z-820-generality-385e8a"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "47850ce62e5cdc2d3bb04d0f85ce2d3b19096fe3",
+          "approved_digest": "v1:4442f42e5eb809de4cb32f4a9b3e6e2a1d14229497b0fd6a611eae8a16c3f048",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "api-design": {
           "rubric": "api-design",
@@ -52912,36 +52907,36 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The earlier gaps in the linearity API and the `@[simp]` annotation are fixed. The existence of a normal to the kinematics is still a pure kinematics fact living in a Dirac-structure file, and this PR adds a second, private copy of it.",
+          "summary": "The existence of a unit normal to `p`, `p'` and `n\u0302` is a pure kinematics fact, but it still lives in the Dirac-structure file `ChiralEven.lean`. The general fact that a vector with `\u27eae, e\u27eb\u2098 = -1` is nonzero is `private` in one file and repeated inline in another.",
           "findings": [
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
               "line": 105,
-              "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a pure `OffForwardKinematics` fact (a unit normal to `p`, `p'` and `n\u0302`), but it lives in a Dirac-structure file.",
-              "fix": "Move it to `Kinematics/Basic.lean` next to `exists_eq_smul_of_orthogonal`, in the `OffForwardKinematics` namespace (e.g. `OffForwardKinematics.exists_minkowskiProduct_self_eq_neg_one_orthogonal`).",
-              "evidence": "Its statement uses only `K`, and its proof uses only `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero`, `K.minkowskiProduct_p_self` and `minkowskiProduct_symm`."
+              "issue": "`exists_minkowskiProduct_self_eq_neg_one_orthogonal` is a pure `OffForwardKinematics` statement: a unit normal to `p`, `p'` and `n\u0302`. It sits in a Dirac-structure file, away from the related `exists_eq_smul_of_orthogonal` that this PR adds to `Kinematics/Basic.lean`.",
+              "fix": "Move it to `Kinematics/Basic.lean` as `OffForwardKinematics.exists_minkowskiProduct_self_eq_neg_one_orthogonal`, next to `exists_eq_smul_of_orthogonal`, and update its uses in `ChiralEven.lean`, `Transversity.lean` and `Tensor/InvariantFunctions.lean`.",
+              "evidence": "The statement mentions only `K`. The proof uses only `exists_minkowskiProduct_self_eq_neg_one_forall_minkowskiProduct_eq_zero` (in `Relativity/Causality/TimeLikeExtensions.lean`, which `Kinematics/Basic.lean:13` already imports), `K.minkowskiProduct_p_self` and `minkowskiProduct_symm`."
             },
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
-              "line": 115,
-              "issue": "`private theorem exists_normal` is a weaker, private copy of the same general kinematics fact (`e \u2260 0` instead of `\u27eae, e\u27eb\u2098 = -1`).",
-              "fix": "Delete it. Use the relocated public kinematics lemma at lines 126, 180 and 221, deriving `e \u2260 0` from `\u27eae, e\u27eb\u2098 = -1` where needed.",
-              "evidence": "Its proof is `obtain \u27e8e, he, h\u27e9 := exists_minkowskiProduct_self_eq_neg_one_orthogonal K hm; exact \u27e8e, by rintro rfl; simp at he, h\u27e9`, with nothing specific to this file."
+              "line": 114,
+              "issue": "`private theorem ne_zero_of_minkowskiProduct_self_eq_neg_one` is general Lorentz-vector infrastructure hidden as `private`. The same argument is written out again inline at `Transversity.lean:247` (`have he : e \u2260 0 := by rintro rfl; simp at hee`).",
+              "fix": "Make it public in its general home, ideally as `ne_zero_of_minkowskiProduct_self_ne_zero` in `Relativity/Causality/BasicExtensions.lean` or a nearby file. Alternatively, have the moved existence lemma also return `e \u2260 0`. Then use it in both places.",
+              "evidence": "Its statement is about `e : Lorentz.Vector` alone, and its proof is `rintro rfl; simp at h`. The grep for this argument finds the private helper used at InvariantFunctions.lean lines 127, 182 and 223, plus the inline copy in `onShellGpdDecomposition_symm_tensorGpdVertex_deltaOrthN_snd_eq_zero`."
             }
           ],
-          "reviewed_sha": "59f6f04fdd43b41f382f74ad9a393622bb9aff78",
-          "reviewed_digest": "v1:231ccda8a5347941ae5ca69816a57049ed25ca8095f0f48ebd10ea6fdf76794d",
+          "reviewed_sha": "47850ce62e5cdc2d3bb04d0f85ce2d3b19096fe3",
+          "reviewed_digest": "v1:4442f42e5eb809de4cb32f4a9b3e6e2a1d14229497b0fd6a611eae8a16c3f048",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145833Z-820-api-design-79c36f",
-          "started_at": "2026-12-31T14:58:33Z",
-          "duration_s": 24.9,
+          "run_id": "r-20261231T151815Z-820-api-design-74a4c4",
+          "started_at": "2026-12-31T15:18:15Z",
+          "duration_s": 34.6,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 64472,
-            "cache_read_input_tokens": 68546,
-            "output_tokens": 2740,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 67913,
+            "cache_read_input_tokens": 205114,
+            "output_tokens": 3693,
             "output_tokens_details": {
-              "thinking_tokens": 1185
+              "thinking_tokens": 1672
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -52950,17 +52945,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 64472
+              "ephemeral_5m_input_tokens": 67913
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1765,
-                "cache_read_input_tokens": 65236,
-                "cache_creation_input_tokens": 2546,
+                "output_tokens": 1501,
+                "cache_read_input_tokens": 68977,
+                "cache_creation_input_tokens": 2246,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2546,
+                  "ephemeral_5m_input_tokens": 2246,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -52969,13 +52964,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.390885,
+          "cost_usd": 0.45448,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110060406,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJVVdg",
             "path": "EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
-            "published_run_id": "r-20261231T145833Z-820-api-design-79c36f"
+            "published_run_id": "r-20261231T151815Z-820-api-design-74a4c4"
           },
           "author_replies": []
         },
@@ -53046,29 +53041,36 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "Most earlier findings are fixed: the shared orthogonality lemma now exists, the undocumented `change`/`rfl` defeq steps are gone, `exists_normal` replaces the inline `e \u2260 0` proofs, and most rewrite chains are now simp calls. One problem remains: `quarkCorrelatorForm` repeats the same five-line Fourier-linearity proof four times instead of stating additivity and homogeneity of the correlator in the states as lemmas.",
+          "summary": "The four obligations of `quarkCorrelatorForm` still repeat one five-line Fourier-linearity script, and the pattern appears a fifth time in `quarkCorrelatorForm_diracReflectionSolution`, so the correlator's linearity in the states never becomes a lemma. Two proofs in the tensor file also depend on unstated definitional equality of submodule `smul`/`add` through the subtype coercion.",
           "findings": [
             {
               "file": "EpsilonEridani/Particles/Parton/GPD/InvariantFunctions.lean",
               "line": 78,
-              "issue": "The four obligations of `quarkCorrelatorForm` (bra add, bra smul, ket add, ket smul) each repeat the same script: `simp only [regularQuarkCorrelator_def]; rw [\u2190 momentumFractionFourier_add/smul]; congr 1; ext s; simp [quarkLightConeProfile_def]`. This keeps the reusable facts (the correlator is additive and homogeneous in each state) out of the API.",
-              "fix": "In Correlator.lean, next to `regularQuarkCorrelator_add_spin`/`_smul_spin`, add `regularQuarkCorrelator_add_bra`/`_add_ket`/`_smul_bra`/`_smul_ket`, proved from the new `quarkBilocal_add_bra/ket` and the existing `quarkBilocal_smul_bra/ket`. Then make each `mk\u2082'\u209b\u2097` obligation a one-line application.",
-              "evidence": "InvariantFunctions.lean:80, :86, :92, :98 each contain `rw [\u2190 momentumFractionFourier_add/smul \u2026]` followed by the same `congr 1; ext s; simp [quarkLightConeProfile_def]`. Grep of `GPD/` finds only `regularQuarkCorrelator_smul_spin` (Correlator.lean:808) and `regularQuarkCorrelator_add_spin` (:827), and no state-linearity lemma for the correlator."
+              "issue": "The four obligations of `quarkCorrelatorForm` (bra add, bra smul, ket add, ket smul) each repeat the same script: `simp only [regularQuarkCorrelator_def]; rw [\u2190 momentumFractionFourier_add/smul]; congr 1; ext s; simp [quarkLightConeProfile_def]`. The same lift from a profile identity to a correlator identity is done by hand again at line 244 (`quarkCorrelatorForm_diracReflectionSolution`). The reusable facts never enter the API.",
+              "fix": "Add `regularQuarkCorrelator_add_bra/_add_ket/_smul_bra/_smul_ket` to Correlator.lean, next to `regularQuarkCorrelator_add_spin`/`_smul_spin`, using the new `quarkBilocal_add_*` lemmas. Also add a congruence lemma that lifts a pointwise identity of profiles to the correlators. Then each obligation is one `exact`, and line 244 uses the congruence lemma.",
+              "evidence": "InvariantFunctions.lean:80, :86, :92, :98 and :244 all contain `rw [\u2190 momentumFractionFourier_add/smul \u2026]` followed by `congr 1; ext s`. In GPD/, grep finds only the spin-linearity lemmas (Correlator.lean:815, :836) and no correlator lemma that is linear in the states."
+            },
+            {
+              "file": "EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
+              "line": 200,
+              "issue": "`hr` closes `tensorQuarkCorrelatorForm \u2026 \u27e8r \u2022 e\u2080, _\u27e9 = \u2026` with `(map_smul _ r e\u2080').trans \u2026`. This only works because `r \u2022 e\u2080'` unfolds by definition to `\u27e8r \u2022 e\u2080, _\u27e9` through the submodule `SMul` instance. `ha'` in `regularQuarkCorrelator_tensor_eq` (`Subtype.ext h`) likewise relies on the coercion of `b \u2022 \u27e8n\u0302,_\u27e9 + d \u2022 w' + r \u2022 \u27e8e,_\u27e9` reducing to `b \u2022 n\u0302 + d \u2022 w + r \u2022 e`.",
+              "fix": "Rewrite with `SetLike.mk_smul_mk` first in `hr`. In `ha'`, use `Subtype.ext (by simpa using h)` or `Subtype.ext (by rw [Submodule.coe_add, Submodule.coe_add, Submodule.coe_smul, Submodule.coe_smul, Submodule.coe_smul]; exact h)`.",
+              "evidence": "Tensor/InvariantFunctions.lean:197-201 (`hr`) and the `ha' \u2026 := Subtype.ext h` step in `regularQuarkCorrelator_tensor_eq`. `SetLike.mk_smul_mk` exists at Mathlib/GroupTheory/GroupAction/SubMulAction.lean:125."
             }
           ],
-          "reviewed_sha": "59f6f04fdd43b41f382f74ad9a393622bb9aff78",
-          "reviewed_digest": "v1:231ccda8a5347941ae5ca69816a57049ed25ca8095f0f48ebd10ea6fdf76794d",
+          "reviewed_sha": "47850ce62e5cdc2d3bb04d0f85ce2d3b19096fe3",
+          "reviewed_digest": "v1:4442f42e5eb809de4cb32f4a9b3e6e2a1d14229497b0fd6a611eae8a16c3f048",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T145858Z-820-proof-quality-9b9c2e",
-          "started_at": "2026-12-31T14:58:58Z",
-          "duration_s": 31.3,
+          "run_id": "r-20261231T151815Z-820-proof-quality-c0b336",
+          "started_at": "2026-12-31T15:18:15Z",
+          "duration_s": 33.2,
           "usage": {
             "input_tokens": 10,
-            "cache_creation_input_tokens": 71098,
-            "cache_read_input_tokens": 214218,
-            "output_tokens": 3482,
+            "cache_creation_input_tokens": 68052,
+            "cache_read_input_tokens": 203709,
+            "output_tokens": 3373,
             "output_tokens_details": {
-              "thinking_tokens": 1844
+              "thinking_tokens": 1593
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53077,17 +53079,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 71098
+              "ephemeral_5m_input_tokens": 68052
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1118,
-                "cache_read_input_tokens": 73520,
-                "cache_creation_input_tokens": 888,
+                "output_tokens": 1659,
+                "cache_read_input_tokens": 70540,
+                "cache_creation_input_tokens": 822,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 888,
+                  "ephemeral_5m_input_tokens": 822,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53096,13 +53098,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.468014,
+          "cost_usd": 0.448502,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110060948,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJVXlA",
             "path": "EpsilonEridani/Particles/Parton/GPD/Transversity.lean",
-            "published_run_id": "r-20261231T145858Z-820-proof-quality-9b9c2e"
+            "published_run_id": "r-20261231T151815Z-820-proof-quality-c0b336"
           },
           "author_replies": []
         },
@@ -53169,7 +53171,7 @@
         }
       },
       "scoreboard_comment_id": 8256923115,
-      "published_head_sha": "59f6f04fdd43b41f382f74ad9a393622bb9aff78",
+      "published_head_sha": "47850ce62e5cdc2d3bb04d0f85ce2d3b19096fe3",
       "rounds": [
         {
           "round": 1,
@@ -53281,6 +53283,55 @@
             "r-20261231T145833Z-820-placement-2aba94",
             "r-20261231T145833Z-820-documentation-bdffbf",
             "r-20261231T145858Z-820-proof-quality-9b9c2e"
+          ]
+        },
+        {
+          "round": 3,
+          "ts": "2026-12-31T15:18:54.167642+00:00",
+          "mode": "commit",
+          "ran": [
+            "reuse",
+            "generality",
+            "proof-quality",
+            "api-design",
+            "placement"
+          ],
+          "states": {
+            "correctness": "stale",
+            "reuse": "blocking_request",
+            "scope": "stale",
+            "attribution": "stale",
+            "api-design": "blocking_request",
+            "generality": "green",
+            "placement": "blocking_request",
+            "naming": "stale",
+            "documentation": "stale",
+            "proof-quality": "blocking_request"
+          },
+          "cost": 2.406066,
+          "tokens": {
+            "input_tokens": 48,
+            "cached_input_tokens": 0,
+            "output_tokens": 18406,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "47850ce62e5cdc2d3bb04d0f85ce2d3b19096fe3",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "95c3d0b796a3dd009b1d192b2426d320a5377d23",
+          "merge_base_sha": "cfd8bfeea1ab8d80a822c16b5b026b5f680543da",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "0206dfb4c53261c4897582895311f8dbd39cfa7268ab02a07f0ac8c64faf25ff",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:4442f42e5eb809de4cb32f4a9b3e6e2a1d14229497b0fd6a611eae8a16c3f048",
+          "carried": [],
+          "run_ids": [
+            "r-20261231T151729Z-820-reuse-8371c4",
+            "r-20261231T151815Z-820-generality-870375",
+            "r-20261231T151815Z-820-proof-quality-c0b336",
+            "r-20261231T151815Z-820-api-design-74a4c4",
+            "r-20261231T151815Z-820-placement-26bb2a"
           ]
         }
       ]
