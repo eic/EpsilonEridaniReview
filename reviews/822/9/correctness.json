@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap/EpsilonEridaniRoadmaps/JetsAndEventShapes/README.md",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Jets",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/JetsAndEventShapes/README.md",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I tried to break each new definition and statement and found no faithfulness defect.\n\n- **Roadmap coverage.** The roadmap's Genericity paragraph (`roadmap/.../JetsAndEventShapes/README.md:529-545`) asks for four results, and each appears here with the stated quantifiers:\n  - **Sense one:** `ae_isPairTieFree` covers almost every tuple of momenta under Haar measure.\n  - **Sense two:** `ae_isPairTieFree_onShellMomentum` covers almost every tuple of spatial momenta in `ker E` at fixed masses.\n  - **Jets:** `ae_jets_eq` and its on-shell version show the jets do not depend on the history.\n  - **Dimension:** the one-dimensional counterexamples show two spatial dimensions are needed.\n\n  In both genericity theorems, \"for every cut `yCut` and every reachable state `t`\" sits inside the almost-everywhere quantifier, so this is the strong form. Tie-freeness is stated at the cut `\u22a4`, and by `IsPairTieFree.anti` that implies it at every lower cut. The added `Nodup` on the pseudojets turns the momentum-pair comparison into the statement about pairs of positions.\n- **`IsAngleDetermining`.** It is not vacuous and does not hide the main work in a hypothesis. Its two instances follow from the actual definitions on `main`:\n  - For the generalised-`k_T` measure, the pair distance is `min((E\u00b2)^p) \u00b7 \u03b8\u00b2 / R\u00b2`. With `R \u2260 0`, nonzero energies and `\u03b8 \u2208 [0, \u03c0]`, equal distances force equal angles.\n  - For the Durham measure, the pair distance is `2 min(E\u00b2)(1 - cos \u03b8) / Q\u00b2`, so with `Q\u00b2 > 0` equal distances force equal `cos \u03b8`.\n  - In both, the beam distance depends only on the energy.\n\n  The main theorems use the predicate directly.\n- **`IsReflectionInvariantNondegenerate`.** It holds for Haar measure on the momentum space and for its image at fixed mass, and the general theorem consumes it.\n- **Energy hypothesis `hE`.** It is discharged in both senses, not assumed: for Haar measure because energy composed with the block sum is a nonzero linear map, and on shell because a sum of nonnegative square roots is positive once one spatial part is nonzero.\n- **One-dimensional counterexample.** Its hypothesis that the pair distance vanishes at angle zero holds for both measures: `genKtDist_eq_zero_of_angle_eq_zero` at `Distance.lean:335` and the new `durhamDist_eq_zero_of_angle_eq_zero`. It refutes tie-freeness already at the initial state, which is the strongest form of the claim.\n- **Generalised `apply_smul_sqrt_div_self`.** The old statement is the special case `c = B u u`.\n\nEPSILONERIDANI-VERDICT-2856524a7f88073931f2a8b9\n\n{\"verdict\":\"approve\",\"summary\":\"The genericity theorems match the roadmap's Genericity paragraph in both senses, holding at every reachable state and every cut, with distinct pseudojets and no ties at the cut \u22a4; the jets result and the one-dimensional counterexample follow correctly from these statements. IsAngleDetermining and IsReflectionInvariantNondegenerate each have genuine instances (generalised-k_T with R \u2260 0, Durham with Q\u00b2 > 0, Haar measure and its on-shell image) and theorems that use them, and no statement is vacuous or moves the main work into a hypothesis.\",\"findings\":[]}",
+  "cost_usd": 0.482479,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 72851,
+    "cache_read_input_tokens": 149658,
+    "output_tokens": 4413,
+    "output_tokens_details": {
+      "thinking_tokens": 2694
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 72851
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 2306,
+        "cache_read_input_tokens": 75304,
+        "cache_creation_input_tokens": 857,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 857,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 45.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20270101T022059Z-822-correctness-d60455",
+  "started_at": "2027-01-01T02:20:59Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.48247860000000004,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 72851,
+        "cache_read_input_tokens": 149658,
+        "output_tokens": 4413,
+        "output_tokens_details": {
+          "thinking_tokens": 2694
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 72851
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 2306,
+            "cache_read_input_tokens": 75304,
+            "cache_creation_input_tokens": 857,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 857,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 45.7
+    }
+  ],
+  "prompt_sha256": "0799d783214b5eb6ce39cccc86aa84d1f031a535f2e4e4341b4689818b83cfbe",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The genericity theorems match the roadmap's Genericity paragraph in both senses, holding at every reachable state and every cut, with distinct pseudojets and no ties at the cut \u22a4; the jets result and the one-dimensional counterexample follow correctly from these statements. IsAngleDetermining and IsReflectionInvariantNondegenerate each have genuine instances (generalised-k_T with R \u2260 0, Durham with Q\u00b2 > 0, Haar measure and its on-shell image) and theorems that use them, and no statement is vacuous or moves the main work into a hypothesis.",
+    "findings": []
+  }
+}

@@ -25,7 +25,7 @@
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
-    "2027-01-01": 8.579378
+    "2027-01-01": 13.601232
   },
   "prs": {
     "280": {
@@ -54320,21 +54320,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The genericity theorems state the roadmap paragraph faithfully in both senses, at every reachable state and cut, with distinct pseudojets and no ties at the cut \u22a4; the result on jets and the one-dimensional counterexample follow correctly. The new predicates IsAngleDetermining and IsReflectionInvariantNondegenerate have nontrivial examples and theorems that use them, and no statement is vacuous, moves its content into hypotheses, or is narrowed by its assumptions.",
+          "summary": "The genericity theorems match the roadmap's Genericity paragraph in both senses, holding at every reachable state and every cut, with distinct pseudojets and no ties at the cut \u22a4; the jets result and the one-dimensional counterexample follow correctly from these statements. IsAngleDetermining and IsReflectionInvariantNondegenerate each have genuine instances (generalised-k_T with R \u2260 0, Durham with Q\u00b2 > 0, Haar measure and its on-shell image) and theorems that use them, and no statement is vacuous or moves the main work into a hypothesis.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001511Z-822-correctness-fda430",
-          "started_at": "2027-01-01T00:15:11Z",
-          "duration_s": 40.4,
+          "run_id": "r-20270101T022059Z-822-correctness-d60455",
+          "started_at": "2027-01-01T02:20:59Z",
+          "duration_s": 45.7,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 74232,
-            "cache_read_input_tokens": 148298,
-            "output_tokens": 3968,
+            "cache_creation_input_tokens": 72851,
+            "cache_read_input_tokens": 149658,
+            "output_tokens": 4413,
             "output_tokens_details": {
-              "thinking_tokens": 2823
+              "thinking_tokens": 2694
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54343,17 +54343,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 74232
+              "ephemeral_5m_input_tokens": 72851
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 4,
-                "output_tokens": 959,
-                "cache_read_input_tokens": 73922,
-                "cache_creation_input_tokens": 3620,
+                "output_tokens": 2306,
+                "cache_read_input_tokens": 75304,
+                "cache_creation_input_tokens": 857,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3620,
+                  "ephemeral_5m_input_tokens": 857,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54362,10 +54362,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.480212,
+          "cost_usd": 0.482479,
           "cost_estimated": null,
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -54376,21 +54376,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR proves the whole 'Genericity' paragraph of JetsAndEventShapes \u00a72.2: both almost-everywhere senses, the deduction for `jets`, and the one-dimensional counterexample. The supporting material and the small consolidations of existing code (Rescaling, pScheme via onShellMomentum, the partition theorem derived from the reachable-state version) follow from the new lemmas and stay within this one topic.",
+          "summary": "The PR proves the whole Genericity paragraph of JetsAndEventShapes \u00a72.2 (README.md:529\u2013545): both almost-everywhere senses, the consequence for `jets`, and the one-dimensional counterexample. Its edits to existing code (the Rescaling generalisation and its two callers, `pScheme` via `onShellMomentum`, the terminal partition theorem derived from the reachable-state one) remove duplicates of the new helper lemmas and stay within this one topic.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001551Z-822-scope-107ee8",
-          "started_at": "2027-01-01T00:15:51Z",
-          "duration_s": 34.2,
+          "run_id": "r-20270101T022145Z-822-scope-d4d70d",
+          "started_at": "2027-01-01T02:21:45Z",
+          "duration_s": 15.7,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 69516,
-            "cache_read_input_tokens": 146560,
-            "output_tokens": 1704,
+            "cache_creation_input_tokens": 69787,
+            "cache_read_input_tokens": 146524,
+            "output_tokens": 1205,
             "output_tokens_details": {
-              "thinking_tokens": 466
+              "thinking_tokens": 292
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54399,17 +54399,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 69516
+              "ephemeral_5m_input_tokens": 69787
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 4,
-                "output_tokens": 1248,
-                "cache_read_input_tokens": 72027,
-                "cache_creation_input_tokens": 799,
+                "output_tokens": 816,
+                "cache_read_input_tokens": 71938,
+                "cache_creation_input_tokens": 1159,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 799,
+                  "ephemeral_5m_input_tokens": 1159,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54418,10 +54418,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.411004,
+          "cost_usd": 0.402372,
           "cost_estimated": null,
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -54432,21 +54432,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The central sources are credited: TauCeti's determinant-square Haar lemma, Mathlib's addHaar_submodule and the Brahmagupta\u2013Fibonacci identity; the reflection and Fubini genericity argument follows no identifiable uncredited source. The frame-generic Frame.onShellMomentum shares its name and basic lemma shapes with PhyslibFrontier's Lorentz.Vector.onShellMomentum, but it is a textbook mass-shell formula in a different formalism and does not require credit.",
+          "summary": "The central formal sources are credited in the code: TauCeti's determinant-square Haar lemma, Mathlib's addHaar_submodule and the Brahmagupta\u2013Fibonacci identity. The reflection-plus-Fubini argument and the frame-generic Frame.onShellMomentum, a textbook formula that shares only its name with PhyslibFrontier's Lorentz.Vector.onShellMomentum, follow no identifiable uncredited source.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001551Z-822-attribution-e6686a",
-          "started_at": "2027-01-01T00:15:51Z",
-          "duration_s": 47.2,
+          "run_id": "r-20270101T022145Z-822-attribution-12e78f",
+          "started_at": "2027-01-01T02:21:45Z",
+          "duration_s": 17.5,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 90203,
-            "cache_read_input_tokens": 403093,
-            "output_tokens": 3484,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 70740,
+            "cache_read_input_tokens": 146078,
+            "output_tokens": 1291,
             "output_tokens_details": {
-              "thinking_tokens": 1744
+              "thinking_tokens": 248
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54455,17 +54455,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 90203
+              "ephemeral_5m_input_tokens": 70740
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1492,
-                "cache_read_input_tokens": 92540,
-                "cache_creation_input_tokens": 973,
+                "output_tokens": 704,
+                "cache_read_input_tokens": 72131,
+                "cache_creation_input_tokens": 1919,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 973,
+                  "ephemeral_5m_input_tokens": 1919,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54474,10 +54474,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.601362,
+          "cost_usd": 0.40876,
           "cost_estimated": null,
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -54488,21 +54488,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The earlier finding is fixed: the Haar-measure involution lemma is now public in `Mathematics/MeasureTheory/Measure/Haar/LinearInvolution.lean`, and the remaining `private` helpers are specific to their proofs. The new definitions keep their bodies hidden, have `_def` lemmas proved with `(rfl)` and a complete characteristic API, and neither upstream nor the repo duplicates them.",
+          "summary": "New definitions (`Frame.onShellMomentum`, `halfAngleDirection`) keep bodies hidden with `(rfl)` `_def` lemmas and a complete, consistently simp-annotated characteristic API; general measure-theory and trigonometric results are exported in their own `Mathematics/` modules and the remaining `private` helpers are proof-specific. No compatibility surface is introduced and the generalised `apply_smul_sqrt_div_self` is updated in place at all uses.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001357Z-822-api-design-ae745c",
-          "started_at": "2027-01-01T00:13:57Z",
-          "duration_s": 30.1,
+          "run_id": "r-20270101T022145Z-822-api-design-8c0fda",
+          "started_at": "2027-01-01T02:21:45Z",
+          "duration_s": 48.1,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 71825,
-            "cache_read_input_tokens": 148963,
-            "output_tokens": 2709,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 78955,
+            "cache_read_input_tokens": 226120,
+            "output_tokens": 4433,
             "output_tokens_details": {
-              "thinking_tokens": 1290
+              "thinking_tokens": 2921
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54511,17 +54511,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 71825
+              "ephemeral_5m_input_tokens": 78955
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 981,
-                "cache_read_input_tokens": 74029,
-                "cache_creation_input_tokens": 1106,
+                "input_tokens": 4,
+                "output_tokens": 1729,
+                "cache_read_input_tokens": 77008,
+                "cache_creation_input_tokens": 5257,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1106,
+                  "ephemeral_5m_input_tokens": 5257,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54530,7 +54530,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.443122,
+          "cost_usd": 0.528699,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110676852,
@@ -54539,8 +54539,8 @@
             "published_run_id": "r-20261231T163808Z-822-api-design-7bcbb0"
           },
           "author_replies": [],
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "placement": {
@@ -54549,21 +54549,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Both earlier placement findings are fixed: the involution lemma now lives publicly in `Mathematics/MeasureTheory/Measure/Haar/LinearInvolution.lean`, and the unused `Bounds` import is gone from `ZeroSet.lean`. Every new declaration sits in a fitting topic file, and no import is evidently unused or overly broad.",
+          "summary": "Each new declaration sits in a topic file that fits it: generic lemmas under the matching Mathematics/ paths, frame facts in QFT/Jets/Frame, and genericity and one-dimensional results in QFT/Jets/Algorithm. No new import is unused or overly broad, and no flat sibling files need to become a directory.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001427Z-822-placement-058a95",
-          "started_at": "2027-01-01T00:14:27Z",
-          "duration_s": 43.3,
+          "run_id": "r-20270101T022201Z-822-placement-bd5ac8",
+          "started_at": "2027-01-01T02:22:01Z",
+          "duration_s": 34.6,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 83175,
-            "cache_read_input_tokens": 324748,
-            "output_tokens": 4702,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 77028,
+            "cache_read_input_tokens": 153590,
+            "output_tokens": 3707,
             "output_tokens_details": {
-              "thinking_tokens": 3268
+              "thinking_tokens": 2647
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54572,17 +54572,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 83175
+              "ephemeral_5m_input_tokens": 77028
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1819,
-                "cache_read_input_tokens": 85911,
-                "cache_creation_input_tokens": 574,
+                "output_tokens": 1425,
+                "cache_read_input_tokens": 79264,
+                "cache_creation_input_tokens": 1074,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 574,
+                  "ephemeral_5m_input_tokens": 1074,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54591,7 +54591,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.574913,
+          "cost_usd": 0.490022,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677133,
@@ -54600,8 +54600,8 @@
             "published_run_id": "r-20261231T163808Z-822-placement-47c908"
           },
           "author_replies": [],
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "generality": {
@@ -54610,21 +54610,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "All results follow from one general theorem for independent, reflection-invariant, nondegenerate distributions, with the Haar and fixed-mass cases derived from it, and the new Mathematics lemmas carry no norm or special-case assumptions. Every hypothesis is used, and the existing rescaling proofs and the p scheme now reuse the new general lemmas.",
+          "summary": "Both the Haar and fixed-mass results come from one general theorem for independent, reflection-invariant, nondegenerate distributions, and the new Mathematics lemmas (norm-free proper-subspace nullity, the involution preserving Haar measure, the generalised rescaling lemma) sit at the natural level with no upstream duplicate. The hypotheses checked are used, and the existing rescaling proofs and the p scheme now reuse the general lemmas.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001551Z-822-generality-0d9633",
-          "started_at": "2027-01-01T00:15:51Z",
-          "duration_s": 42.7,
+          "run_id": "r-20270101T022145Z-822-generality-94d87b",
+          "started_at": "2027-01-01T02:21:45Z",
+          "duration_s": 32.4,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 81691,
-            "cache_read_input_tokens": 228967,
-            "output_tokens": 4841,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 74953,
+            "cache_read_input_tokens": 148276,
+            "output_tokens": 2947,
             "output_tokens_details": {
-              "thinking_tokens": 3377
+              "thinking_tokens": 1901
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54633,17 +54633,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 81691
+              "ephemeral_5m_input_tokens": 74953
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1010,
-                "cache_read_input_tokens": 82201,
-                "cache_creation_input_tokens": 2800,
+                "output_tokens": 1980,
+                "cache_read_input_tokens": 74541,
+                "cache_creation_input_tokens": 3722,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2800,
+                  "ephemeral_5m_input_tokens": 3722,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54652,7 +54652,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.551108,
+          "cost_usd": 0.463384,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677008,
@@ -54661,8 +54661,8 @@
             "published_run_id": "r-20261231T160158Z-822-generality-3d0836"
           },
           "author_replies": [],
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "documentation": {
@@ -54671,21 +54671,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Each new module opens with an accurate docstring, and every public definition and main theorem has a docstring that matches its statement, including the dimension, cut and Q\u00b2/R hypotheses. The cross-references I checked all exist, and no roadmap or process narrative appears in the files.",
+          "summary": "Each new module has an accurate docstring, and every public definition and main theorem is documented with the hypotheses its statement uses; the cross-references checked resolve. No overclaiming and no roadmap or process narrative in the files.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001551Z-822-documentation-30d41c",
-          "started_at": "2027-01-01T00:15:51Z",
-          "duration_s": 43.3,
+          "run_id": "r-20270101T022217Z-822-documentation-db14a3",
+          "started_at": "2027-01-01T02:22:17Z",
+          "duration_s": 35.6,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 69790,
-            "cache_read_input_tokens": 73981,
-            "output_tokens": 2936,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 70767,
+            "cache_read_input_tokens": 147004,
+            "output_tokens": 3789,
             "output_tokens_details": {
-              "thinking_tokens": 2175
+              "thinking_tokens": 2838
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54694,17 +54694,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 69790
+              "ephemeral_5m_input_tokens": 70767
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 852,
-                "cache_read_input_tokens": 70671,
-                "cache_creation_input_tokens": 2429,
+                "output_tokens": 953,
+                "cache_read_input_tokens": 73134,
+                "cache_creation_input_tokens": 943,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2429,
+                  "ephemeral_5m_input_tokens": 943,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54713,7 +54713,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.422482,
+          "cost_usd": 0.45904,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677447,
@@ -54722,8 +54722,8 @@
             "published_run_id": "r-20261231T160252Z-822-documentation-409209"
           },
           "author_replies": [],
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "naming": {
@@ -54732,21 +54732,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The prior namespace finding is resolved: `halfAngleDirection` now lives in `EpsilonEridani` (HalfAngleReflection.lean:40-50), and the remaining new names describe their conclusions consistently with adjacent declarations, with no upstream collisions and no new notation.",
+          "summary": "The new names describe their conclusions in standard terminology, fit the neighbouring declarations (`IsPairTieFree.anti` follows Mathlib's `CliqueFree.anti` and `Subsingleton.anti`), sit in the right namespaces and introduce no notation. I found no duplicate of an upstream name.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001427Z-822-naming-7bd6ef",
-          "started_at": "2027-01-01T00:14:27Z",
-          "duration_s": 28.5,
+          "run_id": "r-20270101T022203Z-822-naming-1e61b1",
+          "started_at": "2027-01-01T02:22:03Z",
+          "duration_s": 52.7,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 79777,
-            "cache_read_input_tokens": 166931,
-            "output_tokens": 2780,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 86865,
+            "cache_read_input_tokens": 348455,
+            "output_tokens": 6097,
             "output_tokens_details": {
-              "thinking_tokens": 1911
+              "thinking_tokens": 4717
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54755,17 +54755,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 79777
+              "ephemeral_5m_input_tokens": 86865
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 558,
-                "cache_read_input_tokens": 82864,
-                "cache_creation_input_tokens": 223,
+                "output_tokens": 1856,
+                "cache_read_input_tokens": 89227,
+                "cache_creation_input_tokens": 948,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 223,
+                  "ephemeral_5m_input_tokens": 948,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54774,7 +54774,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.487895,
+          "cost_usd": 0.625996,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677299,
@@ -54783,8 +54783,8 @@
             "published_run_id": "r-20261231T163850Z-822-naming-407e8d"
           },
           "author_replies": [],
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "reuse": {
@@ -54793,21 +54793,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "No new declaration has an existing replacement in Mathlib, Physlib, PhyslibFrontier, TauCeti or EpsilonEridani; the PR builds on TauCeti's `countable_setOf_mul_cos_add_mul_sin_eq`, `measurePreserving_addHaar_of_det_sq_eq_one` and ModuleTopology lemmas and on Mathlib's `addHaar_submodule`, `ae_ae_comm` and `sq_add_sq_mul_sq_add_sq`. It also removes existing duplication by defining the `p` scheme through `onShellMomentum` and moving two hand-written rescaling proofs onto `apply_inv_sqrt_neg_smul_self`.",
+          "summary": "No new declaration has a located replacement in Mathlib, Physlib, TauCeti or EpsilonEridani; the PR reuses `addHaar_submodule`, `ae_ae_comm`, TauCeti's `countable_setOf_mul_cos_add_mul_sin_eq` and `measurePreserving_addHaar_of_det_sq_eq_one`, and removes existing duplication by routing the `p` scheme through `onShellMomentum` and two rescaling proofs through `apply_inv_sqrt_neg_smul_self`.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001551Z-822-reuse-d29740",
-          "started_at": "2027-01-01T00:15:51Z",
-          "duration_s": 42.7,
+          "run_id": "r-20270101T022145Z-822-reuse-313c64",
+          "started_at": "2027-01-01T02:21:45Z",
+          "duration_s": 56.6,
           "usage": {
-            "input_tokens": 16,
-            "cache_creation_input_tokens": 101939,
-            "cache_read_input_tokens": 536155,
-            "output_tokens": 4828,
+            "input_tokens": 26,
+            "cache_creation_input_tokens": 101384,
+            "cache_read_input_tokens": 900866,
+            "output_tokens": 5317,
             "output_tokens_details": {
-              "thinking_tokens": 1876
+              "thinking_tokens": 1549
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54816,17 +54816,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 101939
+              "ephemeral_5m_input_tokens": 101384
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1297,
-                "cache_read_input_tokens": 100653,
-                "cache_creation_input_tokens": 4596,
+                "output_tokens": 766,
+                "cache_read_input_tokens": 101868,
+                "cache_creation_input_tokens": 2826,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4596,
+                  "ephemeral_5m_input_tokens": 2826,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54835,7 +54835,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.71355,
+          "cost_usd": 0.793537,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110676727,
@@ -54844,8 +54844,8 @@
             "published_run_id": "r-20261231T160158Z-822-reuse-254856"
           },
           "author_replies": [],
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "proof-quality": {
@@ -54854,21 +54854,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "All prior proof-quality findings are fixed: the `Fin 3` rfl now uses `Fin.univ_val_map`, the tie criterion is factored into `isPairTieFree_map`, the rewrite chain is split into private expansion lemmas, repeated facts are named lemmas, and the instance setup is declared once per section. The remaining proofs are reasonably short, structured with comments, and free of undocumented defeq reliance.",
+          "summary": "Proofs are short or split into private expansion and reflection lemmas, and the longer proofs are commented; there is no `change`/`show` goal manipulation or undocumented defeq reliance. The repeated square-root rescaling is factored into `apply_inv_sqrt_neg_smul_self`, and all of its callers use it.",
           "findings": [],
-          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "reviewed_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "reviewed_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T001427Z-822-proof-quality-fa9fe4",
-          "started_at": "2027-01-01T00:14:27Z",
-          "duration_s": 40.8,
+          "run_id": "r-20270101T022233Z-822-proof-quality-a2db15",
+          "started_at": "2027-01-01T02:22:33Z",
+          "duration_s": 15.6,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 80802,
-            "cache_read_input_tokens": 150033,
-            "output_tokens": 4086,
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 67395,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 1496,
             "output_tokens_details": {
-              "thinking_tokens": 3008
+              "thinking_tokens": 1191
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54877,17 +54877,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 80802
+              "ephemeral_5m_input_tokens": 67395
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 1020,
-                "cache_read_input_tokens": 74854,
-                "cache_creation_input_tokens": 9258,
+                "input_tokens": 2,
+                "output_tokens": 1496,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 67395,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 9258,
+                  "ephemeral_5m_input_tokens": 67395,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54896,7 +54896,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.515769,
+          "cost_usd": 0.367565,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677619,
@@ -54905,13 +54905,13 @@
             "published_run_id": "r-20261231T160309Z-822-proof-quality-5774bc"
           },
           "author_replies": [],
-          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
-          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "approved_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8258912216,
-      "published_head_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+      "published_head_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
       "rounds": [
         {
           "round": 1,
@@ -55265,6 +55265,65 @@
             "r-20270101T001551Z-822-reuse-d29740",
             "r-20270101T001551Z-822-documentation-30d41c",
             "r-20270101T001551Z-822-attribution-e6686a"
+          ]
+        },
+        {
+          "round": 9,
+          "ts": "2027-01-01T02:22:55.748090+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "scope",
+            "attribution",
+            "generality",
+            "api-design",
+            "placement",
+            "reuse",
+            "proof-quality",
+            "documentation",
+            "naming"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 5.021854,
+          "tokens": {
+            "input_tokens": 88,
+            "cached_input_tokens": 0,
+            "output_tokens": 34695,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "baa7794f69f6c18c880ec273b26d345ea383dbc2",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "12fc2bbdde06143308e51a36a91a810b82e88154",
+          "merge_base_sha": "12fc2bbdde06143308e51a36a91a810b82e88154",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "10c817cbd9ade91541243d6748e9b3c31085d543cdf9b27915071a839e5f1a62",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:29028fcb0ec65e87add5ff448d277e4114bb456c486183f6cea4a8c29c508c6a",
+          "carried": [],
+          "run_ids": [
+            "r-20270101T022059Z-822-correctness-d60455",
+            "r-20270101T022145Z-822-scope-d4d70d",
+            "r-20270101T022145Z-822-attribution-12e78f",
+            "r-20270101T022145Z-822-generality-94d87b",
+            "r-20270101T022145Z-822-api-design-8c0fda",
+            "r-20270101T022201Z-822-placement-bd5ac8",
+            "r-20270101T022145Z-822-reuse-313c64",
+            "r-20270101T022233Z-822-proof-quality-a2db15",
+            "r-20270101T022217Z-822-documentation-db14a3",
+            "r-20270101T022203Z-822-naming-1e61b1"
           ]
         }
       ]

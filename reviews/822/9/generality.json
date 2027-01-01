@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I checked the new Mathematics lemmas and the frame-level statements against Mathlib and TauCeti. Every statement is at the natural level, and I found no generality findings, so I approve.\n\n- **General theorem first:** the Haar case and the fixed-mass case are both derived from `ae_isPairTieFree_of_isReflectionInvariantNondegenerate`, not proved twice.\n- **Proper-subspace lemma:** `addHaar_submodule_of_finiteDimensional` drops the norm that Mathlib's `Measure.addHaar_submodule` (`Lebesgue/EqHaar.lean:176`) requires. No norm-free real version exists upstream; TauCeti has only a non-archimedean one.\n- **Rescaling lemma:** `apply_smul_sqrt_div_self` was made more general in place, and its existing callers still work with `c := B u u`.\n- **Hypotheses:** the ones I checked are used. `hc : c \u2260 0` is needed because the reflection is the identity when `c = 0`, and `hg` is used through `apply_halfAngleDirection_self`.\n\nEPSILONERIDANI-VERDICT-49eaf98c0092b1167b6339a7\n\n{\"verdict\":\"approve\",\"summary\":\"Both the Haar and fixed-mass results come from one general theorem for independent, reflection-invariant, nondegenerate distributions, and the new Mathematics lemmas (norm-free proper-subspace nullity, the involution preserving Haar measure, the generalised rescaling lemma) sit at the natural level with no upstream duplicate. The hypotheses checked are used, and the existing rescaling proofs and the p scheme now reuse the general lemmas.\",\"findings\":[]}",
+  "cost_usd": 0.463384,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 74953,
+    "cache_read_input_tokens": 148276,
+    "output_tokens": 2947,
+    "output_tokens_details": {
+      "thinking_tokens": 1901
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 74953
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1980,
+        "cache_read_input_tokens": 74541,
+        "cache_creation_input_tokens": 3722,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3722,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 32.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20270101T022145Z-822-generality-94d87b",
+  "started_at": "2027-01-01T02:21:45Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.4633841999999999,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 74953,
+        "cache_read_input_tokens": 148276,
+        "output_tokens": 2947,
+        "output_tokens_details": {
+          "thinking_tokens": 1901
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 74953
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1980,
+            "cache_read_input_tokens": 74541,
+            "cache_creation_input_tokens": 3722,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3722,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 32.4
+    }
+  ],
+  "prompt_sha256": "497e0295a15a6919cf3628e777165bda564b023ea023d574fa25a93a4b95e528",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Both the Haar and fixed-mass results come from one general theorem for independent, reflection-invariant, nondegenerate distributions, and the new Mathematics lemmas (norm-free proper-subspace nullity, the involution preserving Haar measure, the generalised rescaling lemma) sit at the natural level with no upstream duplicate. The hypotheses checked are used, and the existing rescaling proofs and the p scheme now reuse the general lemmas.",
+    "findings": []
+  }
+}
