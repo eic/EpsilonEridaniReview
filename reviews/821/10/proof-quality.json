@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GTMD",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I found no proof-quality issues, so I'm approving. I audited the earlier approval against the current diff instead of carrying it over.\n\n- **Reuse:** the shared steps are factored into reusable lemmas:\n  - the block-diagonal form `toMatrix_vectorSpinInsertion`;\n  - the spin-matrix and Dirac-matrix limits (`tendsto_regularQuarkSpinMatrix`, `tendsto_regularQuarkDiracMatrix`), which now replace the inline proof in `posSemidef_of_tendsto_regularQuarkSpinMatrix`;\n  - the Pauli determinant and characteristic-polynomial lemmas;\n  - the eigenvalue/char-poly bridge.\n- **No hidden definitional tricks:** there is no `change` or `show`, and no reliance on undocumented definitional equality.\n- **Length:** the longest new proof, `charpoly_toMatrix_vectorSpinInsertion`, is under 25 lines. Its steps are named `have`s before one structured rewrite.\n- **Borderline, not filed:** that same proof ends in a rewrite chain of about 14 named lemmas, which is the pattern the rubric calls brittle. I left it out because each step is structural and the chain sits in a one-off lemma. It is the one place I'd revisit if upstream renames start breaking the build.\n\nEPSILONERIDANI-VERDICT-d0be2289a1302fe2d6c3e568\n\n{\"verdict\":\"approve\",\"summary\":\"Proofs are short and well factored: the block-diagonal form, the spin/Dirac-matrix limits, the Pauli determinant/charpoly lemmas and the eigenvalue\u2013charpoly bridge are separate reusable lemmas, and the old inline limit proof now uses the new one. No `change`/`show`, no undocumented definitional equality, and no long unstructured proofs.\",\"findings\":[]}",
+  "cost_usd": 0.278111,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 35733,
+    "cache_read_input_tokens": 68709,
+    "output_tokens": 4284,
+    "output_tokens_details": {
+      "thinking_tokens": 3175
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 35733
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3277,
+        "cache_read_input_tokens": 35526,
+        "cache_creation_input_tokens": 3517,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3517,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 38.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20270101T072416Z-821-proof-quality-e5b5c8",
+  "started_at": "2027-01-01T07:24:16Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2781108,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 35733,
+        "cache_read_input_tokens": 68709,
+        "output_tokens": 4284,
+        "output_tokens_details": {
+          "thinking_tokens": 3175
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 35733
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 3277,
+            "cache_read_input_tokens": 35526,
+            "cache_creation_input_tokens": 3517,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3517,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 38.4
+    }
+  ],
+  "prompt_sha256": "817791c0be3143a35323573ad412f6c50d13d5de0dbe64bd324ed66d3212c2dd",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Proofs are short and well factored: the block-diagonal form, the spin/Dirac-matrix limits, the Pauli determinant/charpoly lemmas and the eigenvalue\u2013charpoly bridge are separate reusable lemmas, and the old inline limit proof now uses the new one. No `change`/`show`, no undocumented definitional equality, and no long unstructured proofs.",
+    "findings": []
+  }
+}

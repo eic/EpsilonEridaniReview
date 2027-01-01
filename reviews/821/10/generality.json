@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "No generality issues. `hasEigenvalue_iff_isRoot_charpoly_toMatrix` covers any domain and any finite basis, and no upstream lemma already does this (grep found only the `LinearMap.charpoly` version). The Pauli lemmas take complex `c` and `r`. Correlator positivity is proved once, for any positive-semidefinite insertion, and the future-cone and `\u03b3\u207a` cases are one-line uses of it. `comp` removes the `[Finite \u03b9]` requirement.\n\nEPSILONERIDANI-VERDICT-e52b5cda075c1ec9b07c055c\n\n{\"verdict\":\"approve\",\"summary\":\"Correlator positivity is proved once for any insertion `\u0393` whose chiral matrix of `\u03b3\u2070 \u0393` is positive semidefinite, and the future-cone and `\u03b3\u207a` results derive from it without repeating the proof. The eigenvalue, Pauli and charpoly lemmas are at the natural general level, and none duplicates an existing Mathlib or TauCeti declaration (grep found only `Module.End.hasEigenvalue_iff_isRoot_charpoly`, which this PR builds on).\",\"findings\":[]}",
+  "cost_usd": 0.220568,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 34356,
+    "cache_read_input_tokens": 67522,
+    "output_tokens": 1763,
+    "output_tokens_details": {
+      "thinking_tokens": 919
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 34356
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 981,
+        "cache_read_input_tokens": 34507,
+        "cache_creation_input_tokens": 3159,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3159,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 18.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20270101T072357Z-821-generality-1656fc",
+  "started_at": "2027-01-01T07:23:57Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2205684,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 34356,
+        "cache_read_input_tokens": 67522,
+        "output_tokens": 1763,
+        "output_tokens_details": {
+          "thinking_tokens": 919
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 34356
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 981,
+            "cache_read_input_tokens": 34507,
+            "cache_creation_input_tokens": 3159,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3159,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 18.9
+    }
+  ],
+  "prompt_sha256": "ea42e9f367f3588a788740b365071f08341686051041328a0c60870d66c2099c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Correlator positivity is proved once for any insertion `\u0393` whose chiral matrix of `\u03b3\u2070 \u0393` is positive semidefinite, and the future-cone and `\u03b3\u207a` results derive from it without repeating the proof. The eigenvalue, Pauli and charpoly lemmas are at the natural general level, and none duplicates an existing Mathlib or TauCeti declaration (grep found only `Module.End.hasEigenvalue_iff_isRoot_charpoly`, which this PR builds on).",
+    "findings": []
+  }
+}

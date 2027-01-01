@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GTMD",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "I found no faithfulness defects, so the verdict is approve. I tried to break each new statement and each holds.\n\n- **Spin-matrix limit:** `regularQuarkSpinMatrix` has entries `2 \u00b7 corr(E[j,i])`, and the correlator tends to `(16\u03c0\u00b3)\u207b\u00b9 \u2211 A\u1d62\u2c7c \u00b7(Fourier transform of F)`. So the limit is `(8\u03c0\u00b3)\u207b\u00b9` times the transpose, and the stated index order `(\u03b1, j) (\u03b2, i)` is right.\n- **Trace theorems:** `trace_mul_regularQuarkDiracMatrix` gives `\u00bd Tr(\u0393 D) = corr(\u03b3\u2070\u0393)`, so the claim `0 \u2264 Tr(\u03b3\u00b7w \u03a6)` really does rest on the chiral matrix of `\u03b3\u2070 \u03b3\u00b7w` being positive semidefinite.\n- **Characteristic polynomial and determinant:** evaluating at zero gives `(v\u2070+|\ud835\udc2f|)\u00b2(v\u2070\u2212|\ud835\udc2f|)\u00b2 = (v\u00b7v)\u00b2`, and the sign is `(\u22121)\u2074 = 1`.\n- **Positivity criterion:** positive semidefinite if and only if `0 \u2264 v\u2070` and `0 \u2264 v\u00b7v`, which is the roadmap's wording.\n- **Limit hypothesis:** the trace theorems assume the Dirac matrix converges to `\u03a6`. That assumption can always be discharged with `tendsto_regularQuarkDiracMatrix`, so no real content is hidden in it.\n- **`\u03b3\u207a` case:** `ofLightFront 0 1 0` is the same `n` the GPD kinematics uses to define `\u03b3\u207a`.\n- **Space-like case:** the statement is only about positive-semidefinite matrices and does not claim more.\n\nEPSILONERIDANI-VERDICT-62322e9f323c7af330eb7768\n\n{\"verdict\":\"approve\",\"summary\":\"The block form, characteristic polynomial, determinant (v\u00b7v)\u00b2, eigenvalue set and closed-future-cone positivity criterion for \u03b3\u2070\u03b3\u00b7v are correct, and the trace theorems state exactly 0 \u2264 Tr(\u03b3\u00b7w \u03a6) for the limiting forward Dirac matrix under the same hypotheses as the existing spin-matrix positivity. IsCutoffLimit.comp restricts every field correctly, the spin-matrix limit has the right transposed index order and (8\u03c0\u00b3)\u207b\u00b9 prefactor, and the \u03a6-convergence hypothesis can always be discharged with tendsto_regularQuarkDiracMatrix.\",\"findings\":[]}",
+  "cost_usd": 0.287773,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 40571,
+    "cache_read_input_tokens": 111228,
+    "output_tokens": 3132,
+    "output_tokens_details": {
+      "thinking_tokens": 1678
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 40571
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1397,
+        "cache_read_input_tokens": 40996,
+        "cache_creation_input_tokens": 2885,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2885,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 29.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20270101T072328Z-821-correctness-2ec27c",
+  "started_at": "2027-01-01T07:23:28Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2877726,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 40571,
+        "cache_read_input_tokens": 111228,
+        "output_tokens": 3132,
+        "output_tokens_details": {
+          "thinking_tokens": 1678
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 40571
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1397,
+            "cache_read_input_tokens": 40996,
+            "cache_creation_input_tokens": 2885,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2885,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 29.0
+    }
+  ],
+  "prompt_sha256": "48652339192249be76b4ba947882e4bcb4aca29012e48837efa8bbafa75e624a",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The block form, characteristic polynomial, determinant (v\u00b7v)\u00b2, eigenvalue set and closed-future-cone positivity criterion for \u03b3\u2070\u03b3\u00b7v are correct, and the trace theorems state exactly 0 \u2264 Tr(\u03b3\u00b7w \u03a6) for the limiting forward Dirac matrix under the same hypotheses as the existing spin-matrix positivity. IsCutoffLimit.comp restricts every field correctly, the spin-matrix limit has the right transposed index order and (8\u03c0\u00b3)\u207b\u00b9 prefactor, and the \u03a6-convergence hypothesis can always be discharged with tendsto_regularQuarkDiracMatrix.",
+    "findings": []
+  }
+}

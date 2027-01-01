@@ -25,7 +25,7 @@
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
-    "2027-01-01": 24.850422
+    "2027-01-01": 27.570479
   },
   "prs": {
     "280": {
@@ -53500,21 +53500,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The block form, characteristic polynomial, determinant (v\u00b7v)\u00b2, eigenvalue set and closed-future-cone positivity criterion for \u03b3\u2070\u03b3\u00b7v are correct; via trace_mul_regularQuarkDiracMatrix the new trace theorems state exactly 0 \u2264 Tr(\u03b3\u00b7w \u03a6) for the limiting forward Dirac matrix, with \u03b3\u207a matching the library's ofLightFront 0 1 0 convention. IsCutoffLimit.comp is a genuine field-wise restriction, the spin-matrix limit has the correct index order and (8\u03c0\u00b3)\u207b\u00b9 prefactor, and the space-like statement does not overclaim.",
+          "summary": "The block form, characteristic polynomial, determinant (v\u00b7v)\u00b2, eigenvalue set and closed-future-cone positivity criterion for \u03b3\u2070\u03b3\u00b7v are correct, and the trace theorems state exactly 0 \u2264 Tr(\u03b3\u00b7w \u03a6) for the limiting forward Dirac matrix under the same hypotheses as the existing spin-matrix positivity. IsCutoffLimit.comp restricts every field correctly, the spin-matrix limit has the right transposed index order and (8\u03c0\u00b3)\u207b\u00b9 prefactor, and the \u03a6-convergence hypothesis can always be discharged with tendsto_regularQuarkDiracMatrix.",
           "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070035Z-821-correctness-63ccfa",
-          "started_at": "2027-01-01T07:00:35Z",
-          "duration_s": 32.7,
+          "run_id": "r-20270101T072328Z-821-correctness-2ec27c",
+          "started_at": "2027-01-01T07:23:28Z",
+          "duration_s": 29.0,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 40646,
-            "cache_read_input_tokens": 152297,
-            "output_tokens": 3161,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 40571,
+            "cache_read_input_tokens": 111228,
+            "output_tokens": 3132,
             "output_tokens_details": {
-              "thinking_tokens": 1523
+              "thinking_tokens": 1678
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53523,17 +53523,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 40646
+              "ephemeral_5m_input_tokens": 40571
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1790,
-                "cache_read_input_tokens": 43255,
-                "cache_creation_input_tokens": 701,
+                "output_tokens": 1397,
+                "cache_read_input_tokens": 40996,
+                "cache_creation_input_tokens": 2885,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 701,
+                  "ephemeral_5m_input_tokens": 2885,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53542,10 +53542,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.296949,
+          "cost_usd": 0.287773,
           "cost_estimated": null,
-          "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "approved_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -53556,21 +53556,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Directly implements TransverseMomentumDistributions \u00a71.6 'Projection on a future causal vector' (README.md:597-605) \u2014 eigenvalues, determinant, positive-semidefiniteness iff on the closed future light cone, non-negative trace including \u03b3\u207a, and either sign for space-like vectors \u2014 on top of posSemidef_of_tendsto_regularQuarkSpinMatrix already on main. All other additions (Pauli determinant/charpoly lemmas, toMatrix_vectorSpinInsertion, the charpoly bridge, IsCutoffLimit.comp, the convergence lemmas) are used directly by the target, and the two re-proofs follow from them, so it is a single topic.",
+          "summary": "Directly implements TransverseMomentumDistributions \u00a71.6 'Projection on a future causal vector' (README.md:597-605): eigenvalues, determinant, positive semidefiniteness exactly on the closed future light cone, the non-negative trace including \u03b3\u207a, and both signs for space-like vectors, building on posSemidef_of_tendsto_regularQuarkSpinMatrix already on main. The Pauli/charpoly prerequisites, toMatrix_vectorSpinInsertion, IsCutoffLimit.comp and the convergence lemmas are consumed by the target, and the two re-proofs are by-products of that factoring, so the PR is one topic.",
           "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070108Z-821-scope-aff5e8",
-          "started_at": "2027-01-01T07:01:08Z",
-          "duration_s": 14.9,
+          "run_id": "r-20270101T072357Z-821-scope-99f6c7",
+          "started_at": "2027-01-01T07:23:57Z",
+          "duration_s": 8.8,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 29433,
-            "cache_read_input_tokens": 64838,
-            "output_tokens": 1602,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 28597,
+            "cache_read_input_tokens": 33892,
+            "output_tokens": 910,
             "output_tokens_details": {
-              "thinking_tokens": 331
+              "thinking_tokens": 142
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53579,17 +53579,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 29433
+              "ephemeral_5m_input_tokens": 28597
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 1122,
-                "cache_read_input_tokens": 31551,
-                "cache_creation_input_tokens": 1192,
+                "input_tokens": 2,
+                "output_tokens": 616,
+                "cache_read_input_tokens": 30582,
+                "cache_creation_input_tokens": 1325,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1192,
+                  "ephemeral_5m_input_tokens": 1325,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53598,10 +53598,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.192205,
+          "cost_usd": 0.167979,
           "cost_estimated": null,
-          "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "approved_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -53612,21 +53612,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The correlator positivity results go into a module that already cites Jaffe and Bacchetta\u2013Boglione\u2013Henneman\u2013Mulders, and the docstrings name the TauCeti and Physlib lemmas the proofs depend on. The \u03b3\u2070\u03b3\u00b7v eigenvalue file is textbook linear algebra with no identifiable adapted source, and the roadmap is credited only in the PR description.",
+          "summary": "The correlator positivity results go into a module that already cites Jaffe and Bacchetta\u2013Boglione\u2013Henneman\u2013Mulders, and the docstrings name the TauCeti and Physlib lemmas the proofs depend on. The \u03b3\u2070\u03b3\u00b7v eigenvalue and positivity file is textbook linear algebra with no identifiable adapted source, and the roadmap is credited only in the PR description.",
           "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070108Z-821-attribution-0bfaeb",
-          "started_at": "2027-01-01T07:01:08Z",
-          "duration_s": 11.4,
+          "run_id": "r-20270101T072357Z-821-attribution-92052a",
+          "started_at": "2027-01-01T07:23:57Z",
+          "duration_s": 12.6,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 29533,
-            "cache_read_input_tokens": 32626,
-            "output_tokens": 1181,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 27869,
+            "cache_read_input_tokens": 63389,
+            "output_tokens": 1006,
             "output_tokens_details": {
-              "thinking_tokens": 223
+              "thinking_tokens": 114
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53635,17 +53635,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 29533
+              "ephemeral_5m_input_tokens": 27869
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 762,
-                "cache_read_input_tokens": 29316,
-                "cache_creation_input_tokens": 3527,
+                "output_tokens": 553,
+                "cache_read_input_tokens": 30269,
+                "cache_creation_input_tokens": 910,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3527,
+                  "ephemeral_5m_input_tokens": 910,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53654,10 +53654,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.177826,
+          "cost_usd": 0.172167,
           "cost_estimated": null,
-          "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "approved_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -53668,21 +53668,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The prior finding is resolved: `Module.End.hasEigenvalue_iff_isRoot_charpoly_toMatrix` is now public, holds for any basis and lives in a general module. The new surface is minimal, the simp/simp\u2193 attributes fit the surrounding simp set, and there is no compatibility layer or upstream duplicate.",
+          "summary": "The new lemmas are general and public in general modules (`Module.End.hasEigenvalue_iff_isRoot_charpoly_toMatrix`, the Pauli charpoly and determinant lemmas, `sum_smul_pauliMatrix_eq`), and none duplicates an upstream lemma: Mathlib's `hasEigenvalue_iff_isRoot_charpoly` and PhyslibAlpha's `sum_smul_pauliMatrix_inr` state different things. `vectorSpinInsertion_apply` is not a simp lemma, no body is exposed and there is no compatibility layer; the `@[simp\u2193]` tags on the determinant and charpoly-root lemmas look meant to fire before Mathlib's toMatrix simp lemmas rewrite their left-hand sides, which I did not confirm by grep.",
           "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070000Z-821-api-design-600256",
-          "started_at": "2027-01-01T07:00:00Z",
-          "duration_s": 35.7,
+          "run_id": "r-20270101T072357Z-821-api-design-7aeb41",
+          "started_at": "2027-01-01T07:23:57Z",
+          "duration_s": 34.7,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 44005,
-            "cache_read_input_tokens": 149800,
-            "output_tokens": 3682,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 37212,
+            "cache_read_input_tokens": 109215,
+            "output_tokens": 3511,
             "output_tokens_details": {
-              "thinking_tokens": 1689
+              "thinking_tokens": 2196
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53691,17 +53691,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 44005
+              "ephemeral_5m_input_tokens": 37212
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 950,
-                "cache_read_input_tokens": 46527,
-                "cache_creation_input_tokens": 788,
+                "output_tokens": 1548,
+                "cache_read_input_tokens": 38402,
+                "cache_creation_input_tokens": 2120,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 788,
+                  "ephemeral_5m_input_tokens": 2120,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53710,7 +53710,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.323665,
+          "cost_usd": 0.278155,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110333716,
@@ -53719,8 +53719,8 @@
             "published_run_id": "r-20270101T064448Z-821-api-design-9cc9c7"
           },
           "author_replies": [],
-          "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "approved_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "generality": {
@@ -53729,21 +53729,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Eigenvalue, determinant and positivity results for \u03b3\u2070\u03b3\u00b7v hold for every real four-vector, and correlator positivity is proved once for any positive-semidefinite spin insertion, then specialized to the future cone and \u03b3\u207a without repeating the proof. The new lemmas in Mathematics/ and PauliMatrices/ are at the natural general level and reuse existing Mathlib/TauCeti results instead of duplicating them; comp removes the finiteness requirement and the convergence lemmas assume only IsCutoffLimit.",
+          "summary": "Correlator positivity is proved once for any insertion `\u0393` whose chiral matrix of `\u03b3\u2070 \u0393` is positive semidefinite, and the future-cone and `\u03b3\u207a` results derive from it without repeating the proof. The eigenvalue, Pauli and charpoly lemmas are at the natural general level, and none duplicates an existing Mathlib or TauCeti declaration (grep found only `Module.End.hasEigenvalue_iff_isRoot_charpoly`, which this PR builds on).",
           "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070108Z-821-generality-ffcf8a",
-          "started_at": "2027-01-01T07:01:08Z",
-          "duration_s": 27.9,
+          "run_id": "r-20270101T072357Z-821-generality-1656fc",
+          "started_at": "2027-01-01T07:23:57Z",
+          "duration_s": 18.9,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 36893,
-            "cache_read_input_tokens": 103489,
-            "output_tokens": 2782,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 34356,
+            "cache_read_input_tokens": 67522,
+            "output_tokens": 1763,
             "output_tokens_details": {
-              "thinking_tokens": 1228
+              "thinking_tokens": 919
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53752,17 +53752,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 36893
+              "ephemeral_5m_input_tokens": 34356
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1334,
-                "cache_read_input_tokens": 37136,
-                "cache_creation_input_tokens": 3067,
+                "output_tokens": 981,
+                "cache_read_input_tokens": 34507,
+                "cache_creation_input_tokens": 3159,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3067,
+                  "ephemeral_5m_input_tokens": 3159,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53771,10 +53771,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.260835,
+          "cost_usd": 0.220568,
           "cost_estimated": null,
-          "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "approved_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -53785,21 +53785,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "New names describe their conclusions and follow adjacent precedent (`trace_half_smul_one_add_vectorMatrix`, Mathlib's `Module.End.hasEigenvalue_iff_isRoot_charpoly`), and both `_iff` lemmas prove both directions. The PR adds no new public notation, only a file-local `mat`.",
+          "summary": "New names describe their conclusions in standard terminology and follow adjacent precedent (Mathlib's `Module.End.hasEigenvalue_iff_isRoot_charpoly`, local `toMatrix_gammaMatrix_ofLightFront`), and every `_iff` is a genuine biconditional. The only notation added is a file-local `mat`.",
           "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070119Z-821-naming-1d678b",
-          "started_at": "2027-01-01T07:01:19Z",
-          "duration_s": 17.9,
+          "run_id": "r-20270101T072410Z-821-naming-57d512",
+          "started_at": "2027-01-01T07:24:10Z",
+          "duration_s": 25.5,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 44494,
-            "cache_read_input_tokens": 42457,
-            "output_tokens": 2120,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 42748,
+            "cache_read_input_tokens": 84695,
+            "output_tokens": 2506,
             "output_tokens_details": {
-              "thinking_tokens": 1364
+              "thinking_tokens": 1613
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53808,17 +53808,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 44494
+              "ephemeral_5m_input_tokens": 42748
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 696,
-                "cache_read_input_tokens": 39147,
-                "cache_creation_input_tokens": 8657,
+                "output_tokens": 761,
+                "cache_read_input_tokens": 41744,
+                "cache_creation_input_tokens": 4314,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 8657,
+                  "ephemeral_5m_input_tokens": 4314,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53827,10 +53827,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.273377,
+          "cost_usd": 0.280823,
           "cost_estimated": null,
-          "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "approved_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": {
             "comment_id": 5110959085,
@@ -53846,21 +53846,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Each new declaration sits in its natural home: the Pauli lemmas in `PauliMatrices/BasicExtensions.lean`, the block form in `GammaMatricesExtensions.lean`, the Dirac results in the new `Dirac/VectorSpinInsertion.lean`, the cutoff-limit results in `PositiveDefinite.lean` where `IsCutoffLimit` is defined, and the generic charpoly lemma in a Mathlib-mirrored `Eigenspace/CharpolyExtensions.lean`. Every new import supplies a declaration the code uses, and none is a broad upstream import.",
+          "summary": "Each new declaration is in its natural home: the Pauli lemmas in `PauliMatrices/BasicExtensions.lean`, the block form in `GammaMatricesExtensions.lean`, the Dirac eigenvalue and positivity results in the new `Dirac/VectorSpinInsertion.lean` (no sibling shares its prefix), the cutoff-limit results in `PositiveDefinite.lean` where `IsCutoffLimit` is defined, and the general charpoly lemma in a new file mirroring Mathlib's `Eigenspace/Charpoly.lean`. Every new import provides a declaration the code uses (checked by grep), and none is a broad upstream import.",
           "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070108Z-821-placement-da5dc7",
-          "started_at": "2027-01-01T07:01:08Z",
-          "duration_s": 43.8,
+          "run_id": "r-20270101T072406Z-821-placement-af56f1",
+          "started_at": "2027-01-01T07:24:06Z",
+          "duration_s": 22.2,
           "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 49472,
-            "cache_read_input_tokens": 207754,
-            "output_tokens": 4473,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 46117,
+            "cache_read_input_tokens": 119223,
+            "output_tokens": 2515,
             "output_tokens_details": {
-              "thinking_tokens": 2103
+              "thinking_tokens": 1032
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53869,17 +53869,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 49472
+              "ephemeral_5m_input_tokens": 46117
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1043,
-                "cache_read_input_tokens": 51228,
-                "cache_creation_input_tokens": 1554,
+                "output_tokens": 987,
+                "cache_read_input_tokens": 48314,
+                "cache_creation_input_tokens": 1113,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1554,
+                  "ephemeral_5m_input_tokens": 1113,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53888,7 +53888,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.378427,
+          "cost_usd": 0.304762,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110333859,
@@ -53897,8 +53897,8 @@
             "published_run_id": "r-20261231T151720Z-821-placement-22c77c"
           },
           "author_replies": [],
-          "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "approved_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "documentation": {
@@ -53906,37 +53906,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The new docstrings match their statements, but the edited module docstring of PositiveDefinite.lean still says the limit is not asserted to exist, while this PR adds theorems proving that it converges. One new docstring also describes its proof.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean",
-              "line": 42,
-              "issue": "The module docstring says \"the limit is not asserted to exist\", but this PR adds `tendsto_regularQuarkSpinMatrix` and `tendsto_regularQuarkDiracMatrix`, which prove convergence from `IsCutoffLimit` alone. The same docstring's results list (lines 61\u201362) says \"the Dirac matrix converges as `\u039b \u2192 \u221e`\", so the module contradicts itself.",
-              "fix": "Rephrase line 42: convergence of the correlator, spin matrix and Dirac matrix is not a hypothesis; it follows from `IsCutoffLimit` (`tendsto_regularQuarkCorrelator`, `tendsto_regularQuarkSpinMatrix`, `tendsto_regularQuarkDiracMatrix`).",
-              "evidence": "Line 42: \"None of these is a positivity assumption, and the limit is not asserted to exist.\" Lines 273\u2013294 prove `Tendsto (fun \u039b => regularQuarkSpinMatrix \u2026) atTop (\ud835\udcdd \u2026)` and the same for `regularQuarkDiracMatrix`, using only `h : IsCutoffLimit \u2026`."
-            },
-            {
-              "file": "EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean",
-              "line": 318,
-              "issue": "The docstring of `nonneg_of_tendsto_regularQuarkCorrelator` ends with a sentence about its proof: \"The sum over Dirac indices is non-negative by `Matrix.PosSemidef.sum_sum_mul_nonneg` from TauCeti.\"",
-              "fix": "Delete that sentence, or move it into a comment inside the proof.",
-              "evidence": "The proof calls `hA.sum_sum_mul_nonneg hP`; the sentence names the lemma the proof uses and says nothing more about the result."
-            }
-          ],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "verdict": "approve",
+          "summary": "Both earlier findings are fixed: the module docstring no longer denies that the limit exists, and the proof-describing sentence has moved into a proof comment. The new module docstrings and theorem docstrings match their statements, and the Physlib lemmas they cite exist.",
+          "findings": [],
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070123Z-821-documentation-e2cc61",
-          "started_at": "2027-01-01T07:01:23Z",
-          "duration_s": 63.5,
+          "run_id": "r-20270101T072257Z-821-documentation-b30293",
+          "started_at": "2027-01-01T07:22:57Z",
+          "duration_s": 30.7,
           "usage": {
-            "input_tokens": 16,
-            "cache_creation_input_tokens": 51011,
-            "cache_read_input_tokens": 250547,
-            "output_tokens": 7573,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 38373,
+            "cache_read_input_tokens": 111895,
+            "output_tokens": 2874,
             "output_tokens_details": {
-              "thinking_tokens": 4590
+              "thinking_tokens": 1614
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -53945,17 +53930,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 51011
+              "ephemeral_5m_input_tokens": 38373
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 2311,
-                "cache_read_input_tokens": 47778,
-                "cache_creation_input_tokens": 6543,
+                "output_tokens": 517,
+                "cache_read_input_tokens": 40956,
+                "cache_creation_input_tokens": 727,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6543,
+                  "ephemeral_5m_input_tokens": 727,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -53964,10 +53949,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.456688,
+          "cost_usd": 0.271756,
           "cost_estimated": null,
-          "approved_sha": "8fdda1f599850112949c17e8adf017ecc74d5436",
-          "approved_digest": "v1:d758a9f652200776236e56ef940d348e110e89f3594d006e79f0272bfd6278b7",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": {
             "comment_id": 5115231648,
@@ -53983,21 +53968,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Proofs are short and use named lemmas, with the shared steps (block-diagonal form, spin-matrix limit, Pauli determinant and charpoly) factored into reusable lemmas. No undocumented definitional equality, no `change`/`show`, and no long unstructured proofs.",
+          "summary": "Proofs are short and well factored: the block-diagonal form, the spin/Dirac-matrix limits, the Pauli determinant/charpoly lemmas and the eigenvalue\u2013charpoly bridge are separate reusable lemmas, and the old inline limit proof now uses the new one. No `change`/`show`, no undocumented definitional equality, and no long unstructured proofs.",
           "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070136Z-821-proof-quality-16bd77",
-          "started_at": "2027-01-01T07:01:36Z",
-          "duration_s": 25.2,
+          "run_id": "r-20270101T072416Z-821-proof-quality-e5b5c8",
+          "started_at": "2027-01-01T07:24:16Z",
+          "duration_s": 38.4,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 34468,
-            "cache_read_input_tokens": 65095,
-            "output_tokens": 2379,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 35733,
+            "cache_read_input_tokens": 68709,
+            "output_tokens": 4284,
             "output_tokens_details": {
-              "thinking_tokens": 1384
+              "thinking_tokens": 3175
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54006,17 +53991,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 34468
+              "ephemeral_5m_input_tokens": 35733
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 891,
-                "cache_read_input_tokens": 32394,
-                "cache_creation_input_tokens": 5384,
+                "input_tokens": 2,
+                "output_tokens": 3277,
+                "cache_read_input_tokens": 35526,
+                "cache_creation_input_tokens": 3517,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 5384,
+                  "ephemeral_5m_input_tokens": 3517,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54025,7 +54010,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.232971,
+          "cost_usd": 0.278111,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110333969,
@@ -54034,8 +54019,8 @@
             "published_run_id": "r-20270101T062330Z-821-proof-quality-5cba29"
           },
           "author_replies": [],
-          "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "approved_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "approved_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "approved_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "reuse": {
@@ -54043,22 +54028,30 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "approve",
-          "summary": "No declaration in Mathlib, Physlib, PhyslibAlpha, TauCeti or EpsilonEridani replaces the new Pauli determinant/charpoly lemmas, the vector-spin-insertion eigenvalue and positivity results, or the new IsCutoffLimit restriction, convergence and positivity lemmas; the near-twin `PauliMatrix.sum_pauliMatrix_eq_smul_one_add_vectorMatrix` lives only in PhyslibFrontier, which EpsilonEridani does not import. The proofs reuse existing API (TauCeti `det_smul_sub_smul_one_fin_two`, `Matrix.PosSemidef.sum_sum_mul_nonneg`, `dotProduct_mulVec_eq_trace_vecMulVec_mul`; Mathlib `hasEigenvalue_iff_isRoot_charpoly`, `LinearMap.charpoly_toMatrix`, `charpoly_fromBlocks_zero\u2081\u2082`; Physlib `causallyFollows_iff_norm`), and the existing positivity proof now uses the new convergence lemma instead of repeating its steps.",
-          "findings": [],
-          "reviewed_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
-          "reviewed_digest": "v1:8b91c47ae21f114662ff8ef3fc258732b84426cb2281fe63b29ddfc148cd57d6",
+          "verdict": "request_changes",
+          "summary": "PhyslibFrontier, a declared lake dependency, already has the new `PauliMatrix.sum_smul_pauliMatrix_eq` under the name `PauliMatrix.sum_pauliMatrix_eq_smul_one_add_vectorMatrix`, the two differing only by `Complex.coe_smul`. The other new eigenvalue, determinant, positivity, convergence and restriction results have no upstream replacement and already reuse Mathlib/TauCeti/Physlib API.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Relativity/PauliMatrices/BasicExtensions.lean",
+              "line": 121,
+              "issue": "`PauliMatrix.sum_smul_pauliMatrix_eq` (`\u2211 \u03bc, w \u03bc \u2022 pauliMatrix \u03bc = (w (Sum.inl 0) : \u2102) \u2022 1 + vectorMatrix fun i => w (Sum.inr i)`) repeats PhyslibFrontier's `PauliMatrix.sum_pauliMatrix_eq_smul_one_add_vectorMatrix` (`\u2211 \u03bc, v \u03bc \u2022 \u03c3 \u03bc = v (Sum.inl 0) \u2022 1 + vectorMatrix (fun i => v (Sum.inr i))`); the only difference is a real scalar versus its complex cast.",
+              "fix": "Delete `sum_smul_pauliMatrix_eq` and its docstring bullet. Import `PhyslibFrontier.Relativity.PauliMatrices.Basic` in `VectorSpinInsertion.lean`, and in `charpoly_toMatrix_vectorSpinInsertion` rewrite with `sum_pauliMatrix_eq_smul_one_add_vectorMatrix, \u2190 Complex.coe_smul` (or apply `Complex.coe_smul` to the Pauli charpoly lemma's argument).",
+              "evidence": "upstream/PhyslibFrontier/PhyslibFrontier/Relativity/PauliMatrices/Basic.lean:160 `lemma sum_pauliMatrix_eq_smul_one_add_vectorMatrix (v : Fin 1 \u2295 Fin 3 \u2192 \u211d) : \u2211 \u03bc, v \u03bc \u2022 \u03c3 \u03bc = v (Sum.inl 0) \u2022 1 + vectorMatrix (fun i => v (Sum.inr i))`; its own proof closes with `Complex.coe_smul`. code/lakefile.toml:23-26 requires PhyslibFrontier; the CI import-boundary guard (ci.yml:176) only forbids roadmap/review imports."
+            }
+          ],
+          "reviewed_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "reviewed_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T070108Z-821-reuse-6de270",
-          "started_at": "2027-01-01T07:01:08Z",
-          "duration_s": 61.8,
+          "run_id": "r-20270101T072357Z-821-reuse-b9e114",
+          "started_at": "2027-01-01T07:23:57Z",
+          "duration_s": 60.9,
           "usage": {
-            "input_tokens": 23,
-            "cache_creation_input_tokens": 73215,
-            "cache_read_input_tokens": 607722,
-            "output_tokens": 7272,
+            "input_tokens": 20,
+            "cache_creation_input_tokens": 54947,
+            "cache_read_input_tokens": 361939,
+            "output_tokens": 5538,
             "output_tokens_details": {
-              "thinking_tokens": 2693
+              "thinking_tokens": 2051
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54067,17 +54060,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 73215
+              "ephemeral_5m_input_tokens": 54947
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 869,
-                "cache_read_input_tokens": 74969,
-                "cache_creation_input_tokens": 1556,
+                "output_tokens": 1919,
+                "cache_read_input_tokens": 55217,
+                "cache_creation_input_tokens": 3040,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1556,
+                  "ephemeral_5m_input_tokens": 3040,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54086,13 +54079,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.633151,
+          "cost_usd": 0.457963,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110333578,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMJmAig",
             "path": "EpsilonEridani/Relativity/Fermions/Dirac/VectorSpinInsertion.lean",
-            "published_run_id": "r-20261231T160317Z-821-reuse-b8ea60"
+            "published_run_id": "r-20270101T072357Z-821-reuse-b9e114"
           },
           "author_replies": [],
           "approved_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
@@ -54101,7 +54094,7 @@
         }
       },
       "scoreboard_comment_id": 8257797192,
-      "published_head_sha": "9c1a3c506ef66132c33fd84c1a0dd17107a3d366",
+      "published_head_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
       "rounds": [
         {
           "round": 1,
@@ -54544,6 +54537,65 @@
             "r-20270101T070136Z-821-proof-quality-16bd77",
             "r-20270101T070108Z-821-reuse-6de270",
             "r-20270101T070123Z-821-documentation-e2cc61"
+          ]
+        },
+        {
+          "round": 10,
+          "ts": "2027-01-01T07:24:58.616707+00:00",
+          "mode": "commit",
+          "ran": [
+            "documentation",
+            "correctness",
+            "scope",
+            "attribution",
+            "generality",
+            "placement",
+            "api-design",
+            "naming",
+            "proof-quality",
+            "reuse"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "blocking_request",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 2.720057,
+          "tokens": {
+            "input_tokens": 80,
+            "cached_input_tokens": 0,
+            "output_tokens": 28039,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "5d6403dba1c32ac47d19da2871711ed6251fc29e",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "0bff9751ac1c41661f24ea8b5c8665f3eeea97da",
+          "merge_base_sha": "0bff9751ac1c41661f24ea8b5c8665f3eeea97da",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "48306654a5dcfb6777c1aaa2965a5f97d6aaae5c071b391fb49f44f8aaf83c27",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:fad715e119b09ba594c787efcd1c4363ac52431224832beb25c34d113adb87d9",
+          "carried": [],
+          "run_ids": [
+            "r-20270101T072257Z-821-documentation-b30293",
+            "r-20270101T072328Z-821-correctness-2ec27c",
+            "r-20270101T072357Z-821-scope-99f6c7",
+            "r-20270101T072357Z-821-attribution-92052a",
+            "r-20270101T072357Z-821-generality-1656fc",
+            "r-20270101T072406Z-821-placement-af56f1",
+            "r-20270101T072357Z-821-api-design-7aeb41",
+            "r-20270101T072410Z-821-naming-57d512",
+            "r-20270101T072416Z-821-proof-quality-e5b5c8",
+            "r-20270101T072357Z-821-reuse-b9e114"
           ]
         }
       ]
