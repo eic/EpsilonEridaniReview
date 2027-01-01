@@ -1,0 +1,163 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/Analysis/SpecialFunctions/Trigonometric",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/MeasureTheory/Measure/Lebesgue/EqHaar.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/Topology/Algebra/Module/ModuleTopology.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/NumberTheory/LocalField/Haar/Module.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Jets",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/Reflection.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 12,
+    "trace_truncated": false
+  },
+  "text": "I found no duplication, so I'm approving. I searched Mathlib, Physlib, PhyslibFrontier, TauCeti and the repo itself, and no new declaration has an existing replacement.\n\n- **Half-angle reflections:** the new lemmas build on TauCeti's `Real.countable_setOf_mul_cos_add_mul_sin_eq` rather than redoing it.\n- **Haar measure and involutions:** the new lemma is a thin wrapper over TauCeti's `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one`, and nothing upstream already states it.\n- **Proper subspaces are null:** the new lemma works without a norm. Upstream has only Mathlib's normed `addHaar_submodule` and a TauCeti version for non-archimedean local fields, which can't be used over `\u211d`.\n- **Fubini step:** `ae_of_ae_ae_measurePreserving` is built on Mathlib's `ae_ae_comm`. No packaged form of this argument exists upstream.\n- **`Frame.onShellMomentum`:** the existing on-shell momentum is defined only for `Lorentz.Vector d`, so it can't serve the general `Frame`. The PR also removes a duplicate: the `p`-scheme merge is now defined through `onShellMomentum`.\n- **`apply_inv_sqrt_neg_smul_self`:** it replaces two hand-written proofs, in `Polarized/Kinematics.lean` and `TimeLikeExtensions.lean`.\n\nEPSILONERIDANI-VERDICT-1d40760c92247545d3dfb7c2\n\n{\"verdict\":\"approve\",\"summary\":\"No new declaration has an existing replacement in Mathlib, Physlib, PhyslibFrontier, TauCeti or EpsilonEridani; the PR builds on TauCeti's `countable_setOf_mul_cos_add_mul_sin_eq`, `measurePreserving_addHaar_of_det_sq_eq_one` and ModuleTopology lemmas and on Mathlib's `addHaar_submodule`, `ae_ae_comm` and `sq_add_sq_mul_sq_add_sq`. It also removes existing duplication by defining the `p` scheme through `onShellMomentum` and moving two hand-written rescaling proofs onto `apply_inv_sqrt_neg_smul_self`.\",\"findings\":[]}",
+  "cost_usd": 0.71355,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 101939,
+    "cache_read_input_tokens": 536155,
+    "output_tokens": 4828,
+    "output_tokens_details": {
+      "thinking_tokens": 1876
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 101939
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1297,
+        "cache_read_input_tokens": 100653,
+        "cache_creation_input_tokens": 4596,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4596,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 42.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20270101T001551Z-822-reuse-d29740",
+  "started_at": "2027-01-01T00:15:51Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.7135499999999999,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 101939,
+        "cache_read_input_tokens": 536155,
+        "output_tokens": 4828,
+        "output_tokens_details": {
+          "thinking_tokens": 1876
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 101939
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1297,
+            "cache_read_input_tokens": 100653,
+            "cache_creation_input_tokens": 4596,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4596,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 42.7
+    }
+  ],
+  "prompt_sha256": "7a2164797352c17fd45770fb630d8c38ceb5c8ce35378665af6a316ea5d1115e",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "No new declaration has an existing replacement in Mathlib, Physlib, PhyslibFrontier, TauCeti or EpsilonEridani; the PR builds on TauCeti's `countable_setOf_mul_cos_add_mul_sin_eq`, `measurePreserving_addHaar_of_det_sq_eq_one` and ModuleTopology lemmas and on Mathlib's `addHaar_submodule`, `ae_ae_comm` and `sq_add_sq_mul_sq_add_sq`. It also removes existing duplication by defining the `p` scheme through `onShellMomentum` and moving two hand-written rescaling proofs onto `apply_inv_sqrt_neg_smul_self`.",
+    "findings": []
+  }
+}

@@ -24,7 +24,8 @@
     "2026-12-28": 5.258773,
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
-    "2026-12-31": 51.341189
+    "2026-12-31": 51.341189,
+    "2027-01-01": 5.201417
   },
   "prs": {
     "280": {
@@ -54281,21 +54282,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The genericity statements match the roadmap paragraph in both senses (Haar on V^\u03b9, and Haar on spatial momenta at fixed masses with positive on-shell energy), at every reachable state and cut, with distinct pseudojets and IsPairTieFree at \u22a4, and the deduction for jets and the one-dimensional counterexample are faithful. IsAngular and IsIsotropic both have nontrivial witnesses and consumers, and no statement is vacuous, has its content moved into hypotheses, or is over-constrained.",
+          "summary": "The genericity theorems state the roadmap paragraph faithfully in both senses, at every reachable state and cut, with distinct pseudojets and no ties at the cut \u22a4; the result on jets and the one-dimensional counterexample follow correctly. The new predicates IsAngleDetermining and IsReflectionInvariantNondegenerate have nontrivial examples and theorems that use them, and no statement is vacuous, moves its content into hypotheses, or is narrowed by its assumptions.",
           "findings": [],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160050Z-822-correctness-057913",
-          "started_at": "2026-12-31T16:00:50Z",
-          "duration_s": 67.4,
+          "run_id": "r-20270101T001511Z-822-correctness-fda430",
+          "started_at": "2027-01-01T00:15:11Z",
+          "duration_s": 40.4,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 63358,
-            "cache_read_input_tokens": 185680,
-            "output_tokens": 6606,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 74232,
+            "cache_read_input_tokens": 148298,
+            "output_tokens": 3968,
             "output_tokens_details": {
-              "thinking_tokens": 5089
+              "thinking_tokens": 2823
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54304,17 +54305,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 63358
+              "ephemeral_5m_input_tokens": 74232
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 1027,
-                "cache_read_input_tokens": 65528,
-                "cache_creation_input_tokens": 1140,
+                "input_tokens": 4,
+                "output_tokens": 959,
+                "cache_read_input_tokens": 73922,
+                "cache_creation_input_tokens": 3620,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1140,
+                  "ephemeral_5m_input_tokens": 3620,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54323,10 +54324,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.486086,
+          "cost_usd": 0.480212,
           "cost_estimated": null,
-          "approved_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "approved_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -54337,21 +54338,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR fully discharges the 'Genericity' paragraph of JetsAndEventShapes \u00a72.2: both almost-everywhere senses, the deduction for `jets`, and the one-dimensional counterexample. All supporting material feeds this one target directly.",
+          "summary": "The PR proves the whole 'Genericity' paragraph of JetsAndEventShapes \u00a72.2: both almost-everywhere senses, the deduction for `jets`, and the one-dimensional counterexample. The supporting material and the small consolidations of existing code (Rescaling, pScheme via onShellMomentum, the partition theorem derived from the reachable-state version) follow from the new lemmas and stay within this one topic.",
           "findings": [],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160158Z-822-scope-2a565a",
-          "started_at": "2026-12-31T16:01:58Z",
-          "duration_s": 20.1,
+          "run_id": "r-20270101T001551Z-822-scope-107ee8",
+          "started_at": "2027-01-01T00:15:51Z",
+          "duration_s": 34.2,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 52093,
-            "cache_read_input_tokens": 109110,
-            "output_tokens": 1557,
+            "cache_creation_input_tokens": 69516,
+            "cache_read_input_tokens": 146560,
+            "output_tokens": 1704,
             "output_tokens_details": {
-              "thinking_tokens": 259
+              "thinking_tokens": 466
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54360,17 +54361,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 52093
+              "ephemeral_5m_input_tokens": 69516
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 4,
-                "output_tokens": 1137,
-                "cache_read_input_tokens": 53346,
-                "cache_creation_input_tokens": 2057,
+                "output_tokens": 1248,
+                "cache_read_input_tokens": 72027,
+                "cache_creation_input_tokens": 799,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2057,
+                  "ephemeral_5m_input_tokens": 799,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54379,10 +54380,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.313459,
+          "cost_usd": 0.411004,
           "cost_estimated": null,
-          "approved_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "approved_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -54393,21 +54394,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The genericity argument (reflection in a spatial plane, Fubini over measure-preserving maps) and the helper lemmas under Mathematics/ are routine or original, and I found no upstream or literature source they follow without credit. The clustering measures they use are defined, with references, in existing modules.",
+          "summary": "The central sources are credited: TauCeti's determinant-square Haar lemma, Mathlib's addHaar_submodule and the Brahmagupta\u2013Fibonacci identity; the reflection and Fubini genericity argument follows no identifiable uncredited source. The frame-generic Frame.onShellMomentum shares its name and basic lemma shapes with PhyslibFrontier's Lorentz.Vector.onShellMomentum, but it is a textbook mass-shell formula in a different formalism and does not require credit.",
           "findings": [],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160158Z-822-attribution-fded4c",
-          "started_at": "2026-12-31T16:01:58Z",
-          "duration_s": 29.9,
+          "run_id": "r-20270101T001551Z-822-attribution-e6686a",
+          "started_at": "2027-01-01T00:15:51Z",
+          "duration_s": 47.2,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 55936,
-            "cache_read_input_tokens": 169602,
-            "output_tokens": 2198,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 90203,
+            "cache_read_input_tokens": 403093,
+            "output_tokens": 3484,
             "output_tokens_details": {
-              "thinking_tokens": 660
+              "thinking_tokens": 1744
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54416,17 +54417,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 55936
+              "ephemeral_5m_input_tokens": 90203
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 730,
-                "cache_read_input_tokens": 58325,
-                "cache_creation_input_tokens": 921,
+                "output_tokens": 1492,
+                "cache_read_input_tokens": 92540,
+                "cache_creation_input_tokens": 973,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 921,
+                  "ephemeral_5m_input_tokens": 973,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54435,10 +54436,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.357592,
+          "cost_usd": 0.601362,
           "cost_estimated": null,
-          "approved_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "approved_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -54448,30 +54449,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "Both prior findings are resolved: the TauCeti duplicates are gone, and the half-angle lemmas moved to `Mathematics/LinearAlgebra/BilinearForm`. One general Haar-measure fact is still hidden as `private` in a jets frame file.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Jets/Frame/ReflectionInvariant.lean",
-              "line": 173,
-              "issue": "`private theorem measurePreserving_of_involutive` (a linear involution of a finite-dimensional real space preserves every additive Haar measure) mentions only upstream types and does not use the frame. It is general infrastructure hidden as `private` in `QFT/Jets/Frame`, and the PR already uses it on two spaces (`V` and `ker F.energy`).",
-              "fix": "Make it public as `LinearMap.measurePreserving_addHaar_of_involutive` (or similar) in the new `Mathematics/MeasureTheory/Measure/Lebesgue/EqHaarExtensions.lean`, and import it here.",
-              "evidence": "ReflectionInvariant.lean:173-179: its hypotheses are only `E`, `\u03bc.IsAddHaarMeasure`, `f : E \u2192\u2097[\u211d] E` and `Function.Involutive f`. The proof is `LinearEquiv.ofInvolutive` plus TauCeti `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one` (upstream/TauCeti/TauCeti/MeasureTheory/Measure/Haar/DistribChar/LinearEquiv.lean:88). Grep finds no public involution version anywhere. It is used at lines 185 and 205."
-            }
-          ],
-          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "verdict": "approve",
+          "summary": "The earlier finding is fixed: the Haar-measure involution lemma is now public in `Mathematics/MeasureTheory/Measure/Haar/LinearInvolution.lean`, and the remaining `private` helpers are specific to their proofs. The new definitions keep their bodies hidden, have `_def` lemmas proved with `(rfl)` and a complete characteristic API, and neither upstream nor the repo duplicates them.",
+          "findings": [],
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T163808Z-822-api-design-7bcbb0",
-          "started_at": "2026-12-31T16:38:08Z",
-          "duration_s": 35.3,
+          "run_id": "r-20270101T001357Z-822-api-design-ae745c",
+          "started_at": "2027-01-01T00:13:57Z",
+          "duration_s": 30.1,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 65137,
-            "cache_read_input_tokens": 182220,
-            "output_tokens": 4031,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 71825,
+            "cache_read_input_tokens": 148963,
+            "output_tokens": 2709,
             "output_tokens_details": {
-              "thinking_tokens": 1822
+              "thinking_tokens": 1290
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54480,17 +54473,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 65137
+              "ephemeral_5m_input_tokens": 71825
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1605,
-                "cache_read_input_tokens": 64484,
-                "cache_creation_input_tokens": 3963,
+                "output_tokens": 981,
+                "cache_read_input_tokens": 74029,
+                "cache_creation_input_tokens": 1106,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3963,
+                  "ephemeral_5m_input_tokens": 1106,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54499,7 +54492,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.442789,
+          "cost_usd": 0.443122,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110676852,
@@ -54507,44 +54500,32 @@
             "path": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
             "published_run_id": "r-20261231T163808Z-822-api-design-7bcbb0"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "placement": {
           "rubric": "placement",
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "Both earlier findings are fixed: `ModuleTopologyExtensions.lean` is removed and the basic `Frame` facts are in `Frame/Basic.lean`. Two problems remain: a general lemma about Haar measure is marked `private` inside a jet-physics file, and `ZeroSet.lean` imports a Mathlib module it never uses.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Jets/Frame/ReflectionInvariant.lean",
-              "line": 172,
-              "issue": "`measurePreserving_of_involutive` is a general fact: a linear involution of a finite-dimensional real space preserves every additive Haar measure. Nothing in it is about `Frame`, yet it sits marked `private` in the jets reflection-invariance file. Marking it `private` does not make this the right place for it.",
-              "fix": "Make it public as `LinearMap.measurePreserving_addHaar_of_involutive`, or similar, in a `Mathematics/MeasureTheory/Measure/...Extensions.lean` module next to the Haar-measure material. Import it from `ReflectionInvariant.lean`.",
-              "evidence": "Its signature mentions only `E`, `\u03bc`, `f : E \u2192\u2097[\u211d] E` and `Function.Involutive f`. The proof just applies TauCeti's `measurePreserving_addHaar_of_det_sq_eq_one` (TauCeti/MeasureTheory/Measure/Haar/DistribChar/LinearEquiv.lean:88), which is general. `QFT/PerturbationTheory/FeynmanIntegrals/MomentumRouting/ChangeOfBasis.lean:195` already uses the same pattern outside jets."
-            },
-            {
-              "file": "EpsilonEridani/Mathematics/SpecialFunctions/Trigonometric/ZeroSet.lean",
-              "line": 11,
-              "issue": "`import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` is unused. The proofs only use trigonometric values and shift identities, `Real.sq_sqrt`, `AnalyticOnNhd.preimage_zero_mem_codiscrete` and `ae_restrict_le_codiscreteWithin`, and none of these come from `Bounds`.",
-              "fix": "Delete the import.",
-              "evidence": "`cos_pi_div_four` and `sin_pi_div_four` are in Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean:733,740. `preimage_zero_mem_codiscrete` is in Mathlib/Analysis/Analytic/Order.lean:772. `ae_restrict_le_codiscreteWithin` is in Mathlib/MeasureTheory/Topology.lean:25. `analyticAt_cos` and `analyticAt_sin` are in Trigonometric/Deriv.lean. All of these modules are imported separately."
-            }
-          ],
-          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "verdict": "approve",
+          "summary": "Both earlier placement findings are fixed: the involution lemma now lives publicly in `Mathematics/MeasureTheory/Measure/Haar/LinearInvolution.lean`, and the unused `Bounds` import is gone from `ZeroSet.lean`. Every new declaration sits in a fitting topic file, and no import is evidently unused or overly broad.",
+          "findings": [],
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T163808Z-822-placement-47c908",
-          "started_at": "2026-12-31T16:38:08Z",
-          "duration_s": 46.4,
+          "run_id": "r-20270101T001427Z-822-placement-058a95",
+          "started_at": "2027-01-01T00:14:27Z",
+          "duration_s": 43.3,
           "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 70675,
-            "cache_read_input_tokens": 331002,
-            "output_tokens": 5189,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 83175,
+            "cache_read_input_tokens": 324748,
+            "output_tokens": 4702,
             "output_tokens_details": {
-              "thinking_tokens": 3051
+              "thinking_tokens": 3268
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54553,17 +54534,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 70675
+              "ephemeral_5m_input_tokens": 83175
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1276,
-                "cache_read_input_tokens": 70408,
-                "cache_creation_input_tokens": 3577,
+                "output_tokens": 1819,
+                "cache_read_input_tokens": 85911,
+                "cache_creation_input_tokens": 574,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3577,
+                  "ephemeral_5m_input_tokens": 574,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54572,7 +54553,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.523411,
+          "cost_usd": 0.574913,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677133,
@@ -54580,7 +54561,10 @@
             "path": "EpsilonEridani/Mathematics/Topology/Algebra/Module/ModuleTopologyExtensions.lean",
             "published_run_id": "r-20261231T163808Z-822-placement-47c908"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "generality": {
           "rubric": "generality",
@@ -54588,21 +54572,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The genericity results sit at the natural level: one general theorem for independent, reflection-invariant, nondegenerate distributions, with the Haar and fixed-mass cases derived from it, and the new Mathematics lemmas stated without unnecessary norm or special-case assumptions. Both prior findings are resolved: the ModuleTopologyExtensions special cases are gone in favour of TauCeti's basis-based instances, and the involution lemma is now a private two-line use of TauCeti's `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one`.",
+          "summary": "All results follow from one general theorem for independent, reflection-invariant, nondegenerate distributions, with the Haar and fixed-mass cases derived from it, and the new Mathematics lemmas carry no norm or special-case assumptions. Every hypothesis is used, and the existing rescaling proofs and the p scheme now reuse the new general lemmas.",
           "findings": [],
-          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T163808Z-822-generality-030d37",
-          "started_at": "2026-12-31T16:38:08Z",
-          "duration_s": 42.6,
+          "run_id": "r-20270101T001551Z-822-generality-0d9633",
+          "started_at": "2027-01-01T00:15:51Z",
+          "duration_s": 42.7,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 65587,
-            "cache_read_input_tokens": 309118,
-            "output_tokens": 3585,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 81691,
+            "cache_read_input_tokens": 228967,
+            "output_tokens": 4841,
             "output_tokens_details": {
-              "thinking_tokens": 2176
+              "thinking_tokens": 3377
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54611,17 +54595,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 65587
+              "ephemeral_5m_input_tokens": 81691
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 898,
-                "cache_read_input_tokens": 66663,
-                "cache_creation_input_tokens": 2234,
+                "output_tokens": 1010,
+                "cache_read_input_tokens": 82201,
+                "cache_creation_input_tokens": 2800,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2234,
+                  "ephemeral_5m_input_tokens": 2800,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54630,7 +54614,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.461507,
+          "cost_usd": 0.551108,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677008,
@@ -54639,8 +54623,8 @@
             "published_run_id": "r-20261231T160158Z-822-generality-3d0836"
           },
           "author_replies": [],
-          "approved_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "approved_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "documentation": {
@@ -54649,21 +54633,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "All new modules and public declarations carry accurate docstrings, and the earlier overclaim in `Partition.lean` is fixed: both docstrings now say the partition is of a subset of the labels, matching `\u2203 I' \u2286 I`. The cross-references in the docstrings (`genKtDist_eq_zero_of_angle_eq_zero`, `durhamDist_eq_zero_of_cosAngle_eq_one`, `angle_eq_zero_iff_cosAngle_eq_one`, `jets_eq_of_isPairTieFree`) all exist.",
+          "summary": "Each new module opens with an accurate docstring, and every public definition and main theorem has a docstring that matches its statement, including the dimension, cut and Q\u00b2/R hypotheses. The cross-references I checked all exist, and no roadmap or process narrative appears in the files.",
           "findings": [],
-          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T163939Z-822-documentation-2af875",
-          "started_at": "2026-12-31T16:39:39Z",
-          "duration_s": 30.3,
+          "run_id": "r-20270101T001551Z-822-documentation-30d41c",
+          "started_at": "2027-01-01T00:15:51Z",
+          "duration_s": 43.3,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 56072,
-            "cache_read_input_tokens": 117420,
-            "output_tokens": 3482,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 69790,
+            "cache_read_input_tokens": 73981,
+            "output_tokens": 2936,
             "output_tokens_details": {
-              "thinking_tokens": 2564
+              "thinking_tokens": 2175
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54672,17 +54656,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 56072
+              "ephemeral_5m_input_tokens": 69790
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 729,
-                "cache_read_input_tokens": 59111,
-                "cache_creation_input_tokens": 271,
+                "output_tokens": 852,
+                "cache_read_input_tokens": 70671,
+                "cache_creation_input_tokens": 2429,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 271,
+                  "ephemeral_5m_input_tokens": 2429,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54691,7 +54675,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.373508,
+          "cost_usd": 0.422482,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677447,
@@ -54700,8 +54684,8 @@
             "published_run_id": "r-20261231T160252Z-822-documentation-409209"
           },
           "author_replies": [],
-          "approved_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "approved_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "naming": {
@@ -54709,30 +54693,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The prior naming findings are resolved (`onShellMomentum`, `IsReflectionInvariantNondegenerate`), but `halfAngleDirection` is put in Mathlib's `LinearMap.BilinForm` namespace although it takes no bilinear form.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/Mathematics/LinearAlgebra/BilinearForm/HalfAngleReflection.lean",
-              "line": 42,
-              "issue": "`LinearMap.BilinForm.halfAngleDirection (e\u2081 e\u2082 : V) (\u03c6 : \u211d)` and `halfAngleDirection_def` take no `BilinForm`; the first explicit argument is a plain vector. Dot notation on a form cannot work, and the name wrongly suggests the direction depends on a form. Placing it in Mathlib's namespace therefore breaks the namespace rule.",
-              "fix": "Move `halfAngleDirection` and `halfAngleDirection_def` to the `EpsilonEridani` namespace, e.g. `EpsilonEridani.halfAngleDirection`. Keep the `g`-taking lemmas (`apply_halfAngleDirection_self`, `apply_reflection_halfAngleDirection`, `ae_apply_reflection_ne`) in `LinearMap.BilinForm`, and update the `open ... (halfAngleDirection halfAngleDirection_def)` lines in Genericity.lean and ReflectionInvariant.lean.",
-              "evidence": "HalfAngleReflection.lean:42 `def halfAngleDirection (e\u2081 e\u2082 : V) (\u03c6 : \u211d) : V := Real.cos (\u03c6 / 2) \u2022 e\u2081 + Real.sin (\u03c6 / 2) \u2022 e\u2082` inside `namespace LinearMap.BilinForm`. By contrast the sibling `reflection` (Reflection.lean:61) takes `(g : BilinForm K V)` as its first explicit argument."
-            }
-          ],
-          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "verdict": "approve",
+          "summary": "The prior namespace finding is resolved: `halfAngleDirection` now lives in `EpsilonEridani` (HalfAngleReflection.lean:40-50), and the remaining new names describe their conclusions consistently with adjacent declarations, with no upstream collisions and no new notation.",
+          "findings": [],
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T163850Z-822-naming-407e8d",
-          "started_at": "2026-12-31T16:38:50Z",
-          "duration_s": 48.6,
+          "run_id": "r-20270101T001427Z-822-naming-7bd6ef",
+          "started_at": "2027-01-01T00:14:27Z",
+          "duration_s": 28.5,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 70402,
-            "cache_read_input_tokens": 208869,
-            "output_tokens": 5639,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 79777,
+            "cache_read_input_tokens": 166931,
+            "output_tokens": 2780,
             "output_tokens_details": {
-              "thinking_tokens": 3946
+              "thinking_tokens": 1911
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54741,17 +54717,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 70402
+              "ephemeral_5m_input_tokens": 79777
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 2119,
-                "cache_read_input_tokens": 72249,
-                "cache_creation_input_tokens": 1463,
+                "output_tokens": 558,
+                "cache_read_input_tokens": 82864,
+                "cache_creation_input_tokens": 223,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1463,
+                  "ephemeral_5m_input_tokens": 223,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54760,7 +54736,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.506596,
+          "cost_usd": 0.487895,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677299,
@@ -54768,7 +54744,10 @@
             "path": "EpsilonEridani/QFT/Jets/Frame/MassShell.lean",
             "published_run_id": "r-20261231T163850Z-822-naming-407e8d"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "reuse": {
           "rubric": "reuse",
@@ -54776,21 +54755,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The earlier duplications are fixed: the PR now calls TauCeti's ModuleTopology lemmas and `LinearEquiv.measurePreserving_addHaar_of_det_sq_eq_one` directly, and the wrapper files are gone. No other new declaration has an existing upstream or in-repo replacement; the existing `onShellMomentum` is built for `Lorentz.Vector d` and cannot serve the general jets `Frame`.",
+          "summary": "No new declaration has an existing replacement in Mathlib, Physlib, PhyslibFrontier, TauCeti or EpsilonEridani; the PR builds on TauCeti's `countable_setOf_mul_cos_add_mul_sin_eq`, `measurePreserving_addHaar_of_det_sq_eq_one` and ModuleTopology lemmas and on Mathlib's `addHaar_submodule`, `ae_ae_comm` and `sq_add_sq_mul_sq_add_sq`. It also removes existing duplication by defining the `p` scheme through `onShellMomentum` and moving two hand-written rescaling proofs onto `apply_inv_sqrt_neg_smul_self`.",
           "findings": [],
-          "reviewed_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "reviewed_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T163723Z-822-reuse-debdec",
-          "started_at": "2026-12-31T16:37:23Z",
-          "duration_s": 45.2,
+          "run_id": "r-20270101T001551Z-822-reuse-d29740",
+          "started_at": "2027-01-01T00:15:51Z",
+          "duration_s": 42.7,
           "usage": {
             "input_tokens": 16,
-            "cache_creation_input_tokens": 74551,
-            "cache_read_input_tokens": 489071,
-            "output_tokens": 4026,
+            "cache_creation_input_tokens": 101939,
+            "cache_read_input_tokens": 536155,
+            "output_tokens": 4828,
             "output_tokens_details": {
-              "thinking_tokens": 1299
+              "thinking_tokens": 1876
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54799,17 +54778,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 74551
+              "ephemeral_5m_input_tokens": 101939
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 971,
-                "cache_read_input_tokens": 77538,
-                "cache_creation_input_tokens": 323,
+                "output_tokens": 1297,
+                "cache_read_input_tokens": 100653,
+                "cache_creation_input_tokens": 4596,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 323,
+                  "ephemeral_5m_input_tokens": 4596,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54818,7 +54797,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.551153,
+          "cost_usd": 0.71355,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110676727,
@@ -54827,8 +54806,8 @@
             "published_run_id": "r-20261231T160158Z-822-reuse-254856"
           },
           "author_replies": [],
-          "approved_sha": "d6a4cc29e3c89358455499dd186cc0dc8f8426d5",
-          "approved_digest": "v1:f8a7b09c34fbeb0e5db0ae768e977a8f5cb9f564f2e809e0a591b57e7222ad87",
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "proof-quality": {
@@ -54836,58 +54815,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The proofs compile, but one relies on accidental definitional equality of `Finset.univ` on `Fin 3`, the main genericity proof is about 80 lines with a reusable measure-free core left inline, one proof is an uncommented order-sensitive rewrite chain, and one fact and one instance setup are each repeated many times.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Jets/Algorithm/OneDimensionalTies.lean",
-              "line": 97,
-              "issue": "`have hp : Finset.univ.val.map p = p 0 ::\u2098 p 1 ::\u2098 p 2 ::\u2098 0 := rfl` relies on `Finset.univ` for `Fin 3` unfolding definitionally to an explicit cons chain, which is accidental definitional equality through `Fintype`/`List.finRange`.",
-              "fix": "Prove it by rewriting: `by simp [Fin.univ_val_map, List.ofFn_succ]` (or `Fin.univ_succ`).",
-              "evidence": "Mathlib has the stated lemma `@[simp] theorem Fin.univ_val_map` at upstream/mathlib/Mathlib/Data/Fintype/Basic.lean:54."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Jets/Algorithm/Genericity.lean",
-              "line": 262,
-              "issue": "`ae_isPairTieFree_of_isIsotropic` is about 80 lines. Its tail after `filter_upwards [hne, hpair, hbeam]` (lines ~311-345: `hblocks`, the case split, `Nodup.map_on`) is a deterministic, reusable fact about pseudojets given by a `Finpartition`, and it is uncommented. Line 335 closes four cases with a blanket `simp_all [Sym2.eq_swap]`.",
-              "fix": "Factor out a measure-free lemma: if the block sums are distinct on disjoint blocks, pair distances differ whenever one block is disjoint from the other pair, and no pair distance equals a beam distance, then `P.parts.val.map (\u2211 \u00b7) ` is `Nodup` and `IsPairTieFree m \u22a4`. Replace the `simp_all` with a targeted `Sym2.eq_swap`/`Sym2.congr` step.",
-              "evidence": "Declarations at lines 262 and 347 (the next theorem); `simp_all [Sym2.eq_swap]` at line 335."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
-              "line": 156,
-              "issue": "`ae_cosAngle_reflection_add_ne` rewrites `hab`/`haa` through six order-sensitive, uncommented `rw \u2026 at` steps (`hEa`, a `simp only` on map_add, `hyy`, `apply_reflection_halfAngleDirection`, `\u2190 hyu`, `apply_reflection_halfAngleDirection` again). It is brittle to simp-normal-form changes and hides what is being computed.",
-              "fix": "Factor out a lemma giving `g (F.spatialPart (refl y + u)) (F.spatialPart b)` (and its `a a` analogue) as an explicit trigonometric polynomial in \u03c6, then finish with `linear_combination`.",
-              "evidence": "Isotropic.lean lines 156-161, read directly."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Jets/Frame/Isotropic.lean",
-              "line": 192,
-              "issue": "The term `F.spatialPart_eq_self_iff.2 (F.energy_eq_zero_iff.1 _)` (a vector with zero energy equals its spatial part) is repeated six times: Genericity.lean:410, OneDimensionalTies.lean:109, Isotropic.lean:192, 269, 271, 297. A domRestrict-nonzero proof is also duplicated at Genericity.lean:404 and Isotropic.lean:277.",
-              "fix": "Add `Frame.spatialPart_eq_self_of_energy_eq_zero` (or a `@[simp]` lemma `spatialPart_coe_ker` for `x : ker F.energy`) and `Frame.domRestrict_ker_energy_ne_zero (hv : F.energy v = 0) (hvv : g v v = -1)`, then use them at every site.",
-              "evidence": "Grep hits for `spatialPart_eq_self_iff.2 (F.energy_eq_zero_iff.1` and `domRestrict (LinearMap.ker F.energy) \u2260 0` at the listed lines."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Jets/Algorithm/Genericity.lean",
-              "line": 100,
-              "issue": "About 14 proofs open with 1-6 lines of `have := IsModuleTopology.{secondCountableTopology_of_finite_real, isTopologicalAddGroup, toContinuousSMul, t2Space_of_finite_real, sigmaCompactSpace_of_finite_real}` (Genericity.lean:100,161,197,221,272,357,384; OneDimensionalTies.lean:125,146,166; Isotropic.lean:236,248,290).",
-              "fix": "Declare these once per `section Topology` with `attribute [local instance]` (or local `instance` declarations), and drop the per-proof `have`s.",
-              "evidence": "Grep for `have := IsModuleTopology` returns 37 hits across the three new files."
-            }
-          ],
-          "reviewed_sha": "bc9eda48b288a02216e76ab13c4a5f77593c5e68",
-          "reviewed_digest": "v1:a74d61c74caf03734fb07f5f16a612e03018b867a50fa6d02bca3cfed84545d6",
+          "verdict": "approve",
+          "summary": "All prior proof-quality findings are fixed: the `Fin 3` rfl now uses `Fin.univ_val_map`, the tie criterion is factored into `isPairTieFree_map`, the rewrite chain is split into private expansion lemmas, repeated facts are named lemmas, and the instance setup is declared once per section. The remaining proofs are reasonably short, structured with comments, and free of undocumented defeq reliance.",
+          "findings": [],
+          "reviewed_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "reviewed_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20261231T160309Z-822-proof-quality-5774bc",
-          "started_at": "2026-12-31T16:03:09Z",
-          "duration_s": 57.6,
+          "run_id": "r-20270101T001427Z-822-proof-quality-fa9fe4",
+          "started_at": "2027-01-01T00:14:27Z",
+          "duration_s": 40.8,
           "usage": {
-            "input_tokens": 14,
-            "cache_creation_input_tokens": 61620,
-            "cache_read_input_tokens": 282490,
-            "output_tokens": 6484,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 80802,
+            "cache_read_input_tokens": 150033,
+            "output_tokens": 4086,
             "output_tokens_details": {
-              "thinking_tokens": 3226
+              "thinking_tokens": 3008
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -54896,17 +54839,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 61620
+              "ephemeral_5m_input_tokens": 80802
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 2381,
-                "cache_read_input_tokens": 61507,
-                "cache_creation_input_tokens": 3423,
+                "input_tokens": 4,
+                "output_tokens": 1020,
+                "cache_read_input_tokens": 74854,
+                "cache_creation_input_tokens": 9258,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3423,
+                  "ephemeral_5m_input_tokens": 9258,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -54915,7 +54858,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.494334,
+          "cost_usd": 0.515769,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5110677619,
@@ -54923,7 +54866,10 @@
             "path": "EpsilonEridani/QFT/Jets/Algorithm/OneDimensionalTies.lean",
             "published_run_id": "r-20261231T160309Z-822-proof-quality-5774bc"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "approved_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8258912216,
@@ -55223,6 +55169,65 @@
           "patch_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
           "carried": [],
           "run_ids": []
+        },
+        {
+          "round": 8,
+          "ts": "2027-01-01T00:16:38.934789+00:00",
+          "mode": "commit",
+          "ran": [
+            "api-design",
+            "naming",
+            "proof-quality",
+            "placement",
+            "correctness",
+            "scope",
+            "generality",
+            "reuse",
+            "documentation",
+            "attribution"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 5.201417,
+          "tokens": {
+            "input_tokens": 90,
+            "cached_input_tokens": 0,
+            "output_tokens": 36038,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "f1270e2fbc009d8274c14ef6c618eb6423312886",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "12fc2bbdde06143308e51a36a91a810b82e88154",
+          "merge_base_sha": "12fc2bbdde06143308e51a36a91a810b82e88154",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "ba9b448f1b8fc59b986ad859db9740c3d7a220a420079ddddcc37e7486d4a44d",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:7eca33b15a7740e5e1c64102087dd0cbf6b30fa64a3004254249b5c788a5e655",
+          "carried": [],
+          "run_ids": [
+            "r-20270101T001357Z-822-api-design-ae745c",
+            "r-20270101T001427Z-822-naming-7bd6ef",
+            "r-20270101T001427Z-822-proof-quality-fa9fe4",
+            "r-20270101T001427Z-822-placement-058a95",
+            "r-20270101T001511Z-822-correctness-fda430",
+            "r-20270101T001551Z-822-scope-107ee8",
+            "r-20270101T001551Z-822-generality-0d9633",
+            "r-20270101T001551Z-822-reuse-d29740",
+            "r-20270101T001551Z-822-documentation-30d41c",
+            "r-20270101T001551Z-822-attribution-e6686a"
+          ]
         }
       ]
     },
