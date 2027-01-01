@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/Tensor",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/Tensor/InvariantFunctions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/Tensor",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "The prior finding is resolved, and the current proofs meet the proof-quality bar, so I'm approving.\n\n- **Prior finding:** the normal vector is no longer rebuilt by hand in several places. It now comes from one lemma, `exists_ne_zero_orthogonal`, used at `InvariantFunctions.lean:132`, `InvariantFunctions.lean:228` and `Tensor/Transversity.lean:246`.\n- **Reliance on the definition's internals:** the proof that the normal doesn't matter now goes through `exists_tensorGpdCoefficients_eq_ofNormal` and rewrites with `tensorGpdCoefficientsOfNormal`. It no longer repeats the `choose`/`choose_spec` from inside the definition.\n- **Proof length:** the longest proof, `regularQuarkCorrelator_tensor_eq`, is under 60 lines and has comments explaining each step.\n- **Reused facts:** the orthogonality facts that were repeated are now separate lemmas (`minkowskiProduct_*_eq_zero_of_orthogonal`).\n\nEPSILONERIDANI-VERDICT-b6531b265a6dc4e9d52df9e4\n\n{\"verdict\":\"approve\",\"summary\":\"The prior finding is resolved: the normal now comes from the single lemma `exists_ne_zero_orthogonal`, and the independence-of-normal proof goes through `exists_tensorGpdCoefficients_eq_ofNormal` instead of copying the definition's `choose`. The remaining proofs have comments, reuse lemmas for repeated orthogonality facts, and do not depend on undocumented definitional unfolding.\",\"findings\":[]}",
+  "cost_usd": 0.232141,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 35446,
+    "cache_read_input_tokens": 76234,
+    "output_tokens": 1982,
+    "output_tokens_details": {
+      "thinking_tokens": 955
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 35446
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 599,
+        "cache_read_input_tokens": 37203,
+        "cache_creation_input_tokens": 1553,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1553,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 17.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20270101T032643Z-820-proof-quality-06edf7",
+  "started_at": "2027-01-01T03:26:43Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.23214079999999998,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 35446,
+        "cache_read_input_tokens": 76234,
+        "output_tokens": 1982,
+        "output_tokens_details": {
+          "thinking_tokens": 955
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 35446
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 599,
+            "cache_read_input_tokens": 37203,
+            "cache_creation_input_tokens": 1553,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1553,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 17.7
+    }
+  ],
+  "prompt_sha256": "60858fdf9dc2363e0d76a573f41367f8593c1a318f468ad082d6531e5a619fe9",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The prior finding is resolved: the normal now comes from the single lemma `exists_ne_zero_orthogonal`, and the independence-of-normal proof goes through `exists_tensorGpdCoefficients_eq_ofNormal` instead of copying the definition's `choose`. The remaining proofs have comments, reuse lemmas for repeated orthogonality facts, and do not depend on undocumented definitional unfolding.",
+    "findings": []
+  }
+}

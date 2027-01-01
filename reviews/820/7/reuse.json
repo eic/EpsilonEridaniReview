@@ -1,0 +1,158 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Hadron/GravitationalFormFactors/Spin/Half/Covariance.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/InvariantFunctions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 11,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR on reuse. I found no existing declaration that replaces any of the new ones, and the PR uses the existing API wherever it could.\n\n- **Existing API used:** the new correlator and coefficient code builds on the chiral-even machinery already on `main`: `quarkCorrelatorForm`, `onShellGpdDecomposition`, `onShellGpdDecomposition_symm_{fst,snd}_eq_zero`, `quarkCorrelatorForm_diracReflectionSolution` and `tensorGpdSandwichPair_injective`.\n- **Orthogonality lemmas:** the three new `*_eq_zero_of_orthogonal` lemmas replace every hand-written copy of that proof in `ChiralEven.lean`, `Tensor/Decomposition.lean` and `Tensor/Transversity.lean`. Grepping for `simp [K.avgMomentum_def, hp, hp']` and its variants now finds only the lemma bodies in `Kinematics/Basic.lean`.\n- **Tensor insertion and reflection lemmas:** `i \u03b3\u2070 \u03c3^{vw}` without a `\u03b3\u2075` appears nowhere else in the repo, so `tensorSpinInsertion` is new. The existing sigma-matrix reflection lemmas (`transverseReflectionSpin_congr_sigmaMatrix_mul_gamma5` in `LightFrontParity.lean` and the one in `GravitationalFormFactors/.../Covariance.lean`) cover different matrices.\n- **`tensorGpdPair` vs `tensorGpdSandwichPair`:** the new private `tensorGpdPair` works on sesquilinear forms, while the existing `tensorGpdSandwichPair` works on sandwiched matrices. Its injectivity proof reuses `tensorGpdSandwichPair_injective` rather than repeating it.\n- **`exists_ne_zero_orthogonal`:** this is a thin wrapper over `exists_minkowskiProduct_self_eq_neg_one_orthogonal`, but it has three uses in the PR, so I didn't count it as duplication.\n\nEPSILONERIDANI-VERDICT-07df4f4e68f57caaf4c654e8\n\n{\"verdict\":\"approve\",\"summary\":\"The new chiral-odd correlator, coefficient definitions and the reflection/kinematics lemmas reuse the existing chiral-even API (`quarkCorrelatorForm`, `onShellGpdDecomposition_symm_{fst,snd}_eq_zero`, `quarkCorrelatorForm_diracReflectionSolution`, `tensorGpdSandwichPair_injective`), and grep finds no existing equivalents of the new declarations; the new orthogonality lemmas replace all inline copies of that proof.\",\"findings\":[]}",
+  "cost_usd": 0.418987,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 54611,
+    "cache_read_input_tokens": 292238,
+    "output_tokens": 4371,
+    "output_tokens_details": {
+      "thinking_tokens": 1554
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 54611
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1273,
+        "cache_read_input_tokens": 56564,
+        "cache_creation_input_tokens": 1357,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1357,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 37.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20270101T032736Z-820-reuse-3166b7",
+  "started_at": "2027-01-01T03:27:36Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.41898660000000004,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 54611,
+        "cache_read_input_tokens": 292238,
+        "output_tokens": 4371,
+        "output_tokens_details": {
+          "thinking_tokens": 1554
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 54611
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1273,
+            "cache_read_input_tokens": 56564,
+            "cache_creation_input_tokens": 1357,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1357,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 37.5
+    }
+  ],
+  "prompt_sha256": "e8260345f8390a8a28e2f00b063eeb508ecfe07783f76839e5063ce85258529f",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new chiral-odd correlator, coefficient definitions and the reflection/kinematics lemmas reuse the existing chiral-even API (`quarkCorrelatorForm`, `onShellGpdDecomposition_symm_{fst,snd}_eq_zero`, `quarkCorrelatorForm_diracReflectionSolution`, `tensorGpdSandwichPair_injective`), and grep finds no existing equivalents of the new declarations; the new orthogonality lemmas replace all inline copies of that proof.",
+    "findings": []
+  }
+}
