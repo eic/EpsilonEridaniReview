@@ -1,0 +1,122 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/Physlib/Physlib/Mathematics/ForMathlib/PosSemidef.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "From the public-API angle, there is nothing to change. The PR deletes EpsilonEridani's own `Matrix.posSemidef_fin_two_iff` because the Physlib bump supplies a lemma with the same name. It removes the summary entry and upstreaming note for it, and moves its only caller (`TMD/Positivity.lean:400`) to the upstream lemma. No alias or wrapper is left behind, which is what the compatibility policy requires.\n\nOne check I could not complete: the local Physlib checkout predates the new pin and does not contain the upstream lemma, so I could not read its exact statement. The passing CI build at `50d5b81` confirms the name resolves and the caller's `simpa` rewrite closes the goal.\n\nEPSILONERIDANI-VERDICT-769fb0327a9ffdfaa3445f8f\n\n{\"verdict\":\"approve\",\"summary\":\"The local `Matrix.posSemidef_fin_two_iff` is deleted in favor of the same-named Physlib lemma, and its only caller (`TMD/Positivity.lean`) now uses the upstream lemma; no compatibility alias or duplicate name remains. No other declarations, visibility settings or automation annotations change.\",\"findings\":[]}",
+  "cost_usd": 0.15112,
+  "usage": {
+    "input_tokens": 7,
+    "cache_creation_input_tokens": 22452,
+    "cache_read_input_tokens": 53959,
+    "output_tokens": 1402,
+    "output_tokens_details": {
+      "thinking_tokens": 573
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 22452
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 1,
+        "output_tokens": 805,
+        "cache_read_input_tokens": 19375,
+        "cache_creation_input_tokens": 6387,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6387,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20270101T031101Z-832-api-design-dbc02c",
+  "started_at": "2027-01-01T03:11:01Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.1511198,
+      "usage": {
+        "input_tokens": 7,
+        "cache_creation_input_tokens": 22452,
+        "cache_read_input_tokens": 53959,
+        "output_tokens": 1402,
+        "output_tokens_details": {
+          "thinking_tokens": 573
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 22452
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 1,
+            "output_tokens": 805,
+            "cache_read_input_tokens": 19375,
+            "cache_creation_input_tokens": 6387,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6387,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.3
+    }
+  ],
+  "prompt_sha256": "342e2d456d65ec363a5851cd11e62d58f961ffcff8a53451112ff3c6efe6bc51",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The local `Matrix.posSemidef_fin_two_iff` is deleted in favor of the same-named Physlib lemma, and its only caller (`TMD/Positivity.lean`) now uses the upstream lemma; no compatibility alias or duplicate name remains. No other declarations, visibility settings or automation annotations change.",
+    "findings": []
+  }
+}

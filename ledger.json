@@ -25,7 +25,7 @@
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
-    "2027-01-01": 13.601232
+    "2027-01-01": 15.34339
   },
   "prs": {
     "280": {
@@ -55380,21 +55380,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Dependency-pin bump only (Physlib and PhyslibFrontier revs in lake-manifest.json); it adds no definitions or statements, so there is nothing to check for faithfulness. I did not check upstream definitions for semantic drift because no upstream diff was available; runner-verified CI reports the build passes.",
+          "summary": "This PR bumps the Physlib and PhyslibFrontier pins, deletes the local `Matrix.posSemidef_fin_two_iff` and switches its one use to Physlib's version; the private `posSemidef_block_iff` keeps its exact statement and no new statements or definitions are added. The docstring edits are accurate: `posSemidef_fin_three_xz_iff` (`PosSemidef.lean:242`) is the only `Fin`-specific lemma left.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010713Z-832-correctness-286140",
-          "started_at": "2027-01-01T01:07:13Z",
-          "duration_s": 9.0,
+          "run_id": "r-20270101T031038Z-832-correctness-8182a6",
+          "started_at": "2027-01-01T03:10:38Z",
+          "duration_s": 22.9,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 7761,
-            "cache_read_input_tokens": 13473,
-            "output_tokens": 702,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 20906,
+            "cache_read_input_tokens": 76960,
+            "output_tokens": 1964,
             "output_tokens_details": {
-              "thinking_tokens": 211
+              "thinking_tokens": 533
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55403,17 +55403,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 7761
+              "ephemeral_5m_input_tokens": 20906
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 422,
-                "cache_read_input_tokens": 10163,
-                "cache_creation_input_tokens": 908,
+                "output_tokens": 684,
+                "cache_read_input_tokens": 22375,
+                "cache_creation_input_tokens": 1841,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 908,
+                  "ephemeral_5m_input_tokens": 1841,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55422,10 +55422,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.055556,
+          "cost_usd": 0.15925,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55436,21 +55436,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Dependency pin bump that only touches lake-manifest.json; it adds or changes no declarations, so there is nothing to judge on generality.",
+          "summary": "The pin bump changes no declarations, and removing the local RCLike copy of `Matrix.posSemidef_fin_two_iff` for Physlib's lemma only drops a duplicate whose sole in-repo use is over \u2102. The remaining statements are at the right level of generality.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010722Z-832-generality-d62252",
-          "started_at": "2027-01-01T01:07:22Z",
-          "duration_s": 3.4,
+          "run_id": "r-20270101T031101Z-832-generality-d87701",
+          "started_at": "2027-01-01T03:11:01Z",
+          "duration_s": 19.5,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 6280,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 245,
+            "input_tokens": 11,
+            "cache_creation_input_tokens": 25666,
+            "cache_read_input_tokens": 76147,
+            "output_tokens": 1946,
             "output_tokens_details": {
-              "thinking_tokens": 68
+              "thinking_tokens": 822
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55459,17 +55459,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 6280
+              "ephemeral_5m_input_tokens": 25666
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 245,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 6280,
+                "input_tokens": 4,
+                "output_tokens": 767,
+                "cache_read_input_tokens": 24856,
+                "cache_creation_input_tokens": 4120,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6280,
+                  "ephemeral_5m_input_tokens": 4120,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55478,10 +55478,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.03697,
+          "cost_usd": 0.182523,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55492,21 +55492,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The only change is moving the Physlib and PhyslibFrontier commit pins in lake-manifest.json; no formal or informal source material is added, so nothing needs crediting. The mandatory Roadmap line is present in the PR description.",
+          "summary": "The PR swaps the local `Matrix.posSemidef_fin_two_iff` for the Physlib lemma of the same name, which the module docstring credits by name and module (`Physlib.Mathematics.ForMathlib.PosSemidef`), and otherwise only moves dependency pins. No other source material is added, and the Roadmap line is present in the description.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010722Z-832-attribution-d8773e",
-          "started_at": "2027-01-01T01:07:22Z",
-          "duration_s": 3.8,
+          "run_id": "r-20270101T031101Z-832-attribution-8ef0fa",
+          "started_at": "2027-01-01T03:11:01Z",
+          "duration_s": 10.9,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 6433,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 227,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 11951,
+            "cache_read_input_tokens": 17227,
+            "output_tokens": 1019,
             "output_tokens_details": {
-              "thinking_tokens": 29
+              "thinking_tokens": 358
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55515,17 +55515,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 6433
+              "ephemeral_5m_input_tokens": 11951
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 227,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 6433,
+                "output_tokens": 642,
+                "cache_read_input_tokens": 13917,
+                "cache_creation_input_tokens": 1344,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6433,
+                  "ephemeral_5m_input_tokens": 1344,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55534,10 +55534,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.037375,
+          "cost_usd": 0.083596,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55548,21 +55548,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This is a single-topic maintenance bump of two dependency pins in lake-manifest.json, with no new mathematical content, so no roadmap target is needed. It is in scope and coherent.",
+          "summary": "Dependency-pin bump plus the adaptation it forces: the local `Matrix.posSemidef_fin_two_iff` is removed and the one caller in `Particles/Parton/TMD/Positivity.lean` now uses the Physlib lemma of the same name. This reworks already-merged material as a single topic with no new mathematics, so no roadmap target is needed.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010722Z-832-scope-c37683",
-          "started_at": "2027-01-01T01:07:22Z",
-          "duration_s": 3.9,
+          "run_id": "r-20270101T031101Z-832-scope-2690a7",
+          "started_at": "2027-01-01T03:11:01Z",
+          "duration_s": 14.9,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 7099,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 242,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 14185,
+            "cache_read_input_tokens": 67226,
+            "output_tokens": 1431,
             "output_tokens_details": {
-              "thinking_tokens": 46
+              "thinking_tokens": 469
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55571,17 +55571,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 7099
+              "ephemeral_5m_input_tokens": 14185
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 242,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 7099,
+                "output_tokens": 631,
+                "cache_read_input_tokens": 17354,
+                "cache_creation_input_tokens": 141,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 7099,
+                  "ephemeral_5m_input_tokens": 141,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55590,10 +55590,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.041005,
+          "cost_usd": 0.11303,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55604,21 +55604,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only moves the Physlib and PhyslibFrontier revisions in lake-manifest.json; it adds, removes and changes no declarations, visibility or automation annotations, and adds no compatibility layer. From the public-API angle there is nothing to report.",
+          "summary": "The local `Matrix.posSemidef_fin_two_iff` is deleted in favor of the same-named Physlib lemma, and its only caller (`TMD/Positivity.lean`) now uses the upstream lemma; no compatibility alias or duplicate name remains. No other declarations, visibility settings or automation annotations change.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010722Z-832-api-design-50c8b0",
-          "started_at": "2027-01-01T01:07:22Z",
-          "duration_s": 5.9,
+          "run_id": "r-20270101T031101Z-832-api-design-dbc02c",
+          "started_at": "2027-01-01T03:11:01Z",
+          "duration_s": 14.3,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 7113,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 355,
+            "input_tokens": 7,
+            "cache_creation_input_tokens": 22452,
+            "cache_read_input_tokens": 53959,
+            "output_tokens": 1402,
             "output_tokens_details": {
-              "thinking_tokens": 117
+              "thinking_tokens": 573
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55627,17 +55627,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 7113
+              "ephemeral_5m_input_tokens": 22452
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 355,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 7113,
+                "input_tokens": 1,
+                "output_tokens": 805,
+                "cache_read_input_tokens": 19375,
+                "cache_creation_input_tokens": 6387,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 7113,
+                  "ephemeral_5m_input_tokens": 6387,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55646,10 +55646,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.043335,
+          "cost_usd": 0.15112,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55660,21 +55660,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The diff only changes two dependency pins in lake-manifest.json and adds, moves or imports no declarations, files or modules. There is nothing to flag for placement or imports.",
+          "summary": "The local `Matrix.posSemidef_fin_two_iff` is deleted in favour of the Physlib lemma now pinned, its only user moves to it, and it is imported from the specific module `Physlib.Mathematics.ForMathlib.PosSemidef` with no shim left behind. The remaining imports are still used, including TauCeti `FinTwo` for `posSemidef_fin_two_ofReal_iff`.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010725Z-832-placement-4ba60a",
-          "started_at": "2027-01-01T01:07:25Z",
-          "duration_s": 4.2,
+          "run_id": "r-20270101T031112Z-832-placement-15d919",
+          "started_at": "2027-01-01T03:11:12Z",
+          "duration_s": 36.8,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 6861,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 247,
+            "input_tokens": 17,
+            "cache_creation_input_tokens": 41245,
+            "cache_read_input_tokens": 186056,
+            "output_tokens": 3026,
             "output_tokens_details": {
-              "thinking_tokens": 25
+              "thinking_tokens": 1007
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55683,17 +55683,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 6861
+              "ephemeral_5m_input_tokens": 41245
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 247,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 6861,
+                "output_tokens": 813,
+                "cache_read_input_tokens": 44156,
+                "cache_creation_input_tokens": 399,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6861,
+                  "ephemeral_5m_input_tokens": 399,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55702,10 +55702,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.039915,
+          "cost_usd": 0.304024,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55716,21 +55716,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Pure dependency pin bump touching only lake-manifest.json revs for Physlib and PhyslibFrontier; no new declarations, proofs, or definitions, so there is nothing to duplicate or reuse.",
+          "summary": "The local `Matrix.posSemidef_fin_two_iff` is deleted and its only consumer now uses the upstream Physlib lemma through a direct import, which removes duplication and leaves no alias. The diff adds no new declarations to check against existing API.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010722Z-832-reuse-e5f451",
-          "started_at": "2027-01-01T01:07:22Z",
-          "duration_s": 8.4,
+          "run_id": "r-20270101T031101Z-832-reuse-e77530",
+          "started_at": "2027-01-01T03:11:01Z",
+          "duration_s": 17.7,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 11277,
-            "cache_read_input_tokens": 13762,
-            "output_tokens": 753,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 19013,
+            "cache_read_input_tokens": 56464,
+            "output_tokens": 1330,
             "output_tokens_details": {
-              "thinking_tokens": 362
+              "thinking_tokens": 323
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55739,17 +55739,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 11277
+              "ephemeral_5m_input_tokens": 19013
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 481,
-                "cache_read_input_tokens": 10452,
-                "cache_creation_input_tokens": 4135,
+                "output_tokens": 642,
+                "cache_read_input_tokens": 21861,
+                "cache_creation_input_tokens": 462,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4135,
+                  "ephemeral_5m_input_tokens": 462,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55758,10 +55758,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.074213,
+          "cost_usd": 0.132998,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55772,21 +55772,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This is a dependency pin bump that only changes two revs in lake-manifest.json; it adds no declarations, notation or namespaces, so there is nothing to judge on naming.",
+          "summary": "The PR adds no declarations or notation; it deletes the local `Matrix.posSemidef_fin_two_iff` and uses Physlib's lemma of the same name instead, leaving no stale references. The updated module doc names `posSemidef_fin_three_xz_iff`, a lemma that already exists in the same file.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010726Z-832-naming-577459",
-          "started_at": "2027-01-01T01:07:26Z",
-          "duration_s": 5.2,
+          "run_id": "r-20270101T031115Z-832-naming-653df7",
+          "started_at": "2027-01-01T03:11:15Z",
+          "duration_s": 13.8,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 16277,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 271,
+            "input_tokens": 9,
+            "cache_creation_input_tokens": 30295,
+            "cache_read_input_tokens": 106314,
+            "output_tokens": 1340,
             "output_tokens_details": {
-              "thinking_tokens": 65
+              "thinking_tokens": 328
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55795,17 +55795,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 16277
+              "ephemeral_5m_input_tokens": 30295
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 271,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 16277,
+                "input_tokens": 1,
+                "output_tokens": 676,
+                "cache_read_input_tokens": 27218,
+                "cache_creation_input_tokens": 6387,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 16277,
+                  "ephemeral_5m_input_tokens": 6387,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55814,10 +55814,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.087475,
+          "cost_usd": 0.199574,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55828,21 +55828,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Dependency-pin bump that changes only `lake-manifest.json`; it adds or changes no proofs, so there is nothing to review for proof quality. CI shows the existing proofs still build at the new pins without edits.",
+          "summary": "The only proof change replaces the deleted local `posSemidef_fin_two_iff` with Physlib's version, using a single explicit `simpa only [Complex.normSq_eq_norm_sq]` step, which is robust and readable. No `change`/`show`, defeq reliance, or brittle rewrite chains are introduced.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010728Z-832-proof-quality-a2c350",
-          "started_at": "2027-01-01T01:07:28Z",
-          "duration_s": 3.7,
+          "run_id": "r-20270101T031119Z-832-proof-quality-f61d57",
+          "started_at": "2027-01-01T03:11:19Z",
+          "duration_s": 19.5,
           "usage": {
-            "input_tokens": 2,
-            "cache_creation_input_tokens": 6535,
-            "cache_read_input_tokens": 3310,
-            "output_tokens": 277,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 25174,
+            "cache_read_input_tokens": 89025,
+            "output_tokens": 2240,
             "output_tokens_details": {
-              "thinking_tokens": 60
+              "thinking_tokens": 778
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55851,17 +55851,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 6535
+              "ephemeral_5m_input_tokens": 25174
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 277,
-                "cache_read_input_tokens": 3310,
-                "cache_creation_input_tokens": 6535,
+                "output_tokens": 745,
+                "cache_read_input_tokens": 26470,
+                "cache_creation_input_tokens": 2014,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6535,
+                  "ephemeral_5m_input_tokens": 2014,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55870,10 +55870,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.038885,
+          "cost_usd": 0.188523,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -55884,21 +55884,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "This PR only bumps the Physlib and PhyslibFrontier pins in lake-manifest.json and adds no Lean files, declarations or docstrings. No in-repo documentation refers to the old pins cd4d4e0 or dc658bd.",
+          "summary": "The PosSemidef module docstring's lemma list, exception note and upstreaming plan were all updated to match the removal of the local `Matrix.posSemidef_fin_two_iff`, and the `2 \u00d7 2` block test is now credited to Physlib's lemma. No docstring still points to the removed lemma, and no new public declaration needs documentation.",
           "findings": [],
-          "reviewed_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "reviewed_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "reviewed_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "reviewed_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270101T010726Z-832-documentation-76cd2d",
-          "started_at": "2027-01-01T01:07:26Z",
-          "duration_s": 6.4,
+          "run_id": "r-20270101T031116Z-832-documentation-b22c42",
+          "started_at": "2027-01-01T03:11:16Z",
+          "duration_s": 33.8,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 6665,
-            "cache_read_input_tokens": 13067,
-            "output_tokens": 472,
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 28181,
+            "cache_read_input_tokens": 131853,
+            "output_tokens": 3009,
             "output_tokens_details": {
-              "thinking_tokens": 112
+              "thinking_tokens": 1021
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -55907,17 +55907,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 6665
+              "ephemeral_5m_input_tokens": 28181
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 263,
-                "cache_read_input_tokens": 9757,
-                "cache_creation_input_tokens": 218,
+                "output_tokens": 1107,
+                "cache_read_input_tokens": 27143,
+                "cache_creation_input_tokens": 4348,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 218,
+                  "ephemeral_5m_input_tokens": 4348,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -55926,17 +55926,17 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.045394,
+          "cost_usd": 0.22752,
           "cost_estimated": null,
-          "approved_sha": "3a990e779eb2696c25415471181d3594bdd48145",
-          "approved_digest": "v1:b4622c207b3a7c610851b098f17cbd915bcb97fca1f4bd0f2b0993851649f8d8",
+          "approved_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "approved_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
         }
       },
       "scoreboard_comment_id": 8269713470,
-      "published_head_sha": "3a990e779eb2696c25415471181d3594bdd48145",
+      "published_head_sha": "50d5b8115911af5332947591ab0e98f86166512f",
       "rounds": [
         {
           "round": 1,
@@ -55995,6 +55995,65 @@
             "r-20270101T010726Z-832-naming-577459",
             "r-20270101T010728Z-832-proof-quality-a2c350",
             "r-20270101T010726Z-832-documentation-76cd2d"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2027-01-01T03:11:50.423803+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "api-design",
+            "scope",
+            "reuse",
+            "generality",
+            "naming",
+            "proof-quality",
+            "placement",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 1.742158,
+          "tokens": {
+            "input_tokens": 108,
+            "cached_input_tokens": 0,
+            "output_tokens": 18707,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "50d5b8115911af5332947591ab0e98f86166512f",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "f1e74d62bfa90000e6f7479bbba4e22db1d4baa5",
+          "merge_base_sha": "0c5bc542e4ad3b16258582fbf1ee0d6fe8263966",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "f7816f8e905f68b27faa9ba464a39325637bcd821339cc0b354868d82b13fa95",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:5f9f66c3f8974da45d58c8ab7fbfd4992fb7c03f25188f5becd90467ba3ef9f6",
+          "carried": [],
+          "run_ids": [
+            "r-20270101T031038Z-832-correctness-8182a6",
+            "r-20270101T031101Z-832-attribution-8ef0fa",
+            "r-20270101T031101Z-832-api-design-dbc02c",
+            "r-20270101T031101Z-832-scope-2690a7",
+            "r-20270101T031101Z-832-reuse-e77530",
+            "r-20270101T031101Z-832-generality-d87701",
+            "r-20270101T031115Z-832-naming-653df7",
+            "r-20270101T031119Z-832-proof-quality-f61d57",
+            "r-20270101T031112Z-832-placement-15d919",
+            "r-20270101T031116Z-832-documentation-b22c42"
           ]
         }
       ]
