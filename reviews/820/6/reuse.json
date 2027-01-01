@@ -1,0 +1,148 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Relativity/Fermions/Dirac/SolutionSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/ChiralEven.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD/InvariantFunctions.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 9,
+    "trace_truncated": false
+  },
+  "text": "I'm approving this PR: it adds no duplication that needs changes.\n\n**The three earlier findings are resolved:**\n- **`diracBilinearForm_diracReflectionSolution`:** the two earlier findings pointed to this lemma. It no longer exists anywhere in `EpsilonEridani/`. The only remaining definition near it is `coe_diracReflectionSolution_apply` (`SolutionSpace.lean:141`). So the inline `simp only` steps in `ChiralEven.lean:266` and `Tensor/Transversity.lean:236` no longer repeat a named lemma.\n- **`ChiralEven.lean:53`:** this now uses `minkowskiProduct_delta_eq_zero_of_orthogonal`. A grep for the old `simp [K.delta_def, hp, hp']` pattern finds it only inside the new lemmas themselves (`Kinematics/Basic.lean:447,452`).\n\n**New material I checked for existing replacements:**\n- **Correlator and GPD definitions:** the new file builds on the existing chiral-even API from #747 instead of re-deriving it. It uses `quarkCorrelatorForm`, `regularQuarkCorrelator_add_spin`/`_smul_spin`, `quarkCorrelatorForm_diracReflectionSolution`, `onShellGpdDecomposition_symm_snd_eq_zero`/`_fst_eq_zero`, `tensorGpdSandwichPair_injective` and `semiconjBy_diracReflection_tensorGpdVertex`.\n- **`tensorSpinInsertion`:** this is a new bilinear map with no existing equivalent. Other modules write `I \u2022 (\u03b3\u2070 * \u03c3 \u2026)` inline, but always for `\u03c3 \u2026 \u03b3\u2075` structures, not the plain tensor insertion.\n- **`reflectionSpin_mul_sigmaMatrix_mul_reflectionSpin`:** nothing in `EpsilonEridani/` already conjugates `\u03c3` by `reflectionSpin`. `Reflection.lean` and `LightFrontParity.lean` only handle the vector and axial insertions. `SpaceTimeReflection.lean` covers a different symmetry.\n- **`exists_eq_smul_of_orthogonal` and the three `_eq_zero_of_orthogonal` lemmas:** none of these exist already. The three short lemmas each have several callers in the diff.\n\nEPSILONERIDANI-VERDICT-b36d9d71f9d7b88d1992f442\n\n{\"verdict\":\"approve\",\"summary\":\"The chiral-odd correlator, the GPD definitions and the new reflection/kinematics lemmas reuse the existing chiral-even API (`quarkCorrelatorForm`, `quarkCorrelatorForm_diracReflectionSolution`, `onShellGpdDecomposition_symm_*_eq_zero`, `tensorGpdSandwichPair_injective`), and a grep finds no existing equivalents for the new declarations. The three earlier findings are resolved: `diracBilinearForm_diracReflectionSolution` no longer exists, and `ChiralEven.lean:53` now uses `minkowskiProduct_delta_eq_zero_of_orthogonal`.\",\"findings\":[]}",
+  "cost_usd": 0.399875,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 53953,
+    "cache_read_input_tokens": 272572,
+    "output_tokens": 3777,
+    "output_tokens_details": {
+      "thinking_tokens": 1266
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 53953
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1421,
+        "cache_read_input_tokens": 56161,
+        "cache_creation_input_tokens": 1102,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1102,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 40.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20270101T010713Z-820-reuse-677ed7",
+  "started_at": "2027-01-01T01:07:13Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3998754,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 53953,
+        "cache_read_input_tokens": 272572,
+        "output_tokens": 3777,
+        "output_tokens_details": {
+          "thinking_tokens": 1266
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 53953
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1421,
+            "cache_read_input_tokens": 56161,
+            "cache_creation_input_tokens": 1102,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1102,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 40.8
+    }
+  ],
+  "prompt_sha256": "303e74d9a36ef7cd1d5397196e31ea0650fbfef62c7f48efa7ba46845c65a076",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The chiral-odd correlator, the GPD definitions and the new reflection/kinematics lemmas reuse the existing chiral-even API (`quarkCorrelatorForm`, `quarkCorrelatorForm_diracReflectionSolution`, `onShellGpdDecomposition_symm_*_eq_zero`, `tensorGpdSandwichPair_injective`), and a grep finds no existing equivalents for the new declarations. The three earlier findings are resolved: `diracBilinearForm_diracReflectionSolution` no longer exists, and `ChiralEven.lean:53` now uses `minkowskiProduct_delta_eq_zero_of_orthogonal`.",
+    "findings": []
+  }
+}

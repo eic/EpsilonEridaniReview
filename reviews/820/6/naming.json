@@ -1,0 +1,108 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/GPD",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false
+  },
+  "text": "No naming or notation issues found. The new names state their conclusions and match their siblings from #747, and all new notation is file-local.\n\n- **Matching names:** `gpdHT`, `gpdET`, `gpdHTtilde` and `gpdETtilde` follow `gpdH`, `gpdE`, `gpdHtilde` and `gpdEtilde`. `regularQuarkCorrelator_tensor_eq` follows `regularQuarkCorrelator_vector_eq`, and `\u2026_eq_of_forall` follows `gpdH_gpdE_eq_of_forall`.\n- **Vanishing lemmas:** the two in `Tensor/Transversity.lean` still end in `_snd_eq_zero` and `_fst_eq_zero_of_orthogonal`, like `onShellGpdDecomposition_symm_snd_eq_zero` and `onShellGpdDecomposition_symm_fst_eq_zero` in `ChiralEven.lean`. The fixes from my earlier review are still in place.\n- **Namespaces:** `tensorSpinInsertion` sits next to `vectorSpinInsertion`. The new kinematics lemmas are in the `OffForwardKinematics` namespace, so `K.` dot notation works.\n- **Notation:** `n\u0302`, `w` and `\ud835\udcd1` are declared with `local notation`.\n\nEPSILONERIDANI-VERDICT-21c1779f9304076860d4850d\n\n{\"verdict\":\"approve\",\"summary\":\"New names state their conclusions and match their #747 siblings (gpdH/gpdHtilde \u2192 gpdHT/gpdHTtilde, regularQuarkCorrelator_vector_eq \u2192 _tensor_eq, the _snd_eq_zero/_fst_eq_zero vanishing lemmas). All new notation (n\u0302, w, \ud835\udcd1) is local.\",\"findings\":[]}",
+  "cost_usd": 0.282372,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 46484,
+    "cache_read_input_tokens": 47579,
+    "output_tokens": 2021,
+    "output_tokens_details": {
+      "thinking_tokens": 1185
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 46484
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1192,
+        "cache_read_input_tokens": 44269,
+        "cache_creation_input_tokens": 5525,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5525,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 18.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20270101T010907Z-820-naming-644650",
+  "started_at": "2027-01-01T01:09:07Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2823718,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 46484,
+        "cache_read_input_tokens": 47579,
+        "output_tokens": 2021,
+        "output_tokens_details": {
+          "thinking_tokens": 1185
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 46484
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1192,
+            "cache_read_input_tokens": 44269,
+            "cache_creation_input_tokens": 5525,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5525,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 18.9
+    }
+  ],
+  "prompt_sha256": "2b5ad7bd361bf6af496333110c8884e4298c5e455d0944817463d82bd79ef836",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New names state their conclusions and match their #747 siblings (gpdH/gpdHtilde \u2192 gpdHT/gpdHTtilde, regularQuarkCorrelator_vector_eq \u2192 _tensor_eq, the _snd_eq_zero/_fst_eq_zero vanishing lemmas). All new notation (n\u0302, w, \ud835\udcd1) is local.",
+    "findings": []
+  }
+}
