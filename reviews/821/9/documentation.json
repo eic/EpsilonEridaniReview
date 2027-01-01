@@ -1,0 +1,163 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton/TMD",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 9,
+    "trace_truncated": false
+  },
+  "text": "I found two fixable documentation issues, so the verdict is `request_changes`.\n\n1. **Stale sentence in the module docstring.** `PositiveDefinite.lean:42` still says \"the limit is not asserted to exist\". This PR adds `tendsto_regularQuarkSpinMatrix` and `tendsto_regularQuarkDiracMatrix`, which prove the limit exists under `IsCutoffLimit` alone. The module's own results list (lines 61\u201362) now says the Dirac matrix converges as `\u039b \u2192 \u221e`, which contradicts line 42.\n2. **Docstring describes the proof.** The docstring of `nonneg_of_tendsto_regularQuarkCorrelator` (around line 318) ends by naming the TauCeti lemma its proof uses. The rubric says docstrings describe the result, not the proof.\n\nThe rest checks out against the code and upstream:\n- **`ofLightFront 0 1 0` and `\u03b3\u207a`:** the repository uses `gammaMatrix (ofLightFront 0 1 0)` for `\u03b3\u207a`, for example at `LeadingTwist.lean:341`.\n- **\"Ket index first\":** this matches `regularQuarkSpinMatrix`, whose `(i, j)` entry uses `E[j,i]`.\n- **Cited upstream lemmas:** `Minkowski.causallyFollows_iff_norm` is in PhyslibAlpha (`PhyslibAlpha/Relativity/Causality/LightCone.lean:81`). `causallyFollows_zero_iff` is in Physlib (`Physlib/Relativity/Causality/CausallyFollows.lean:63`).\n- **The `f\u2081` remark:** it matches `\u03a6^[\u03b3\u207a] = f\u2081 - \u2026` in `TMD/Decomposition.lean`.\n- **The new Pauli and linear-algebra lemmas:** their docstrings match their statements.\n\nEPSILONERIDANI-VERDICT-7d905064d72f6e822b9309a8\n\n{\"verdict\":\"request_changes\",\"summary\":\"The new docstrings match their statements, but the edited module docstring of PositiveDefinite.lean still says the limit is not asserted to exist, while this PR adds theorems proving that it converges. One new docstring also describes its proof.\",\"findings\":[{\"file\":\"EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean\",\"line\":42,\"issue\":\"The module docstring says \\\"the limit is not asserted to exist\\\", but this PR adds `tendsto_regularQuarkSpinMatrix` and `tendsto_regularQuarkDiracMatrix`, which prove convergence from `IsCutoffLimit` alone. The same docstring's results list (lines 61\u201362) says \\\"the Dirac matrix converges as `\u039b \u2192 \u221e`\\\", so the module contradicts itself.\",\"fix\":\"Rephrase line 42: convergence of the correlator, spin matrix and Dirac matrix is not a hypothesis; it follows from `IsCutoffLimit` (`tendsto_regularQuarkCorrelator`, `tendsto_regularQuarkSpinMatrix`, `tendsto_regularQuarkDiracMatrix`).\",\"evidence\":\"Line 42: \\\"None of these is a positivity assumption, and the limit is not asserted to exist.\\\" Lines 273\u2013294 prove `Tendsto (fun \u039b => regularQuarkSpinMatrix \u2026) atTop (\ud835\udcdd \u2026)` and the same for `regularQuarkDiracMatrix`, using only `h : IsCutoffLimit \u2026`.\"},{\"file\":\"EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean\",\"line\":318,\"issue\":\"The docstring of `nonneg_of_tendsto_regularQuarkCorrelator` ends with a sentence about its proof: \\\"The sum over Dirac indices is non-negative by `Matrix.PosSemidef.sum_sum_mul_nonneg` from TauCeti.\\\"\",\"fix\":\"Delete that sentence, or move it into a comment inside the proof.\",\"evidence\":\"The proof calls `hA.sum_sum_mul_nonneg hP`; the sentence names the lemma the proof uses and says nothing more about the result.\"}]}",
+  "cost_usd": 0.456688,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 51011,
+    "cache_read_input_tokens": 250547,
+    "output_tokens": 7573,
+    "output_tokens_details": {
+      "thinking_tokens": 4590
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 51011
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2311,
+        "cache_read_input_tokens": 47778,
+        "cache_creation_input_tokens": 6543,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6543,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 63.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20270101T070123Z-821-documentation-e2cc61",
+  "started_at": "2027-01-01T07:01:23Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.4566884000000001,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 51011,
+        "cache_read_input_tokens": 250547,
+        "output_tokens": 7573,
+        "output_tokens_details": {
+          "thinking_tokens": 4590
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 51011
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2311,
+            "cache_read_input_tokens": 47778,
+            "cache_creation_input_tokens": 6543,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6543,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 63.5
+    }
+  ],
+  "prompt_sha256": "a14703e3222b780303bda8e9e8fd1ab6e98a3d06074ce574883c596093f78709",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The new docstrings match their statements, but the edited module docstring of PositiveDefinite.lean still says the limit is not asserted to exist, while this PR adds theorems proving that it converges. One new docstring also describes its proof.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean",
+        "line": 42,
+        "issue": "The module docstring says \"the limit is not asserted to exist\", but this PR adds `tendsto_regularQuarkSpinMatrix` and `tendsto_regularQuarkDiracMatrix`, which prove convergence from `IsCutoffLimit` alone. The same docstring's results list (lines 61\u201362) says \"the Dirac matrix converges as `\u039b \u2192 \u221e`\", so the module contradicts itself.",
+        "fix": "Rephrase line 42: convergence of the correlator, spin matrix and Dirac matrix is not a hypothesis; it follows from `IsCutoffLimit` (`tendsto_regularQuarkCorrelator`, `tendsto_regularQuarkSpinMatrix`, `tendsto_regularQuarkDiracMatrix`).",
+        "evidence": "Line 42: \"None of these is a positivity assumption, and the limit is not asserted to exist.\" Lines 273\u2013294 prove `Tendsto (fun \u039b => regularQuarkSpinMatrix \u2026) atTop (\ud835\udcdd \u2026)` and the same for `regularQuarkDiracMatrix`, using only `h : IsCutoffLimit \u2026`."
+      },
+      {
+        "file": "EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean",
+        "line": 318,
+        "issue": "The docstring of `nonneg_of_tendsto_regularQuarkCorrelator` ends with a sentence about its proof: \"The sum over Dirac indices is non-negative by `Matrix.PosSemidef.sum_sum_mul_nonneg` from TauCeti.\"",
+        "fix": "Delete that sentence, or move it into a comment inside the proof.",
+        "evidence": "The proof calls `hA.sum_sum_mul_nonneg hP`; the sentence names the lemma the proof uses and says nothing more about the result."
+      }
+    ]
+  }
+}

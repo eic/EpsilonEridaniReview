@@ -1,0 +1,123 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Particles/Parton",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false
+  },
+  "text": "The statements say what the roadmap item asks for. The main results are the characteristic polynomial, determinant, eigenvalue set and positivity criterion for \u03b3\u2070\u03b3\u00b7v, plus non-negativity of Tr(\u03b3\u00b7w \u03a6) for every w in the closed future light cone. I tried to find a mismatch or a vacuous statement and found none.\n\n- **Trace theorem reduces correctly.** The library lemma `trace_mul_regularQuarkDiracMatrix` (`DiracMatrix.lean:123`) shows that half of Tr(\u0393 \u03a6) equals the correlator with insertion \u03b3\u2070\u0393. The trace theorems therefore rest on the new correlator positivity result, and \"0 \u2264 z\" in the complex order means z is real and non-negative.\n- **The \u03b3\u207a case uses the library's own \u03b3\u207a.** `ofLightFront 0 1 0` is the same vector used for \u03b3\u207a in `LeadingTwist.lean:341` and in `Classification.lean:338`.\n- **Spin-matrix limit matches the definition.** The ket index comes first, as in `regularQuarkSpinMatrix` (entry `E[j,i]`), and the prefactor 2\u00b7(16\u03c0\u00b3)\u207b\u00b9 = (8\u03c0\u00b3)\u207b\u00b9 agrees with `regularQuarkCorrelator_forward`.\n- **`IsCutoffLimit.comp` is a real restriction.** It passes to a subfamily field by field and adds no assumption. Using it with a one-state family legitimately drops the finiteness requirement on the family.\n- **The algebra checks out by hand.** (v\u2070+|v_s|)\u00b2(v\u2070\u2212|v_s|)\u00b2 = (v\u2070\u00b2 \u2212 |v_s|\u00b2)\u00b2 = (v\u00b7v)\u00b2. Each Pauli block has trace 2c and determinant c\u00b2 \u2212 a\u00b7a, so its roots are c \u00b1 r. The space-like result builds the two positive-semidefinite matrices explicitly from eigenvectors and does not overclaim.\n\nEPSILONERIDANI-VERDICT-d2548592c7513531b9956384\n\n{\"verdict\":\"approve\",\"summary\":\"The block form, characteristic polynomial, determinant (v\u00b7v)\u00b2, eigenvalue set and closed-future-cone positivity criterion for \u03b3\u2070\u03b3\u00b7v are correct; via trace_mul_regularQuarkDiracMatrix the new trace theorems state exactly 0 \u2264 Tr(\u03b3\u00b7w \u03a6) for the limiting forward Dirac matrix, with \u03b3\u207a matching the library's ofLightFront 0 1 0 convention. IsCutoffLimit.comp is a genuine field-wise restriction, the spin-matrix limit has the correct index order and (8\u03c0\u00b3)\u207b\u00b9 prefactor, and the space-like statement does not overclaim.\",\"findings\":[]}",
+  "cost_usd": 0.296949,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 40646,
+    "cache_read_input_tokens": 152297,
+    "output_tokens": 3161,
+    "output_tokens_details": {
+      "thinking_tokens": 1523
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 40646
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1790,
+        "cache_read_input_tokens": 43255,
+        "cache_creation_input_tokens": 701,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 701,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 32.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20270101T070035Z-821-correctness-63ccfa",
+  "started_at": "2027-01-01T07:00:35Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.29694940000000003,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 40646,
+        "cache_read_input_tokens": 152297,
+        "output_tokens": 3161,
+        "output_tokens_details": {
+          "thinking_tokens": 1523
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 40646
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1790,
+            "cache_read_input_tokens": 43255,
+            "cache_creation_input_tokens": 701,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 701,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 32.7
+    }
+  ],
+  "prompt_sha256": "0a8c190b7475bd5277ca34141306dfae9a2f0fa4c9ef222e57a179158e70be83",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The block form, characteristic polynomial, determinant (v\u00b7v)\u00b2, eigenvalue set and closed-future-cone positivity criterion for \u03b3\u2070\u03b3\u00b7v are correct; via trace_mul_regularQuarkDiracMatrix the new trace theorems state exactly 0 \u2264 Tr(\u03b3\u00b7w \u03a6) for the limiting forward Dirac matrix, with \u03b3\u207a matching the library's ofLightFront 0 1 0 convention. IsCutoffLimit.comp is a genuine field-wise restriction, the spin-matrix limit has the correct index order and (8\u03c0\u00b3)\u207b\u00b9 prefactor, and the space-like statement does not overclaim.",
+    "findings": []
+  }
+}

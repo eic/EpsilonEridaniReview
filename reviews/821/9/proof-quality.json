@@ -1,0 +1,118 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Particles/Parton/GTMD/Correlator/PositiveDefinite.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false
+  },
+  "text": "The proofs meet the proof-quality bar. They are short and use named lemmas, and none relies on undocumented definitional equality (`regularQuarkDiracMatrix_def` is an explicit `rfl` lemma). Repeated reasoning is now in reusable lemmas: `toMatrix_vectorSpinInsertion`, `tendsto_regularQuarkSpinMatrix`, `sum_smul_pauliMatrix_eq` and `charpoly_smul_one_add_vectorMatrix_of_sq_eq`.\n\nThe longest proof is the rewrite chain in `charpoly_toMatrix_vectorSpinInsertion`, about 14 steps. I left it as a non-finding because each step is a real structural move (block form, reindexing, block charpoly, then the Pauli lemma), not a fragile unfolding. One thing I could not confirm: my grep for `theorem sum_sum_mul_nonneg` in `upstream/TauCeti` found nothing. CI builds the proof that uses it, so it must exist under another form; whether it is the TauCeti lemma the PR claims is for the reuse review, not this one.\n\nEPSILONERIDANI-VERDICT-287baebc0885703759540c7b\n\n{\"verdict\": \"approve\", \"summary\": \"Proofs are short and use named lemmas, with the shared steps (block-diagonal form, spin-matrix limit, Pauli determinant and charpoly) factored into reusable lemmas. No undocumented definitional equality, no `change`/`show`, and no long unstructured proofs.\", \"findings\": []}",
+  "cost_usd": 0.232971,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 34468,
+    "cache_read_input_tokens": 65095,
+    "output_tokens": 2379,
+    "output_tokens_details": {
+      "thinking_tokens": 1384
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 34468
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 891,
+        "cache_read_input_tokens": 32394,
+        "cache_creation_input_tokens": 5384,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5384,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 25.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20270101T070136Z-821-proof-quality-16bd77",
+  "started_at": "2027-01-01T07:01:36Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.23297099999999998,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 34468,
+        "cache_read_input_tokens": 65095,
+        "output_tokens": 2379,
+        "output_tokens_details": {
+          "thinking_tokens": 1384
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 34468
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 891,
+            "cache_read_input_tokens": 32394,
+            "cache_creation_input_tokens": 5384,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5384,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 25.2
+    }
+  ],
+  "prompt_sha256": "aa63da3cee825cca340e514cc9db0089354eb92bbd49a14cf28704b2133de794",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Proofs are short and use named lemmas, with the shared steps (block-diagonal form, spin-matrix limit, Pauli determinant and charpoly) factored into reusable lemmas. No undocumented definitional equality, no `change`/`show`, and no long unstructured proofs.",
+    "findings": []
+  }
+}
