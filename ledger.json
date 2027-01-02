@@ -25,7 +25,8 @@
     "2026-12-29": 11.487644,
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
-    "2027-01-01": 28.03642
+    "2027-01-01": 28.03642,
+    "2027-01-02": 0.637277
   },
   "prs": {
     "280": {
@@ -56969,6 +56970,633 @@
             "r-20270101T225644Z-833-placement-1403a9",
             "r-20270101T225646Z-833-proof-quality-1cf66d",
             "r-20270101T225645Z-833-documentation-abfa08"
+          ]
+        }
+      ]
+    },
+    "834": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only bumps three reusable-workflow pins from 9cd55c2 to 2d6a2ce and touches no Lean definitions or theorems. Nothing falls within the faithfulness angle.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061200Z-834-correctness-fc656b",
+          "started_at": "2027-01-02T06:12:00Z",
+          "duration_s": 4.7,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10439,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 300,
+            "output_tokens_details": {
+              "thinking_tokens": 81
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10439
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 300,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10439,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10439,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.058865,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This Dependabot PR only changes the pinned EpsilonEridaniReview commit in three workflow files and draws on no outside source, so no credit is required.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061205Z-834-attribution-510acc",
+          "started_at": "2027-01-02T06:12:05Z",
+          "duration_s": 4.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10023,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 184,
+            "output_tokens_details": {
+              "thinking_tokens": 30
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10023
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 184,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10023,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10023,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.054465,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only moves three reusable-workflow commit pins in .github/workflows and changes no Lean statements, so there is nothing to assess for generality.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061205Z-834-generality-2783f0",
+          "started_at": "2027-01-02T06:12:05Z",
+          "duration_s": 4.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 9862,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 194,
+            "output_tokens_details": {
+              "thinking_tokens": 29
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9862
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 194,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 9862,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 9862,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.05386,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only moves three workflow pins to EpsilonEridaniReview commit 2d6a2ce and adds no Lean material. It cannot duplicate or fail to reuse any upstream or in-repo API.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061205Z-834-reuse-14a1f5",
+          "started_at": "2027-01-02T06:12:05Z",
+          "duration_s": 4.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10730,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 346,
+            "output_tokens_details": {
+              "thinking_tokens": 98
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10730
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 346,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10730,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10730,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.06124,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This is a single-topic Dependabot bump that moves the pinned EpsilonEridaniReview commit from 9cd55c2 to 2d6a2ce in the same way in auto-merge.yml, merge-sweep.yml and review.yml. It adds no new mathematics, so no roadmap target is needed.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061205Z-834-scope-a74d05",
+          "started_at": "2027-01-02T06:12:05Z",
+          "duration_s": 4.8,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10690,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 281,
+            "output_tokens_details": {
+              "thinking_tokens": 65
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10690
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 281,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10690,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10690,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.05974,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only updates three CI workflow pins to EpsilonEridaniReview commit 2d6a2ce and leaves the Lean public interface untouched. The old pin does not appear anywhere else in the code checkout.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061205Z-834-api-design-ff0ca3",
+          "started_at": "2027-01-02T06:12:05Z",
+          "duration_s": 7.8,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 10877,
+            "cache_read_input_tokens": 17319,
+            "output_tokens": 437,
+            "output_tokens_details": {
+              "thinking_tokens": 72
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10877
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 267,
+                "cache_read_input_tokens": 14009,
+                "cache_creation_input_tokens": 178,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 178,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.066605,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The diff only changes the pinned EpsilonEridaniReview SHA in three GitHub workflow files. It adds no declarations, names, namespaces or notation, so the naming angle has nothing to flag.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061209Z-834-naming-b0a47e",
+          "started_at": "2027-01-02T06:12:09Z",
+          "duration_s": 3.7,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 19874,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 223,
+            "output_tokens_details": {
+              "thinking_tokens": 28
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 19874
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 223,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 19874,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 19874,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.1045,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This PR only moves the pins of the three reusable EpsilonEridaniReview workflows to a new commit SHA; it touches no Lean proofs, so there is nothing to assess for proof quality.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061210Z-834-proof-quality-fe6bcc",
+          "started_at": "2027-01-02T06:12:10Z",
+          "duration_s": 4.5,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10121,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 188,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10121
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 188,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10121,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10121,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.055035,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The PR only changes the pinned EpsilonEridaniReview commit in three GitHub workflow files. It adds, moves and imports no Lean declarations or modules, so there are no placement or import issues.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061209Z-834-placement-67b115",
+          "started_at": "2027-01-02T06:12:09Z",
+          "duration_s": 5.4,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 10449,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 269,
+            "output_tokens_details": {
+              "thinking_tokens": 82
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10449
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 269,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 10449,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 10449,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.058295,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "This Dependabot PR only bumps the pinned EpsilonEridaniReview commit in three workflow files and adds no Lean material or docstrings; the nearby pinning comments are still accurate and no reference to the old commit remains.",
+          "findings": [],
+          "reviewed_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "reviewed_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T061210Z-834-documentation-338a02",
+          "started_at": "2027-01-02T06:12:10Z",
+          "duration_s": 8.1,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 10249,
+            "cache_read_input_tokens": 16653,
+            "output_tokens": 504,
+            "output_tokens_details": {
+              "thinking_tokens": 85
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 10249
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 297,
+                "cache_read_input_tokens": 13343,
+                "cache_creation_input_tokens": 216,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 216,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.064672,
+          "cost_estimated": null,
+          "approved_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "approved_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8300532532,
+      "published_head_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2027-01-02T06:12:18.229579+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "generality",
+            "reuse",
+            "scope",
+            "api-design",
+            "naming",
+            "proof-quality",
+            "placement",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 0.637277,
+          "tokens": {
+            "input_tokens": 24,
+            "cached_input_tokens": 0,
+            "output_tokens": 2926,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "186afe62ed188d3c71e80ffd93761d29520dbcef",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "844e1ff1c9bfb4ef4197f24bc5032b861a71af22",
+          "merge_base_sha": "844e1ff1c9bfb4ef4197f24bc5032b861a71af22",
+          "rubrics_sha": "9cd55c2e889e72c75bd8c8f89b663779241bf52e",
+          "diff_sha256": "b3fcb7a8e26ae71f339798d9406b00df54d392f17e60ebc788756b3714eea35f",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:1dceff4f532da50164020b4bfa9981c20640ecbe6f16e4185d1efff05fa2cc47",
+          "carried": [],
+          "run_ids": [
+            "r-20270102T061200Z-834-correctness-fc656b",
+            "r-20270102T061205Z-834-attribution-510acc",
+            "r-20270102T061205Z-834-generality-2783f0",
+            "r-20270102T061205Z-834-reuse-14a1f5",
+            "r-20270102T061205Z-834-scope-a74d05",
+            "r-20270102T061205Z-834-api-design-ff0ca3",
+            "r-20270102T061209Z-834-naming-b0a47e",
+            "r-20270102T061210Z-834-proof-quality-fe6bcc",
+            "r-20270102T061209Z-834-placement-67b115",
+            "r-20270102T061210Z-834-documentation-338a02"
           ]
         }
       ]
