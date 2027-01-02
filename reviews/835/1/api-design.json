@@ -1,0 +1,137 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 6,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Glob": 1,
+      "Grep": 5
+    }
+  },
+  "text": "The review approves the PR: the public surface is acceptable and I found nothing to request.\n\nThe PR adds five theorems and no definitions. So there is no characteristic API to demand, no body exposed and no free data. Each theorem is a statement about `tailSupport` or the `BeamConfiguration` specialisation and depends on this file's subject, so none of them is misplaced general infrastructure. None is a natural `@[simp]` or `@[grind]` normal form: they are existence and negation statements. The names and namespaces follow the existing pattern in `LabFormulas.lean` and `TailSupport.lean`. No compatibility artifacts were added.\n\nEPSILONERIDANI-VERDICT-c9c284419aa775353d92cbfb\n\n{\"verdict\":\"approve\",\"summary\":\"The PR adds only theorems (no definitions, no exposed bodies, no compatibility surface), each specific to the tail support of a massless target, with names consistent with the existing `TailSupport` and `BeamConfiguration` API. No annotation is missing: the new statements are existence and negation results, not normal-form rewrites.\",\"findings\":[]}",
+  "cost_usd": 0.189462,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25465,
+    "cache_read_input_tokens": 122845,
+    "output_tokens": 1876,
+    "output_tokens_details": {
+      "thinking_tokens": 682
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 25465
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 693,
+        "cache_read_input_tokens": 27137,
+        "cache_creation_input_tokens": 1638,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1638,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 20.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20270102T134855Z-835-api-design-591135",
+  "started_at": "2027-01-02T13:48:55Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.189462,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 25465,
+        "cache_read_input_tokens": 122845,
+        "output_tokens": 1876,
+        "output_tokens_details": {
+          "thinking_tokens": 682
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 25465
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 693,
+            "cache_read_input_tokens": 27137,
+            "cache_creation_input_tokens": 1638,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1638,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 20.9
+    }
+  ],
+  "prompt_sha256": "f4b04dfe69d71246d9e589f109403a81f8dce937075261895e30fea2a9141807",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The PR adds only theorems (no definitions, no exposed bodies, no compatibility surface), each specific to the tail support of a massless target, with names consistent with the existing `TailSupport` and `BeamConfiguration` API. No annotation is missing: the new statements are existence and negation results, not normal-form rewrites.",
+    "findings": []
+  }
+}
