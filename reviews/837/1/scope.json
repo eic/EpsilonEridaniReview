@@ -1,0 +1,117 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "roadmap/EpsilonEridaniRoadmaps/CollinearEvolution/README.md",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 1,
+      "Read": 1
+    }
+  },
+  "text": "I'm approving this PR. It reworks moment-space material that is already on `main` and keeps to one topic.\n\n- **Roadmap fit:** none of the math is new. The closed form on an open interval (`eq_exp_mulVec_of_hasDerivAt_smul_mulVec`), uniqueness, the evolution operator's rules and sum-rule conservation all exist on `main`. The PR moves them to a set of log scales with one-sided derivatives at the endpoints. That is a modest generalisation of merged code, so it needs no new roadmap claim.\n- **Stated target:** the PR names `CollinearEvolution/README.md`, section 2.5 (Flavour thresholds), the density-matching bullet. I read that section (lines 657\u2013678), and the link is direct: the moments on each side of a threshold solve their own system, only on their own side.\n- **Single topic:** the helper lemmas (`HasDerivWithinAt.mulVec_const`, `HasDerivWithinAt.matrix_exp_smul_const'`, `Matrix.one_vecMul_eq_zero_iff`) exist only to support this rework. The changes in `Generator.lean`, `Timelike.lean` and `Singlet/Moments.lean` are just the callers updated for the new statement. The threshold evolution itself is left to a later PR.\n\nEPSILONERIDANI-VERDICT-edf0adf0e90cb319746bf8b3\n\n{\"verdict\": \"approve\", \"summary\": \"A single-topic refactor that moves the merged moment-space system, its closed form, uniqueness and conservation laws to a set of log scales; the helper lemmas and updated callers only serve that rework. Roadmap fit is automatic for a rework of merged code, and the cited target (CollinearEvolution Layer 2.5, density matching at a threshold) confirms the direction.\", \"findings\": []}",
+  "cost_usd": 0.286418,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 48143,
+    "cache_read_input_tokens": 101854,
+    "output_tokens": 1265,
+    "output_tokens_details": {
+      "thinking_tokens": 380
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 48143
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 767,
+        "cache_read_input_tokens": 49890,
+        "cache_creation_input_tokens": 1563,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1563,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 13.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "scope",
+  "run_id": "r-20270102T142428Z-837-scope-938958",
+  "started_at": "2027-01-02T14:24:28Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2864178,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 48143,
+        "cache_read_input_tokens": 101854,
+        "output_tokens": 1265,
+        "output_tokens_details": {
+          "thinking_tokens": 380
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 48143
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 767,
+            "cache_read_input_tokens": 49890,
+            "cache_creation_input_tokens": 1563,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1563,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 13.6
+    }
+  ],
+  "prompt_sha256": "6099aa3cc569a1a82f8dee3587fd15c377d068493401af6dadb0f6c07b338b3c",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "A single-topic refactor that moves the merged moment-space system, its closed form, uniqueness and conservation laws to a set of log scales; the helper lemmas and updated callers only serve that rework. Roadmap fit is automatic for a rework of merged code, and the cited target (CollinearEvolution Layer 2.5, density matching at a threshold) confirms the direction.",
+    "findings": []
+  }
+}

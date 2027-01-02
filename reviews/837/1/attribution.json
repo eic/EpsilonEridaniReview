@@ -1,0 +1,116 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 2
+    }
+  },
+  "text": "I found nothing to flag on attribution, so the verdict is approve.\n\n- **Routine refactor:** the PR reshapes existing code and does not follow any outside formalization or paper. The Furmanski\u2013Petronzio reference on `momentEvolution` is kept.\n- **Left-null-vector lemma:** the code comment on `vecMul_momentFlow_eq_self_of_vecMul_eq_zero` names TauCeti's `Matrix.vecMul_exp_smul_eq_self_of_vecMul_eq_zero`. It is not a copy: TauCeti's proof calls `vecMul_exp_eq_self_of_vecMul_eq_zero` (`upstream/TauCeti/TauCeti/Analysis/Normed/Algebra/MatrixExponential.lean:244-248`), while this one goes through `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul` with `TauCeti.dotProductCLM`.\n- **Other TauCeti lemmas:** `eqOn_of_hasDerivWithinAt_clm_apply` and `exists_Icc_mem_nhdsWithin` are ordinary imported dependencies, which don't need credit.\n- **Roadmap:** it is credited only in the PR description's `Roadmap:` line, as required.\n\nEPSILONERIDANI-VERDICT-5006f76ac4d2a6f20af9f8eb\n\n{\"verdict\":\"approve\",\"summary\":\"Routine refactor of the moment-space system onto a set of log scales that draws on no uncredited source; the left-null-vector lemma names the TauCeti lemma it stands in for and is proved by a different route.\",\"findings\":[]}",
+  "cost_usd": 0.293588,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 48882,
+    "cache_read_input_tokens": 101068,
+    "output_tokens": 1447,
+    "output_tokens_details": {
+      "thinking_tokens": 506
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 48882
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 755,
+        "cache_read_input_tokens": 49770,
+        "cache_creation_input_tokens": 2422,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2422,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 14.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20270102T142428Z-837-attribution-e3db55",
+  "started_at": "2027-01-02T14:24:28Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2935876,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 48882,
+        "cache_read_input_tokens": 101068,
+        "output_tokens": 1447,
+        "output_tokens_details": {
+          "thinking_tokens": 506
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 48882
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 755,
+            "cache_read_input_tokens": 49770,
+            "cache_creation_input_tokens": 2422,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2422,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 14.3
+    }
+  ],
+  "prompt_sha256": "c7049a623a0a1efe1d637b5cad38965898f477a4469cb9a4228a7d67e51aee74",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Routine refactor of the moment-space system onto a set of log scales that draws on no uncredited source; the left-null-vector lemma names the TauCeti lemma it stands in for and is proved by a different route.",
+    "findings": []
+  }
+}

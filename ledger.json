@@ -26,7 +26,7 @@
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
     "2027-01-01": 28.03642,
-    "2027-01-02": 10.110172
+    "2027-01-02": 14.422956
   },
   "prs": {
     "280": {
@@ -59034,6 +59034,660 @@
             "r-20270102T141842Z-836-naming-a0dfba",
             "r-20270102T141855Z-836-documentation-0d729a",
             "r-20270102T141859Z-836-proof-quality-e15e2c"
+          ]
+        }
+      ]
+    },
+    "837": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "IsMomentSolutionOn, momentFlow and their existence, uniqueness, closed-form, cocycle and conservation results state the intended mathematics with adequate hypotheses; the all-scales IsMomentSolution is proved equivalent to its previous componentwise definition, and the Mellin N+1 docstring correction matches the x^n moment convention.",
+          "findings": [],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142349Z-837-correctness-cffa3f",
+          "started_at": "2027-01-02T14:23:49Z",
+          "duration_s": 38.4,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 49143,
+            "cache_read_input_tokens": 51718,
+            "output_tokens": 4131,
+            "output_tokens_details": {
+              "thinking_tokens": 2634
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 49143
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1242,
+                "cache_read_input_tokens": 48408,
+                "cache_creation_input_tokens": 4045,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4045,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.338695,
+          "cost_estimated": null,
+          "approved_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "approved_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "A single-topic refactor that moves the merged moment-space system, its closed form, uniqueness and conservation laws to a set of log scales; the helper lemmas and updated callers only serve that rework. Roadmap fit is automatic for a rework of merged code, and the cited target (CollinearEvolution Layer 2.5, density matching at a threshold) confirms the direction.",
+          "findings": [],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142428Z-837-scope-938958",
+          "started_at": "2027-01-02T14:24:28Z",
+          "duration_s": 13.6,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 48143,
+            "cache_read_input_tokens": 101854,
+            "output_tokens": 1265,
+            "output_tokens_details": {
+              "thinking_tokens": 380
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 48143
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 767,
+                "cache_read_input_tokens": 49890,
+                "cache_creation_input_tokens": 1563,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1563,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.286418,
+          "cost_estimated": null,
+          "approved_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "approved_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Routine refactor of the moment-space system onto a set of log scales that draws on no uncredited source; the left-null-vector lemma names the TauCeti lemma it stands in for and is proved by a different route.",
+          "findings": [],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142428Z-837-attribution-e3db55",
+          "started_at": "2027-01-02T14:24:28Z",
+          "duration_s": 14.3,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 48882,
+            "cache_read_input_tokens": 101068,
+            "output_tokens": 1447,
+            "output_tokens_details": {
+              "thinking_tokens": 506
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 48882
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 755,
+                "cache_read_input_tokens": 49770,
+                "cache_creation_input_tokens": 2422,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2422,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.293588,
+          "cost_estimated": null,
+          "approved_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "approved_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "New names (momentFlow_*, IsMomentSolutionOn.*, hasDerivWithinAt_* variants, Matrix.one_vecMul_eq_zero_iff) describe their conclusions and match adjacent declarations and the TauCeti precedent. The PR introduces no notation.",
+          "findings": [],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142442Z-837-naming-fbfa2c",
+          "started_at": "2027-01-02T14:24:42Z",
+          "duration_s": 23.3,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 57985,
+            "cache_read_input_tokens": 61139,
+            "output_tokens": 2358,
+            "output_tokens_details": {
+              "thinking_tokens": 1578
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 57985
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 645,
+                "cache_read_input_tokens": 57829,
+                "cache_creation_input_tokens": 3466,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3466,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.349329,
+          "cost_estimated": null,
+          "approved_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "approved_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "IsMomentSolutionOn and momentFlow ship with complete characteristic API (iff/_def via (rfl), mono, self/congr/cocycle/swap/transpose, @[simp] on momentFlow_self), bodies are @[no_expose], and the replaced declarations are removed with no aliases left behind. The general lemmas (Matrix.one_vecMul_eq_zero_iff, HasDerivWithinAt.mulVec_const) are public in their canonical modules and have no upstream duplicates.",
+          "findings": [],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142428Z-837-api-design-9e3213",
+          "started_at": "2027-01-02T14:24:28Z",
+          "duration_s": 48.1,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 69313,
+            "cache_read_input_tokens": 306033,
+            "output_tokens": 4599,
+            "output_tokens_details": {
+              "thinking_tokens": 2736
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 69313
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 720,
+                "cache_read_input_tokens": 71622,
+                "cache_creation_input_tokens": 1001,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1001,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.499808,
+          "cost_estimated": null,
+          "approved_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "approved_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The refactor moves the system to sets of log scales and derives the all-scales results from that form, but the row-sum conservation lemma is still on an open interval with two-sided derivatives and repeats the uniqueness proof of the new `IsMomentSolutionOn.eqOn`.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+              "line": 761,
+              "issue": "`sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero` keeps `IsOpen T`/`IsPreconnected T`/`HasDerivAt`, the restriction the PR removes from the closed form. Its body (`eqOn_of_hasDerivAt_clm_apply` with `A := a \u03c4 \u2022 mulVecCLM \u03b3`) repeats `IsMomentSolutionOn.eqOn`, and `sum_eq_one_of_isMomentSolution_of_sum_eq_zero` (l.782) still unfolds back to `HasDerivAt` instead of using the form on a set.",
+              "fix": "Restate as `(hF : \u2200 h, IsMomentSolutionOn \u03b3 a T (F h)) (hT : T.OrdConnected) (ha : ContinuousOn a T) (hu : \u03b3 *\u1d65 u = 0) \u2026 : \u2211 h, F h \u03c4 = u` and prove it by `IsMomentSolutionOn.eqOn` (the family sum and the constant `u` both solve the system). Derive `sum_eq_one_of_isMomentSolution_of_sum_eq_zero` at `T = Set.univ`; at `Uniqueness.lean:65` use `IsMomentSolutionOn.eqOn` against `0` instead of the `H := Unit` detour.",
+              "evidence": "Both callers pass the coefficient `a/(2\u03c0)`, i.e. the `IsMomentSolutionOn` convention: `Uniqueness.lean:65` `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero (H := Unit) hTo hTc (h\u03b1.div_const (2 * Real.pi))` with zero initial value, and `Timelike.lean:339` `... hTo hTc (h\u03b1.div_const _) hd hone`."
+            }
+          ],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142428Z-837-generality-e3cec3",
+          "started_at": "2027-01-02T14:24:28Z",
+          "duration_s": 49.2,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 57563,
+            "cache_read_input_tokens": 155905,
+            "output_tokens": 5779,
+            "output_tokens_details": {
+              "thinking_tokens": 3591
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 57563
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1746,
+                "cache_read_input_tokens": 54960,
+                "cache_creation_input_tokens": 5913,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5913,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.434616,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5122791296,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMVeXgA",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+            "published_run_id": "r-20270102T142428Z-837-generality-e3cec3"
+          },
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Each new declaration is in a suitable home: the generic matrix and derivative lemmas are in the Mathematics files, the coupling lemmas in Evolution/Basic.lean and the moment-space system in MomentSpace.lean. Every added import is used, and the replaced declarations are deleted with nothing kept for compatibility.",
+          "findings": [],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142441Z-837-placement-058dc1",
+          "started_at": "2027-01-02T14:24:41Z",
+          "duration_s": 36.9,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 61768,
+            "cache_read_input_tokens": 162733,
+            "output_tokens": 4373,
+            "output_tokens_details": {
+              "thinking_tokens": 2674
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 61768
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 2087,
+                "cache_read_input_tokens": 56253,
+                "cache_creation_input_tokens": 8825,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 8825,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.428887,
+          "cost_estimated": null,
+          "approved_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "approved_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new interval-based moment-system API reuses TauCeti's Gr\u00f6nwall uniqueness, Mathlib's within-a-set FTC, and the local exponential-invariance lemma. I found no replacement for any new declaration in Mathlib, Physlib, TauCeti or EpsilonEridani, and the superseded lemmas are deleted rather than aliased.",
+          "findings": [],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142428Z-837-reuse-01d0a1",
+          "started_at": "2027-01-02T14:24:28Z",
+          "duration_s": 79.2,
+          "usage": {
+            "input_tokens": 28,
+            "cache_creation_input_tokens": 92820,
+            "cache_read_input_tokens": 819952,
+            "output_tokens": 6775,
+            "output_tokens_details": {
+              "thinking_tokens": 2815
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 92820
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1245,
+                "cache_read_input_tokens": 93250,
+                "cache_creation_input_tokens": 2880,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 2880,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.763702,
+          "cost_estimated": null,
+          "approved_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "approved_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "New and changed docstrings in MomentSpace, Basic, Deriv/Matrix, MatrixExponential and ColumnSums match their statements (including the Landau-pole convention in `momentFlow` and the `N + 1` Mellin correction), and no docstring still names a deleted declaration. Module docstrings were updated to match the refactor.",
+          "findings": [],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142505Z-837-documentation-965508",
+          "started_at": "2027-01-02T14:25:05Z",
+          "duration_s": 53.9,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 66300,
+            "cache_read_input_tokens": 229644,
+            "output_tokens": 6096,
+            "output_tokens_details": {
+              "thinking_tokens": 4627
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 66300
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1491,
+                "cache_read_input_tokens": 64613,
+                "cache_creation_input_tokens": 4997,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4997,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.499397,
+          "cost_estimated": null,
+          "approved_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "approved_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "`vecMul_momentFlow_eq_self_of_vecMul_eq_zero` proves a generic matrix-exponential fact inline with brittle rw/simpa-only chains, when it should be a reusable matrix lemma. One derivative proof also relies on an unexplained `Fact` instance.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+              "line": 351,
+              "issue": "`vecMul_momentFlow_eq_self_of_vecMul_eq_zero` proves the generic fact `w \u1d65* \u03b3 = 0 \u2192 w \u1d65* exp (t \u2022 \u03b3) = w` inline, using a 7-lemma `rw` chain and a 7-lemma `simpa only` through `TauCeti.dotProductCLM` and `mulVecLin.toContinuousLinearMap`. Nothing in it is specific to `momentFlow`, so a reusable matrix fact is hidden behind a physics name and the chains break on upstream renames.",
+              "fix": "Prove the general statement once as a `Matrix` lemma in `EpsilonEridani/Mathematics/Analysis/Normed/Algebra/MatrixExponential.lean` (the local module at the path mirroring TauCeti's, beside `exp_mulVecLin_toContinuousLinearMap`). Then reduce this lemma to `rw [momentFlow_def]; exact <lemma> hw _`.",
+              "evidence": "TauCeti proves the same fact in two lines at `TauCeti/Analysis/Normed/Algebra/MatrixExponential.lean:244` (`apply vecMul_exp_eq_self_of_vecMul_eq_zero; rw [vecMul_smul, h, smul_zero]`). The PR's proof body only unfolds `momentFlow_def` and then reasons about a generic `exp (t \u2022 \u03b3)`."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Basic.lean",
+              "line": 326,
+              "issue": "`have : Fact (\u03c4 \u2208 Set.Icc c d) := \u27e8h\u27e9` has no comment. It appears to exist only so instance search finds the `FTCFilter` instance that `intervalIntegral.integral_hasDerivWithinAt_right` needs at `nhdsWithin \u03c4 (Icc c d)`, which a reader cannot see.",
+              "fix": "Add a one-line comment saying the `Fact` supplies the `FTCFilter` instance for `Icc c d`, or pass that instance explicitly.",
+              "evidence": "The `Fact` is never used by name. It is only consumed by instance search in the following `integral_hasDerivWithinAt_right` call."
+            }
+          ],
+          "reviewed_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "reviewed_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T142516Z-837-proof-quality-1d92e3",
+          "started_at": "2027-01-02T14:25:16Z",
+          "duration_s": 48.1,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 56470,
+            "cache_read_input_tokens": 158572,
+            "output_tokens": 5212,
+            "output_tokens_details": {
+              "thinking_tokens": 2803
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 56470
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2103,
+                "cache_read_input_tokens": 56095,
+                "cache_creation_input_tokens": 3685,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3685,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.418344,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5122791341,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMVeXrQ",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+            "published_run_id": "r-20270102T142516Z-837-proof-quality-1d92e3"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8308932852,
+      "published_head_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2027-01-02T14:26:04.579342+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "scope",
+            "attribution",
+            "naming",
+            "api-design",
+            "generality",
+            "placement",
+            "reuse",
+            "documentation",
+            "proof-quality"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "blocking_request",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "blocking_request"
+          },
+          "cost": 4.312784,
+          "tokens": {
+            "input_tokens": 106,
+            "cached_input_tokens": 0,
+            "output_tokens": 42035,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "2cdfc24b948bbe2a781cde7bce3d9a1463db8c64",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "534793de9d9ca1f93f508246025a811f9fb02bd8",
+          "merge_base_sha": "3722a443371a2ab64dfcb194b94e59ce79aec8fd",
+          "rubrics_sha": "2d6a2cea8956ad6fba92077fcbf7d14f9e25f103",
+          "diff_sha256": "20be185a71876948b1a776fa5f804626c2d878bf5a24bf84013b228fef87521f",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:2eef54380ede20e6801a210332522e07f11a57016afc3f40508534a6b36442cf",
+          "carried": [],
+          "run_ids": [
+            "r-20270102T142349Z-837-correctness-cffa3f",
+            "r-20270102T142428Z-837-scope-938958",
+            "r-20270102T142428Z-837-attribution-e3db55",
+            "r-20270102T142442Z-837-naming-fbfa2c",
+            "r-20270102T142428Z-837-api-design-9e3213",
+            "r-20270102T142428Z-837-generality-e3cec3",
+            "r-20270102T142441Z-837-placement-058dc1",
+            "r-20270102T142428Z-837-reuse-01d0a1",
+            "r-20270102T142505Z-837-documentation-965508",
+            "r-20270102T142516Z-837-proof-quality-1d92e3"
           ]
         }
       ]

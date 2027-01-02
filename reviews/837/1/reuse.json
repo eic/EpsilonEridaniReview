@@ -1,0 +1,202 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/Analysis/ODE/Gronwall/Uniqueness.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/Analysis/Normed/Algebra/MatrixExponential.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/Physlib/Physlib/Mathematics/ForMathlib/DataStructures/Matrix/LieTrace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/Analysis/Calculus",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 19,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 16,
+      "Read": 3
+    }
+  },
+  "text": "I've finished the reuse checks and found no duplication to report, so the verdict is approve.\n\n- **`vecMul_momentFlow_eq_self_of_vecMul_eq_zero`:** the PR says TauCeti's matching lemma can't be imported, and that holds up. TauCeti's `Matrix.det_exp` is in `TauCeti/Analysis/Normed/Algebra/MatrixExponential.lean:340`, and Physlib's is in `LieTrace.lean:218`. Both sit in `namespace Matrix`, so the names clash. The proof reuses the local `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul` and `TauCeti.dotProductCLM`.\n- **`IsMomentSolutionOn.eqOn`:** it is built on TauCeti's `Convex.eqOn_of_hasDerivWithinAt_clm_apply`. TauCeti's ready-made matrix version, `Convex.eqOn_of_hasDerivWithinAt_mulVec`, doesn't fit: it needs the matrix entries and the variable in the same field, but here the scale is real and the matrix is complex.\n- **`HasDerivWithinAt.mulVec_const`:** neither Mathlib nor Physlib has a within-a-set derivative for a matrix applied to a fixed vector. TauCeti's `Matrix.hasDerivAt_mulVec_of_entries` only covers the two-sided derivative, entry by entry.\n- **`hasDerivWithinAt_integratedCouplingLogScale`:** TauCeti's `intervalIntegral.hasDerivWithinAt_integral` only works on a closed interval `Icc` and needs continuity there. The PR's lemma takes any interval and lets the coupling jump between the two scales, so the TauCeti lemma can't replace it. The PR builds it from Mathlib's `integral_hasDerivWithinAt_right` and TauCeti's `exists_Icc_mem_nhdsWithin`.\n- **`Matrix.one_vecMul_eq_zero_iff`:** it turns Mathlib's `one_vecMul` into an \"if and only if\" about column sums. No such statement exists upstream, and `sumRule_conserved` and `one_vecMul_momentEvolution` use it.\n- **Old lemmas:** the PR deletes the superseded `eq_exp_mulVec_of_hasDerivAt_smul_mulVec` and `hasDerivAt_integratedCouplingLogScale_of_continuousOn` and moves their uses over, with no aliases left behind.\n\nEPSILONERIDANI-VERDICT-c424a3ff6b8697302ba8979c\n\n{\"verdict\":\"approve\",\"summary\":\"The new interval-based moment-system API reuses TauCeti's Gr\u00f6nwall uniqueness, Mathlib's within-a-set FTC, and the local exponential-invariance lemma. I found no replacement for any new declaration in Mathlib, Physlib, TauCeti or EpsilonEridani, and the superseded lemmas are deleted rather than aliased.\",\"findings\":[]}",
+  "cost_usd": 0.763702,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 92820,
+    "cache_read_input_tokens": 819952,
+    "output_tokens": 6775,
+    "output_tokens_details": {
+      "thinking_tokens": 2815
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 92820
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1245,
+        "cache_read_input_tokens": 93250,
+        "cache_creation_input_tokens": 2880,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2880,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 79.2,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20270102T142428Z-837-reuse-01d0a1",
+  "started_at": "2027-01-02T14:24:28Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.7637023999999999,
+      "usage": {
+        "input_tokens": 28,
+        "cache_creation_input_tokens": 92820,
+        "cache_read_input_tokens": 819952,
+        "output_tokens": 6775,
+        "output_tokens_details": {
+          "thinking_tokens": 2815
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 92820
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1245,
+            "cache_read_input_tokens": 93250,
+            "cache_creation_input_tokens": 2880,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2880,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 79.2
+    }
+  ],
+  "prompt_sha256": "279204a04cc10cf980d102f02c30276dcb1c4b9fb3d02835af1e80687b607d87",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new interval-based moment-system API reuses TauCeti's Gr\u00f6nwall uniqueness, Mathlib's within-a-set FTC, and the local exponential-invariance lemma. I found no replacement for any new declaration in Mathlib, Physlib, TauCeti or EpsilonEridani, and the superseded lemmas are deleted rather than aliased.",
+    "findings": []
+  }
+}

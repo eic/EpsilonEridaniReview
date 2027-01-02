@@ -1,0 +1,142 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 3,
+      "Read": 1
+    }
+  },
+  "text": "I'm requesting changes on proof quality in two places. The substantive issue is a generic matrix-exponential fact hidden inside a physics-specific lemma and proved with long rewrite chains; the other is an unexplained `Fact` instance in a calculus proof.\n\n1. **`vecMul_momentFlow_eq_self_of_vecMul_eq_zero` (`Evolution/MomentSpace.lean`, around line 351).** The proof never uses anything specific to `momentFlow`. It proves a general statement: if `w \u1d65* \u03b3 = 0` then `w \u1d65* exp (t \u2022 \u03b3) = w`. It does this with a 7-lemma `rw` chain followed by a 7-lemma `simpa only`, both of which break if upstream lemmas are renamed.\n   - **Evidence:** TauCeti gets the same fact in two lines (`TauCeti/Analysis/Normed/Algebra/MatrixExponential.lean:244`: `apply vecMul_exp_eq_self_of_vecMul_eq_zero; rw [vecMul_smul, h, smul_zero]`). The PR can't import that module because it conflicts with Physlib.\n   - **Fix:** Prove the general statement once as a `Matrix` lemma in `EpsilonEridani/Mathematics/Analysis/Normed/Algebra/MatrixExponential.lean`, the local module at the path that mirrors TauCeti's, where the existing `exp_mulVecLin_toContinuousLinearMap` already lives. Then the `momentFlow` lemma becomes `rw [momentFlow_def]; exact <lemma> hw _`.\n\n2. **`hasDerivWithinAt_integratedCouplingLogScale` (`Evolution/Basic.lean`, around line 326).** The line `have : Fact (\u03c4 \u2208 Set.Icc c d) := \u27e8h\u27e9` has no explanation. From the surrounding proof, it appears to exist only so that instance search can find the `FTCFilter` instance that `integral_hasDerivWithinAt_right` needs for the filter `nhdsWithin \u03c4 (Icc c d)`. A reader can't tell this from the code.\n   - **Fix:** Add a one-line comment saying the `Fact` supplies the `FTCFilter` instance for `Icc c d`, or pass the instance explicitly.\n\nEPSILONERIDANI-VERDICT-130ddb8f67567777fc3f0f26\n\n{\"verdict\":\"request_changes\",\"summary\":\"`vecMul_momentFlow_eq_self_of_vecMul_eq_zero` proves a generic matrix-exponential fact inline with brittle rw/simpa-only chains, when it should be a reusable matrix lemma. One derivative proof also relies on an unexplained `Fact` instance.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean\",\"line\":351,\"issue\":\"`vecMul_momentFlow_eq_self_of_vecMul_eq_zero` proves the generic fact `w \u1d65* \u03b3 = 0 \u2192 w \u1d65* exp (t \u2022 \u03b3) = w` inline, using a 7-lemma `rw` chain and a 7-lemma `simpa only` through `TauCeti.dotProductCLM` and `mulVecLin.toContinuousLinearMap`. Nothing in it is specific to `momentFlow`, so a reusable matrix fact is hidden behind a physics name and the chains break on upstream renames.\",\"fix\":\"Prove the general statement once as a `Matrix` lemma in `EpsilonEridani/Mathematics/Analysis/Normed/Algebra/MatrixExponential.lean` (the local module at the path mirroring TauCeti's, beside `exp_mulVecLin_toContinuousLinearMap`). Then reduce this lemma to `rw [momentFlow_def]; exact <lemma> hw _`.\",\"evidence\":\"TauCeti proves the same fact in two lines at `TauCeti/Analysis/Normed/Algebra/MatrixExponential.lean:244` (`apply vecMul_exp_eq_self_of_vecMul_eq_zero; rw [vecMul_smul, h, smul_zero]`). The PR's proof body only unfolds `momentFlow_def` and then reasons about a generic `exp (t \u2022 \u03b3)`.\"},{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Basic.lean\",\"line\":326,\"issue\":\"`have : Fact (\u03c4 \u2208 Set.Icc c d) := \u27e8h\u27e9` has no comment. It appears to exist only so instance search finds the `FTCFilter` instance that `intervalIntegral.integral_hasDerivWithinAt_right` needs at `nhdsWithin \u03c4 (Icc c d)`, which a reader cannot see.\",\"fix\":\"Add a one-line comment saying the `Fact` supplies the `FTCFilter` instance for `Icc c d`, or pass that instance explicitly.\",\"evidence\":\"The `Fact` is never used by name. It is only consumed by instance search in the following `integral_hasDerivWithinAt_right` call.\"}]}",
+  "cost_usd": 0.418344,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 56470,
+    "cache_read_input_tokens": 158572,
+    "output_tokens": 5212,
+    "output_tokens_details": {
+      "thinking_tokens": 2803
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 56470
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2103,
+        "cache_read_input_tokens": 56095,
+        "cache_creation_input_tokens": 3685,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3685,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 48.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20270102T142516Z-837-proof-quality-1d92e3",
+  "started_at": "2027-01-02T14:25:16Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.41834439999999995,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 56470,
+        "cache_read_input_tokens": 158572,
+        "output_tokens": 5212,
+        "output_tokens_details": {
+          "thinking_tokens": 2803
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 56470
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2103,
+            "cache_read_input_tokens": 56095,
+            "cache_creation_input_tokens": 3685,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3685,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 48.1
+    }
+  ],
+  "prompt_sha256": "e3d96bbcc877ee0efde2fe959f9401a23d254037a78e14e8d3e5b6b6f75c36c3",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "`vecMul_momentFlow_eq_self_of_vecMul_eq_zero` proves a generic matrix-exponential fact inline with brittle rw/simpa-only chains, when it should be a reusable matrix lemma. One derivative proof also relies on an unexplained `Fact` instance.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+        "line": 351,
+        "issue": "`vecMul_momentFlow_eq_self_of_vecMul_eq_zero` proves the generic fact `w \u1d65* \u03b3 = 0 \u2192 w \u1d65* exp (t \u2022 \u03b3) = w` inline, using a 7-lemma `rw` chain and a 7-lemma `simpa only` through `TauCeti.dotProductCLM` and `mulVecLin.toContinuousLinearMap`. Nothing in it is specific to `momentFlow`, so a reusable matrix fact is hidden behind a physics name and the chains break on upstream renames.",
+        "fix": "Prove the general statement once as a `Matrix` lemma in `EpsilonEridani/Mathematics/Analysis/Normed/Algebra/MatrixExponential.lean` (the local module at the path mirroring TauCeti's, beside `exp_mulVecLin_toContinuousLinearMap`). Then reduce this lemma to `rw [momentFlow_def]; exact <lemma> hw _`.",
+        "evidence": "TauCeti proves the same fact in two lines at `TauCeti/Analysis/Normed/Algebra/MatrixExponential.lean:244` (`apply vecMul_exp_eq_self_of_vecMul_eq_zero; rw [vecMul_smul, h, smul_zero]`). The PR's proof body only unfolds `momentFlow_def` and then reasons about a generic `exp (t \u2022 \u03b3)`."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Basic.lean",
+        "line": 326,
+        "issue": "`have : Fact (\u03c4 \u2208 Set.Icc c d) := \u27e8h\u27e9` has no comment. It appears to exist only so instance search finds the `FTCFilter` instance that `intervalIntegral.integral_hasDerivWithinAt_right` needs at `nhdsWithin \u03c4 (Icc c d)`, which a reader cannot see.",
+        "fix": "Add a one-line comment saying the `Fact` supplies the `FTCFilter` instance for `Icc c d`, or pass that instance explicitly.",
+        "evidence": "The `Fact` is never used by name. It is only consumed by instance search in the following `integral_hasDerivWithinAt_right` call."
+      }
+    ]
+  }
+}

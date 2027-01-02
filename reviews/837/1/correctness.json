@@ -1,0 +1,116 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 2
+    }
+  },
+  "text": "I found nothing in this PR that misstates the mathematics, and I'm approving. I tried to break each new statement and definition and none failed.\n\n- **Old system preserved:** `isMomentSolution_iff` proves that the new `IsMomentSolution` is equivalent to the old componentwise definition. Restating it as `IsMomentSolutionOn \u2026 Set.univ` therefore changes nothing it means.\n- **Edge cases of the new predicate:** if `T` is a single point, any derivative within `T` is valid there, so `eqOn` holds trivially. On an order-connected `T` with more than one point, the derivative within `T` is unique.\n- **Uniqueness:** `IsMomentSolutionOn.eqOn` rests on TauCeti's `Convex.eqOn_of_hasDerivWithinAt_clm_apply`. I read that lemma's statement: its hypotheses (convex set, coefficient map continuous on the set, derivatives within the set) match what the PR assumes.\n- **Conservation with no continuity assumption:** `IsMomentSolutionOn.dotProduct_eq_of_vecMul_eq_zero` needs only the solution property on an order-connected set, so the claim that the coupling need not be continuous is correct.\n- **Left null vectors:** `vecMul_momentFlow_eq_self_of_vecMul_eq_zero` holds for any coupling, as claimed. It is a pure fact about the matrix exponential: if `w \u1d65* \u03b3 = 0`, then `w` is fixed by `exp (t \u2022 \u03b3)` for every `t`.\n- **Integrated coupling derivative:** `hasDerivWithinAt_integratedCouplingLogScale` assumes integrability from `\u03c4\u2080` to `\u03c4`, measurability near `\u03c4` within `T`, and continuity within `T` at `\u03c4`. That is exactly what the fundamental theorem of calculus needs, and `\u03c4\u2080` need not lie in `T`.\n- **The \"flow is the identity\" remark:** the docstring's claim is correct. Across a Landau pole the coupling is not integrable, so the interval integral is zero and the flow is `exp 0 = 1`.\n- **The `N + 1` docstring fix is right:** `mellinMoment` takes `x ^ n`, which corresponds to the Mellin argument `n + 1`. `Singlet/Moments.lean` already uses `gammaS c (n + 1)` and `Generator.lean` uses `mellinDis \u2026 ((n : \u2102) + 1)`.\n- **Removed names:** nothing in the code still refers to `eq_exp_mulVec_of_hasDerivAt_smul_mulVec` or `hasDerivAt_integratedCouplingLogScale_of_continuousOn`.\n- **New predicate is used:** `IsMomentSolutionOn` has a real example (the `momentFlow` solution) and real consumers (`eqOn`, the closed form, and the singlet\u2013gluon moments).\n\nEPSILONERIDANI-VERDICT-4d9c9ee1fd982f1a86b1c7b2\n\n{\"verdict\": \"approve\", \"summary\": \"IsMomentSolutionOn, momentFlow and their existence, uniqueness, closed-form, cocycle and conservation results state the intended mathematics with adequate hypotheses; the all-scales IsMomentSolution is proved equivalent to its previous componentwise definition, and the Mellin N+1 docstring correction matches the x^n moment convention.\", \"findings\": []}",
+  "cost_usd": 0.338695,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 49143,
+    "cache_read_input_tokens": 51718,
+    "output_tokens": 4131,
+    "output_tokens_details": {
+      "thinking_tokens": 2634
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 49143
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1242,
+        "cache_read_input_tokens": 48408,
+        "cache_creation_input_tokens": 4045,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4045,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 38.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20270102T142349Z-837-correctness-cffa3f",
+  "started_at": "2027-01-02T14:23:49Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.33869459999999996,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 49143,
+        "cache_read_input_tokens": 51718,
+        "output_tokens": 4131,
+        "output_tokens_details": {
+          "thinking_tokens": 2634
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 49143
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1242,
+            "cache_read_input_tokens": 48408,
+            "cache_creation_input_tokens": 4045,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4045,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 38.4
+    }
+  ],
+  "prompt_sha256": "a543c6b25ec607bfe667c712ffaaec58d2afb644993026c30a65656175d507da",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "IsMomentSolutionOn, momentFlow and their existence, uniqueness, closed-form, cocycle and conservation results state the intended mathematics with adequate hypotheses; the all-scales IsMomentSolution is proved equivalent to its previous componentwise definition, and the Mellin N+1 docstring correction matches the x^n moment convention.",
+    "findings": []
+  }
+}

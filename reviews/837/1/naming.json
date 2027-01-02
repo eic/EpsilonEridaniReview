@@ -1,0 +1,116 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 2
+    }
+  },
+  "text": "I found no naming or notation problems in this PR.\n\n- **Dot notation:** `HasDerivWithinAt.mulVec_const` and `HasDerivWithinAt.matrix_exp_smul_const'` are named like the existing `HasDerivAt` lemmas in the same files.\n- **Namespace:** `Matrix.one_vecMul_eq_zero_iff` is correctly placed in the `Matrix` namespace.\n- **New moment-space names:** `momentFlow`, `IsMomentSolutionOn` and their lemmas follow the existing `momentEvolution_*` and `IsMomentSolution.*` patterns. They sit in `EpsilonEridani.QFT.Factorization.Evolution`.\n- **Borrowed name:** `vecMul_momentFlow_eq_self_of_vecMul_eq_zero` follows TauCeti's `Matrix.vecMul_exp_smul_eq_self_of_vecMul_eq_zero`.\n- **Notation:** the PR adds none.\n\nEPSILONERIDANI-VERDICT-17467a6d905eed781a5abde1\n\n{\"verdict\":\"approve\",\"summary\":\"New names (momentFlow_*, IsMomentSolutionOn.*, hasDerivWithinAt_* variants, Matrix.one_vecMul_eq_zero_iff) describe their conclusions and match adjacent declarations and the TauCeti precedent. The PR introduces no notation.\",\"findings\":[]}",
+  "cost_usd": 0.349329,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 57985,
+    "cache_read_input_tokens": 61139,
+    "output_tokens": 2358,
+    "output_tokens_details": {
+      "thinking_tokens": 1578
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 57985
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 645,
+        "cache_read_input_tokens": 57829,
+        "cache_creation_input_tokens": 3466,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3466,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 23.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20270102T142442Z-837-naming-fbfa2c",
+  "started_at": "2027-01-02T14:24:42Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3493288,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 57985,
+        "cache_read_input_tokens": 61139,
+        "output_tokens": 2358,
+        "output_tokens_details": {
+          "thinking_tokens": 1578
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 57985
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 645,
+            "cache_read_input_tokens": 57829,
+            "cache_creation_input_tokens": 3466,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3466,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 23.3
+    }
+  ],
+  "prompt_sha256": "3031b7250097aa01aa2934b140a1d02f67abb6169e7767261296247635f77cc5",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New names (momentFlow_*, IsMomentSolutionOn.*, hasDerivWithinAt_* variants, Matrix.one_vecMul_eq_zero_iff) describe their conclusions and match adjacent declarations and the TauCeti precedent. The PR introduces no notation.",
+    "findings": []
+  }
+}
