@@ -1,0 +1,162 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/Analysis/ODE/Gronwall/Uniqueness.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Consistency.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 11,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 9,
+      "Read": 2
+    }
+  },
+  "text": "I found no duplication that needs changing, so my verdict is approve. The new lemmas either reuse existing upstream results or fill gaps that no importable library covers.\n\n- **Uniqueness:** `IsMomentSolutionOn.eqOn` uses TauCeti's `Convex.eqOn_of_hasDerivWithinAt_clm_apply`. TauCeti also has a `mulVec` form (`Convex.eqOn_of_hasDerivWithinAt_mulVec`), but it can't be used here: it needs the scalars and the domain to be the same field, and here the domain is `\u211d` while the values are in `\u2102`.\n- **`Matrix.vecMul_exp_of_vecMul_eq_smul`:** TauCeti has the `\u03bc = 0` case and a right-eigenvector version, but both sit in a module that can't be imported. TauCeti and Physlib each declare `Matrix.det_exp` (TauCeti `MatrixExponential.lean:340`, Physlib `LieTrace.lean:218`). The new lemma reuses the local `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul`.\n- **`HasDerivWithinAt.mulVec_const` and `Matrix.one_vecMul_eq_zero_iff`:** neither exists under any name in Mathlib, Physlib, TauCeti or EpsilonEridani.\n- **Thin all-scales wrappers** (such as `IsMomentSolution.dotProduct_eq_of_vecMul_eq_zero` and `vecMul_momentEvolution_eq_self_of_vecMul_eq_zero`): each has a real user in the repo, so they are not redundant.\n- **Deleted lemmas:** the replaced lemmas are removed outright rather than kept as aliases.\n\nEPSILONERIDANI-VERDICT-4b0f30db0f034a1cb57c4759\n\n{\"verdict\":\"approve\",\"summary\":\"The set-based moment-system API reuses TauCeti's Gr\u00f6nwall uniqueness (`Convex.eqOn_of_hasDerivWithinAt_clm_apply`; the `mulVec` variant doesn't fit because the domain is \u211d and the values are in \u2102), Mathlib's within-a-set FTC, and the local `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul`, and the superseded lemmas are deleted rather than aliased. TauCeti's left and right exponential-eigenvector lemmas are in a module that clashes with Physlib on `Matrix.det_exp` (both declarations checked), and no upstream source has `HasDerivWithinAt.mulVec_const` or `one_vecMul_eq_zero_iff`.\",\"findings\":[]}",
+  "cost_usd": 0.699651,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 91426,
+    "cache_read_input_tokens": 731067,
+    "output_tokens": 4811,
+    "output_tokens_details": {
+      "thinking_tokens": 2107
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 91426
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1110,
+        "cache_read_input_tokens": 93904,
+        "cache_creation_input_tokens": 832,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 832,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 53.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20270102T150220Z-837-reuse-2911b9",
+  "started_at": "2027-01-02T15:02:20Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.6996513999999999,
+      "usage": {
+        "input_tokens": 22,
+        "cache_creation_input_tokens": 91426,
+        "cache_read_input_tokens": 731067,
+        "output_tokens": 4811,
+        "output_tokens_details": {
+          "thinking_tokens": 2107
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 91426
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1110,
+            "cache_read_input_tokens": 93904,
+            "cache_creation_input_tokens": 832,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 832,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 53.3
+    }
+  ],
+  "prompt_sha256": "751b70618d983c04af3c2f1347655d9c41e9eeac41b2e8daf4f14a1271e420c3",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The set-based moment-system API reuses TauCeti's Gr\u00f6nwall uniqueness (`Convex.eqOn_of_hasDerivWithinAt_clm_apply`; the `mulVec` variant doesn't fit because the domain is \u211d and the values are in \u2102), Mathlib's within-a-set FTC, and the local `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul`, and the superseded lemmas are deleted rather than aliased. TauCeti's left and right exponential-eigenvector lemmas are in a module that clashes with Physlib on `Matrix.det_exp` (both declarations checked), and no upstream source has `HasDerivWithinAt.mulVec_const` or `one_vecMul_eq_zero_iff`.",
+    "findings": []
+  }
+}

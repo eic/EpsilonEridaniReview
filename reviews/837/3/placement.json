@@ -1,0 +1,132 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/Analysis/Normed/Operator/ExponentialExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Basic.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 5,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 4,
+      "Read": 1
+    }
+  },
+  "text": "I'm approving this PR on placement and imports. Each new declaration sits in the file its topic belongs to, and every added import provides something the diff actually uses.\n\n**Placement**\n- The generic matrix and derivative lemmas are in the Mathematics files:\n  - `HasDerivWithinAt.mulVec_const` is in `Deriv/Matrix.lean`.\n  - `Matrix.vecMul_exp_of_vecMul_eq_smul` and `HasDerivWithinAt.matrix_exp_smul_const'` are in `MatrixExponential.lean`.\n  - `Matrix.one_vecMul_eq_zero_iff` is in `ColumnSums.lean`.\n- The integrated-coupling lemmas are in `Evolution/Basic.lean`.\n- `IsMomentSolutionOn` and `momentFlow` are in `MomentSpace.lean`.\n- The replaced declarations are deleted, and no compatibility alias or wrapper is left behind.\n\n**Imports** (where each added import is used)\n- `TauCeti.Topology.Order.Interval.Basic` supplies `Set.OrdConnected.exists_Icc_mem_nhdsWithin`.\n- `TauCeti.Analysis.Calculus.MeanValue` supplies `IsPreconnected.eq_of_hasDerivWithinAt_zero`.\n- `TauCeti.Topology.Algebra.Module.Matrix` supplies `TauCeti.dotProductCLM`.\n- `ExponentialExtensions` supplies `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul`.\n- `Mathlib.Analysis.Complex.RealDeriv` supplies `HasDerivWithinAt.ofReal_comp`.\n- `ColumnSums` supplies `one_vecMul_eq_zero_iff`.\n- `Mathlib.Analysis.ODE.ExistUnique` was removed from `MomentSpace.lean`, which is fine because the Gronwall-based uniqueness proof that needed it is gone.\n\nEPSILONERIDANI-VERDICT-e4b6ad5435f228ab633f7206\n\n{\"verdict\":\"approve\",\"summary\":\"Each new declaration is in its natural home: generic matrix/derivative lemmas in the Mathematics modules, integrated-coupling lemmas in Evolution/Basic.lean, and the moment system on a set of log scales with momentFlow in MomentSpace.lean. Every added import supplies a used declaration (exists_Icc_mem_nhdsWithin, eq_of_hasDerivWithinAt_zero, dotProductCLM, apply_exp_apply_of_apply_eq_mul, HasDerivWithinAt.ofReal_comp, one_vecMul_eq_zero_iff), and replaced declarations are deleted without compatibility surface.\",\"findings\":[]}",
+  "cost_usd": 0.388848,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 61164,
+    "cache_read_input_tokens": 178341,
+    "output_tokens": 2366,
+    "output_tokens_details": {
+      "thinking_tokens": 643
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 61164
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1214,
+        "cache_read_input_tokens": 63630,
+        "cache_creation_input_tokens": 844,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 844,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 23.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "placement",
+  "run_id": "r-20270102T150220Z-837-placement-70dd5c",
+  "started_at": "2027-01-02T15:02:20Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.38884820000000003,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 61164,
+        "cache_read_input_tokens": 178341,
+        "output_tokens": 2366,
+        "output_tokens_details": {
+          "thinking_tokens": 643
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 61164
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1214,
+            "cache_read_input_tokens": 63630,
+            "cache_creation_input_tokens": 844,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 844,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 23.1
+    }
+  ],
+  "prompt_sha256": "541cd3da6bc92d0ba364186410ecea156dcca75c76a824198c71741ad8ed49fa",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Each new declaration is in its natural home: generic matrix/derivative lemmas in the Mathematics modules, integrated-coupling lemmas in Evolution/Basic.lean, and the moment system on a set of log scales with momentFlow in MomentSpace.lean. Every added import supplies a used declaration (exists_Icc_mem_nhdsWithin, eq_of_hasDerivWithinAt_zero, dotProductCLM, apply_exp_apply_of_apply_eq_mul, HasDerivWithinAt.ofReal_comp, one_vecMul_eq_zero_iff), and replaced declarations are deleted without compatibility surface.",
+    "findings": []
+  }
+}

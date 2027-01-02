@@ -1,0 +1,122 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/Analysis/Normed/Algebra/MatrixExponential.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 2,
+      "Read": 1
+    }
+  },
+  "text": "The statements sit at the natural level, so I'm approving. All results at all log scales are now derived from the versions on a set of log scales, and each assumption is used and no stronger than the natural one.\n\n- **Uniqueness and closed form:** `IsMomentSolutionOn.eqOn` and `IsMomentSolutionOn.eq_momentFlow_mulVec` need only an order-connected `T` with the coupling continuous on it. That is the standard condition for the Gronwall uniqueness argument.\n- **Conservation:** `IsMomentSolutionOn.dotProduct_eq_of_vecMul_eq_zero` correctly drops continuity of the coupling.\n- **Derivative lemmas:** `hasDerivWithinAt_integratedCouplingLogScale` and `hasDerivWithinAt_momentFlow` take the weakest usable hypotheses: interval integrability, strong measurability near the point, and continuity within the set at the point.\n- **Supporting lemmas:** `HasDerivAt.mulVec_const` loses its `Finite m` and normed-ring assumptions. It and `HasDerivAt.matrix_exp_smul_const'` now follow from their new `HasDerivWithinAt` versions.\n- **Eigenvector lemma:** `Matrix.vecMul_exp_of_vecMul_eq_smul` generalises TauCeti's `\u03bc = 0` case and matches the `RCLike` setting of the lemmas around it.\n- **Special cases:** the row-sum, column-sum and sum-rule lemmas are now short corollaries of the general lemmas, with no proof repeated for a special case.\n\nEPSILONERIDANI-VERDICT-23f8e2ed4b4db9a80536f095\n\n{\"verdict\":\"approve\",\"summary\":\"Existence, uniqueness, closed form and conservation are proved once on an order-connected set of log scales, and the all-scales results, including the row- and column-sum lemmas, are derived from them. Every hypothesis is used and no stronger than the natural one, and the supporting lemmas (`HasDerivWithinAt.mulVec_const`, `Matrix.vecMul_exp_of_vecMul_eq_smul`, `hasDerivWithinAt_integratedCouplingLogScale`) are stated at their general level.\",\"findings\":[]}",
+  "cost_usd": 0.387416,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 60999,
+    "cache_read_input_tokens": 121243,
+    "output_tokens": 2907,
+    "output_tokens_details": {
+      "thinking_tokens": 1593
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 60999
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 952,
+        "cache_read_input_tokens": 63333,
+        "cache_creation_input_tokens": 976,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 976,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 25.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20270102T150220Z-837-generality-118b49",
+  "started_at": "2027-01-02T15:02:20Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.38741559999999997,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 60999,
+        "cache_read_input_tokens": 121243,
+        "output_tokens": 2907,
+        "output_tokens_details": {
+          "thinking_tokens": 1593
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 60999
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 952,
+            "cache_read_input_tokens": 63333,
+            "cache_creation_input_tokens": 976,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 976,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 25.5
+    }
+  ],
+  "prompt_sha256": "ba2986febeedce4f4e179261b5bae39c62e80356d7403f79073291478ea32eac",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Existence, uniqueness, closed form and conservation are proved once on an order-connected set of log scales, and the all-scales results, including the row- and column-sum lemmas, are derived from them. Every hypothesis is used and no stronger than the natural one, and the supporting lemmas (`HasDerivWithinAt.mulVec_const`, `Matrix.vecMul_exp_of_vecMul_eq_smul`, `hasDerivWithinAt_integratedCouplingLogScale`) are stated at their general level.",
+    "findings": []
+  }
+}

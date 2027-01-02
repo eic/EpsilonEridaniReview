@@ -1,0 +1,111 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 1
+    }
+  },
+  "text": "The earlier finding is fixed: the PR now adds `IsMomentSolutionOn.add`, `.smul`, `.sum`, `isMomentSolutionOn_const_of_mulVec_eq_zero` and `isMomentSolutionOn_zero`, and the places that used to unfold the definition now use them. I found nothing else to flag on the public API, so I approve.\n\n- **Hidden bodies:** the bodies of `IsMomentSolutionOn`, `IsMomentSolution` and `momentFlow` are all marked `@[no_expose]`. Each comes with a characterising lemma (`isMomentSolutionOn_iff`, `isMomentSolution_iff`, `isMomentSolution_iff_isMomentSolutionOn`, `momentFlow_def`), and the `rfl` proofs are written `(rfl)`.\n- **`momentFlow` API:** the basic lemmas are all there (`_self`, `_congr`, `_mul_adjacent`, `_swap`, `_transpose`, its derivative, and the left null vector lemma), and `_self` is tagged `@[simp]`.\n- **No compatibility layer:** the replaced declarations are deleted with no aliases, and every in-repo use was moved to the new names.\n- **No duplicates upstream:** a grep of Mathlib and TauCeti finds none of the new general lemmas (`HasDerivWithinAt.mulVec_const`, `Matrix.vecMul_exp_of_vecMul_eq_smul`, `Matrix.one_vecMul_eq_zero_iff`). TauCeti has only the `\u03bc = 0` case of the eigenvector lemma, in a module that can't be imported here because it clashes with Physlib over `Matrix.det_exp`.\n\nEPSILONERIDANI-VERDICT-ecee2499102414fa756e959e\n\n{\"verdict\": \"approve\", \"summary\": \"The prior gap is closed: IsMomentSolutionOn now has add/smul/sum/const/zero lemmas, used in place of unfolding, and the new definitions are hidden behind complete characterising API with no compatibility aliases. The general matrix lemmas sit in their Mathematics homes and do not duplicate anything in Mathlib or TauCeti.\", \"findings\": []}",
+  "cost_usd": 0.346336,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 59207,
+    "cache_read_input_tokens": 59024,
+    "output_tokens": 1924,
+    "output_tokens_details": {
+      "thinking_tokens": 966
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 59207
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1171,
+        "cache_read_input_tokens": 55714,
+        "cache_creation_input_tokens": 6803,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6803,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 21.3,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20270102T150130Z-837-api-design-55b601",
+  "started_at": "2027-01-02T15:01:30Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.34633579999999997,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 59207,
+        "cache_read_input_tokens": 59024,
+        "output_tokens": 1924,
+        "output_tokens_details": {
+          "thinking_tokens": 966
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 59207
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1171,
+            "cache_read_input_tokens": 55714,
+            "cache_creation_input_tokens": 6803,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6803,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 21.3
+    }
+  ],
+  "prompt_sha256": "580362f377d02b81bba1706db505a3df584d9ee661ad02c63a926e25932e0365",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The prior gap is closed: IsMomentSolutionOn now has add/smul/sum/const/zero lemmas, used in place of unfolding, and the new definitions are hidden behind complete characterising API with no compatibility aliases. The general matrix lemmas sit in their Mathematics homes and do not duplicate anything in Mathlib or TauCeti.",
+    "findings": []
+  }
+}
