@@ -1,0 +1,121 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 3
+    }
+  },
+  "text": "I found no faithfulness problems, so I'm approving. I tried to break each new statement and couldn't.\n\n- **Definitions checked:** the photon `\u2113 = c p` is a real photon (`\u2113\u00b2 = 0`) with `p\u00b7\u2113 = 0`. For emission from either lepton line it gives `Q\u00b2 = Q\u00b2_e + 2c p\u00b7(k\u2212k')`, `x = x_e + c` and `y = y_e`, because `p\u00b7(k \u2212 c p) = p\u00b7k`. It also gives `p_X\u00b2 = 2(1 \u2212 x_e \u2212 c) p\u00b7(k\u2212k')`. I checked all of this against `tailEvents`, `tailSupport`, `trueInvariants_*`, `sigmaMethod` and `mixedMethod`.\n- **Sigma method:** its `y` denominator becomes `p\u00b7k` when `p\u00b7\u2113 = 0`. Its `Q\u00b2` is defined as the electron-method `Q\u00b2`, so the Sigma reduction is exact.\n- **Elastic line:** the point at `c = 1 \u2212 x_e` lands on `x = 1` with `Q\u00b2 = 2p\u00b7(k\u2212k')`. That is positive, and it is at most `2p\u00b7k` because `p\u00b7k' > 0`.\n- **Roadmap target:** the statements cover the target at `README.md:564`, and for every `c \u2264 1 \u2212 x_e`, which includes the target's `0 \u2264 c`.\n- **Negative results:** they really contradict the conclusions of the theorems that assume `0 < p\u00b2`. The hypotheses can be satisfied, for example by collider beams with `x_e \u2260 1`. The docstrings disclose that the witness for `x_e > 1` is a photon of negative energy.\n\nEPSILONERIDANI-VERDICT-2b34d12d252a640a7fcb7828\n\n{\"verdict\":\"approve\",\"summary\":\"The \u2113 = c p computations (\u2113\u00b2 = 0, p\u00b7\u2113 = 0, Q\u00b2 = Q\u00b2_e + 2c p\u00b7(k\u2212k'), x = x_e + c, y = y_e, p_X\u00b2 = 2(1\u2212x_e\u2212c) p\u00b7(k\u2212k')), the mixed/Sigma reductions, the elastic-line witness and the collider specialization all check out against the definitions, and together they cover roadmap target README.md#1.4/tailSupport_massless_target. The negative results really contradict the conclusions of the 0 < p\u00b2 theorems, their hypotheses can be satisfied, and the docstrings disclose that the x_e > 1 witness is a photon of negative energy.\",\"findings\":[]}",
+  "cost_usd": 0.24434,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 34696,
+    "cache_read_input_tokens": 99042,
+    "output_tokens": 2551,
+    "output_tokens_details": {
+      "thinking_tokens": 1122
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 34696
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 872,
+        "cache_read_input_tokens": 36660,
+        "cache_creation_input_tokens": 1346,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1346,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 30.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20270102T142154Z-835-correctness-ef33af",
+  "started_at": "2027-01-02T14:21:54Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2443404,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 34696,
+        "cache_read_input_tokens": 99042,
+        "output_tokens": 2551,
+        "output_tokens_details": {
+          "thinking_tokens": 1122
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 34696
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 872,
+            "cache_read_input_tokens": 36660,
+            "cache_creation_input_tokens": 1346,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1346,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 30.4
+    }
+  ],
+  "prompt_sha256": "accae6bd3a59c46aba8bdc8e3cc0c019610b678657615e417a978d7b17826d08",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The \u2113 = c p computations (\u2113\u00b2 = 0, p\u00b7\u2113 = 0, Q\u00b2 = Q\u00b2_e + 2c p\u00b7(k\u2212k'), x = x_e + c, y = y_e, p_X\u00b2 = 2(1\u2212x_e\u2212c) p\u00b7(k\u2212k')), the mixed/Sigma reductions, the elastic-line witness and the collider specialization all check out against the definitions, and together they cover roadmap target README.md#1.4/tailSupport_massless_target. The negative results really contradict the conclusions of the 0 < p\u00b2 theorems, their hypotheses can be satisfied, and the docstrings disclose that the x_e > 1 witness is a photon of negative energy.",
+    "findings": []
+  }
+}

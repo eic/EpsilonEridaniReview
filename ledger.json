@@ -26,7 +26,7 @@
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
     "2027-01-01": 28.03642,
-    "2027-01-02": 7.924477
+    "2027-01-02": 10.110172
   },
   "prs": {
     "280": {
@@ -57609,21 +57609,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "Rechecked the \u2113 = c p computation (\u2113\u00b2 = 0, p\u00b7\u2113 = 0, Q\u00b2 = Q\u00b2_e + 2c p\u00b7(k\u2212k'), x = x_e + c, y = y_e, p_X\u00b2 = 2(1\u2212x_e\u2212c) p\u00b7(k\u2212k')) and the collider-frame specialization; the negative results really contradict the 0 < p\u00b2 theorems' conclusions. The earlier x_e > 1 concern is fixed: the docstrings now say that witness has negative energy and is admitted only because p\u00b2 = 0.",
+          "summary": "The \u2113 = c p computations (\u2113\u00b2 = 0, p\u00b7\u2113 = 0, Q\u00b2 = Q\u00b2_e + 2c p\u00b7(k\u2212k'), x = x_e + c, y = y_e, p_X\u00b2 = 2(1\u2212x_e\u2212c) p\u00b7(k\u2212k')), the mixed/Sigma reductions, the elastic-line witness and the collider specialization all check out against the definitions, and together they cover roadmap target README.md#1.4/tailSupport_massless_target. The negative results really contradict the conclusions of the 0 < p\u00b2 theorems, their hypotheses can be satisfied, and the docstrings disclose that the x_e > 1 witness is a photon of negative energy.",
           "findings": [],
-          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T140136Z-835-correctness-3a560e",
-          "started_at": "2027-01-02T14:01:36Z",
-          "duration_s": 34.8,
+          "run_id": "r-20270102T142154Z-835-correctness-ef33af",
+          "started_at": "2027-01-02T14:21:54Z",
+          "duration_s": 30.4,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 32573,
-            "cache_read_input_tokens": 58781,
-            "output_tokens": 3725,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 34696,
+            "cache_read_input_tokens": 99042,
+            "output_tokens": 2551,
             "output_tokens_details": {
-              "thinking_tokens": 1976
+              "thinking_tokens": 1122
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57632,17 +57632,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 32573
+              "ephemeral_5m_input_tokens": 34696
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1488,
-                "cache_read_input_tokens": 33099,
-                "cache_creation_input_tokens": 2784,
+                "output_tokens": 872,
+                "cache_read_input_tokens": 36660,
+                "cache_creation_input_tokens": 1346,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2784,
+                  "ephemeral_5m_input_tokens": 1346,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57651,7 +57651,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.249145,
+          "cost_usd": 0.24434,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122656979,
@@ -57660,8 +57660,8 @@
             "published_run_id": "r-20270102T134809Z-835-correctness-535801"
           },
           "author_replies": [],
-          "approved_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "approved_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "attribution": {
@@ -57670,21 +57670,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new module is a short original calculation on top of declarations already in the repository, which its docstrings name, and it cites Mo\u2013Tsai as the parent file does. The roadmap and #719 are credited only in the PR description, as required, and no uncredited external source is evident.",
+          "summary": "The new massless-target module is an original calculation on top of declarations already in the repository, which its docstrings name, and it cites Mo\u2013Tsai as the parent file does. The roadmap and #719 are credited only in the PR description, the overlap with #640 is a file move and not borrowed content, and no uncredited external source is evident.",
           "findings": [],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134855Z-835-attribution-5a20ec",
-          "started_at": "2027-01-02T13:48:55Z",
+          "run_id": "r-20270102T142225Z-835-attribution-39b1ae",
+          "started_at": "2027-01-02T14:22:25Z",
           "duration_s": 10.6,
           "usage": {
             "input_tokens": 4,
-            "cache_creation_input_tokens": 17567,
-            "cache_read_input_tokens": 22611,
-            "output_tokens": 814,
+            "cache_creation_input_tokens": 23037,
+            "cache_read_input_tokens": 29030,
+            "output_tokens": 669,
             "output_tokens_details": {
-              "thinking_tokens": 214
+              "thinking_tokens": 96
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57693,17 +57693,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 17567
+              "ephemeral_5m_input_tokens": 23037
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 518,
-                "cache_read_input_tokens": 19301,
-                "cache_creation_input_tokens": 1576,
+                "output_tokens": 456,
+                "cache_read_input_tokens": 25720,
+                "cache_creation_input_tokens": 627,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1576,
+                  "ephemeral_5m_input_tokens": 627,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57712,10 +57712,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.108653,
+          "cost_usd": 0.134387,
           "cost_estimated": null,
-          "approved_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "approved_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -57726,21 +57726,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The PR adds only theorems (no definitions, no exposed bodies, no compatibility surface), each specific to the tail support of a massless target, with names consistent with the existing `TailSupport` and `BeamConfiguration` API. No annotation is missing: the new statements are existence and negation results, not normal-form rewrites.",
+          "summary": "The PR adds only public theorems that fit the existing RadiativeEvent, TailSupport and BeamConfiguration naming, moves TailSupport.lean to TailSupport/Basic.lean with no stale path references or compatibility shims, and exposes no bodies. The new statements are existence, membership and negation results, so no simp or grind annotation is missing.",
           "findings": [],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134855Z-835-api-design-591135",
-          "started_at": "2027-01-02T13:48:55Z",
-          "duration_s": 20.9,
+          "run_id": "r-20270102T142225Z-835-api-design-9607b2",
+          "started_at": "2027-01-02T14:22:25Z",
+          "duration_s": 12.4,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 25465,
-            "cache_read_input_tokens": 122845,
-            "output_tokens": 1876,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 29227,
+            "cache_read_input_tokens": 62052,
+            "output_tokens": 1119,
             "output_tokens_details": {
-              "thinking_tokens": 682
+              "thinking_tokens": 309
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57749,17 +57749,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 25465
+              "ephemeral_5m_input_tokens": 29227
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 693,
-                "cache_read_input_tokens": 27137,
-                "cache_creation_input_tokens": 1638,
+                "output_tokens": 536,
+                "cache_read_input_tokens": 32324,
+                "cache_creation_input_tokens": 213,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1638,
+                  "ephemeral_5m_input_tokens": 213,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57768,10 +57768,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.189462,
+          "cost_usd": 0.180949,
           "cost_estimated": null,
-          "approved_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "approved_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -57782,21 +57782,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new `MasslessTarget.lean` declarations cover `p\u00b2 = 0` with a photon `\u2113 = c p`, which no existing declaration handles; the `TailSupport.lean` width and shrinking lemmas all assume `0 < p\u00b2`, and no event with `photon = c \u2022 p` exists anywhere in `EpsilonEridani/QFT/Scattering/DIS`. The proofs reuse existing API (`trueInvariants_Q2_eq_electronMethod_Q2_add`, `pX_sub_p_eq_k_sub_kPrime_sub_photon`, `electronMethod_x_eq_Q2_div_two_mul_apply`, `electronMethod_y_mul_apply`, `apply_hadronBeam_leptonBeam`) rather than re-deriving them, and the two corollaries are short consequences of the elastic-line lemma.",
+          "summary": "The new declarations cover photons with `p\u00b7\u2113 = 0` for a massless target `p\u00b2 = 0`. No existing declaration in EpsilonEridani or upstream handles this (grep for `_eq_electronMethod`, `apply_pX_sub_p` and `c \u2022 p` photons finds only this PR's additions), and the proofs reuse `pX_sub_p_eq_k_sub_kPrime_sub_photon`, `trueInvariants_Q2_eq_electronMethod_Q2_add`, `electronMethod_x_eq_Q2_div(_two_mul_apply)`, `sigmaMethod_x_eq_Q2_div`, `electronMethod_y_mul_apply` and `apply_hadronBeam_leptonBeam` instead of re-deriving them.",
           "findings": [],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134855Z-835-reuse-3f45cc",
-          "started_at": "2027-01-02T13:48:55Z",
-          "duration_s": 21.7,
+          "run_id": "r-20270102T142225Z-835-reuse-1fc5ce",
+          "started_at": "2027-01-02T14:22:25Z",
+          "duration_s": 28.4,
           "usage": {
             "input_tokens": 12,
-            "cache_creation_input_tokens": 31238,
-            "cache_read_input_tokens": 110680,
-            "output_tokens": 1698,
+            "cache_creation_input_tokens": 54264,
+            "cache_read_input_tokens": 173796,
+            "output_tokens": 2530,
             "output_tokens_details": {
-              "thinking_tokens": 525
+              "thinking_tokens": 923
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57805,17 +57805,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 31238
+              "ephemeral_5m_input_tokens": 54264
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 611,
-                "cache_read_input_tokens": 33042,
-                "cache_creation_input_tokens": 1506,
+                "output_tokens": 1226,
+                "cache_read_input_tokens": 52230,
+                "cache_creation_input_tokens": 5344,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1506,
+                  "ephemeral_5m_input_tokens": 5344,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57824,10 +57824,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.212334,
+          "cost_usd": 0.356727,
           "cost_estimated": null,
-          "approved_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "approved_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -57837,30 +57837,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The new `p\u00b2 = 0` theorems add periphery around \u00a71.4 `tailSupport_explicit` without adding any part of it: the explicit-region theorem is still missing from `main` while about 35 satellite lemmas sit in `TailSupport/Basic.lean`, and the PR admits its statement is not a listed target. The file move and docstring edits are part of the same topic, so there is no split issue.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport/MasslessTarget.lean",
-              "line": 0,
-              "issue": "None of the five new theorems adds to the explicit region that `tailSupport_explicit` asks for. Four of them only show where the already-proved shrinking clause stops holding when `p\u00b2 = 0`; the fifth specializes one of those to the collider beams. No roadmap node names the massless-target case, so this is a negative result that belongs with the humans who own the roadmap.",
-              "fix": "Supply `tailSupport_explicit` itself, or the massless-target form of its region, or show why the target needs this delimitation. Otherwise have a human revise \u00a71.4 (for example, to require `0 < p\u00b2` or to bound the photon energy directly) before this lands.",
-              "evidence": "roadmap/EpsilonEridaniRoadmaps/RadiativeCorrections/README.md:558-562 asks for a region bounded by `Kinematics.Bounds` and by the vanishing of the photon energy. `grep tailSupport_explicit code/` finds nothing. `grep '^theorem' TailSupport/Basic.lean` lists about 35 satellite lemmas and no region characterization. The PR description says: 'The statement itself is not one of the listed targets of \u00a71.4; it delimits `tailSupport_explicit`.'"
-            }
-          ],
-          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "verdict": "approve",
+          "summary": "The PR covers every part of the roadmap target `tailSupport_massless_target` (RadiativeCorrections/README.md:564-572), which was added after my earlier review and settles it; the `Radiative.lean` lemmas are direct prerequisites. The move to `TailSupport/Basic.lean` and the docstring edits are the file placement and documentation for the same topic.",
+          "findings": [],
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T140210Z-835-scope-92a4a5",
-          "started_at": "2027-01-02T14:02:10Z",
-          "duration_s": 25.9,
+          "run_id": "r-20270102T142138Z-835-scope-3cb93f",
+          "started_at": "2027-01-02T14:21:38Z",
+          "duration_s": 16.0,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 24079,
-            "cache_read_input_tokens": 74532,
-            "output_tokens": 2142,
+            "cache_creation_input_tokens": 27485,
+            "cache_read_input_tokens": 58862,
+            "output_tokens": 1176,
             "output_tokens_details": {
-              "thinking_tokens": 752
+              "thinking_tokens": 170
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57869,17 +57861,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 24079
+              "ephemeral_5m_input_tokens": 27485
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 1255,
-                "cache_read_input_tokens": 24899,
-                "cache_creation_input_tokens": 2490,
+                "input_tokens": 4,
+                "output_tokens": 872,
+                "cache_read_input_tokens": 28764,
+                "cache_creation_input_tokens": 2031,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2490,
+                  "ephemeral_5m_input_tokens": 2031,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57888,7 +57880,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.178173,
+          "cost_usd": 0.172749,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122657019,
@@ -57896,7 +57888,10 @@
             "path": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport/MasslessTarget.lean",
             "published_run_id": "r-20270102T140210Z-835-scope-92a4a5"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "generality": {
           "rubric": "generality",
@@ -57904,21 +57899,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The previous finding is resolved: `not_eventually_forall_mem_tailSupport_electronMethod_abs_sub_lt_of_massless_target` now assumes `\u03b5 \u2264 |1 - x_e|`, which is what the proof uses. All four corollaries are derived from the general membership theorem `mk_mem_tailSupport_electronMethod_of_massless_target`, and each hypothesis (`p\u00b2 = 0`, symmetry of `g`, `0 < p\u00b7(k - k')`, `0 \u2264 \u03c9`, and the positive beam energies and `0 < y_e` in the collider case) is needed for the stated claim.",
+          "summary": "The general membership theorem `mk_mem_tailSupport_of_massless_target` is proved once for any method that returns the electron-method invariants when p\u00b7\u2113 = 0, and the electron, mixed, Sigma and collider versions are derived from it. Each hypothesis (p\u00b2 = 0, symmetric g, 0 < p\u00b7(k - k'), 0 \u2264 \u03c9, p\u00b7k \u2260 0 for Sigma only, and 0 < y_e with positive energies in the collider case) is used and needed; the negative result is stated along the stronger filter \ud835\udcdd[>] 0.",
           "findings": [],
-          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T140210Z-835-generality-e51ede",
-          "started_at": "2027-01-02T14:02:10Z",
-          "duration_s": 14.1,
+          "run_id": "r-20270102T142225Z-835-generality-70b955",
+          "started_at": "2027-01-02T14:22:25Z",
+          "duration_s": 32.6,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 19664,
-            "cache_read_input_tokens": 24986,
-            "output_tokens": 1372,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 31356,
+            "cache_read_input_tokens": 57573,
+            "output_tokens": 3626,
             "output_tokens_details": {
-              "thinking_tokens": 856
+              "thinking_tokens": 2240
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57927,17 +57922,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 19664
+              "ephemeral_5m_input_tokens": 31356
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 545,
-                "cache_read_input_tokens": 21676,
-                "cache_creation_input_tokens": 1298,
+                "output_tokens": 1263,
+                "cache_read_input_tokens": 28577,
+                "cache_creation_input_tokens": 6089,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1298,
+                  "ephemeral_5m_input_tokens": 6089,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57946,7 +57941,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.130773,
+          "cost_usd": 0.240839,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122657082,
@@ -57955,8 +57950,8 @@
             "published_run_id": "r-20270102T134855Z-835-generality-cf2bbd"
           },
           "author_replies": [],
-          "approved_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "approved_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "naming": {
@@ -57965,21 +57960,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "New names describe their conclusions, use the same patterns as the existing TailSupport declarations and the `_of_massless` / `_leptonBeam_hadronBeam` conventions, and do not overstate their statements; no notation is introduced.",
+          "summary": "New names describe their conclusions and reuse sibling patterns (`apply_pX_sub_p_of_collinear_initialState`, `\u2026_eq_trueInvariants_of_photon_eq_zero`, `mk_mem_tailSupport_electronMethod_initialState`, `exists_mem_tailSupport_electronMethod_mem_elasticLine`), none overstates its statement, and no notation is introduced.",
           "findings": [],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134916Z-835-naming-47be36",
-          "started_at": "2027-01-02T13:49:16Z",
-          "duration_s": 20.6,
+          "run_id": "r-20270102T142236Z-835-naming-4c165c",
+          "started_at": "2027-01-02T14:22:36Z",
+          "duration_s": 17.1,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 33054,
-            "cache_read_input_tokens": 67161,
-            "output_tokens": 2191,
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 39831,
+            "cache_read_input_tokens": 78109,
+            "output_tokens": 1795,
             "output_tokens_details": {
-              "thinking_tokens": 1187
+              "thinking_tokens": 842
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57988,17 +57983,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 33054
+              "ephemeral_5m_input_tokens": 39831
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 2,
-                "output_tokens": 1222,
-                "cache_read_input_tokens": 34704,
-                "cache_creation_input_tokens": 1660,
+                "input_tokens": 4,
+                "output_tokens": 862,
+                "cache_read_input_tokens": 39237,
+                "cache_creation_input_tokens": 3904,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1660,
+                  "ephemeral_5m_input_tokens": 3904,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58007,10 +58002,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.222546,
+          "cost_usd": 0.250709,
           "cost_estimated": null,
-          "approved_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "approved_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -58021,21 +58016,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "`TailSupport.lean` now moves to `Kinematics/TailSupport/Basic.lean` with the old path deleted and its only importer updated, which resolves the prior finding. The new `TailSupport/MasslessTarget.lean` belongs next to the module it refines, and both of its imports are used.",
+          "summary": "`TailSupport.lean` moves cleanly to `Kinematics/TailSupport/Basic.lean`; the old path is gone and no references to it remain. The new `MasslessTarget.lean` sits beside the module it builds on, both of its imports are used, and the new `p\u00b7\u2113 = 0` lemmas in `Radiative.lean` sit next to the similar Born-limit method-agreement lemmas.",
           "findings": [],
-          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T140210Z-835-placement-7bdcde",
-          "started_at": "2027-01-02T14:02:10Z",
-          "duration_s": 12.3,
+          "run_id": "r-20270102T142225Z-835-placement-06fe4f",
+          "started_at": "2027-01-02T14:22:25Z",
+          "duration_s": 19.8,
           "usage": {
-            "input_tokens": 6,
-            "cache_creation_input_tokens": 20456,
-            "cache_read_input_tokens": 48286,
-            "output_tokens": 1102,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 27453,
+            "cache_read_input_tokens": 145442,
+            "output_tokens": 1586,
             "output_tokens_details": {
-              "thinking_tokens": 335
+              "thinking_tokens": 258
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58044,17 +58039,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 20456
+              "ephemeral_5m_input_tokens": 27453
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 624,
-                "cache_read_input_tokens": 22709,
-                "cache_creation_input_tokens": 1057,
+                "output_tokens": 611,
+                "cache_read_input_tokens": 30503,
+                "cache_creation_input_tokens": 260,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1057,
+                  "ephemeral_5m_input_tokens": 260,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58063,7 +58058,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.134001,
+          "cost_usd": 0.198121,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122657132,
@@ -58072,8 +58067,8 @@
             "published_run_id": "r-20270102T134905Z-835-placement-ba511b"
           },
           "author_replies": [],
-          "approved_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "approved_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "proof-quality": {
@@ -58082,21 +58077,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The proofs are short and commented where needed, and they reuse the existing radiative-kinematics lemmas rather than re-deriving them; there is no undocumented definitional-equality manipulation, no `change`/`show`, and no redundant hypothesis. The rewrite chains are short and match the style of the neighbouring `Radiative.lean` lemmas, and `convert ... using 3` followed by `ring` is an appropriate way to specialize to the beam configuration.",
+          "summary": "Proofs are short, reuse existing radiative-kinematics lemmas, and factor the shared step into `apply_pX_sub_p_of_apply_photon_eq_zero` and the method-parametric `mk_mem_tailSupport_of_massless_target`. There is no `change`/`show` and no hidden definitional-equality reliance, rewrite chains are short, and the longest proof is commented.",
           "findings": [],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134929Z-835-proof-quality-08905a",
-          "started_at": "2027-01-02T13:49:29Z",
-          "duration_s": 15.0,
+          "run_id": "r-20270102T142245Z-835-proof-quality-d52142",
+          "started_at": "2027-01-02T14:22:45Z",
+          "duration_s": 10.8,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 19681,
-            "cache_read_input_tokens": 22709,
-            "output_tokens": 1541,
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 22576,
+            "cache_read_input_tokens": 3310,
+            "output_tokens": 899,
             "output_tokens_details": {
-              "thinking_tokens": 959
+              "thinking_tokens": 388
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58105,17 +58100,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 19681
+              "ephemeral_5m_input_tokens": 22576
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 578,
-                "cache_read_input_tokens": 19399,
-                "cache_creation_input_tokens": 3592,
+                "output_tokens": 899,
+                "cache_read_input_tokens": 3310,
+                "cache_creation_input_tokens": 22576,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 3592,
+                  "ephemeral_5m_input_tokens": 22576,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58124,10 +58119,10 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.133783,
+          "cost_usd": 0.13153,
           "cost_estimated": null,
-          "approved_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "approved_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d",
           "thread": null,
           "author_replies": []
@@ -58138,21 +58133,21 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "approve",
-          "summary": "The new module and its theorem docstrings are accurate and say no more than the statements prove, including where photons have negative energy. Both earlier findings are fixed: `Basic.lean` now qualifies `tailEvents` and the shrinking-support bullets for the `0 < p\u00b2` case.",
+          "summary": "The new module and theorem docstrings are accurate, do not overclaim, and say where the photons have negative energy. The edited Basic.lean docstrings correctly limit the shrinking-support claims to 0 < p\u00b2, and the new cross-references match the actual statements.",
           "findings": [],
-          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "reviewed_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "reviewed_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T140210Z-835-documentation-4686da",
-          "started_at": "2027-01-02T14:02:10Z",
-          "duration_s": 31.5,
+          "run_id": "r-20270102T142237Z-835-documentation-92238a",
+          "started_at": "2027-01-02T14:22:37Z",
+          "duration_s": 35.6,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 31832,
-            "cache_read_input_tokens": 112892,
-            "output_tokens": 2708,
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 37765,
+            "cache_read_input_tokens": 101295,
+            "output_tokens": 3311,
             "output_tokens_details": {
-              "thinking_tokens": 1335
+              "thinking_tokens": 1895
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58161,17 +58156,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 31832
+              "ephemeral_5m_input_tokens": 37765
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 816,
-                "cache_read_input_tokens": 32314,
-                "cache_creation_input_tokens": 2828,
+                "output_tokens": 690,
+                "cache_read_input_tokens": 39816,
+                "cache_creation_input_tokens": 1259,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2828,
+                  "ephemeral_5m_input_tokens": 1259,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58180,7 +58175,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.235946,
+          "cost_usd": 0.275344,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122657170,
@@ -58189,13 +58184,13 @@
             "published_run_id": "r-20270102T134917Z-835-documentation-b6efe7"
           },
           "author_replies": [],
-          "approved_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
-          "approved_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "approved_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "approved_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
           "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8308248901,
-      "published_head_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+      "published_head_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
       "rounds": [
         {
           "round": 1,
@@ -58303,6 +58298,65 @@
             "r-20270102T140210Z-835-generality-e51ede",
             "r-20270102T140210Z-835-scope-92a4a5",
             "r-20270102T140210Z-835-documentation-4686da"
+          ]
+        },
+        {
+          "round": 3,
+          "ts": "2027-01-02T14:23:13.350107+00:00",
+          "mode": "commit",
+          "ran": [
+            "scope",
+            "correctness",
+            "attribution",
+            "api-design",
+            "placement",
+            "naming",
+            "reuse",
+            "proof-quality",
+            "generality",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "green",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "green",
+            "naming": "green",
+            "documentation": "green",
+            "proof-quality": "green"
+          },
+          "cost": 2.185695,
+          "tokens": {
+            "input_tokens": 76,
+            "cached_input_tokens": 0,
+            "output_tokens": 19262,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "0cfd9f0c9791da7562f129a4edb40f8fa9c115dc",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "3722a443371a2ab64dfcb194b94e59ce79aec8fd",
+          "merge_base_sha": "3722a443371a2ab64dfcb194b94e59ce79aec8fd",
+          "rubrics_sha": "2d6a2cea8956ad6fba92077fcbf7d14f9e25f103",
+          "diff_sha256": "9756df0ad855a9a71b725c6b06a8f7390e96cec749efc6ce3e44f798972fda10",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:6ad0f077fba1a255b7cf94bdf9a2c685277bbcdd2a7d6438cd7e1eb830d41e9b",
+          "carried": [],
+          "run_ids": [
+            "r-20270102T142138Z-835-scope-3cb93f",
+            "r-20270102T142154Z-835-correctness-ef33af",
+            "r-20270102T142225Z-835-attribution-39b1ae",
+            "r-20270102T142225Z-835-api-design-9607b2",
+            "r-20270102T142225Z-835-placement-06fe4f",
+            "r-20270102T142236Z-835-naming-4c165c",
+            "r-20270102T142225Z-835-reuse-1fc5ce",
+            "r-20270102T142245Z-835-proof-quality-d52142",
+            "r-20270102T142225Z-835-generality-70b955",
+            "r-20270102T142237Z-835-documentation-92238a"
           ]
         }
       ]

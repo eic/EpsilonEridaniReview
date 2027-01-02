@@ -1,0 +1,117 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Scattering/DIS/Kinematics/LabFormulas.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 1,
+      "Read": 1
+    }
+  },
+  "text": "I'm approving this PR from the naming angle, with no findings.\n\n- **Radiative.lean:** the three new lemmas follow existing sibling names in the same file. `apply_pX_sub_p_of_apply_photon_eq_zero` matches `apply_pX_sub_p_of_collinear_initialState` (line 592). The two `\u2026_eq_electronMethod_of_apply_photon_eq_zero` lemmas match the `\u2026_eq_trueInvariants_of_photon_eq_zero` family (lines 462\u2013498).\n- **TailSupport/MasslessTarget.lean:** the new names reuse the prefixes already in `TailSupport/Basic.lean` (`mk_mem_tailSupport_electronMethod_initialState`, `exists_mem_tailSupport_electronMethod_mem_elasticLine`). The added suffix `_of_massless_target` matches the roadmap target `tailSupport_massless_target`.\n- **The two negative results:** each name starts with `not_` or `exists_\u2026_ne`, which matches its conclusion. Neither claims a converse, an iff or an equality it doesn't prove.\n- **`BeamConfiguration`:** the namespace is the project's own, so it raises no upstream-namespace issue.\n- **Notation:** none is introduced.\n\nEPSILONERIDANI-VERDICT-14de6b3a20b3b92db0d7a8c7\n\n{\"verdict\":\"approve\",\"summary\":\"New names describe their conclusions and reuse sibling patterns (`apply_pX_sub_p_of_collinear_initialState`, `\u2026_eq_trueInvariants_of_photon_eq_zero`, `mk_mem_tailSupport_electronMethod_initialState`, `exists_mem_tailSupport_electronMethod_mem_elasticLine`), none overstates its statement, and no notation is introduced.\",\"findings\":[]}",
+  "cost_usd": 0.250709,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 39831,
+    "cache_read_input_tokens": 78109,
+    "output_tokens": 1795,
+    "output_tokens_details": {
+      "thinking_tokens": 842
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 39831
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 862,
+        "cache_read_input_tokens": 39237,
+        "cache_creation_input_tokens": 3904,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3904,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 17.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20270102T142236Z-835-naming-4c165c",
+  "started_at": "2027-01-02T14:22:36Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.2507088,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 39831,
+        "cache_read_input_tokens": 78109,
+        "output_tokens": 1795,
+        "output_tokens_details": {
+          "thinking_tokens": 842
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 39831
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 862,
+            "cache_read_input_tokens": 39237,
+            "cache_creation_input_tokens": 3904,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3904,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 17.1
+    }
+  ],
+  "prompt_sha256": "3de29959a3cea75578e93c393328647ffd1ef5903b1068eaf8359d57d17b72f5",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New names describe their conclusions and reuse sibling patterns (`apply_pX_sub_p_of_collinear_initialState`, `\u2026_eq_trueInvariants_of_photon_eq_zero`, `mk_mem_tailSupport_electronMethod_initialState`, `exists_mem_tailSupport_electronMethod_mem_elasticLine`), none overstates its statement, and no notation is introduced.",
+    "findings": []
+  }
+}
