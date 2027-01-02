@@ -1,0 +1,117 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/FlavorThreshold/HeavyQuarkMatching.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 1,
+      "Read": 1
+    }
+  },
+  "text": "I found no semantic fault in this PR, so I'm approving it. I checked these points:\n\n- **Definition:** `convolveKernelMatrix` has the same body as the old `dglapGenerator`, `\u2211 t, convolve (C s t) (f t) x`. The sum runs over the column index `\u03b9`, which needs `[Fintype \u03b9]`. So the rectangular version is a faithful generalisation.\n- **Old names:** a search for `dglapGenerator` (apart from the two names the PR keeps), `sum_convolve_deltaAtOne` and `sum_convolve_loMatching` finds no remaining uses.\n- **Matching kernels:** `loMatchingKernelMatrix` is still `(loMatchingMatrix e).map deltaAtOne`, a matrix from the species below the threshold to those above it. This matches the roadmap's Layer 2.5 density matching at leading order.\n- **Heavy species:** the theorem that the matched heavy-quark density is zero (`..._of_notMem_range`) still holds at every `x`. The proof now splits on `x \u2264 1`, using the matrix form below 1 and the vanishing lemma above it. The statement did not get weaker.\n- **Two thresholds:** the composition law (`..._trans`) is now an equality of whole density vectors rather than one component at one `x`. That is a stronger statement.\n- **Hypotheses:** no hypothesis was strengthened or moved into assumptions, and the PR adds no new predicate or structure.\n\nEPSILONERIDANI-VERDICT-f176ac75d3c72fa628715874\n\n{\"verdict\":\"approve\",\"summary\":\"The rectangular `convolveKernelMatrix` has the same body as the old `dglapGenerator` with the sum over the column index, and every restated theorem is equivalent or stronger: the two-threshold composition is now an equality of whole density vectors, and the heavy-species vanishing still holds at all x. No hypotheses were weakened, moved into assumptions or replaced with placeholders.\",\"findings\":[]}",
+  "cost_usd": 0.37306,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 65616,
+    "cache_read_input_tokens": 66678,
+    "output_tokens": 1581,
+    "output_tokens_details": {
+      "thinking_tokens": 634
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 65616
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 824,
+        "cache_read_input_tokens": 63368,
+        "cache_creation_input_tokens": 5558,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5558,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 16.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20270102T141808Z-836-correctness-b5cd36",
+  "started_at": "2027-01-02T14:18:08Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3730596,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 65616,
+        "cache_read_input_tokens": 66678,
+        "output_tokens": 1581,
+        "output_tokens_details": {
+          "thinking_tokens": 634
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 65616
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 824,
+            "cache_read_input_tokens": 63368,
+            "cache_creation_input_tokens": 5558,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5558,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 16.9
+    }
+  ],
+  "prompt_sha256": "a969dbd2f1e4aadfaa959a16e2a56a7ad435ddb5b2b79fc34820ca10ee6dbad8",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The rectangular `convolveKernelMatrix` has the same body as the old `dglapGenerator` with the sum over the column index, and every restated theorem is equivalent or stronger: the two-threshold composition is now an equality of whole density vectors, and the heavy-species vanishing still holds at all x. No hypotheses were weakened, moved into assumptions or replaced with placeholders.",
+    "findings": []
+  }
+}

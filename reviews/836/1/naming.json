@@ -1,0 +1,146 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": false
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "roadmap",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Convolution",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Convolution",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Convolution/Functional.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 8,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Glob": 1,
+      "Grep": 7
+    }
+  },
+  "text": "I found no naming or notation problems, so my verdict is approve.\n\n- **Renames:** `dglapGenerator` is now `convolveKernelMatrix`. Every renamed theorem is named after its left-hand side and matches its neighbours, such as `loKernelMatrix`, `loMatchingKernelMatrix` and `CoefficientFunctional.convolve`.\n- **Old names:** a search of `./code` finds no remaining use of `dglapGenerator`, `sum_convolve_deltaAtOne` or `sum_convolve_loMatching*`. The only hit is in the roadmap's `CollinearEvolution/PROGRESS.md:44`, which is the humans' file and outside this review.\n- **Kept names:** `dglapGeneratorRhsLogScale` and `IsDGLAPGeneratorLogScaleEquation` keep their names, as the PR says. They describe the evolution equation, not the removed definition, so that is acceptable.\n- **Namespace:** `convolveKernelMatrix` sits in `EpsilonEridani.QFT.Factorization` rather than a sibling namespace. It works on this library's own `CoefficientFunctional` type, so the rule about Mathlib-type namespaces doesn't apply.\n- **Name strength:** the `_map_deltaAtOne`, `_of_one_lt`, `_of_notMem_range` and `_trans` suffixes each match their statements, and no name claims more than its statement proves.\n- **Notation:** the PR adds none.\n\nEPSILONERIDANI-VERDICT-9acef15e961106c5c26ee496\n\n{\"verdict\": \"approve\", \"summary\": \"The rename from `dglapGenerator` to `convolveKernelMatrix` and the restated matching theorems name their conclusions consistently with nearby declarations, no old names remain in the code, and no notation is added.\", \"findings\": []}",
+  "cost_usd": 0.581969,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 79497,
+    "cache_read_input_tokens": 464038,
+    "output_tokens": 4581,
+    "output_tokens_details": {
+      "thinking_tokens": 2777
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 79497
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 855,
+        "cache_read_input_tokens": 81988,
+        "cache_creation_input_tokens": 819,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 819,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 41.1,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20270102T141842Z-836-naming-a0dfba",
+  "started_at": "2027-01-02T14:18:42Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.5819686,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 79497,
+        "cache_read_input_tokens": 464038,
+        "output_tokens": 4581,
+        "output_tokens_details": {
+          "thinking_tokens": 2777
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 79497
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 855,
+            "cache_read_input_tokens": 81988,
+            "cache_creation_input_tokens": 819,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 819,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 41.1
+    }
+  ],
+  "prompt_sha256": "316c59438e0e72a7078ccf292bda562b96ed9896a45c3de373d03e9c5c591943",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The rename from `dglapGenerator` to `convolveKernelMatrix` and the restated matching theorems name their conclusions consistently with nearby declarations, no old names remain in the code, and no notation is added.",
+    "findings": []
+  }
+}
