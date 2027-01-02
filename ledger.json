@@ -26,7 +26,7 @@
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
     "2027-01-01": 28.03642,
-    "2027-01-02": 22.101425
+    "2027-01-02": 24.445344
   },
   "prs": {
     "280": {
@@ -58536,30 +58536,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The rectangular `convolveKernelMatrix` API is at the right level, but `LeadingOrderInjective` still writes out a rectangular matrix convolution by hand, and the PR re-proves the deleted `sum_convolve_deltaAtOne` locally to bridge to it.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Theorems/Framework/DensityUniqueness.lean",
-              "line": 123,
-              "issue": "`leadingOrderInjective_deltaAtOne_iff` adds a local `hsum` that is the removed `sum_convolve_deltaAtOne`, re-derived from `convolveKernelMatrix_map_deltaAtOne`. It is needed only because `LeadingOrderInjective` (l.105-115) takes `C\u2080 : A \u2192 Flavor \u2192 CoefficientFunctional` and writes `\u2211 i, convolve (C\u2080 a i) (v i) x` out by hand, which is exactly the rectangular `convolveKernelMatrix C\u2080 v a x` this PR introduces.",
-              "fix": "State `LeadingOrderInjective`/`leadingOrderInjective_iff` with `C\u2080 : Matrix A Flavor CoefficientFunctional` and `convolveKernelMatrix C\u2080 v a x`. State `leadingOrderInjective_deltaAtOne_iff` for `w.map deltaAtOne`, rewrite with `convolveKernelMatrix_map_deltaAtOne` directly, and delete `hsum`.",
-              "evidence": "DensityUniqueness.lean:107 `\u2211 i, convolve (C\u2080 a i) (v i) x = \u2211 i, convolve (C\u2080 a i) (v' i) x`; l.123-126 `have hsum ... \u2211 i, convolve (deltaAtOne (w a i)) (v i) x = w.mulVec ... := by simpa only [convolveKernelMatrix_apply, Matrix.map_apply] using convolveKernelMatrix_map_deltaAtOne w v a hx`; Matrix.lean:58-59 defines the same sum for `C : Matrix \u03ba \u03b9 CoefficientFunctional`."
-            }
-          ],
-          "reviewed_sha": "26131ca2f11fca61bb6c3c45f8c465190caf3494",
-          "reviewed_digest": "v1:0d962b95598382f89d81904fd7dcd8e84c53eda72cc039b3b403a3b477e1b132",
+          "verdict": "approve",
+          "summary": "The rectangular `convolveKernelMatrix` API sits at the natural level, and `LeadingOrderInjective` now uses it directly, so the earlier local re-proof of `sum_convolve_deltaAtOne` is gone. The matching-kernel lemmas are one-line corollaries of the general `convolveKernelMatrix_map_deltaAtOne*`, not duplicated proofs.",
+          "findings": [],
+          "reviewed_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "reviewed_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T141825Z-836-generality-f5c88e",
-          "started_at": "2027-01-02T14:18:25Z",
-          "duration_s": 29.9,
+          "run_id": "r-20270102T191249Z-836-generality-291a33",
+          "started_at": "2027-01-02T19:12:49Z",
+          "duration_s": 13.0,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 66518,
-            "cache_read_input_tokens": 131311,
-            "output_tokens": 3431,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 71494,
+            "cache_read_input_tokens": 75489,
+            "output_tokens": 1199,
             "output_tokens_details": {
-              "thinking_tokens": 1666
+              "thinking_tokens": 425
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58568,17 +58560,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 66518
+              "ephemeral_5m_input_tokens": 71494
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 2272,
-                "cache_read_input_tokens": 65208,
-                "cache_creation_input_tokens": 4620,
+                "input_tokens": 2,
+                "output_tokens": 719,
+                "cache_read_input_tokens": 72179,
+                "cache_creation_input_tokens": 2625,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4620,
+                  "ephemeral_5m_input_tokens": 2625,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58587,7 +58579,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.427504,
+          "cost_usd": 0.396564,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122766719,
@@ -58595,7 +58587,10 @@
             "path": "EpsilonEridani/QFT/Factorization/Theorems/Framework/DensityUniqueness.lean",
             "published_run_id": "r-20270102T141825Z-836-generality-f5c88e"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "approved_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "placement": {
           "rubric": "placement",
@@ -58658,30 +58653,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The rectangular `convolveKernelMatrix` API is complete, hides its body and carries correct simp annotations, with no compatibility layer left. One consumer still writes the rectangular convolution out as a sum and rebuilds the deleted `sum_convolve_deltaAtOne` locally, so the new API is not used where it applies.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Theorems/Framework/DensityUniqueness.lean",
-              "line": 105,
-              "issue": "`LeadingOrderInjective` and `leadingOrderInjective_iff` (lines 105\u2013116) state the leading-order map as `\u2211 i, convolve (C\u2080 a i) (v i) x`, where `C\u2080 : A \u2192 Flavor \u2192 CoefficientFunctional` is a rectangular matrix. This is exactly `convolveKernelMatrix C\u2080 v a x`, so `leadingOrderInjective_deltaAtOne_iff` has to rebuild the deleted `sum_convolve_deltaAtOne` as a local `hsum` (lines 123\u2013126).",
-              "fix": "Restate `LeadingOrderInjective` and `leadingOrderInjective_iff` with `convolveKernelMatrix C\u2080 v a x = convolveKernelMatrix C\u2080 v' a x`, taking `C\u2080 : Matrix A Flavor CoefficientFunctional`. Then prove `leadingOrderInjective_deltaAtOne_iff` directly from `convolveKernelMatrix_map_deltaAtOne` and drop `hsum`.",
-              "evidence": "DensityUniqueness.lean:107 `\u2211 i, convolve (C\u2080 a i) (v i) x = \u2211 i, convolve (C\u2080 a i) (v' i) x`; :124 `\u2211 i, convolve (deltaAtOne (w a i)) (v i) x = w.mulVec (fun i => v i x) a := by simpa only [convolveKernelMatrix_apply, Matrix.map_apply] using convolveKernelMatrix_map_deltaAtOne w v a hx`"
-            }
-          ],
-          "reviewed_sha": "26131ca2f11fca61bb6c3c45f8c465190caf3494",
-          "reviewed_digest": "v1:0d962b95598382f89d81904fd7dcd8e84c53eda72cc039b3b403a3b477e1b132",
+          "verdict": "approve",
+          "summary": "`convolveKernelMatrix` keeps its body hidden, has a complete characteristic API with consistent simp annotations, and no old name survives. The previous finding is fixed: `LeadingOrderInjective` now takes a `Matrix` and is stated with `convolveKernelMatrix`, so the sum lemma is no longer rebuilt locally.",
+          "findings": [],
+          "reviewed_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "reviewed_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T141825Z-836-api-design-5562be",
-          "started_at": "2027-01-02T14:18:25Z",
-          "duration_s": 34.4,
+          "run_id": "r-20270102T191249Z-836-api-design-a9ce5d",
+          "started_at": "2027-01-02T19:12:49Z",
+          "duration_s": 30.6,
           "usage": {
             "input_tokens": 10,
-            "cache_creation_input_tokens": 69715,
-            "cache_read_input_tokens": 206654,
-            "output_tokens": 3678,
+            "cache_creation_input_tokens": 76347,
+            "cache_read_input_tokens": 229049,
+            "output_tokens": 2952,
             "output_tokens_details": {
-              "thinking_tokens": 1881
+              "thinking_tokens": 1538
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58690,17 +58677,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 69715
+              "ephemeral_5m_input_tokens": 76347
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1183,
-                "cache_read_input_tokens": 72450,
-                "cache_creation_input_tokens": 575,
+                "output_tokens": 781,
+                "cache_read_input_tokens": 78544,
+                "cache_creation_input_tokens": 1113,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 575,
+                  "ephemeral_5m_input_tokens": 1113,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58709,7 +58696,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.463506,
+          "cost_usd": 0.486625,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122766665,
@@ -58717,37 +58704,32 @@
             "path": "EpsilonEridani/QFT/Factorization/Theorems/Framework/DensityUniqueness.lean",
             "published_run_id": "r-20270102T141825Z-836-api-design-5562be"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "approved_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "reuse": {
           "rubric": "reuse",
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The move and rename leave one definition of the matrix convolution and delete the old API, but DensityUniqueness re-proves the deleted `sum_convolve_deltaAtOne` in a local `have` instead of using `convolveKernelMatrix`.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Theorems/Framework/DensityUniqueness.lean",
-              "line": 123,
-              "issue": "The local `hsum` re-proves the deleted `sum_convolve_deltaAtOne` by `simpa`-ing `convolveKernelMatrix_map_deltaAtOne` back into a written-out sum. This is needed only because `LeadingOrderInjective` (lines 105-115, and `leadingOrderInjective_iff`) still states `\u2211 i, convolve (C\u2080 a i) (v i) x`, which is the definition of `convolveKernelMatrix C\u2080 v a x`. That leaves a second, parallel form of the new API.",
-              "fix": "State `LeadingOrderInjective` and `leadingOrderInjective_iff` as `convolveKernelMatrix C\u2080 v a x = convolveKernelMatrix C\u2080 v' a x`, taking `C\u2080 : Matrix A Flavor CoefficientFunctional`. Then delete `hsum` and rewrite with `convolveKernelMatrix_map_deltaAtOne w v a hx.2` directly (`fun a i => deltaAtOne (w a i)` is `w.map deltaAtOne` by `Matrix.map_apply`). Move the `Convolution.Matrix` import to `public`.",
-              "evidence": "Lines 123-126: `have hsum ... : \u2211 i, convolve (deltaAtOne (w a i)) (v i) x = w.mulVec (fun i => v i x) a := by simpa only [convolveKernelMatrix_apply, Matrix.map_apply] using convolveKernelMatrix_map_deltaAtOne w v a hx`. Convolution/Matrix.lean:57-59 defines `convolveKernelMatrix C f s x := \u2211 t, CoefficientFunctional.convolve (C s t) (f t) x`. Grep shows `LeadingOrderInjective` is used only in DensityUniqueness.lean."
-            }
-          ],
-          "reviewed_sha": "26131ca2f11fca61bb6c3c45f8c465190caf3494",
-          "reviewed_digest": "v1:0d962b95598382f89d81904fd7dcd8e84c53eda72cc039b3b403a3b477e1b132",
+          "verdict": "approve",
+          "summary": "The matrix convolution now has a single definition, `convolveKernelMatrix`, and every old `dglapGenerator*`/`sum_convolve_*` name is gone; `LeadingOrderInjective` is stated with it, which resolves the earlier parallel-form finding. The heavy-quark matching specialisations are used by other lemmas in the file, and no upstream library has an equivalent.",
+          "findings": [],
+          "reviewed_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "reviewed_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T141825Z-836-reuse-d1c44e",
-          "started_at": "2027-01-02T14:18:25Z",
-          "duration_s": 36.4,
+          "run_id": "r-20270102T191227Z-836-reuse-0bd379",
+          "started_at": "2027-01-02T19:12:27Z",
+          "duration_s": 22.6,
           "usage": {
             "input_tokens": 10,
-            "cache_creation_input_tokens": 75233,
-            "cache_read_input_tokens": 210319,
-            "output_tokens": 3505,
+            "cache_creation_input_tokens": 75843,
+            "cache_read_input_tokens": 308146,
+            "output_tokens": 2135,
             "output_tokens_details": {
-              "thinking_tokens": 1564
+              "thinking_tokens": 649
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58756,17 +58738,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 75233
+              "ephemeral_5m_input_tokens": 75843
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1666,
-                "cache_read_input_tokens": 76890,
-                "cache_creation_input_tokens": 1653,
+                "output_tokens": 678,
+                "cache_read_input_tokens": 78862,
+                "cache_creation_input_tokens": 291,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1653,
+                  "ephemeral_5m_input_tokens": 291,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58775,7 +58757,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.488369,
+          "cost_usd": 0.483584,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122766584,
@@ -58783,7 +58765,10 @@
             "path": "EpsilonEridani/QFT/Factorization/Theorems/Framework/DensityUniqueness.lean",
             "published_run_id": "r-20270102T141825Z-836-reuse-d1c44e"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "approved_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "naming": {
           "rubric": "naming",
@@ -58847,29 +58832,29 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The new module and the renamed declarations have accurate docstrings, and no old names remain in the docs. One line in the `Evolution/Generator.lean` Main results list still names a lemma the PR moved to `Convolution/Matrix.lean`.",
+          "summary": "The new module and the renamed or restated declarations have accurate docstrings, and no stale old names remain. One cross-reference in the new `Convolution/Matrix.lean` module docstring points to a module that does not exist.",
           "findings": [
             {
-              "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
-              "line": 103,
-              "issue": "The Main results list still names `integral_convolveKernelMatrix` as \"the exchange for the generator of any such matrix\", but the PR moved it to `Convolution/Matrix.lean`. The bullet tells readers it lives in this module.",
-              "fix": "Remove `integral_convolveKernelMatrix` from this bullet. Either end it at `commutesWithIntegral_loKernelMatrix`, or say the exchange is `integral_convolveKernelMatrix` in `EpsilonEridani.QFT.Factorization.Convolution.Matrix`.",
-              "evidence": "Grep in Generator.lean: line 103 `integral_convolveKernelMatrix` the exchange for the generator of any such matrix; the declaration is only at Convolution/Matrix.lean (`theorem integral_convolveKernelMatrix`)."
+              "file": "EpsilonEridani/QFT/Factorization/Convolution/Matrix.lean",
+              "line": 19,
+              "issue": "The module docstring sends readers to `EpsilonEridani.QFT.Factorization.Evolution.Generator` for the DGLAP system, but no module or namespace has that name; it is only a directory. The other pointer in the same sentence, `...FlavorThreshold.HeavyQuarkMatching`, does resolve.",
+              "fix": "Point to `EpsilonEridani.QFT.Factorization.Evolution.Generator.Equation`, where `dglapGeneratorRhsLogScale` defines the DGLAP right-hand side, or to `Evolution.Generator.Basic`.",
+              "evidence": "Glob `Evolution/Generator*` finds no `Generator.lean`, only the directory with Basic, Bounded, Equation, FlavorBlind and NormalForm. Grep for `namespace .*Evolution\\.Generator` finds no match; the only `namespace Generator` is under `EpsilonEridani/Generator/`."
             }
           ],
-          "reviewed_sha": "26131ca2f11fca61bb6c3c45f8c465190caf3494",
-          "reviewed_digest": "v1:0d962b95598382f89d81904fd7dcd8e84c53eda72cc039b3b403a3b477e1b132",
+          "reviewed_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "reviewed_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T141855Z-836-documentation-0d729a",
-          "started_at": "2027-01-02T14:18:55Z",
-          "duration_s": 30.4,
+          "run_id": "r-20270102T191249Z-836-documentation-120056",
+          "started_at": "2027-01-02T19:12:49Z",
+          "duration_s": 35.9,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 70281,
-            "cache_read_input_tokens": 203497,
-            "output_tokens": 3201,
+            "input_tokens": 16,
+            "cache_creation_input_tokens": 73174,
+            "cache_read_input_tokens": 519234,
+            "output_tokens": 3078,
             "output_tokens_details": {
-              "thinking_tokens": 1935
+              "thinking_tokens": 1059
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58878,17 +58863,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 70281
+              "ephemeral_5m_input_tokens": 73174
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 742,
-                "cache_read_input_tokens": 72568,
-                "cache_creation_input_tokens": 1023,
+                "output_tokens": 1143,
+                "cache_read_input_tokens": 75917,
+                "cache_creation_input_tokens": 567,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1023,
+                  "ephemeral_5m_input_tokens": 567,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58897,13 +58882,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.456164,
+          "cost_usd": 0.531341,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122766781,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMVc3vQ",
-            "path": "EpsilonEridani/QFT/Factorization/Evolution/Generator.lean",
-            "published_run_id": "r-20270102T141855Z-836-documentation-0d729a"
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean",
+            "published_run_id": "r-20270102T191249Z-836-documentation-120056"
           },
           "author_replies": []
         },
@@ -58912,30 +58897,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The proofs are robust overall. The one problem is that `leadingOrderInjective_deltaAtOne_iff` rebuilds the deleted `sum_convolve_deltaAtOne` as a local `have`, going through `convolveKernelMatrix` and unfolding back with `simpa`, and adds an import used only for that.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Factorization/Theorems/Framework/DensityUniqueness.lean",
-              "line": 123,
-              "issue": "The local `hsum` restates the removed `sum_convolve_deltaAtOne` by applying `convolveKernelMatrix_map_deltaAtOne` and then unfolding `convolveKernelMatrix_apply` and `Matrix.map_apply` back to a plain sum with `simpa`. This hides that the fact is just `convolve_deltaAtOne`, depends on the body of `convolveKernelMatrix` (not exposed) and on the `map` unfolding, and the new import of `Convolution.Matrix` exists only for this step.",
-              "fix": "Prove `hsum` directly with `simp only [convolve_deltaAtOne _ _ hx, Matrix.mulVec_apply_eq_sum]` and drop the import. Alternatively, restate `LeadingOrderInjective` in terms of `convolveKernelMatrix` so that `convolveKernelMatrix_map_deltaAtOne` applies with no unfolding.",
-              "evidence": "`have hsum ... : \u2211 i, convolve (deltaAtOne (w a i)) (v i) x = w.mulVec (fun i => v i x) a := by simpa only [convolveKernelMatrix_apply, Matrix.map_apply] using convolveKernelMatrix_map_deltaAtOne w v a hx`; `LeadingOrderInjective` (line 105) is stated with the explicit sum `\u2211 i, convolve (C\u2080 a i) (v i) x`; the deleted lemma was proved by `simp only [convolve_deltaAtOne _ _ hx, Matrix.mulVec_apply_eq_sum]`."
-            }
-          ],
-          "reviewed_sha": "26131ca2f11fca61bb6c3c45f8c465190caf3494",
-          "reviewed_digest": "v1:0d962b95598382f89d81904fd7dcd8e84c53eda72cc039b3b403a3b477e1b132",
+          "verdict": "approve",
+          "summary": "The proofs are short, robust rewrites and `simp only` steps, and my earlier `hsum` finding is resolved because `LeadingOrderInjective` now uses `convolveKernelMatrix` and the lemma is applied directly. The one `rfl` (`hmap`) is just Mathlib's literal definition of `Matrix.map`, not a coincidence between wrappers.",
+          "findings": [],
+          "reviewed_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "reviewed_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T141859Z-836-proof-quality-e15e2c",
-          "started_at": "2027-01-02T14:18:59Z",
-          "duration_s": 36.3,
+          "run_id": "r-20270102T191249Z-836-proof-quality-fc3d21",
+          "started_at": "2027-01-02T19:12:49Z",
+          "duration_s": 26.1,
           "usage": {
-            "input_tokens": 4,
-            "cache_creation_input_tokens": 63839,
-            "cache_read_input_tokens": 66355,
-            "output_tokens": 3936,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 72618,
+            "cache_read_input_tokens": 150255,
+            "output_tokens": 2632,
             "output_tokens_details": {
-              "thinking_tokens": 2069
+              "thinking_tokens": 1580
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58944,17 +58921,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 63839
+              "ephemeral_5m_input_tokens": 72618
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 2226,
-                "cache_read_input_tokens": 63045,
-                "cache_creation_input_tokens": 4104,
+                "output_tokens": 889,
+                "cache_read_input_tokens": 74509,
+                "cache_creation_input_tokens": 1419,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 4104,
+                  "ephemeral_5m_input_tokens": 1419,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58963,7 +58940,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.411202,
+          "cost_usd": 0.445805,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122766833,
@@ -58971,11 +58948,14 @@
             "path": "EpsilonEridani/QFT/Factorization/Theorems/Framework/DensityUniqueness.lean",
             "published_run_id": "r-20270102T141859Z-836-proof-quality-e15e2c"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "approved_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8308828395,
-      "published_head_sha": "26131ca2f11fca61bb6c3c45f8c465190caf3494",
+      "published_head_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
       "rounds": [
         {
           "round": 1,
@@ -59034,6 +59014,55 @@
             "r-20270102T141842Z-836-naming-a0dfba",
             "r-20270102T141855Z-836-documentation-0d729a",
             "r-20270102T141859Z-836-proof-quality-e15e2c"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2027-01-02T19:13:25.715327+00:00",
+          "mode": "commit",
+          "ran": [
+            "reuse",
+            "generality",
+            "proof-quality",
+            "api-design",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "stale",
+            "reuse": "green",
+            "scope": "stale",
+            "attribution": "stale",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "stale",
+            "naming": "stale",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 2.343919,
+          "tokens": {
+            "input_tokens": 46,
+            "cached_input_tokens": 0,
+            "output_tokens": 11996,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "43b2f8534035c1c4cbe446ee7bd694e04835505c",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "ec927ea04e919faa10bd6ed0693599f1e02840dd",
+          "merge_base_sha": "e78f4395ee298bffa12fb90980e7a32fd569f5f1",
+          "rubrics_sha": "2d6a2cea8956ad6fba92077fcbf7d14f9e25f103",
+          "diff_sha256": "f04e6f310ec2ec65c2242e12aa27ee90fe1e965348006640475d68492a796721",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:3d5e3687f178593c4efb3672a676ebe8cd1d31d95a14d527e6ce92fd3c21c0ff",
+          "carried": [],
+          "run_ids": [
+            "r-20270102T191227Z-836-reuse-0bd379",
+            "r-20270102T191249Z-836-generality-291a33",
+            "r-20270102T191249Z-836-proof-quality-fc3d21",
+            "r-20270102T191249Z-836-api-design-a9ce5d",
+            "r-20270102T191249Z-836-documentation-120056"
           ]
         }
       ]
