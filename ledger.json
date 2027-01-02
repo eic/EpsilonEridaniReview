@@ -26,7 +26,7 @@
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
     "2027-01-01": 28.03642,
-    "2027-01-02": 2.750534
+    "2027-01-02": 3.678572
   },
   "prs": {
     "280": {
@@ -57608,30 +57608,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The massless-target statements are correct as computed, and for x_e < 1 the point on the elastic line comes from a physical photon (c = 1 - x_e > 0). For x_e > 1, however, the \u03c9 = 0 non-degeneracy theorem is witnessed only by a negative-energy photon that `tailEvents` admits when p\u00b2 = 0, yet its docstring presents the result as a real failure for every x_e \u2260 1.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport/MasslessTarget.lean",
-              "line": 147,
-              "issue": "`exists_mem_tailSupport_electronMethod_zero_toReconstructedInvariants_ne_of_massless_target` assumes only `x_e \u2260 1`. For x_e > 1 its witness is the photon c = 1 - x_e < 0, which has negative energy. Under Minkowski signature, a null \u2113 with p\u00b7\u2113 = 0 and p null is parallel to p, so every physical (c \u2265 0) event at \u03c9 = 0 has x = x_e + c \u2265 x_e > 1 and p_X\u00b2 < 0. The physical support there is therefore empty. The docstring's claim that the conclusion 'fails for every such k, p, k'' rests, for x_e > 1, only on an event `tailEvents` admits but that cannot occur physically.",
-              "fix": "Strengthen the hypothesis to `(electronMethod g k p kPrime).x < 1`, matching the physical regime of `not_eventually_\u2026`. Alternatively, say in this theorem's docstring that for x_e > 1 the witness is a negative-energy photon admitted only because `0 \u2264 p\u00b7\u2113` does not imply future-direction when p\u00b2 = 0.",
-              "evidence": "The proof takes the point from `exists_mem_tailSupport_electronMethod_mem_elasticLine_of_massless_target`, i.e. `mk_mem_\u2026 le_rfl` with c = 1 - x_e. The p_X\u00b2 \u2265 0 step (line ~112) requires c \u2264 1 - x_e, which is < 0 when x_e > 1. The module docstring itself says 'The physical photons are those with 0 \u2264 c, which needs x_e \u2264 1'."
-            }
-          ],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "verdict": "approve",
+          "summary": "Rechecked the \u2113 = c p computation (\u2113\u00b2 = 0, p\u00b7\u2113 = 0, Q\u00b2 = Q\u00b2_e + 2c p\u00b7(k\u2212k'), x = x_e + c, y = y_e, p_X\u00b2 = 2(1\u2212x_e\u2212c) p\u00b7(k\u2212k')) and the collider-frame specialization; the negative results really contradict the 0 < p\u00b2 theorems' conclusions. The earlier x_e > 1 concern is fixed: the docstrings now say that witness has negative energy and is admitted only because p\u00b2 = 0.",
+          "findings": [],
+          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134809Z-835-correctness-535801",
-          "started_at": "2027-01-02T13:48:09Z",
-          "duration_s": 45.5,
+          "run_id": "r-20270102T140136Z-835-correctness-3a560e",
+          "started_at": "2027-01-02T14:01:36Z",
+          "duration_s": 34.8,
           "usage": {
             "input_tokens": 6,
-            "cache_creation_input_tokens": 28335,
-            "cache_read_input_tokens": 48596,
-            "output_tokens": 4675,
+            "cache_creation_input_tokens": 32573,
+            "cache_read_input_tokens": 58781,
+            "output_tokens": 3725,
             "output_tokens_details": {
-              "thinking_tokens": 3111
+              "thinking_tokens": 1976
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57640,17 +57632,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 28335
+              "ephemeral_5m_input_tokens": 32573
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1894,
-                "cache_read_input_tokens": 25568,
-                "cache_creation_input_tokens": 6077,
+                "output_tokens": 1488,
+                "cache_read_input_tokens": 33099,
+                "cache_creation_input_tokens": 2784,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 6077,
+                  "ephemeral_5m_input_tokens": 2784,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57659,7 +57651,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.244918,
+          "cost_usd": 0.249145,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122656979,
@@ -57667,7 +57659,10 @@
             "path": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport/MasslessTarget.lean",
             "published_run_id": "r-20270102T134809Z-835-correctness-535801"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "approved_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "attribution": {
           "rubric": "attribution",
@@ -57843,29 +57838,29 @@
           "model": "claude-opus-5-5",
           "effort": "high",
           "verdict": "request_changes",
-          "summary": "The new `p\u00b2 = 0` no-shrinking theorems add periphery to \u00a71.4 `tailSupport_explicit` without moving that target forward: the explicit-region statement is still missing from `main` while satellites pile up, and the PR admits this is not a listed target. The docstring edits and new file are a single topic.",
+          "summary": "The new `p\u00b2 = 0` theorems add periphery around \u00a71.4 `tailSupport_explicit` without adding any part of it: the explicit-region theorem is still missing from `main` while about 35 satellite lemmas sit in `TailSupport/Basic.lean`, and the PR admits its statement is not a listed target. The file move and docstring edits are part of the same topic, so there is no split issue.",
           "findings": [
             {
               "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport/MasslessTarget.lean",
               "line": 0,
-              "issue": "All five new theorems (`mk_mem_\u2026_of_massless_target`, `exists_\u2026_mem_elasticLine_of_massless_target`, `exists_\u2026_zero_toReconstructedInvariants_ne_of_massless_target`, `not_eventually_\u2026_of_massless_target`, `BeamConfiguration.mk_mem_\u2026_leptonBeam_hadronBeam`) mark where an already-proved clause stops holding. They add no part of `tailSupport_explicit`'s explicit region, and no roadmap node names the massless-target case.",
-              "fix": "Either ship this with (or after) the explicit-region theorem itself, e.g. folded into #640's characterization as its `p\u00b2 = 0` case, or get a human to add the massless-target delimitation to the \u00a71.4 roadmap before merging it as a standalone PR.",
-              "evidence": "Roadmap README.md:558-562 asks for an explicit region bounded by `Bounds` and the photon-energy vanishing. `grep '^theorem' TailSupport.lean` lists ~35 satellite lemmas (membership, elastic line, shrinking for `0 < p\u00b2`) and no `tailSupport_explicit`. The PR description says: 'The statement itself is not one of the listed targets of \u00a71.4; it delimits `tailSupport_explicit`.'"
+              "issue": "None of the five new theorems adds to the explicit region that `tailSupport_explicit` asks for. Four of them only show where the already-proved shrinking clause stops holding when `p\u00b2 = 0`; the fifth specializes one of those to the collider beams. No roadmap node names the massless-target case, so this is a negative result that belongs with the humans who own the roadmap.",
+              "fix": "Supply `tailSupport_explicit` itself, or the massless-target form of its region, or show why the target needs this delimitation. Otherwise have a human revise \u00a71.4 (for example, to require `0 < p\u00b2` or to bound the photon energy directly) before this lands.",
+              "evidence": "roadmap/EpsilonEridaniRoadmaps/RadiativeCorrections/README.md:558-562 asks for a region bounded by `Kinematics.Bounds` and by the vanishing of the photon energy. `grep tailSupport_explicit code/` finds nothing. `grep '^theorem' TailSupport/Basic.lean` lists about 35 satellite lemmas and no region characterization. The PR description says: 'The statement itself is not one of the listed targets of \u00a71.4; it delimits `tailSupport_explicit`.'"
             }
           ],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134855Z-835-scope-661522",
-          "started_at": "2027-01-02T13:48:55Z",
-          "duration_s": 33.7,
+          "run_id": "r-20270102T140210Z-835-scope-92a4a5",
+          "started_at": "2027-01-02T14:02:10Z",
+          "duration_s": 25.9,
           "usage": {
             "input_tokens": 8,
-            "cache_creation_input_tokens": 24637,
-            "cache_read_input_tokens": 75091,
-            "output_tokens": 2828,
+            "cache_creation_input_tokens": 24079,
+            "cache_read_input_tokens": 74532,
+            "output_tokens": 2142,
             "output_tokens_details": {
-              "thinking_tokens": 1069
+              "thinking_tokens": 752
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57874,17 +57869,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 24637
+              "ephemeral_5m_input_tokens": 24079
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1363,
-                "cache_read_input_tokens": 27074,
-                "cache_creation_input_tokens": 873,
+                "output_tokens": 1255,
+                "cache_read_input_tokens": 24899,
+                "cache_creation_input_tokens": 2490,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 873,
+                  "ephemeral_5m_input_tokens": 2490,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57893,13 +57888,13 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.194795,
+          "cost_usd": 0.178173,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122657019,
             "node_id": "PRRC_kwDOUtT1-s8AAAABMVWK-w",
             "path": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport/MasslessTarget.lean",
-            "published_run_id": "r-20270102T134855Z-835-scope-661522"
+            "published_run_id": "r-20270102T140210Z-835-scope-92a4a5"
           },
           "author_replies": []
         },
@@ -57908,30 +57903,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The statements are at the natural level for `p\u00b2 = 0` and the corollaries reuse the general membership theorem, but the non-shrinking theorem assumes `\u03b5 \u2264 1 - x_e` where its proof needs only `\u03b5 \u2264 |1 - x_e|`, which leaves out `x_e > 1` even though the PR already covers it.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport/MasslessTarget.lean",
-              "line": 176,
-              "issue": "`not_eventually_forall_mem_tailSupport_electronMethod_abs_sub_lt_of_massless_target` assumes `h\u03b5x : \u03b5 \u2264 1 - x_e`, which is stronger than needed. The witness has `t.x = 1`, so `|t.x - x_e| = |1 - x_e|`, and the case `x_e > 1` (reached with `c < 0`, which the PR admits) is excluded for no reason. This is also inconsistent with the companion `\u03c9 = 0` theorem, which assumes only `x_e \u2260 1`.",
-              "fix": "Use `(h\u03b5x : \u03b5 \u2264 |1 - (electronMethod g k p kPrime).x|)`, close with `rw [htx'] at hlt; exact hlt.not_ge h\u03b5x`, and change the docstring's \"For `x_e < 1`\" to \"For `x_e \u2260 1`\".",
-              "evidence": "The proof ends `rw [htx'] at hlt; exact absurd (h\u03b5x.trans (le_abs_self _)) hlt.not_ge`, so the only fact used is `\u03b5 \u2264 |1 - x_e|`. `exists_mem_tailSupport_electronMethod_zero_toReconstructedInvariants_ne_of_massless_target` assumes only `hx : x_e \u2260 1`."
-            }
-          ],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "verdict": "approve",
+          "summary": "The previous finding is resolved: `not_eventually_forall_mem_tailSupport_electronMethod_abs_sub_lt_of_massless_target` now assumes `\u03b5 \u2264 |1 - x_e|`, which is what the proof uses. All four corollaries are derived from the general membership theorem `mk_mem_tailSupport_electronMethod_of_massless_target`, and each hypothesis (`p\u00b2 = 0`, symmetry of `g`, `0 < p\u00b7(k - k')`, `0 \u2264 \u03c9`, and the positive beam energies and `0 < y_e` in the collider case) is needed for the stated claim.",
+          "findings": [],
+          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134855Z-835-generality-cf2bbd",
-          "started_at": "2027-01-02T13:48:55Z",
-          "duration_s": 38.2,
+          "run_id": "r-20270102T140210Z-835-generality-e51ede",
+          "started_at": "2027-01-02T14:02:10Z",
+          "duration_s": 14.1,
           "usage": {
-            "input_tokens": 8,
-            "cache_creation_input_tokens": 27273,
-            "cache_read_input_tokens": 44637,
-            "output_tokens": 3563,
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 19664,
+            "cache_read_input_tokens": 24986,
+            "output_tokens": 1372,
             "output_tokens_details": {
-              "thinking_tokens": 1821
+              "thinking_tokens": 856
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -57940,17 +57927,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 27273
+              "ephemeral_5m_input_tokens": 19664
             },
             "inference_geo": "global",
             "iterations": [
               {
-                "input_tokens": 4,
-                "output_tokens": 2129,
-                "cache_read_input_tokens": 22182,
-                "cache_creation_input_tokens": 8401,
+                "input_tokens": 2,
+                "output_tokens": 545,
+                "cache_read_input_tokens": 21676,
+                "cache_creation_input_tokens": 1298,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 8401,
+                  "ephemeral_5m_input_tokens": 1298,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -57959,7 +57946,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.216584,
+          "cost_usd": 0.130773,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122657082,
@@ -57967,7 +57954,10 @@
             "path": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport/MasslessTarget.lean",
             "published_run_id": "r-20270102T134855Z-835-generality-cf2bbd"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "approved_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "naming": {
           "rubric": "naming",
@@ -58030,30 +58020,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The new massless-target results and their collider application are placed sensibly under `TailSupport/`, and both imports are used. But the PR leaves `Kinematics/TailSupport.lean` flat next to the new `Kinematics/TailSupport/` directory instead of moving it to `TailSupport/Basic.lean` in the same PR.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport.lean",
-              "line": 0,
-              "issue": "The PR creates the directory `Kinematics/TailSupport/` (with `MasslessTarget.lean`) but leaves the parent module flat at `Kinematics/TailSupport.lean`. The repo puts such a base module at `Foo/Basic.lean`, and the move is deferred to the separate open PR #640.",
-              "fix": "In this PR, `git mv Kinematics/TailSupport.lean Kinematics/TailSupport/Basic.lean`. Change the import in `TailSupport/MasslessTarget.lean:9` to `...Kinematics.TailSupport.Basic`, and update the module reference in the docstring at `TailSupport.lean:45`. No declarations need renaming.",
-              "evidence": "Glob: both `Kinematics/TailSupport.lean` and `Kinematics/TailSupport/MasslessTarget.lean` exist. The only in-repo importer is `TailSupport/MasslessTarget.lean:9` (`public import EpsilonEridani.QFT.Scattering.DIS.Kinematics.TailSupport`). The repo uses the `Foo/Basic.lean` layout elsewhere, e.g. `Mathematics/HarmonicSum/Basic.lean`, `DIS/Corrections/SoftEmission/Basic.lean`, `BilinearForm/LightConeBasis/Basic`. The PR description itself defers this rename to #640."
-            }
-          ],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "verdict": "approve",
+          "summary": "`TailSupport.lean` now moves to `Kinematics/TailSupport/Basic.lean` with the old path deleted and its only importer updated, which resolves the prior finding. The new `TailSupport/MasslessTarget.lean` belongs next to the module it refines, and both of its imports are used.",
+          "findings": [],
+          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134905Z-835-placement-ba511b",
-          "started_at": "2027-01-02T13:49:05Z",
-          "duration_s": 35.3,
+          "run_id": "r-20270102T140210Z-835-placement-7bdcde",
+          "started_at": "2027-01-02T14:02:10Z",
+          "duration_s": 12.3,
           "usage": {
-            "input_tokens": 12,
-            "cache_creation_input_tokens": 42549,
-            "cache_read_input_tokens": 152073,
-            "output_tokens": 3097,
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 20456,
+            "cache_read_input_tokens": 48286,
+            "output_tokens": 1102,
             "output_tokens_details": {
-              "thinking_tokens": 1569
+              "thinking_tokens": 335
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58062,17 +58044,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 42549
+              "ephemeral_5m_input_tokens": 20456
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 899,
-                "cache_read_input_tokens": 43044,
-                "cache_creation_input_tokens": 2815,
+                "output_tokens": 624,
+                "cache_read_input_tokens": 22709,
+                "cache_creation_input_tokens": 1057,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 2815,
+                  "ephemeral_5m_input_tokens": 1057,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58081,7 +58063,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.305148,
+          "cost_usd": 0.134001,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122657132,
@@ -58089,7 +58071,10 @@
             "path": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport.lean",
             "published_run_id": "r-20270102T134905Z-835-placement-ba511b"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "approved_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         },
         "proof-quality": {
           "rubric": "proof-quality",
@@ -58152,37 +58137,22 @@
           "provider": "claude",
           "model": "claude-opus-5-5",
           "effort": "high",
-          "verdict": "request_changes",
-          "summary": "The new module and its theorem docstrings are accurate. Two passages in `TailSupport.lean` that the PR qualified for massless targets still say things the new module proves false when `p\u00b2 = 0`.",
-          "findings": [
-            {
-              "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport.lean",
-              "line": 141,
-              "issue": "The `tailEvents` docstring (and the Main definitions bullet at line 49) still calls them \"the physical radiative events\". For `p\u00b2 = 0` they include negative-energy photons `\u2113 = c p` with `c < 0`, as `MasslessTarget.lean` itself says. The PR rewrote both passages for the massless case but kept the overclaim.",
-              "fix": "Qualify \"physical\", e.g. \"the radiative events ... (for a target of positive mass these are physical; for `p\u00b2 = 0` the condition `0 \u2264 p\u00b7\u2113` also admits photons of negative energy along `p`)\", in both places.",
-              "evidence": "MasslessTarget.lean module docstring: \"for `p\u00b2 = 0` the condition `0 \u2264 p\u00b7\u2113` of `tailEvents` also admits `c < 0`, a photon of negative energy\"; TailSupport.lean:49 and :141 still say \"physical radiative events\"."
-            },
-            {
-              "file": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport.lean",
-              "line": 90,
-              "issue": "The Main statements bullets for `eventually_forall_mem_tailSupport_electronMethod_abs_sub_lt`, `toReconstructedInvariants_eq_of_mem_tailSupport_electronMethod_zero` (lines 90-94) and the mixed/Sigma analogues (lines 103-108) still claim without condition that the supports shrink to `r` and are at most `{r}` at `\u03c9 = 0`. The new module disproves the electron-method claim for `p\u00b2 = 0`. The PR added the positive-mass qualifier to the summary and to `tailEvents` but not to these bullets.",
-              "fix": "Add \"for a target with `0 < p\u00b2`\" to these four bullets.",
-              "evidence": "Lines 91-94: \"the support shrinks into every neighbourhood of `r` as `\u03c9 \u2192 0`\" / \"at `\u03c9 = 0` the electron-method tail support at `r` contains no point other than `r`\", with no mass condition; contradicted by `exists_mem_tailSupport_electronMethod_zero_toReconstructedInvariants_ne_of_massless_target`."
-            }
-          ],
-          "reviewed_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
-          "reviewed_digest": "v1:55f89b9dfaa044668374545172f265a9805a7e0c7e93d1d840b27f0dcf35deb5",
+          "verdict": "approve",
+          "summary": "The new module and its theorem docstrings are accurate and say no more than the statements prove, including where photons have negative energy. Both earlier findings are fixed: `Basic.lean` now qualifies `tailEvents` and the shrinking-support bullets for the `0 < p\u00b2` case.",
+          "findings": [],
+          "reviewed_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "reviewed_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
           "reviewed_rubrics_version": "30e3cfe49d22c07d",
-          "run_id": "r-20270102T134917Z-835-documentation-b6efe7",
-          "started_at": "2027-01-02T13:49:17Z",
-          "duration_s": 39.5,
+          "run_id": "r-20270102T140210Z-835-documentation-4686da",
+          "started_at": "2027-01-02T14:02:10Z",
+          "duration_s": 31.5,
           "usage": {
-            "input_tokens": 10,
-            "cache_creation_input_tokens": 36614,
-            "cache_read_input_tokens": 92122,
-            "output_tokens": 4175,
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 31832,
+            "cache_read_input_tokens": 112892,
+            "output_tokens": 2708,
             "output_tokens_details": {
-              "thinking_tokens": 2213
+              "thinking_tokens": 1335
             },
             "server_tool_use": {
               "web_search_requests": 0,
@@ -58191,17 +58161,17 @@
             "service_tier": "standard",
             "cache_creation": {
               "ephemeral_1h_input_tokens": 0,
-              "ephemeral_5m_input_tokens": 36614
+              "ephemeral_5m_input_tokens": 31832
             },
             "inference_geo": "global",
             "iterations": [
               {
                 "input_tokens": 2,
-                "output_tokens": 1323,
-                "cache_read_input_tokens": 38243,
-                "cache_creation_input_tokens": 1681,
+                "output_tokens": 816,
+                "cache_read_input_tokens": 32314,
+                "cache_creation_input_tokens": 2828,
                 "cache_creation": {
-                  "ephemeral_5m_input_tokens": 1681,
+                  "ephemeral_5m_input_tokens": 2828,
                   "ephemeral_1h_input_tokens": 0
                 },
                 "type": "message"
@@ -58210,7 +58180,7 @@
             "speed": "standard",
             "fallback_credit": null
           },
-          "cost_usd": 0.285034,
+          "cost_usd": 0.235946,
           "cost_estimated": null,
           "thread": {
             "comment_id": 5122657170,
@@ -58218,11 +58188,14 @@
             "path": "EpsilonEridani/QFT/Scattering/DIS/Kinematics/TailSupport.lean",
             "published_run_id": "r-20270102T134917Z-835-documentation-b6efe7"
           },
-          "author_replies": []
+          "author_replies": [],
+          "approved_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "approved_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "approved_rubrics_version": "30e3cfe49d22c07d"
         }
       },
       "scoreboard_comment_id": 8308248901,
-      "published_head_sha": "b6961e15c541285cf16a7f6591f783933df4a11e",
+      "published_head_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
       "rounds": [
         {
           "round": 1,
@@ -58281,6 +58254,55 @@
             "r-20270102T134905Z-835-placement-ba511b",
             "r-20270102T134929Z-835-proof-quality-08905a",
             "r-20270102T134917Z-835-documentation-b6efe7"
+          ]
+        },
+        {
+          "round": 2,
+          "ts": "2027-01-02T14:02:42.405241+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "placement",
+            "generality",
+            "scope",
+            "documentation"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "stale",
+            "scope": "blocking_request",
+            "attribution": "stale",
+            "api-design": "stale",
+            "generality": "green",
+            "placement": "green",
+            "naming": "stale",
+            "documentation": "green",
+            "proof-quality": "stale"
+          },
+          "cost": 0.928038,
+          "tokens": {
+            "input_tokens": 36,
+            "cached_input_tokens": 0,
+            "output_tokens": 11049,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "2441a76993f8d7cc96d48a578ef4058573cb093e",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "3722a443371a2ab64dfcb194b94e59ce79aec8fd",
+          "merge_base_sha": "3722a443371a2ab64dfcb194b94e59ce79aec8fd",
+          "rubrics_sha": "2d6a2cea8956ad6fba92077fcbf7d14f9e25f103",
+          "diff_sha256": "33c5057cad1ea80a106ccb1d5947b2718f99253d2adc1d45cf4f64203d405b24",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:393c137b2539c0f5e9bf4aa4e364c0b89318bdfe548e87b870f29f9ea99aab08",
+          "carried": [],
+          "run_ids": [
+            "r-20270102T140136Z-835-correctness-3a560e",
+            "r-20270102T140210Z-835-placement-7bdcde",
+            "r-20270102T140210Z-835-generality-e51ede",
+            "r-20270102T140210Z-835-scope-92a4a5",
+            "r-20270102T140210Z-835-documentation-4686da"
           ]
         }
       ]
