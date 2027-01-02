@@ -1,0 +1,116 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/LinearAlgebra/Matrix",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 2
+    }
+  },
+  "text": "I'm approving. The earlier finding is fixed: the conservation lemma `sum_eq_of_isMomentSolutionOn_of_mulVec_eq_zero` now works on any interval of log scales and gets its result from `IsMomentSolutionOn.eqOn` instead of repeating the uniqueness proof. I found no other hypotheses that are unused or stronger than needed.\n\n- **On a set, then all scales.** Existence, uniqueness, the closed form and conservation are each proved once for a set of log scales. The all-scales versions (`momentSolution_unique`, `IsMomentSolution.eq_momentEvolution_mulVec`, `sumRule_conserved`, `one_vecMul_momentEvolution`) are one-line special cases of them.\n- **Interval hypothesis.** The interval results ask for an order-connected set. On \u211d that is the same as preconnected or convex, so it is not too strong.\n- **Left-eigenvector lemma.** `Matrix.vecMul_exp_of_vecMul_eq_smul` is stated for any eigenvalue `\u03bc`. TauCeti only has the `\u03bc = 0` case, in a module that can't be imported here because it clashes with Physlib over `Matrix.det_exp`.\n- **Open intervals that remain.** The hypotheses still assuming an open interval (in `Singlet/Moments.lean`, `Timelike.lean` and `Uniqueness.lean`) are needed because the underlying derivative facts are two-sided. The PR description defers the one-sided version to a follow-up.\n\nEPSILONERIDANI-VERDICT-2b7c32f9df9a6d72834532c6\n\n{\"verdict\":\"approve\",\"summary\":\"The system is now proved on a set of log scales, and existence, uniqueness, the closed form and conservation at all scales are derived from that version; the previously flagged row-sum lemma now uses `IsMomentSolutionOn.eqOn` on any interval. No assumption is unused or stronger than needed, and the new lemmas are stated in their natural general form.\",\"findings\":[]}",
+  "cost_usd": 0.356496,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 57339,
+    "cache_read_input_tokens": 57223,
+    "output_tokens": 2917,
+    "output_tokens_details": {
+      "thinking_tokens": 1872
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 57339
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1071,
+        "cache_read_input_tokens": 53913,
+        "cache_creation_input_tokens": 6736,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 6736,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 26.6,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20270102T144410Z-837-generality-08e6d4",
+  "started_at": "2027-01-02T14:44:10Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3564956,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 57339,
+        "cache_read_input_tokens": 57223,
+        "output_tokens": 2917,
+        "output_tokens_details": {
+          "thinking_tokens": 1872
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 57339
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1071,
+            "cache_read_input_tokens": 53913,
+            "cache_creation_input_tokens": 6736,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 6736,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 26.6
+    }
+  ],
+  "prompt_sha256": "7c74624f0adeab797b9219ca4dedbf1eef1e327ca8012ca5db28379cb40ae4b9",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The system is now proved on a set of log scales, and existence, uniqueness, the closed form and conservation at all scales are derived from that version; the previously flagged row-sum lemma now uses `IsMomentSolutionOn.eqOn` on any interval. No assumption is unused or stronger than needed, and the new lemmas are stated in their natural general form.",
+    "findings": []
+  }
+}

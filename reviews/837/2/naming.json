@@ -1,0 +1,121 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/Mathematics/Analysis/Normed",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 3,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 3
+    }
+  },
+  "text": "I found no naming or notation problems, so this is an approval.\n\n- **Names match their statements:** every new name describes its conclusion and follows the neighbouring declarations. This covers the `momentFlow_*` family, `IsMomentSolutionOn.*`, the `HasDerivWithinAt.*` variants, `integratedCouplingLogScale_congr` and `Matrix.one_vecMul_eq_zero_iff`.\n- **One possible concern checked:** `Matrix.vecMul_exp_of_vecMul_eq_smul` leaves its right-hand side (`exp \u03bc \u2022 w`) out of the name. TauCeti's similar lemma includes it (`vecMul_exp_eq_self_of_vecMul_eq_zero`). But two lemmas already in the repo leave it out the same way: `apply_exp_apply_of_apply_eq_mul` in `ExponentialExtensions.lean:39` and `exp_apply_of_row_apply_eq_zero_of_ne`. So I'm not flagging it.\n- **Namespaces:** the new `Matrix.` and `HasDerivWithinAt.` lemmas take those existing types first, so they belong in those namespaces. The moment-space material stays inside `EpsilonEridani.QFT.Factorization.Evolution`.\n- **Notation:** the PR adds none.\n\nEPSILONERIDANI-VERDICT-2da160f08645a8f4250523ab\n\n{\"verdict\":\"approve\",\"summary\":\"New names (momentFlow_*, IsMomentSolutionOn.*, the HasDerivWithinAt.* variants, integratedCouplingLogScale_congr, Matrix.one_vecMul_eq_zero_iff, Matrix.vecMul_exp_of_vecMul_eq_smul) describe their conclusions, follow adjacent local and TauCeti precedent, and sit in the right namespaces. The PR introduces no notation.\",\"findings\":[]}",
+  "cost_usd": 0.387861,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 63725,
+    "cache_read_input_tokens": 132758,
+    "output_tokens": 2133,
+    "output_tokens_details": {
+      "thinking_tokens": 1051
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 63725
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 710,
+        "cache_read_input_tokens": 65952,
+        "cache_creation_input_tokens": 1083,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1083,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 19.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20270102T144548Z-837-naming-4828a1",
+  "started_at": "2027-01-02T14:45:48Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.38786060000000006,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 63725,
+        "cache_read_input_tokens": 132758,
+        "output_tokens": 2133,
+        "output_tokens_details": {
+          "thinking_tokens": 1051
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 63725
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 710,
+            "cache_read_input_tokens": 65952,
+            "cache_creation_input_tokens": 1083,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1083,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 19.7
+    }
+  ],
+  "prompt_sha256": "917cb5a6eafbffc788346f31a2f35b39de216fca711ed0665e8d4583b438c8f5",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "New names (momentFlow_*, IsMomentSolutionOn.*, the HasDerivWithinAt.* variants, integratedCouplingLogScale_congr, Matrix.one_vecMul_eq_zero_iff, Matrix.vecMul_exp_of_vecMul_eq_smul) describe their conclusions, follow adjacent local and TauCeti precedent, and sit in the right namespaces. The PR introduces no notation.",
+    "findings": []
+  }
+}

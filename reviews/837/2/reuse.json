@@ -1,0 +1,147 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Glob",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/Analysis/ODE/Gronwall/Uniqueness.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 8,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Glob": 1,
+      "Grep": 5,
+      "Read": 2
+    }
+  },
+  "text": "I found no duplication, so the verdict is approve. Three checks mattered most:\n\n- **`Matrix.vecMul_exp_of_vecMul_eq_smul`:** TauCeti does have the \u03bc = 0 case, but the author's reason for not importing it holds up. TauCeti (`MatrixExponential.lean:340`) and Physlib (`LieTrace.lean:218`) both declare `Matrix.det_exp`, so the two modules can't be imported together. The new lemma is more general and is built on an existing local lemma.\n- **`IsMomentSolutionOn.eqOn`:** TauCeti's ready-made matrix version (`Convex.eqOn_of_hasDerivWithinAt_mulVec`) doesn't fit, because it needs the variable and the matrix entries to share one field, and here they are real and complex. Going through the general `Convex.eqOn_of_hasDerivWithinAt_clm_apply` instead is correct.\n- **Other new lemmas:** nothing in Mathlib, TauCeti, Physlib or EpsilonEridani replaces `HasDerivWithinAt.mulVec_const`, `Matrix.one_vecMul_eq_zero_iff` or the within-a-set derivative lemmas. The old all-scales results are now derived from the new ones, and the superseded lemmas are deleted rather than kept as aliases.\n\nEPSILONERIDANI-VERDICT-564220fca0317438a6a4b08e\n\n{\"verdict\": \"approve\", \"summary\": \"The set-based moment-system API reuses TauCeti's Gr\u00f6nwall uniqueness (`Convex.eqOn_of_hasDerivWithinAt_clm_apply`), Mathlib's within-a-set FTC, and the local `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul`; the all-scales results are now derived from the set versions and the superseded lemmas are deleted, not aliased. TauCeti's \u03bc = 0 case (`Matrix.vecMul_exp_eq_self_of_vecMul_eq_zero`) can't be imported because TauCeti and Physlib both declare `Matrix.det_exp` (both declarations checked), and the new eigenvector lemma generalizes it.\", \"findings\": []}",
+  "cost_usd": 0.565307,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 82658,
+    "cache_read_input_tokens": 428627,
+    "output_tokens": 3311,
+    "output_tokens_details": {
+      "thinking_tokens": 1245
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 82658
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 1135,
+        "cache_read_input_tokens": 81776,
+        "cache_creation_input_tokens": 4192,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4192,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 44.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20270102T144534Z-837-reuse-210717",
+  "started_at": "2027-01-02T14:45:34Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.5653074,
+      "usage": {
+        "input_tokens": 18,
+        "cache_creation_input_tokens": 82658,
+        "cache_read_input_tokens": 428627,
+        "output_tokens": 3311,
+        "output_tokens_details": {
+          "thinking_tokens": 1245
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 82658
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 1135,
+            "cache_read_input_tokens": 81776,
+            "cache_creation_input_tokens": 4192,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4192,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 44.0
+    }
+  ],
+  "prompt_sha256": "d5bc8c381cc859d378d38b221de01d83cb4964a286b606e2a56971b56546a23e",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The set-based moment-system API reuses TauCeti's Gr\u00f6nwall uniqueness (`Convex.eqOn_of_hasDerivWithinAt_clm_apply`), Mathlib's within-a-set FTC, and the local `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul`; the all-scales results are now derived from the set versions and the superseded lemmas are deleted, not aliased. TauCeti's \u03bc = 0 case (`Matrix.vecMul_exp_eq_self_of_vecMul_eq_zero`) can't be imported because TauCeti and Physlib both declare `Matrix.det_exp` (both declarations checked), and the new eigenvector lemma generalizes it.",
+    "findings": []
+  }
+}

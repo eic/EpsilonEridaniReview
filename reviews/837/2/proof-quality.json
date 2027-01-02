@@ -1,0 +1,111 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 1
+    }
+  },
+  "text": "I'm approving: both findings from my earlier review are fixed in the current head, and I found no new proof-quality issue that clears the bar.\n\n1. **Generic fact proved inline.** `vecMul_momentFlow_eq_self_of_vecMul_eq_zero` now only unfolds `momentFlow_def` and calls the new general lemma `Matrix.vecMul_exp_of_vecMul_eq_smul` (`MatrixExponential.lean:128`). That lemma is proved with a non-`only` `simpa` on top of the existing `ContinuousLinearMap.apply_exp_apply_of_apply_eq_mul`.\n2. **Unexplained `Fact`.** `Basic.lean:326` now has a comment saying the `Fact` exists so that instance search finds the `FTCFilter` instance the one-sided FTC needs.\n\nTwo spots are close to the \"brittle chain\" line but I left them out as below the bar:\n- The `simpa only` in `hasDerivWithinAt_dotProduct_of_vecMul_eq_smul`, which uses nine named lemmas.\n- The five-step `rw` in the helper `hA` inside `IsMomentSolutionOn.eqOn`.\n\nBoth are short, single-step normalisations.\n\nEPSILONERIDANI-VERDICT-96a6645232241736de00739b\n\n{\"verdict\": \"approve\", \"summary\": \"Both prior findings are fixed: the generic left-eigenvector fact is now the reusable `Matrix.vecMul_exp_of_vecMul_eq_smul`, and the `Fact` instance in `hasDerivWithinAt_integratedCouplingLogScale` now has a comment. The remaining proofs are short reductions to the `IsMomentSolutionOn` lemmas, with no undocumented defeq reliance.\", \"findings\": []}",
+  "cost_usd": 0.322424,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 53592,
+    "cache_read_input_tokens": 57639,
+    "output_tokens": 2146,
+    "output_tokens_details": {
+      "thinking_tokens": 1356
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 53592
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 629,
+        "cache_read_input_tokens": 54329,
+        "cache_creation_input_tokens": 2573,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2573,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 20.8,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "proof-quality",
+  "run_id": "r-20270102T144436Z-837-proof-quality-fdca0a",
+  "started_at": "2027-01-02T14:44:36Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3224238,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 53592,
+        "cache_read_input_tokens": 57639,
+        "output_tokens": 2146,
+        "output_tokens_details": {
+          "thinking_tokens": 1356
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 53592
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 629,
+            "cache_read_input_tokens": 54329,
+            "cache_creation_input_tokens": 2573,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 2573,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 20.8
+    }
+  ],
+  "prompt_sha256": "3fae5ae880f65fd9a89dadb9b0ade9c67a581a2305bc8793b5ae4c6797d6de6a",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "Both prior findings are fixed: the generic left-eigenvector fact is now the reusable `Matrix.vecMul_exp_of_vecMul_eq_smul`, and the `Fact` instance in `hasDerivWithinAt_integratedCouplingLogScale` now has a comment. The remaining proofs are short reductions to the `IsMomentSolutionOn` lemmas, with no undocumented defeq reliance.",
+    "findings": []
+  }
+}

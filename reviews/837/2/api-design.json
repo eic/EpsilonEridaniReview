@@ -1,0 +1,134 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 4
+    }
+  },
+  "text": "I'm requesting changes for one fixable gap in the new `IsMomentSolutionOn` API.\n\n**What's in order**\n- **Definitions:** `IsMomentSolutionOn`, `IsMomentSolution` and `momentFlow` are all `@[no_expose]` inside the file's `@[expose] public section`. Each comes with its `_iff`/`_def` restatement, proved with `(rfl)`.\n- **Flow API:** `momentFlow` has the full set of characterising lemmas: `_self` (marked `@[simp]`), `_congr`, `_mul_adjacent`, `_swap`, `_transpose` and its derivative.\n- **Replaced names:** the three old declarations (`eq_exp_mulVec_of_hasDerivAt_smul_mulVec`, `hasDerivAt_integratedCouplingLogScale_of_continuousOn`, `sum_eq_of_hasDerivAt_smul_mulVec_of_mulVec_eq_zero`) are gone from the code, with no aliases left behind.\n- **General lemmas:** `HasDerivWithinAt.mulVec_const` and `Matrix.one_vecMul_eq_zero_iff` have no upstream duplicate. TauCeti covers only the `\u03bc = 0` case of the new eigenvector lemma.\n\n**The gap: no linearity lemmas for solutions**\nThe solutions of this linear system form a vector space, but the PR gives no lemmas for that. As a result it has to unfold `isMomentSolutionOn_iff` by hand three times to build simple solutions:\n- `MomentSpace.lean:751`, the family sum (`hsum`);\n- `MomentSpace.lean:755`, a constant right-null vector (`hconst`);\n- `Uniqueness.lean:68`, the zero solution (`hzero`).\n\nA grep for `IsMomentSolution(On)?\\.(add|smul|sum|zero|const|neg|sub)` finds nothing in the code, so each of the planned follow-ups (threshold matching, the generator reduction) would have to unfold the same way.\n\nThe fix is to add, next to `IsMomentSolutionOn.mono`:\n- `IsMomentSolutionOn.add`, `.smul`, `.sum`;\n- `isMomentSolutionOn_const_of_mulVec_eq_zero` (a constant `u` with `\u03b3 *\u1d65 u = 0` is a solution), with `isMomentSolutionOn_zero` as a special case;\n\nand then use them at the three sites above.\n\nEPSILONERIDANI-VERDICT-ece5bfbb7ff5f1eb197fe36b\n\n{\"verdict\":\"request_changes\",\"summary\":\"The new definitions are hidden, the momentFlow lemmas are complete, and the replaced declarations are gone without aliases. However, IsMomentSolutionOn has no lemmas for adding or scaling solutions or for zero and constant solutions, so the PR itself unfolds the definition three times to build them.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean\",\"line\":210,\"issue\":\"IsMomentSolutionOn has no lemmas for sums, scalar multiples, or zero and constant solutions of the linear system. Consumers must unfold isMomentSolutionOn_iff to build them: hsum (line 751) and hconst (line 755) in sum_eq_of_isMomentSolutionOn_of_mulVec_eq_zero, and hzero in Uniqueness.lean:68.\",\"fix\":\"Add IsMomentSolutionOn.add, .smul, .sum, and isMomentSolutionOn_const_of_mulVec_eq_zero (with isMomentSolutionOn_zero as a special case) next to IsMomentSolutionOn.mono, and use them at the three sites.\",\"evidence\":\"A grep for `IsMomentSolution(On)?\\\\.(add|smul|sum|zero|const|neg|sub)|isMomentSolution(On)?_(zero|const)` in ./code finds nothing. The diff's hsum, hconst and hzero blocks each start with `isMomentSolutionOn_iff.2 fun s ...`.\"}]}",
+  "cost_usd": 0.375198,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 55687,
+    "cache_read_input_tokens": 116493,
+    "output_tokens": 3672,
+    "output_tokens_details": {
+      "thinking_tokens": 1575
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 55687
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1683,
+        "cache_read_input_tokens": 58781,
+        "cache_creation_input_tokens": 216,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 216,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 39.4,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "api-design",
+  "run_id": "r-20270102T144534Z-837-api-design-b231fe",
+  "started_at": "2027-01-02T14:45:34Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.3751976,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 55687,
+        "cache_read_input_tokens": 116493,
+        "output_tokens": 3672,
+        "output_tokens_details": {
+          "thinking_tokens": 1575
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 55687
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1683,
+            "cache_read_input_tokens": 58781,
+            "cache_creation_input_tokens": 216,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 216,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 39.4
+    }
+  ],
+  "prompt_sha256": "c33597fb7778f1ba6e47a24f5ee3c77770222bdf27ab6e249600e4477df4e9eb",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The new definitions are hidden, the momentFlow lemmas are complete, and the replaced declarations are gone without aliases. However, IsMomentSolutionOn has no lemmas for adding or scaling solutions or for zero and constant solutions, so the PR itself unfolds the definition three times to build them.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/MomentSpace.lean",
+        "line": 210,
+        "issue": "IsMomentSolutionOn has no lemmas for sums, scalar multiples, or zero and constant solutions of the linear system. Consumers must unfold isMomentSolutionOn_iff to build them: hsum (line 751) and hconst (line 755) in sum_eq_of_isMomentSolutionOn_of_mulVec_eq_zero, and hzero in Uniqueness.lean:68.",
+        "fix": "Add IsMomentSolutionOn.add, .smul, .sum, and isMomentSolutionOn_const_of_mulVec_eq_zero (with isMomentSolutionOn_zero as a special case) next to IsMomentSolutionOn.mono, and use them at the three sites.",
+        "evidence": "A grep for `IsMomentSolution(On)?\\.(add|smul|sum|zero|const|neg|sub)|isMomentSolution(On)?_(zero|const)` in ./code finds nothing. The diff's hsum, hconst and hzero blocks each start with `isMomentSolutionOn_iff.2 fun s ...`."
+      }
+    ]
+  }
+}

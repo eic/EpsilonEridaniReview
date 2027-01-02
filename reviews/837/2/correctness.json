@@ -1,0 +1,111 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 1,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 1
+    }
+  },
+  "text": "I found no faithfulness defects. I tried to break each new definition and statement, and checked the docstrings against the code.\n\n- **`IsMomentSolutionOn`:** it states `F' = (a/2\u03c0) \u03b3 F` with the derivative taken within `T`. The all-scales `IsMomentSolution` is its case `T = Set.univ`. `isMomentSolution_iff` proves this is equivalent to the old componentwise definition, so downstream meaning is unchanged.\n- **Degenerate `T`:** every result that depends on uniqueness requires `T.OrdConnected`. So derivatives within `T` are unique except in the trivial singleton case, and that case holds trivially.\n- **Uniqueness (`IsMomentSolutionOn.eqOn`):** it applies the TauCeti lemma `Convex.eqOn_of_hasDerivWithinAt_clm_apply`. I grepped its signature: it needs a convex set, a continuous coefficient, and derivatives within the set, and the PR supplies exactly those.\n- **Conservation without continuity (`IsMomentSolutionOn.dotProduct_eq_of_vecMul_eq_zero`):** this is correct. The derivative of `w \u2b1d\u1d65 F` is `a\u00b70\u00b7\u2026 = 0` whatever the coupling does.\n- **Derivative of the integrated coupling (`hasDerivWithinAt_integratedCouplingLogScale`):** it assumes interval integrability, strong measurability near `\u03c4` within `T`, and continuity within `T` at `\u03c4`. These are the hypotheses of Mathlib's one-sided FTC (`integral_hasDerivWithinAt_right`), so the statement is neither too weak nor vacuous.\n- **`momentFlow` outside integrability:** the docstring says the flow is the identity where `a` is not integrable between the scales. That matches the interval integral being zero by convention.\n- **Supporting lemmas:** the cocycle law (now assuming integrability), `momentFlow_swap`, `momentFlow_transpose`, the left-eigenvector exponential lemma (`w A = \u03bc w \u21d2 w exp A = exp \u03bc \u00b7 w`) and `one_vecMul_eq_zero_iff` are all mathematically correct.\n- **Rescaled right-null-vector lemma:** the old version used coefficient `a \u03c4`; the new one uses `a \u03c4/(2\u03c0)`. Every call site was updated to match.\n- **Mellin `N + 1` docstring correction:** this is right. `mellinMoment` is `\u222b x\u207f f`, which is the Mellin transform at `s = n + 1`. This agrees with `mellinDis \u2026 (n+1)` in `Generator.lean` and with `gamma\u2026 c 2` at moment 1 in `Timelike.lean`.\n- **Generalised `mulVec_const`:** dropping `Finite m` is sound, because each entry of `A *\u1d65 v` is a finite sum over `n`.\n\nEPSILONERIDANI-VERDICT-56b66a9f20d4141c36e8e300\n\n{\"verdict\":\"approve\",\"summary\":\"IsMomentSolutionOn, momentFlow, and the existence, uniqueness, closed-form, cocycle, eigenvector and conservation results state the intended mathematics, with hypotheses matching the one-sided FTC and the TauCeti Gronwall lemma; IsMomentSolution is proved equivalent to its old componentwise form. The docstring correction to Mellin index N+1 matches the x^n moment convention and its downstream uses.\",\"findings\":[]}",
+  "cost_usd": 0.35676,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 54053,
+    "cache_read_input_tokens": 57396,
+    "output_tokens": 3750,
+    "output_tokens_details": {
+      "thinking_tokens": 2355
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 54053
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1229,
+        "cache_read_input_tokens": 54086,
+        "cache_creation_input_tokens": 3277,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3277,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 37.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "correctness",
+  "run_id": "r-20270102T144457Z-837-correctness-9ae9c8",
+  "started_at": "2027-01-02T14:44:57Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.35676019999999997,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 54053,
+        "cache_read_input_tokens": 57396,
+        "output_tokens": 3750,
+        "output_tokens_details": {
+          "thinking_tokens": 2355
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 54053
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1229,
+            "cache_read_input_tokens": 54086,
+            "cache_creation_input_tokens": 3277,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3277,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 37.0
+    }
+  ],
+  "prompt_sha256": "a7203b531d1407c0659e250ef97abb39489df77ef376e6483f0cbad2eadb688e",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "IsMomentSolutionOn, momentFlow, and the existence, uniqueness, closed-form, cocycle, eigenvector and conservation results state the intended mathematics, with hypotheses matching the one-sided FTC and the TauCeti Gronwall lemma; IsMomentSolution is proved equivalent to its old componentwise form. The docstring correction to Mellin index N+1 matches the x^n moment convention and its downstream uses.",
+    "findings": []
+  }
+}
