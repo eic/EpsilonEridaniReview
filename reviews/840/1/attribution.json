@@ -1,0 +1,125 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/Analysis/Calculus/ParametricIntegralExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib/Analysis/Calculus/ParametricIntegral.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 1,
+      "Read": 1
+    }
+  },
+  "text": "I'm requesting changes for one missing credit. The new lemma `hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` is adapted from a Mathlib lemma that the file doesn't name. The rest of the PR is routine and needs no credit: the interval-near-a-point lemmas, the Strip lemmas, `momentVector_eq_mellinDis`, and the restatements within `T`.\n\n**The finding:** `ParametricIntegralExtensions.lean`, lines 23\u201325 (module doc) and 80\u201385 (docstring).\n- **Source followed:** Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` (`Mathlib/Analysis/Calculus/ParametricIntegral.lean:572`).\n- **How closely it follows:** the new lemma has the same name pattern and the same hypotheses: `hF_meas`, `hF_int`, `h_bound` as `\u2200 x \u2208 \u2026, \u2016F' x a\u2016 \u2264 bound a`, `bound_integrable`, and `h_diff`. It also uses the same proof: the mean-value bound on a convex ball, fed into the Lipschitz form of the lemma.\n- **Why it matters:** the module doc already names the Mathlib model of the file's first lemma (`hasFDerivAt_integral_of_dominated_loc_of_lip'`). The new entry names no model at all.\n- **Fix:** in the docstring or the module-doc bullet, say that this is the within-set analogue of Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` and is proved the same way.\n\nEPSILONERIDANI-VERDICT-1c24cf71f94b91107e49d81d\n\n{\"verdict\":\"request_changes\",\"summary\":\"The new within-set lemma `hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` is adapted from Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` without naming it, although the same module doc credits the Mathlib model of its other lemma. The rest of the PR is routine restatement and needs no credit.\",\"findings\":[{\"file\":\"EpsilonEridani/Mathematics/Analysis/Calculus/ParametricIntegralExtensions.lean\",\"line\":80,\"issue\":\"`hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` follows Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` in name, hypotheses and proof (mean-value bound on a convex ball, then the Lipschitz form), but neither its docstring nor the module-doc bullet (lines 23-25) names it. The module doc does name the Mathlib model of the file's first lemma.\",\"fix\":\"In the docstring or the module-doc bullet, say that this is the within-set analogue of Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` and is proved the same way.\",\"evidence\":\"upstream/mathlib/Mathlib/Analysis/Calculus/ParametricIntegral.lean:572 `theorem hasDerivAt_integral_of_dominated_loc_of_deriv_le (hs : s \u2208 \ud835\udcdd x\u2080) (hF_meas \u2026) (hF_int \u2026) \u2026 (h_bound : \u2200\u1d50 a \u2202\u03bc, \u2200 x \u2208 s, \u2016F' x a\u2016 \u2264 bound a) (bound_integrable \u2026) (h_diff : \u2200\u1d50 a \u2202\u03bc, \u2200 x \u2208 s, HasDerivAt \u2026)`, proved via `convex_ball \u2026 lipschitzOnWith_of_nnNorm_hasDerivWithin_le` and `hasDerivAt_integral_of_dominated_loc_of_lip`; the PR's proof uses `hs.norm_image_sub_le_of_norm_hasDerivWithin_le` and `hasDerivWithinAt_integral_of_dominated_loc_of_lip'`.\"}]}",
+  "cost_usd": 0.318559,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 49100,
+    "cache_read_input_tokens": 100433,
+    "output_tokens": 2647,
+    "output_tokens_details": {
+      "thinking_tokens": 938
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 49100
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1746,
+        "cache_read_input_tokens": 50823,
+        "cache_creation_input_tokens": 1587,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1587,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 23.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "attribution",
+  "run_id": "r-20270102T191221Z-840-attribution-5539a1",
+  "started_at": "2027-01-02T19:12:21Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.31855859999999997,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 49100,
+        "cache_read_input_tokens": 100433,
+        "output_tokens": 2647,
+        "output_tokens_details": {
+          "thinking_tokens": 938
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 49100
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1746,
+            "cache_read_input_tokens": 50823,
+            "cache_creation_input_tokens": 1587,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1587,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 23.5
+    }
+  ],
+  "prompt_sha256": "9ee89f16800919dcf618d2986af92dba2904928edbc6691970e78fd698301428",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The new within-set lemma `hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` is adapted from Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` without naming it, although the same module doc credits the Mathlib model of its other lemma. The rest of the PR is routine restatement and needs no credit.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/Mathematics/Analysis/Calculus/ParametricIntegralExtensions.lean",
+        "line": 80,
+        "issue": "`hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` follows Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` in name, hypotheses and proof (mean-value bound on a convex ball, then the Lipschitz form), but neither its docstring nor the module-doc bullet (lines 23-25) names it. The module doc does name the Mathlib model of the file's first lemma.",
+        "fix": "In the docstring or the module-doc bullet, say that this is the within-set analogue of Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` and is proved the same way.",
+        "evidence": "upstream/mathlib/Mathlib/Analysis/Calculus/ParametricIntegral.lean:572 `theorem hasDerivAt_integral_of_dominated_loc_of_deriv_le (hs : s \u2208 \ud835\udcdd x\u2080) (hF_meas \u2026) (hF_int \u2026) \u2026 (h_bound : \u2200\u1d50 a \u2202\u03bc, \u2200 x \u2208 s, \u2016F' x a\u2016 \u2264 bound a) (bound_integrable \u2026) (h_diff : \u2200\u1d50 a \u2202\u03bc, \u2200 x \u2208 s, HasDerivAt \u2026)`, proved via `convex_ball \u2026 lipschitzOnWith_of_nnNorm_hasDerivWithin_le` and `hasDerivAt_integral_of_dominated_loc_of_lip`; the PR's proof uses `hs.norm_image_sub_le_of_norm_hasDerivWithin_le` and `hasDerivWithinAt_integral_of_dominated_loc_of_lip'`."
+      }
+    ]
+  }
+}

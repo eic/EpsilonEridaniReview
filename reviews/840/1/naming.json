@@ -1,0 +1,131 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 2,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 2
+    }
+  },
+  "text": "I found one naming problem, in two lemmas, so the verdict is request_changes. The other new names are consistent with their neighbours.\n\n**The problem: two lemma names hide the `- 1` in the exponent.** Both lemmas are in `Convolution/Strip.lean`:\n\n- **`aestronglyMeasurable_cpow_natCast_add_one_mul_iff` (line 175).** Its left side is about `(x : \u2102) ^ ((n : \u2102) + 1 - 1) * f x`, but `cpow_natCast_add_one_mul` reads as `x ^ (n + 1) * f x`. A user would expect a different statement. Suggested name: `aestronglyMeasurable_cpow_natCast_add_one_sub_one_mul_iff`.\n- **`ae_rpow_natCast_add_one_mul_abs_le_iff` (line 184).** Its left side is about `x ^ (((n : \u2102) + 1).re - 1) * |g x s|`, but the name reads as `x ^ (n + 1)`. Suggested name: `ae_rpow_re_natCast_add_one_sub_one_mul_abs_le_iff`.\n\nThe neighbouring `mellinDisConvergent_natCast_add_one_iff` is not a precedent: there `natCast_add_one` names the argument passed to the index `N`, not an exponent.\n\n**Checked and fine:**\n\n- `hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` matches its sibling `hasDerivWithinAt_integral_of_dominated_loc_of_lip'` and Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.\n- `Set.OrdConnected.exists_ordConnected_inter_ball` puts dot notation on the Mathlib predicate, as it should.\n- The `hasDerivWithinAt_*` and `isMomentSolutionOn_*` families, including the `_flavorBlindMatrix` and `_loKernelMatrix` cases, follow the existing `isMomentSolution_momentVector*` names.\n- `momentVector_eq_mellinDis` describes its conclusion.\n- The PR adds no notation.\n\nEPSILONERIDANI-VERDICT-2062a6607aab63bda646a45f\n\n{\"verdict\":\"request_changes\",\"summary\":\"The new names follow their neighbours and upstream precedent, except two Strip.lean lemmas whose names hide the `- 1` in the exponent and read as `x ^ (n + 1)`.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Convolution/Strip.lean\",\"line\":175,\"issue\":\"`aestronglyMeasurable_cpow_natCast_add_one_mul_iff` is about `(x : \u2102) ^ ((n : \u2102) + 1 - 1) * f x`, but the name reads as `x ^ (n + 1) * f x`, so it misstates the integrand.\",\"fix\":\"Rename to `aestronglyMeasurable_cpow_natCast_add_one_sub_one_mul_iff`, or state the lemma for the index `N = n + 1` in a form the name describes.\",\"evidence\":\"Statement LHS: `AEStronglyMeasurable (fun x : \u211d => (x : \u2102) ^ ((n : \u2102) + 1 - 1) * (f x : \u2102)) \u03bc`; in the neighbouring `mellinDisConvergent_natCast_add_one_iff`, `natCast_add_one` names the Mellin index argument, not an exponent.\"},{\"file\":\"EpsilonEridani/QFT/Factorization/Convolution/Strip.lean\",\"line\":184,\"issue\":\"Same defect: `ae_rpow_natCast_add_one_mul_abs_le_iff` is about `x ^ (((n : \u2102) + 1).re - 1) * |g x s|`, but the name reads as the power `n + 1`.\",\"fix\":\"Rename to `ae_rpow_re_natCast_add_one_sub_one_mul_abs_le_iff`, consistently with the renamed measurability lemma.\",\"evidence\":\"Statement LHS: `\u2200\u1d50 x \u2202volume.restrict (Ioc 0 1), \u2200 s \u2208 S, x ^ (((n : \u2102) + 1).re - 1) * |g x s| \u2264 bound x`.\"}]}",
+  "cost_usd": 0.390167,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 56056,
+    "cache_read_input_tokens": 59457,
+    "output_tokens": 4899,
+    "output_tokens_details": {
+      "thinking_tokens": 3090
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 56056
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2248,
+        "cache_read_input_tokens": 56147,
+        "cache_creation_input_tokens": 3219,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3219,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 41.0,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "naming",
+  "run_id": "r-20270102T191247Z-840-naming-785d1c",
+  "started_at": "2027-01-02T19:12:47Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.39016740000000005,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 56056,
+        "cache_read_input_tokens": 59457,
+        "output_tokens": 4899,
+        "output_tokens_details": {
+          "thinking_tokens": 3090
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 56056
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2248,
+            "cache_read_input_tokens": 56147,
+            "cache_creation_input_tokens": 3219,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 3219,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 41.0
+    }
+  ],
+  "prompt_sha256": "898f90fe48acf1db8874e2e54a4921b9e4f28e94711fcf07c0834a3938b275af",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "The new names follow their neighbours and upstream precedent, except two Strip.lean lemmas whose names hide the `- 1` in the exponent and read as `x ^ (n + 1)`.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+        "line": 175,
+        "issue": "`aestronglyMeasurable_cpow_natCast_add_one_mul_iff` is about `(x : \u2102) ^ ((n : \u2102) + 1 - 1) * f x`, but the name reads as `x ^ (n + 1) * f x`, so it misstates the integrand.",
+        "fix": "Rename to `aestronglyMeasurable_cpow_natCast_add_one_sub_one_mul_iff`, or state the lemma for the index `N = n + 1` in a form the name describes.",
+        "evidence": "Statement LHS: `AEStronglyMeasurable (fun x : \u211d => (x : \u2102) ^ ((n : \u2102) + 1 - 1) * (f x : \u2102)) \u03bc`; in the neighbouring `mellinDisConvergent_natCast_add_one_iff`, `natCast_add_one` names the Mellin index argument, not an exponent."
+      },
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+        "line": 184,
+        "issue": "Same defect: `ae_rpow_natCast_add_one_mul_abs_le_iff` is about `x ^ (((n : \u2102) + 1).re - 1) * |g x s|`, but the name reads as the power `n + 1`.",
+        "fix": "Rename to `ae_rpow_re_natCast_add_one_sub_one_mul_abs_le_iff`, consistently with the renamed measurability lemma.",
+        "evidence": "Statement LHS: `\u2200\u1d50 x \u2202volume.restrict (Ioc 0 1), \u2200 s \u2208 S, x ^ (((n : \u2102) + 1).re - 1) * |g x s| \u2264 bound x`."
+      }
+    ]
+  }
+}

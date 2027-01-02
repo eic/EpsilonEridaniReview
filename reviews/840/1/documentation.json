@@ -1,0 +1,150 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/FlavorThreshold",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Uniqueness.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 7,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 3,
+      "Read": 4
+    }
+  },
+  "text": "I found one documentation problem. The other new and changed docstrings match the hypotheses and conclusions of their statements, and the stale \"neighbourhood\"/\"open\" wording has been updated where the statements changed.\n\n**Finding: a docstring points to results that don't exist yet.**\n- **Where:** the docstring of `IsDGLAPGeneratorLogScaleEquation.isMomentSolutionOn_momentVector`, `EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean:867`.\n- **Problem:** it ends by saying the theorem \"gives the one-sided equation at the matching scale that the results on evolution across the threshold assume\". No such results are in the repository. The PR description says the evolution across a threshold is left to a follow-up of #594, so the sentence describes planned work.\n- **Evidence:** searching `Evolution/FlavorThreshold/` for `IsMomentSolutionOn` finds nothing. The only `HasDerivWithinAt` hits there are for the coupling (`thresholdBeta0Integral`, `thresholdOneLoopA4LogScale`), not for densities or moments.\n- **Fix:** describe only what the theorem gives. For example: \"An endpoint of `T` is included, e.g. the matching scale of a flavour threshold for densities that evolve on one side of it.\" Leave out the claim about what other results assume.\n\nEPSILONERIDANI-VERDICT-dda6efb6624c9c35158f6637\n\n{\"verdict\":\"request_changes\",\"summary\":\"Docstrings and module docs are updated to match the new within-`T` statements and the `OrdConnected` hypothesis, but one docstring refers to downstream threshold-evolution results that do not exist in the repository.\",\"findings\":[{\"file\":\"EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean\",\"line\":867,\"issue\":\"The docstring of `isMomentSolutionOn_momentVector` says it 'gives the one-sided equation at the matching scale that the results on evolution across the threshold assume'. No such results exist; the PR description says they are left to a follow-up of #594, so the docstring describes planned work.\",\"fix\":\"Remove the reference to assuming results, e.g. 'An endpoint of `T` is included, e.g. the matching scale of a flavour threshold for densities that evolve on one side of it.'\",\"evidence\":\"Grep for `IsMomentSolutionOn` in `Evolution/FlavorThreshold/` has no hits; the only `HasDerivWithinAt` hits there concern the coupling (`thresholdBeta0Integral`, `thresholdOneLoopA4LogScale`).\"}]}",
+  "cost_usd": 0.427384,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 58214,
+    "cache_read_input_tokens": 218129,
+    "output_tokens": 4632,
+    "output_tokens_details": {
+      "thinking_tokens": 2698
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 58214
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1311,
+        "cache_read_input_tokens": 60505,
+        "cache_creation_input_tokens": 1019,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1019,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 43.5,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "documentation",
+  "run_id": "r-20270102T191251Z-840-documentation-bfb61a",
+  "started_at": "2027-01-02T19:12:51Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.42738380000000004,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 58214,
+        "cache_read_input_tokens": 218129,
+        "output_tokens": 4632,
+        "output_tokens_details": {
+          "thinking_tokens": 2698
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 58214
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1311,
+            "cache_read_input_tokens": 60505,
+            "cache_creation_input_tokens": 1019,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1019,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 43.5
+    }
+  ],
+  "prompt_sha256": "06aaac264ad9d2ac6b83b7f3e2efbac50de53e7e93dbee94df60154f3619fc9e",
+  "verdict_obj": {
+    "verdict": "request_changes",
+    "summary": "Docstrings and module docs are updated to match the new within-`T` statements and the `OrdConnected` hypothesis, but one docstring refers to downstream threshold-evolution results that do not exist in the repository.",
+    "findings": [
+      {
+        "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean",
+        "line": 867,
+        "issue": "The docstring of `isMomentSolutionOn_momentVector` says it 'gives the one-sided equation at the matching scale that the results on evolution across the threshold assume'. No such results exist; the PR description says they are left to a follow-up of #594, so the docstring describes planned work.",
+        "fix": "Remove the reference to assuming results, e.g. 'An endpoint of `T` is included, e.g. the matching scale of a flavour threshold for densities that evolve on one side of it.'",
+        "evidence": "Grep for `IsMomentSolutionOn` in `Evolution/FlavorThreshold/` has no hits; the only `HasDerivWithinAt` hits there concern the coupling (`thresholdBeta0Integral`, `thresholdOneLoopA4LogScale`)."
+      }
+    ]
+  }
+}

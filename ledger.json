@@ -26,7 +26,7 @@
     "2026-12-30": 35.256057,
     "2026-12-31": 51.341189,
     "2027-01-01": 28.03642,
-    "2027-01-02": 24.445344
+    "2027-01-02": 28.548686
   },
   "prs": {
     "280": {
@@ -59823,6 +59823,680 @@
             "r-20270102T150243Z-837-proof-quality-1a9495",
             "r-20270102T150236Z-837-documentation-87d55d",
             "r-20270102T150220Z-837-reuse-2911b9"
+          ]
+        }
+      ]
+    },
+    "840": {
+      "state": {
+        "correctness": {
+          "rubric": "correctness",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The within-T derivative and moment-system theorems faithfully generalize the neighbourhood versions, consistent with the HasDerivWithinAt-based definitions of IsDGLAPGeneratorLogScaleEquation and IsMomentSolutionOn; the OrdConnected uniqueness hypotheses strictly weaken the former IsOpen+IsPreconnected ones on \u211d. No mis-formalization, vacuity, or placeholder found.",
+          "findings": [],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191150Z-840-correctness-182fad",
+          "started_at": "2027-01-02T19:11:50Z",
+          "duration_s": 30.7,
+          "usage": {
+            "input_tokens": 6,
+            "cache_creation_input_tokens": 56102,
+            "cache_read_input_tokens": 108235,
+            "output_tokens": 3361,
+            "output_tokens_details": {
+              "thinking_tokens": 2016
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 56102
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1293,
+                "cache_read_input_tokens": 58208,
+                "cache_creation_input_tokens": 1204,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1204,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.369401,
+          "cost_estimated": null,
+          "approved_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "approved_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "attribution": {
+          "rubric": "attribution",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new within-set lemma `hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` is adapted from Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` without naming it, although the same module doc credits the Mathlib model of its other lemma. The rest of the PR is routine restatement and needs no credit.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Mathematics/Analysis/Calculus/ParametricIntegralExtensions.lean",
+              "line": 80,
+              "issue": "`hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` follows Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` in name, hypotheses and proof (mean-value bound on a convex ball, then the Lipschitz form), but neither its docstring nor the module-doc bullet (lines 23-25) names it. The module doc does name the Mathlib model of the file's first lemma.",
+              "fix": "In the docstring or the module-doc bullet, say that this is the within-set analogue of Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le` and is proved the same way.",
+              "evidence": "upstream/mathlib/Mathlib/Analysis/Calculus/ParametricIntegral.lean:572 `theorem hasDerivAt_integral_of_dominated_loc_of_deriv_le (hs : s \u2208 \ud835\udcdd x\u2080) (hF_meas \u2026) (hF_int \u2026) \u2026 (h_bound : \u2200\u1d50 a \u2202\u03bc, \u2200 x \u2208 s, \u2016F' x a\u2016 \u2264 bound a) (bound_integrable \u2026) (h_diff : \u2200\u1d50 a \u2202\u03bc, \u2200 x \u2208 s, HasDerivAt \u2026)`, proved via `convex_ball \u2026 lipschitzOnWith_of_nnNorm_hasDerivWithin_le` and `hasDerivAt_integral_of_dominated_loc_of_lip`; the PR's proof uses `hs.norm_image_sub_le_of_norm_hasDerivWithin_le` and `hasDerivWithinAt_integral_of_dominated_loc_of_lip'`."
+            }
+          ],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191221Z-840-attribution-5539a1",
+          "started_at": "2027-01-02T19:12:21Z",
+          "duration_s": 23.5,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 49100,
+            "cache_read_input_tokens": 100433,
+            "output_tokens": 2647,
+            "output_tokens_details": {
+              "thinking_tokens": 938
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 49100
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1746,
+                "cache_read_input_tokens": 50823,
+                "cache_creation_input_tokens": 1587,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1587,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.318559,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5123982513,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMWnEsQ",
+            "path": "EpsilonEridani/Mathematics/Analysis/Calculus/ParametricIntegralExtensions.lean",
+            "published_run_id": "r-20270102T191221Z-840-attribution-5539a1"
+          },
+          "author_replies": []
+        },
+        "scope": {
+          "rubric": "scope",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "Generalises the merged moment-reduction theorems from neighbourhoods to sets that are intervals near each point, giving one-sided derivatives at endpoints, and moves the uniqueness theorems onto the new within-set API. This is one coherent topic and a genuine prerequisite for the density matching in CollinearEvolution Layer 2.5, whose earlier threshold material (FlavorThreshold/Basic.lean, HeavyQuarkMatching.lean) is already on main.",
+          "findings": [],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191221Z-840-scope-0cb1a8",
+          "started_at": "2027-01-02T19:12:21Z",
+          "duration_s": 26.0,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 51146,
+            "cache_read_input_tokens": 198774,
+            "output_tokens": 2047,
+            "output_tokens_details": {
+              "thinking_tokens": 614
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 51146
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 911,
+                "cache_read_input_tokens": 50736,
+                "cache_creation_input_tokens": 3720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3720,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.336473,
+          "cost_estimated": null,
+          "approved_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "approved_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "api-design": {
+          "rubric": "api-design",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The within-set derivative and IsMomentSolutionOn API is canonical: the kept HasDerivAt forms are genuine two-sided specializations still used in Consistency, Singlet/Moments, Timelike and Equation, the removed `IsMomentRegular.hasDerivAt_momentVector` has no surviving references, and the new general lemmas live in Mathematics/ with no upstream duplicate found. No public-API issues.",
+          "findings": [],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191221Z-840-api-design-b1f8aa",
+          "started_at": "2027-01-02T19:12:21Z",
+          "duration_s": 30.7,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 49513,
+            "cache_read_input_tokens": 50286,
+            "output_tokens": 3396,
+            "output_tokens_details": {
+              "thinking_tokens": 2481
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 49513
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1635,
+                "cache_read_input_tokens": 46976,
+                "cache_creation_input_tokens": 5847,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5847,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.325558,
+          "cost_estimated": null,
+          "approved_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "approved_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "generality": {
+          "rubric": "generality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The within-set lemmas are the general forms, and the existing neighbourhood and Set.univ theorems are now derived from them rather than duplicated; the uniqueness theorems are correctly relaxed from open preconnected sets to order-connected sets. No unused or overly strong assumptions, and no speculative parameters, were found.",
+          "findings": [],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191221Z-840-generality-382f2f",
+          "started_at": "2027-01-02T19:12:21Z",
+          "duration_s": 47.7,
+          "usage": {
+            "input_tokens": 10,
+            "cache_creation_input_tokens": 59133,
+            "cache_read_input_tokens": 160809,
+            "output_tokens": 5026,
+            "output_tokens_details": {
+              "thinking_tokens": 3703
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 59133
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2924,
+                "cache_read_input_tokens": 57478,
+                "cache_creation_input_tokens": 4965,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4965,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.428387,
+          "cost_estimated": null,
+          "approved_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "approved_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "reuse": {
+          "rubric": "reuse",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The new within-set parametric-integral lemma, the interval-near-a-point lemmas and the Mellin/moment bridging lemmas have no equivalent in Mathlib, Physlib, TauCeti or EpsilonEridani (TauCeti's within-set version needs a ContDiffOn integrand), and the existing two-sided theorems are now special cases of the new ones and still have callers. Replaced declarations are removed, not kept as shims.",
+          "findings": [],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191221Z-840-reuse-185ece",
+          "started_at": "2027-01-02T19:12:21Z",
+          "duration_s": 50.9,
+          "usage": {
+            "input_tokens": 24,
+            "cache_creation_input_tokens": 89969,
+            "cache_read_input_tokens": 619523,
+            "output_tokens": 5066,
+            "output_tokens_details": {
+              "thinking_tokens": 1967
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 89969
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 1198,
+                "cache_read_input_tokens": 87400,
+                "cache_creation_input_tokens": 5879,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 5879,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.675166,
+          "cost_estimated": null,
+          "approved_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "approved_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "naming": {
+          "rubric": "naming",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "The new names follow their neighbours and upstream precedent, except two Strip.lean lemmas whose names hide the `- 1` in the exponent and read as `x ^ (n + 1)`.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+              "line": 175,
+              "issue": "`aestronglyMeasurable_cpow_natCast_add_one_mul_iff` is about `(x : \u2102) ^ ((n : \u2102) + 1 - 1) * f x`, but the name reads as `x ^ (n + 1) * f x`, so it misstates the integrand.",
+              "fix": "Rename to `aestronglyMeasurable_cpow_natCast_add_one_sub_one_mul_iff`, or state the lemma for the index `N = n + 1` in a form the name describes.",
+              "evidence": "Statement LHS: `AEStronglyMeasurable (fun x : \u211d => (x : \u2102) ^ ((n : \u2102) + 1 - 1) * (f x : \u2102)) \u03bc`; in the neighbouring `mellinDisConvergent_natCast_add_one_iff`, `natCast_add_one` names the Mellin index argument, not an exponent."
+            },
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+              "line": 184,
+              "issue": "Same defect: `ae_rpow_natCast_add_one_mul_abs_le_iff` is about `x ^ (((n : \u2102) + 1).re - 1) * |g x s|`, but the name reads as the power `n + 1`.",
+              "fix": "Rename to `ae_rpow_re_natCast_add_one_sub_one_mul_abs_le_iff`, consistently with the renamed measurability lemma.",
+              "evidence": "Statement LHS: `\u2200\u1d50 x \u2202volume.restrict (Ioc 0 1), \u2200 s \u2208 S, x ^ (((n : \u2102) + 1).re - 1) * |g x s| \u2264 bound x`."
+            }
+          ],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191247Z-840-naming-785d1c",
+          "started_at": "2027-01-02T19:12:47Z",
+          "duration_s": 41.0,
+          "usage": {
+            "input_tokens": 4,
+            "cache_creation_input_tokens": 56056,
+            "cache_read_input_tokens": 59457,
+            "output_tokens": 4899,
+            "output_tokens_details": {
+              "thinking_tokens": 3090
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 56056
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 2248,
+                "cache_read_input_tokens": 56147,
+                "cache_creation_input_tokens": 3219,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 3219,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.390167,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5123982641,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMWnFMQ",
+            "path": "EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+            "published_run_id": "r-20270102T191247Z-840-naming-785d1c"
+          },
+          "author_replies": []
+        },
+        "documentation": {
+          "rubric": "documentation",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "Docstrings and module docs are updated to match the new within-`T` statements and the `OrdConnected` hypothesis, but one docstring refers to downstream threshold-evolution results that do not exist in the repository.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean",
+              "line": 867,
+              "issue": "The docstring of `isMomentSolutionOn_momentVector` says it 'gives the one-sided equation at the matching scale that the results on evolution across the threshold assume'. No such results exist; the PR description says they are left to a follow-up of #594, so the docstring describes planned work.",
+              "fix": "Remove the reference to assuming results, e.g. 'An endpoint of `T` is included, e.g. the matching scale of a flavour threshold for densities that evolve on one side of it.'",
+              "evidence": "Grep for `IsMomentSolutionOn` in `Evolution/FlavorThreshold/` has no hits; the only `HasDerivWithinAt` hits there concern the coupling (`thresholdBeta0Integral`, `thresholdOneLoopA4LogScale`)."
+            }
+          ],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191251Z-840-documentation-bfb61a",
+          "started_at": "2027-01-02T19:12:51Z",
+          "duration_s": 43.5,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 58214,
+            "cache_read_input_tokens": 218129,
+            "output_tokens": 4632,
+            "output_tokens_details": {
+              "thinking_tokens": 2698
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 58214
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1311,
+                "cache_read_input_tokens": 60505,
+                "cache_creation_input_tokens": 1019,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 1019,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.427384,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5123982717,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMWnFfQ",
+            "path": "EpsilonEridani/QFT/Factorization/Evolution/Generator/Equation.lean",
+            "published_run_id": "r-20270102T191251Z-840-documentation-bfb61a"
+          },
+          "author_replies": []
+        },
+        "proof-quality": {
+          "rubric": "proof-quality",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "approve",
+          "summary": "The proofs are short and robust: the two-sided and `Set.univ` theorems are one-step derivations from the new within-`T` results, and the moment-to-Mellin conversions are moved into reusable lemmas, with no reliance on undocumented definitional equality. No proof-quality issues clear the materiality bar.",
+          "findings": [],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191308Z-840-proof-quality-111e1e",
+          "started_at": "2027-01-02T19:13:08Z",
+          "duration_s": 27.0,
+          "usage": {
+            "input_tokens": 8,
+            "cache_creation_input_tokens": 50975,
+            "cache_read_input_tokens": 99733,
+            "output_tokens": 2660,
+            "output_tokens_details": {
+              "thinking_tokens": 1728
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 50975
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 4,
+                "output_tokens": 838,
+                "cache_read_input_tokens": 50023,
+                "cache_creation_input_tokens": 4262,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 4262,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.328054,
+          "cost_estimated": null,
+          "approved_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "approved_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "approved_rubrics_version": "30e3cfe49d22c07d",
+          "thread": null,
+          "author_replies": []
+        },
+        "placement": {
+          "rubric": "placement",
+          "provider": "claude",
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "verdict": "request_changes",
+          "summary": "All declarations sit in their natural homes except the new module `Topology/MetricSpace/OrdConnected.lean`, which puts a `_root_.Set.OrdConnected` lemma in a file that does not mirror any Mathlib module and lacks the `*Extensions.lean` suffix.",
+          "findings": [
+            {
+              "file": "EpsilonEridani/Mathematics/Topology/MetricSpace/OrdConnected.lean",
+              "line": 25,
+              "issue": "New file declares `_root_.Set.OrdConnected.exists_ordConnected_inter_ball`, which is in an upstream namespace, but its path `Topology/MetricSpace/OrdConnected.lean` does not mirror any Mathlib module and lacks the `*Extensions.lean` suffix. The repo requires upstream-namespace material to live at the mirrored `*Extensions.lean` path so the file can move upstream unchanged, and the sibling files (`EBallExtensions.lean`, `AlgebraExtensions.lean`, `HolderExtensions.lean`) follow that rule.",
+              "fix": "`git mv` the file to `EpsilonEridani/Mathematics/Topology/MetricSpace/Pseudo/RealExtensions.lean`, the mirror of Mathlib's `Topology/MetricSpace/Pseudo/Real.lean` (interval/distance lemmas on \u211d). Make that upstream module its first public import, and update the imports in `Generator/Equation.lean` and `Evolution/Uniqueness.lean`.",
+              "evidence": "Glob `upstream/mathlib/Mathlib/Topology/MetricSpace/**/OrdConnected.lean` finds nothing; `Pseudo/Real.lean` holds the \u211d interval/distance lemmas (`dist_le_of_mem_Icc`, `dist_le_of_mem_uIcc`). Repo CLAUDE.md: upstream-namespace material is kept 'in its own module at the path PhyslibAlpha would use, with the upstream module as its first import'."
+            }
+          ],
+          "reviewed_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "reviewed_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "reviewed_rubrics_version": "30e3cfe49d22c07d",
+          "run_id": "r-20270102T191244Z-840-placement-e1ca42",
+          "started_at": "2027-01-02T19:12:44Z",
+          "duration_s": 65.0,
+          "usage": {
+            "input_tokens": 20,
+            "cache_creation_input_tokens": 58348,
+            "cache_read_input_tokens": 446564,
+            "output_tokens": 6153,
+            "output_tokens_details": {
+              "thinking_tokens": 3127
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 58348
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 1378,
+                "cache_read_input_tokens": 60727,
+                "cache_creation_input_tokens": 931,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 931,
+                  "ephemeral_1h_input_tokens": 0
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "cost_usd": 0.504193,
+          "cost_estimated": null,
+          "thread": {
+            "comment_id": 5123982586,
+            "node_id": "PRRC_kwDOUtT1-s8AAAABMWnE-g",
+            "path": "EpsilonEridani/Mathematics/Topology/MetricSpace/OrdConnected.lean",
+            "published_run_id": "r-20270102T191244Z-840-placement-e1ca42"
+          },
+          "author_replies": []
+        }
+      },
+      "scoreboard_comment_id": 8314526697,
+      "published_head_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+      "rounds": [
+        {
+          "round": 1,
+          "ts": "2027-01-02T19:13:49.733167+00:00",
+          "mode": "commit",
+          "ran": [
+            "correctness",
+            "attribution",
+            "scope",
+            "api-design",
+            "generality",
+            "reuse",
+            "naming",
+            "documentation",
+            "proof-quality",
+            "placement"
+          ],
+          "states": {
+            "correctness": "green",
+            "reuse": "green",
+            "scope": "green",
+            "attribution": "blocking_request",
+            "api-design": "green",
+            "generality": "green",
+            "placement": "blocking_request",
+            "naming": "blocking_request",
+            "documentation": "blocking_request",
+            "proof-quality": "green"
+          },
+          "cost": 4.103342,
+          "tokens": {
+            "input_tokens": 108,
+            "cached_input_tokens": 0,
+            "output_tokens": 39887,
+            "reasoning_output_tokens": 0
+          },
+          "prices_sha": "b1a398f255b3",
+          "halted_at": null,
+          "head_sha": "c8e96cd1f34ad5ce899f2c0e21b2a12250065667",
+          "rubrics_version": "30e3cfe49d22c07d",
+          "base_sha": "ec927ea04e919faa10bd6ed0693599f1e02840dd",
+          "merge_base_sha": "e78f4395ee298bffa12fb90980e7a32fd569f5f1",
+          "rubrics_sha": "2d6a2cea8956ad6fba92077fcbf7d14f9e25f103",
+          "diff_sha256": "b5a7a4d0de03981dc59d4330542ff463f8e699ce63842e123605137aea11074c",
+          "diff_prompt_truncated": null,
+          "patch_digest": "v1:a0b5141d7eeed8b4a68297ad676ff212aacc154805f94065f450da7dcc117cb1",
+          "carried": [],
+          "run_ids": [
+            "r-20270102T191150Z-840-correctness-182fad",
+            "r-20270102T191221Z-840-attribution-5539a1",
+            "r-20270102T191221Z-840-scope-0cb1a8",
+            "r-20270102T191221Z-840-api-design-b1f8aa",
+            "r-20270102T191221Z-840-generality-382f2f",
+            "r-20270102T191221Z-840-reuse-185ece",
+            "r-20270102T191247Z-840-naming-785d1c",
+            "r-20270102T191251Z-840-documentation-bfb61a",
+            "r-20270102T191308Z-840-proof-quality-111e1e",
+            "r-20270102T191244Z-840-placement-e1ca42"
           ]
         }
       ]

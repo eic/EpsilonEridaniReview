@@ -1,0 +1,127 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/Mathematics/Analysis/Calculus/ParametricIntegralExtensions.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Evolution/Timelike.lean",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 4,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 2,
+      "Read": 2
+    }
+  },
+  "text": "I found no generality issues. The new within-set lemmas are the general forms, and the neighbourhood and `Set.univ` theorems are now derived from them rather than proved separately. The uniqueness theorems are relaxed to `T.OrdConnected`, which is a real generalization.\n\n- **Within-set differentiation lemma:** `hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` is the within-set counterpart of Mathlib's `hasDerivAt_integral_of_dominated_loc_of_deriv_le`. Mathlib has no within-set version, and the local convexity hypothesis is what the mean value inequality needs.\n- **Neighbourhood wrappers are still needed:** `hasDerivAt_mellinDis` is still used in `Consistency.lean:135`, `hasDerivAt_momentVector` in `Singlet/Moments.lean:95` and `Timelike.lean:262`, and `hasDerivAt_ofReal_mellinMoment` at `Equation.lean:667`. So they are live special cases, not dead wrappers.\n- **Complex-index layer:** the `isMomentSolutionOn_mellinDis*` theorems are the general statements behind the `momentVector` forms, which are in turn the basis of the `Set.univ` forms. So this is not speculative abstraction.\n- **Deferred open-interval statements:** the statements still on open intervals in `Timelike.lean` (e.g. `sum_zMoment_one_eq_one_of_isLOTimelikeDGLAPLogScaleEquation`), `Consistency.lean` and `Singlet/Moments.lean` are untouched, and the PR description says they are deferred. I did not report them.\n\nEPSILONERIDANI-VERDICT-a1b16f820bc2de62892cc03c\n\n{\"verdict\": \"approve\", \"summary\": \"The within-set lemmas are the general forms, and the existing neighbourhood and Set.univ theorems are now derived from them rather than duplicated; the uniqueness theorems are correctly relaxed from open preconnected sets to order-connected sets. No unused or overly strong assumptions, and no speculative parameters, were found.\", \"findings\": []}",
+  "cost_usd": 0.428387,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 59133,
+    "cache_read_input_tokens": 160809,
+    "output_tokens": 5026,
+    "output_tokens_details": {
+      "thinking_tokens": 3703
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 59133
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2924,
+        "cache_read_input_tokens": 57478,
+        "cache_creation_input_tokens": 4965,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4965,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 47.7,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "generality",
+  "run_id": "r-20270102T191221Z-840-generality-382f2f",
+  "started_at": "2027-01-02T19:12:21Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.4283868,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 59133,
+        "cache_read_input_tokens": 160809,
+        "output_tokens": 5026,
+        "output_tokens_details": {
+          "thinking_tokens": 3703
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 59133
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2924,
+            "cache_read_input_tokens": 57478,
+            "cache_creation_input_tokens": 4965,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 4965,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 47.7
+    }
+  ],
+  "prompt_sha256": "3ca66762878f026d322f227fbde7d489d6935a7e110c7fdb3647edc6464b169a",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The within-set lemmas are the general forms, and the existing neighbourhood and Set.univ theorems are now derived from them rather than duplicated; the uniqueness theorems are correctly relaxed from open preconnected sets to order-connected sets. No unused or overly strong assumptions, and no speculative parameters, were found.",
+    "findings": []
+  }
+}

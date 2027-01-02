@@ -1,0 +1,182 @@
+{
+  "returncode": 0,
+  "tool_trace": [
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/mathlib/Mathlib",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": ".",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/Analysis/Calculus/ParametricIntegral/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream/TauCeti/TauCeti/Analysis/Calculus/ParametricIntegral",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "upstream/TauCeti/TauCeti/Analysis/Calculus/ParametricIntegral/Basic.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "upstream",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani",
+      "ok": true
+    },
+    {
+      "tool": "Read",
+      "target": "code/EpsilonEridani/QFT/Factorization/Convolution/Strip.lean",
+      "ok": true
+    },
+    {
+      "tool": "Grep",
+      "target": "code/EpsilonEridani/QFT/Factorization",
+      "ok": true
+    }
+  ],
+  "tool_trace_meta": {
+    "total_calls": 15,
+    "trace_truncated": false,
+    "calls_by_tool": {
+      "Grep": 12,
+      "Read": 3
+    }
+  },
+  "text": "I found no duplication in this PR, so my verdict is approve.\n\n- **`hasDerivWithinAt_integral_of_dominated_loc_of_deriv_le` is new.** Mathlib only has the two-sided `hasDerivAt_integral_of_dominated_loc_of_deriv_le`. TauCeti's `Convex.hasFDerivWithinAt_integral_smul_of_contDiffOn` is a within-set version, but it needs a `ContDiffOn` integrand, so it does not replace this lemma. The new lemma is built on the existing in-repo `hasDerivWithinAt_integral_of_dominated_loc_of_lip'`.\n- **The interval-near-a-point lemmas have no upstream equivalent.** Searching Mathlib, Physlib and TauCeti turned up nothing that states \"order-connected intersection with a ball\".\n- **The two `Strip.lean` lemmas and `momentVector_eq_mellinDis` are new.** They take code that was previously repeated inline and put it in one place, and each has several callers.\n- **The old two-sided theorems still have callers.** `hasDerivAt_mellinDis`, `hasDerivAt_ofReal_mellinMoment` and `hasDerivAt_momentVector` are now one-line special cases of the new within-set forms. They are still used in `Consistency.lean`, `Singlet/Moments.lean` and `Timelike.lean`, so they are not compatibility wrappers.\n- **Every new `isMomentSolutionOn_*` theorem is used.** Each one feeds the matching all-scales `isMomentSolution_*` theorem or a higher layer, and `IsMomentRegular.hasDerivAt_momentVector` is removed rather than kept alongside its replacement.\n\nEPSILONERIDANI-VERDICT-dfc1b4458d6f49a1bbf9c4ef\n\n{\"verdict\": \"approve\", \"summary\": \"The new within-set parametric-integral lemma, the interval-near-a-point lemmas and the Mellin/moment bridging lemmas have no equivalent in Mathlib, Physlib, TauCeti or EpsilonEridani (TauCeti's within-set version needs a ContDiffOn integrand), and the existing two-sided theorems are now special cases of the new ones and still have callers. Replaced declarations are removed, not kept as shims.\", \"findings\": []}",
+  "cost_usd": 0.675166,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 89969,
+    "cache_read_input_tokens": 619523,
+    "output_tokens": 5066,
+    "output_tokens_details": {
+      "thinking_tokens": 1967
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 89969
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 1198,
+        "cache_read_input_tokens": 87400,
+        "cache_creation_input_tokens": 5879,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 5879,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "error_subtype": "success",
+  "error_status": null,
+  "duration_s": 50.9,
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "rubric": "reuse",
+  "run_id": "r-20270102T191221Z-840-reuse-185ece",
+  "started_at": "2027-01-02T19:12:21Z",
+  "attempts": [
+    {
+      "returncode": 0,
+      "cost_usd": 0.6751656,
+      "usage": {
+        "input_tokens": 24,
+        "cache_creation_input_tokens": 89969,
+        "cache_read_input_tokens": 619523,
+        "output_tokens": 5066,
+        "output_tokens_details": {
+          "thinking_tokens": 1967
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 89969
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 4,
+            "output_tokens": 1198,
+            "cache_read_input_tokens": 87400,
+            "cache_creation_input_tokens": 5879,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 5879,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model": "claude-opus-5-5",
+      "secs": 50.9
+    }
+  ],
+  "prompt_sha256": "2ed5cef62da8a0f4925eb1132c29d3f1c7dc15630fa3342c7158819661b66119",
+  "verdict_obj": {
+    "verdict": "approve",
+    "summary": "The new within-set parametric-integral lemma, the interval-near-a-point lemmas and the Mellin/moment bridging lemmas have no equivalent in Mathlib, Physlib, TauCeti or EpsilonEridani (TauCeti's within-set version needs a ContDiffOn integrand), and the existing two-sided theorems are now special cases of the new ones and still have callers. Replaced declarations are removed, not kept as shims.",
+    "findings": []
+  }
+}
